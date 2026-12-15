@@ -1,4 +1,5 @@
 {
 	"itemGroup.fracturia.main": "Fracturia",
-	"item.fracturia.debug_tool": "Outil de test"
+	"item.fracturia.debug_tool": "Outil de test",
+	"command.fracturia.progression": "Exécuteurs Célestes vaincus : %s/%s (%s)"
 }

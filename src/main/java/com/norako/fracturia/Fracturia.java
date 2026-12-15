@@ -1,5 +1,7 @@
 package com.norako.fracturia;
 
+import com.norako.fracturia.command.FracturiaCommands;
+import com.norako.fracturia.progression.FracturiaAttachments;
 import com.norako.fracturia.registry.FracturiaCreativeTabs;
 import com.norako.fracturia.registry.FracturiaItems;
 import net.fabricmc.api.ModInitializer;
@@ -18,6 +20,8 @@ public final class Fracturia implements ModInitializer {
 	public void onInitialize() {
 		FracturiaItems.register();
 		FracturiaCreativeTabs.register();
+		FracturiaAttachments.register();
+		FracturiaCommands.register();
 		LOGGER.info("Fracturia initialisé");
 	}
 
