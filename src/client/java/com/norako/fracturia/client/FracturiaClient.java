@@ -1,6 +1,8 @@
 package com.norako.fracturia.client;
 
 import com.norako.fracturia.client.bossbar.BossBarStyles;
+import com.norako.fracturia.client.bossbar.HdBossBarOverlay;
+import com.norako.fracturia.client.bossbar.HdBossBarStyles;
 import com.norako.fracturia.client.render.TestBossRenderer;
 import com.norako.fracturia.network.BossBarStylePayload;
 import com.norako.fracturia.registry.FracturiaEntities;
@@ -15,10 +17,14 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 public final class FracturiaClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		HdBossBarStyles.registerDefaults();
 		EntityRendererRegistry.register(FracturiaEntities.TEST_BOSS, TestBossRenderer::new);
 
 		ClientPlayNetworking.registerGlobalReceiver(BossBarStylePayload.TYPE,
 			(payload, context) -> BossBarStyles.put(payload.barId(), payload.style()));
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> BossBarStyles.clear());
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+			BossBarStyles.clear();
+			HdBossBarOverlay.clear();
+		});
 	}
 }

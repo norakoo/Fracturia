@@ -9,7 +9,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
@@ -60,9 +59,9 @@ public abstract class FracturiaBoss extends Monster {
 	}
 
 	/**
-	 * Style de barre de boss personnalisée, par exemple {@code fracturia:test_boss}.
-	 * Le client cherche alors les textures {@code textures/gui/sprites/boss_bar/STYLE_background.png}
-	 * et {@code STYLE_progress.png}. Par défaut {@code null} : barre vanilla.
+	 * Style de barre de boss HD, par exemple {@code fracturia:test_boss}.
+	 * Le style doit être déclaré côté client dans {@code HdBossBarStyles}
+	 * (textures dans {@code textures/gui/boss_bar/NOM/}). Par défaut {@code null} : barre vanilla.
 	 */
 	protected Identifier barStyle() {
 		return null;
@@ -79,9 +78,19 @@ public abstract class FracturiaBoss extends Monster {
 		builder.define(PHASE, 0);
 	}
 
+	/**
+	 * La barre et les phases suivent la vie à chaque tick, même si le boss n'a pas d'IA
+	 * (NoAI, boss figé pendant une cinématique...).
+	 */
 	@Override
-	protected void customServerAiStep(ServerLevel level) {
-		super.customServerAiStep(level);
+	public void tick() {
+		super.tick();
+		if (!this.level().isClientSide()) {
+			updateBossState();
+		}
+	}
+
+	private void updateBossState() {
 		float healthRatio = this.getHealth() / this.getMaxHealth();
 		bossEvent.setProgress(healthRatio);
 		updatePhase(healthRatio);

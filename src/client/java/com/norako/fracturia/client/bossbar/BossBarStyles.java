@@ -24,6 +24,10 @@ public final class BossBarStyles {
 		return STYLES.get(barId);
 	}
 
+	public static void remove(UUID barId) {
+		STYLES.remove(barId);
+	}
+
 	public static void clear() {
 		STYLES.clear();
 	}
