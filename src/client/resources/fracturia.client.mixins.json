@@ -3,8 +3,10 @@
 	"package": "com.norako.fracturia.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AdvancementsScreenAccessor",
 		"BossHealthOverlayAccessor",
-		"BossHealthOverlayMixin"
+		"BossHealthOverlayMixin",
+		"GuiSetScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

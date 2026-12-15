@@ -6,5 +6,8 @@
 	"command.fracturia.reset": "Progression remise à zéro",
 	"command.fracturia.unknown_executor": "Exécuteur Céleste inconnu : %s",
 	"entity.fracturia.test_boss": "Boss de test",
-	"entity.fracturia.test_boss.phase": "Le boss de test passe en phase %s !"
+	"entity.fracturia.test_boss.phase": "Le boss de test passe en phase %s !",
+	"gui.fracturia.advancements.title": "Avancements",
+	"gui.fracturia.advancements.subtitle": "Suivez votre progression à travers tous les mondes.",
+	"gui.fracturia.advancements.back": "Retour"
 }
