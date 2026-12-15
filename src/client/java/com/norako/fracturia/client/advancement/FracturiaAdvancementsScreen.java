@@ -1,8 +1,13 @@
 package com.norako.fracturia.client.advancement;
 
+import com.norako.fracturia.client.advancement.category.AdvancementCategories;
+import com.norako.fracturia.client.advancement.category.CategoryState;
+import com.norako.fracturia.client.advancement.ui.CategoryTabButton;
 import com.norako.fracturia.client.advancement.ui.FracturiaButton;
 import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
 import com.norako.fracturia.client.advancement.ui.UiRect;
+import com.norako.fracturia.client.advancement.ui.UiText;
+import java.util.List;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -21,16 +26,27 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private static final Component TITLE = Component.translatable("gui.fracturia.advancements.title");
 	private static final Component SUBTITLE = Component.translatable("gui.fracturia.advancements.subtitle");
 	private static final Component BACK = Component.translatable("gui.fracturia.advancements.back");
+	private static final Component EMPTY = Component.translatable("gui.fracturia.advancements.empty");
+	private static final Component UNDISCOVERED = Component.translatable("gui.fracturia.advancements.undiscovered");
 
 	private static final int BACKGROUND_TOP = 0xFF110E22;
 	private static final int BACKGROUND_BOTTOM = 0xFF06050C;
 	private static final int TITLE_COLOR = 0xFFF1EDFF;
 	private static final int SUBTITLE_COLOR = 0xFF9C94BC;
 	private static final int SEPARATOR_COLOR = 0x66B28CFF;
+	private static final int INFO_NAME_COLOR = 0xFFF1EDFF;
+	private static final int INFO_TEXT_COLOR = 0xFF9C94BC;
+	private static final int EMPTY_COLOR = 0xFF6F6890;
+
+	/** Dernière catégorie ouverte, retrouvée à la prochaine ouverture du menu. */
+	private static String lastSelectedKey;
 
 	private final ClientAdvancements advancements;
 	private final Screen lastScreen;
 	private AdvancementsLayout layout;
+	private List<CategoryState> categories = List.of();
+	private int selected;
+	private boolean initializing;
 
 	public FracturiaAdvancementsScreen(ClientAdvancements advancements, Screen lastScreen) {
 		super(TITLE);
@@ -40,9 +56,42 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 
 	@Override
 	protected void init() {
+		initializing = true;
 		layout = AdvancementsLayout.compute(width, height);
-		addRenderableWidget(new FracturiaButton(layout.back(), BACK, this::onClose));
 		advancements.setListener(this);
+
+		List<UiRect> tabs = layout.tabs(categories.size());
+		for (int i = 0; i < categories.size(); i++) {
+			int index = i;
+			addRenderableWidget(new CategoryTabButton(tabs.get(i), () -> categories.get(index), () -> selected == index, () -> select(index)));
+		}
+		addRenderableWidget(new FracturiaButton(layout.back(), BACK, this::onClose));
+
+		int remembered = indexOf(lastSelectedKey);
+		select(remembered >= 0 ? remembered : selected);
+		initializing = false;
+	}
+
+	/** Sélectionne une catégorie et prévient le serveur, comme le fait l'écran vanilla. */
+	private void select(int index) {
+		if (index < 0 || index >= categories.size()) {
+			return;
+		}
+		selected = index;
+		CategoryState state = categories.get(index);
+		lastSelectedKey = state.category().key();
+		if (!state.isEmpty()) {
+			advancements.setSelectedTab(state.root().holder(), true);
+		}
+	}
+
+	private int indexOf(String key) {
+		for (int i = 0; i < categories.size(); i++) {
+			if (categories.get(i).category().key().equals(key)) {
+				return i;
+			}
+		}
+		return -1;
 	}
 
 	@Override
@@ -71,15 +120,20 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		graphics.fillGradient(0, 0, width, height, BACKGROUND_TOP, BACKGROUND_BOTTOM);
+		extractHeader(graphics);
+		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.sidebar());
+		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.tree());
+		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.info());
 	}
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-		extractHeader(graphics);
-		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.sidebar());
-		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.tree());
-		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.info());
+		if (selected < categories.size()) {
+			CategoryState state = categories.get(selected);
+			extractTree(graphics, state);
+			extractInfo(graphics, state);
+		}
 	}
 
 	private void extractHeader(GuiGraphicsExtractor graphics) {
@@ -101,16 +155,77 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		graphics.horizontalLine(header.x(), header.right() - 1, header.bottom() - 1, SEPARATOR_COLOR);
 	}
 
+	/** Zone de l'arbre : l'arbre lui-même arrive à l'étape suivante. */
+	private void extractTree(GuiGraphicsExtractor graphics, CategoryState state) {
+		if (state.isEmpty()) {
+			UiRect tree = layout.tree();
+			boolean fracturia = state.category().root().equals(AdvancementCategories.FRACTURIA_ROOT);
+			graphics.centeredText(font, fracturia ? EMPTY : UNDISCOVERED, tree.centerX(), tree.centerY() - font.lineHeight / 2, EMPTY_COLOR);
+		}
+	}
+
+	/** Zone d'informations : la catégorie sélectionnée et son nombre d'avancements. */
+	private void extractInfo(GuiGraphicsExtractor graphics, CategoryState state) {
+		UiRect info = layout.info().inset(8);
+		int iconY = info.centerY() - 8;
+		graphics.item(state.category().icon(), info.x(), iconY);
+
+		Component count = state.isEmpty()
+			? Component.empty()
+			: Component.translatable("gui.fracturia.advancements.count", state.obtained(), state.total());
+		int countWidth = font.width(count);
+		int textX = info.x() + 16 + 8;
+		int textWidth = info.right() - countWidth - 12 - textX;
+		boolean withDescription = !state.category().description().getString().isEmpty();
+		int nameY = withDescription ? info.centerY() - font.lineHeight - 1 : info.centerY() - font.lineHeight / 2;
+		graphics.text(font, UiText.ellipsize(font, state.category().name(), textWidth), textX, nameY, INFO_NAME_COLOR, true);
+		if (withDescription) {
+			graphics.text(font, UiText.ellipsize(font, state.category().description(), textWidth), textX, nameY + font.lineHeight + 2, INFO_TEXT_COLOR, false);
+		}
+		graphics.text(font, count, info.right() - countWidth, info.centerY() - font.lineHeight / 2, INFO_TEXT_COLOR, false);
+	}
+
 	@Override
 	public void onAdvancementsUpdated() {
-		// Branché aux catégories et à l'arbre dans les étapes suivantes.
+		List<CategoryState> updated = AdvancementCategories.compute(advancements);
+		boolean structureChanged = !sameKeys(categories, updated);
+		String selectedKey = selected < categories.size() ? categories.get(selected).category().key() : lastSelectedKey;
+		categories = updated;
+		int index = indexOf(selectedKey);
+		selected = index >= 0 ? index : 0;
+		if (structureChanged && !initializing && layout != null) {
+			rebuildWidgets();
+		}
+	}
+
+	private static boolean sameKeys(List<CategoryState> a, List<CategoryState> b) {
+		if (a.size() != b.size()) {
+			return false;
+		}
+		for (int i = 0; i < a.size(); i++) {
+			if (!a.get(i).category().key().equals(b.get(i).category().key())) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	@Override
 	public void onAdvancementsCleared() {
+		categories = List.of();
 	}
 
 	@Override
 	public void onSelectedTabChanged(AdvancementHolder tab) {
+		if (tab == null) {
+			return;
+		}
+		for (int i = 0; i < categories.size(); i++) {
+			CategoryState state = categories.get(i);
+			if (!state.isEmpty() && state.root().holder().id().equals(tab.id())) {
+				selected = i;
+				return;
+			}
+		}
 	}
 }

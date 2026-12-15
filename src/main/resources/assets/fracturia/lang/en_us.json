@@ -9,5 +9,20 @@
 	"entity.fracturia.test_boss.phase": "The test boss enters phase %s!",
 	"gui.fracturia.advancements.title": "Advancements",
 	"gui.fracturia.advancements.subtitle": "Track your progress across every world.",
-	"gui.fracturia.advancements.back": "Back"
+	"gui.fracturia.advancements.back": "Back",
+	"gui.fracturia.advancements.empty": "No advancements yet.",
+	"gui.fracturia.advancements.count": "%s / %s advancements",
+	"gui.fracturia.advancements.category.adventure": "Adventure",
+	"gui.fracturia.advancements.category.adventure.description": "The basics of the world.",
+	"gui.fracturia.advancements.category.story": "Main",
+	"gui.fracturia.advancements.category.story.description": "Survival and progression.",
+	"gui.fracturia.advancements.category.end": "The End",
+	"gui.fracturia.advancements.category.end.description": "The final world.",
+	"gui.fracturia.advancements.category.nether": "The Nether",
+	"gui.fracturia.advancements.category.nether.description": "The burning underworld.",
+	"gui.fracturia.advancements.category.husbandry": "Husbandry",
+	"gui.fracturia.advancements.category.husbandry.description": "Breeding and farming.",
+	"gui.fracturia.advancements.category.fracturia": "Fracturia",
+	"gui.fracturia.advancements.category.fracturia.description": "The mysteries of Fracturia.",
+	"gui.fracturia.advancements.undiscovered": "Not discovered yet."
 }

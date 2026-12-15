@@ -9,5 +9,20 @@
 	"entity.fracturia.test_boss.phase": "Le boss de test passe en phase %s !",
 	"gui.fracturia.advancements.title": "Avancements",
 	"gui.fracturia.advancements.subtitle": "Suivez votre progression à travers tous les mondes.",
-	"gui.fracturia.advancements.back": "Retour"
+	"gui.fracturia.advancements.back": "Retour",
+	"gui.fracturia.advancements.empty": "Aucun avancement pour l'instant.",
+	"gui.fracturia.advancements.count": "%s / %s avancements",
+	"gui.fracturia.advancements.category.adventure": "Aventure",
+	"gui.fracturia.advancements.category.adventure.description": "Les bases du monde.",
+	"gui.fracturia.advancements.category.story": "Principal",
+	"gui.fracturia.advancements.category.story.description": "Survie et progression.",
+	"gui.fracturia.advancements.category.end": "End",
+	"gui.fracturia.advancements.category.end.description": "Le monde final.",
+	"gui.fracturia.advancements.category.nether": "Nether",
+	"gui.fracturia.advancements.category.nether.description": "L'enfer ardent.",
+	"gui.fracturia.advancements.category.husbandry": "Agriculture",
+	"gui.fracturia.advancements.category.husbandry.description": "Élevage et cultures.",
+	"gui.fracturia.advancements.category.fracturia": "Fracturia",
+	"gui.fracturia.advancements.category.fracturia.description": "Les mystères de Fracturia.",
+	"gui.fracturia.advancements.undiscovered": "Catégorie pas encore découverte."
 }

@@ -1,6 +1,8 @@
 package com.norako.fracturia.client.advancement;
 
 import com.norako.fracturia.client.advancement.ui.UiRect;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.util.Mth;
 
 /**
@@ -16,6 +18,10 @@ import net.minecraft.util.Mth;
  */
 public record AdvancementsLayout(UiRect header, UiRect sidebar, UiRect tree, UiRect info, UiRect back) {
 	private static final int BACK_HEIGHT = 20;
+	private static final int TAB_PADDING = 4;
+	private static final int TAB_GAP = 3;
+	private static final int TAB_MIN_HEIGHT = 20;
+	private static final int TAB_MAX_HEIGHT = 34;
 
 	public static AdvancementsLayout compute(int screenWidth, int screenHeight) {
 		int margin = Mth.clamp(Math.round(Math.min(screenWidth, screenHeight) * 0.025f), 4, 14);
@@ -27,7 +33,7 @@ public record AdvancementsLayout(UiRect header, UiRect sidebar, UiRect tree, UiR
 		int contentTop = header.bottom() + gap;
 		int contentBottom = screenHeight - margin;
 
-		int sidebarWidth = Mth.clamp(Math.round(screenWidth * 0.24f), 110, 190);
+		int sidebarWidth = Mth.clamp(Math.round(screenWidth * 0.3f), 110, 200);
 		UiRect back = new UiRect(margin, contentBottom - BACK_HEIGHT, Math.min(sidebarWidth, 90), BACK_HEIGHT);
 		UiRect sidebar = new UiRect(margin, contentTop, sidebarWidth, back.y() - gap - contentTop);
 
@@ -39,5 +45,19 @@ public record AdvancementsLayout(UiRect header, UiRect sidebar, UiRect tree, UiR
 		UiRect tree = new UiRect(treeArea.x(), treeArea.y(), treeArea.width(), treeArea.height() - infoHeight - gap);
 
 		return new AdvancementsLayout(header, sidebar, tree, info, back);
+	}
+
+	/** Emplacements des onglets de catégorie dans la barre latérale, de haut en bas. */
+	public List<UiRect> tabs(int count) {
+		List<UiRect> rects = new ArrayList<>(count);
+		if (count == 0) {
+			return rects;
+		}
+		UiRect inner = sidebar.inset(TAB_PADDING);
+		int height = Mth.clamp((inner.height() - TAB_GAP * (count - 1)) / count, TAB_MIN_HEIGHT, TAB_MAX_HEIGHT);
+		for (int i = 0; i < count; i++) {
+			rects.add(new UiRect(inner.x(), inner.y() + i * (height + TAB_GAP), inner.width(), height));
+		}
+		return rects;
 	}
 }

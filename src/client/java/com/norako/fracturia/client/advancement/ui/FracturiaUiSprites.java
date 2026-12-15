@@ -16,6 +16,12 @@ public final class FracturiaUiSprites {
 	public static final Identifier PANEL = sprite("panel");
 	public static final Identifier BUTTON = sprite("button");
 	public static final Identifier BUTTON_HOVERED = sprite("button_hovered");
+	public static final Identifier TAB = sprite("tab");
+	public static final Identifier TAB_HOVERED = sprite("tab_hovered");
+	public static final Identifier TAB_SELECTED = sprite("tab_selected");
+	/** Losange doré à droite de l'onglet sélectionné (sprite simple, non extensible). */
+	public static final Identifier TAB_MARKER = sprite("tab_marker");
+	public static final int TAB_MARKER_SIZE = 7;
 
 	private FracturiaUiSprites() {
 	}
