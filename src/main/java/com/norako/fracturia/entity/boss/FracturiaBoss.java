@@ -61,8 +61,8 @@ public abstract class FracturiaBoss extends Monster {
 
 	/**
 	 * Style de barre de boss personnalisée, par exemple {@code fracturia:test_boss}.
-	 * Le client cherche alors les textures {@code textures/gui/sprites/boss_bar/<style>_background.png}
-	 * et {@code <style>_progress.png}. Par défaut {@code null} : barre vanilla.
+	 * Le client cherche alors les textures {@code textures/gui/sprites/boss_bar/STYLE_background.png}
+	 * et {@code STYLE_progress.png}. Par défaut {@code null} : barre vanilla.
 	 */
 	protected Identifier barStyle() {
 		return null;
