@@ -1,5 +1,8 @@
 {
 	"itemGroup.fracturia.main": "Fracturia",
 	"item.fracturia.debug_tool": "Debug Tool",
-	"command.fracturia.progression": "Celestial Executors defeated: %s/%s (%s)"
+	"command.fracturia.progression": "Celestial Executors defeated: %s/%s (%s)",
+	"command.fracturia.defeated": "%s is now marked as defeated",
+	"command.fracturia.reset": "Progress reset",
+	"command.fracturia.unknown_executor": "Unknown Celestial Executor: %s"
 }

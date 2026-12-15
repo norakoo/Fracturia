@@ -1,5 +1,8 @@
 {
 	"itemGroup.fracturia.main": "Fracturia",
 	"item.fracturia.debug_tool": "Outil de test",
-	"command.fracturia.progression": "Exécuteurs Célestes vaincus : %s/%s (%s)"
+	"command.fracturia.progression": "Exécuteurs Célestes vaincus : %s/%s (%s)",
+	"command.fracturia.defeated": "%s est maintenant marqué comme vaincu",
+	"command.fracturia.reset": "Progression remise à zéro",
+	"command.fracturia.unknown_executor": "Exécuteur Céleste inconnu : %s"
 }
