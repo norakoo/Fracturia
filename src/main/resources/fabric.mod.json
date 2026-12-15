@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "fracturia",
+	"version": "${version}",
+	"name": "Fracturia",
+	"description": "Exploration dimensionnelle, progression RPG et affrontements contre les neuf Exécuteurs Célestes.",
+	"authors": [
+		"Norako_"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/fracturia/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.norako.fracturia.Fracturia"
+		],
+		"client": [
+			"com.norako.fracturia.client.FracturiaClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
