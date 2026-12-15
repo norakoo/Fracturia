@@ -2,6 +2,9 @@ package com.norako.fracturia.entity.boss;
 
 import java.util.UUID;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,6 +13,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 /**
  * Base commune de tous les boss de Fracturia (Exécuteurs Célestes, Wardens spéciaux...).
@@ -17,8 +21,16 @@ import net.minecraft.world.level.storage.ValueInput;
  * <p>Gère la barre de boss affichée en haut de l'écran : elle suit la vie du boss,
  * apparaît pour les joueurs proches et prend le nom du boss.
  * Un boss ne disparaît jamais tout seul et ne traverse pas les portails.
+ *
+ * <p>Gère aussi les phases : chaque boss indique ses seuils de vie dans {@link #phaseThresholds()},
+ * et {@link #onPhaseChanged(int, int)} est appelé à chaque changement de phase.
+ * Un boss ne revient jamais à une phase précédente, même s'il se soigne.
  */
 public abstract class FracturiaBoss extends Monster {
+	private static final EntityDataAccessor<Integer> PHASE =
+		SynchedEntityData.defineId(FracturiaBoss.class, EntityDataSerializers.INT);
+	private static final String PHASE_KEY = "fracturia_phase";
+
 	private final ServerBossEvent bossEvent;
 
 	protected FracturiaBoss(EntityType<? extends FracturiaBoss> type, Level level, BossEvent.BossBarColor barColor) {
@@ -27,15 +39,50 @@ public abstract class FracturiaBoss extends Monster {
 		this.setPersistenceRequired();
 	}
 
+	/**
+	 * Seuils de vie (entre 0 et 1, du plus haut au plus bas) qui déclenchent les phases suivantes.
+	 * Par défaut aucun : le boss n'a qu'une phase.
+	 */
+	protected float[] phaseThresholds() {
+		return new float[0];
+	}
+
+	/** Appelé côté serveur quand le boss change de phase. À redéfinir par chaque boss. */
+	protected void onPhaseChanged(int previousPhase, int newPhase) {
+	}
+
+	/** Phase actuelle, à partir de 0. Disponible côté serveur et côté client (pour les animations). */
+	public int getPhase() {
+		return this.entityData.get(PHASE);
+	}
+
 	/** La barre de boss, pour que chaque boss puisse la modifier (couleur, brouillard, musique...). */
 	protected ServerBossEvent bossEvent() {
 		return bossEvent;
 	}
 
 	@Override
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(PHASE, 0);
+	}
+
+	@Override
 	protected void customServerAiStep(ServerLevel level) {
 		super.customServerAiStep(level);
-		bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
+		float healthRatio = this.getHealth() / this.getMaxHealth();
+		bossEvent.setProgress(healthRatio);
+		updatePhase(healthRatio);
+	}
+
+	private void updatePhase(float healthRatio) {
+		int current = getPhase();
+		int target = BossPhases.phaseFor(healthRatio, phaseThresholds());
+		while (current < target) {
+			this.entityData.set(PHASE, current + 1);
+			onPhaseChanged(current, current + 1);
+			current++;
+		}
 	}
 
 	@Override
@@ -57,8 +104,15 @@ public abstract class FracturiaBoss extends Monster {
 	}
 
 	@Override
+	protected void addAdditionalSaveData(ValueOutput output) {
+		super.addAdditionalSaveData(output);
+		output.putInt(PHASE_KEY, getPhase());
+	}
+
+	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
+		this.entityData.set(PHASE, input.getIntOr(PHASE_KEY, 0));
 		bossEvent.setName(this.getDisplayName());
 	}
 
