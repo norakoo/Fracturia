@@ -1,10 +1,13 @@
 package com.norako.fracturia.entity.boss;
 
+import com.norako.fracturia.network.BossBarStylePayload;
 import java.util.UUID;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -56,6 +59,15 @@ public abstract class FracturiaBoss extends Monster {
 		return this.entityData.get(PHASE);
 	}
 
+	/**
+	 * Style de barre de boss personnalisée, par exemple {@code fracturia:test_boss}.
+	 * Le client cherche alors les textures {@code textures/gui/sprites/boss_bar/<style>_background.png}
+	 * et {@code <style>_progress.png}. Par défaut {@code null} : barre vanilla.
+	 */
+	protected Identifier barStyle() {
+		return null;
+	}
+
 	/** La barre de boss, pour que chaque boss puisse la modifier (couleur, brouillard, musique...). */
 	protected ServerBossEvent bossEvent() {
 		return bossEvent;
@@ -89,6 +101,10 @@ public abstract class FracturiaBoss extends Monster {
 	public void startSeenByPlayer(ServerPlayer player) {
 		super.startSeenByPlayer(player);
 		bossEvent.addPlayer(player);
+		Identifier style = barStyle();
+		if (style != null) {
+			ServerPlayNetworking.send(player, new BossBarStylePayload(bossEvent.getId(), style));
+		}
 	}
 
 	@Override

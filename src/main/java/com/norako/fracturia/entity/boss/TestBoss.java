@@ -1,5 +1,6 @@
 package com.norako.fracturia.entity.boss;
 
+import com.norako.fracturia.Fracturia;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
@@ -13,6 +14,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 
 /**
@@ -46,6 +48,11 @@ public class TestBoss extends FracturiaBoss {
 		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 16.0f));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+	}
+
+	@Override
+	protected Identifier barStyle() {
+		return Fracturia.id("test_boss");
 	}
 
 	@Override

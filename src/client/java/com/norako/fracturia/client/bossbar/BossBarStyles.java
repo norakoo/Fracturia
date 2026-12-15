@@ -1,0 +1,30 @@
+package com.norako.fracturia.client.bossbar;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.resources.Identifier;
+
+/**
+ * Côté client : quelle barre de boss utilise quel style personnalisé.
+ * Rempli par les messages du serveur, vidé à la déconnexion.
+ */
+public final class BossBarStyles {
+	private static final Map<UUID, Identifier> STYLES = new HashMap<>();
+
+	private BossBarStyles() {
+	}
+
+	public static void put(UUID barId, Identifier style) {
+		STYLES.put(barId, style);
+	}
+
+	/** Style de la barre, ou {@code null} si elle utilise l'apparence vanilla. */
+	public static Identifier get(UUID barId) {
+		return STYLES.get(barId);
+	}
+
+	public static void clear() {
+		STYLES.clear();
+	}
+}

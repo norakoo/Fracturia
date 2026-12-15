@@ -1,6 +1,7 @@
 package com.norako.fracturia;
 
 import com.norako.fracturia.command.FracturiaCommands;
+import com.norako.fracturia.network.FracturiaNetworking;
 import com.norako.fracturia.progression.FracturiaAttachments;
 import com.norako.fracturia.registry.FracturiaCreativeTabs;
 import com.norako.fracturia.registry.FracturiaEntities;
@@ -19,6 +20,7 @@ public final class Fracturia implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		FracturiaNetworking.register();
 		FracturiaItems.register();
 		FracturiaEntities.register();
 		FracturiaCreativeTabs.register();
