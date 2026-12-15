@@ -4,5 +4,7 @@
 	"command.fracturia.progression": "Celestial Executors defeated: %s/%s (%s)",
 	"command.fracturia.defeated": "%s is now marked as defeated",
 	"command.fracturia.reset": "Progress reset",
-	"command.fracturia.unknown_executor": "Unknown Celestial Executor: %s"
+	"command.fracturia.unknown_executor": "Unknown Celestial Executor: %s",
+	"entity.fracturia.test_boss": "Test Boss",
+	"entity.fracturia.test_boss.phase": "The test boss enters phase %s!"
 }

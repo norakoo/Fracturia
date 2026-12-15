@@ -3,6 +3,7 @@ package com.norako.fracturia;
 import com.norako.fracturia.command.FracturiaCommands;
 import com.norako.fracturia.progression.FracturiaAttachments;
 import com.norako.fracturia.registry.FracturiaCreativeTabs;
+import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaItems;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -19,6 +20,7 @@ public final class Fracturia implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		FracturiaItems.register();
+		FracturiaEntities.register();
 		FracturiaCreativeTabs.register();
 		FracturiaAttachments.register();
 		FracturiaCommands.register();

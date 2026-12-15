@@ -4,5 +4,7 @@
 	"command.fracturia.progression": "Exécuteurs Célestes vaincus : %s/%s (%s)",
 	"command.fracturia.defeated": "%s est maintenant marqué comme vaincu",
 	"command.fracturia.reset": "Progression remise à zéro",
-	"command.fracturia.unknown_executor": "Exécuteur Céleste inconnu : %s"
+	"command.fracturia.unknown_executor": "Exécuteur Céleste inconnu : %s",
+	"entity.fracturia.test_boss": "Boss de test",
+	"entity.fracturia.test_boss.phase": "Le boss de test passe en phase %s !"
 }
