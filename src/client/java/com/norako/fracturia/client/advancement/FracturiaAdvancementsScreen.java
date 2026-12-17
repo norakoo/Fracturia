@@ -2,9 +2,13 @@ package com.norako.fracturia.client.advancement;
 
 import com.norako.fracturia.client.advancement.category.AdvancementCategories;
 import com.norako.fracturia.client.advancement.category.CategoryState;
+import com.norako.fracturia.client.advancement.tree.AdvancementTreeModel;
+import com.norako.fracturia.client.advancement.tree.AdvancementTreeRenderer;
+import com.norako.fracturia.client.advancement.tree.TreeNode;
 import com.norako.fracturia.client.advancement.ui.CategoryTabButton;
 import com.norako.fracturia.client.advancement.ui.FracturiaButton;
 import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
+import com.norako.fracturia.client.advancement.ui.UiAnimation;
 import com.norako.fracturia.client.advancement.ui.UiRect;
 import com.norako.fracturia.client.advancement.ui.UiText;
 import java.util.List;
@@ -37,6 +41,11 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private static final int INFO_NAME_COLOR = 0xFFF1EDFF;
 	private static final int INFO_TEXT_COLOR = 0xFF9C94BC;
 	private static final int EMPTY_COLOR = 0xFF6F6890;
+	/** Marge intérieure de la zone de l'arbre. */
+	private static final int TREE_PADDING = 14;
+	/** Bordure du cadre de la zone de l'arbre, que l'arbre ne recouvre jamais. */
+	private static final int TREE_BORDER = 2;
+	private static final float HOVER_SPEED = 18.0f;
 
 	/** Dernière catégorie ouverte, retrouvée à la prochaine ouverture du menu. */
 	private static String lastSelectedKey;
@@ -47,6 +56,10 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private List<CategoryState> categories = List.of();
 	private int selected;
 	private boolean initializing;
+	private AdvancementTreeModel treeModel = AdvancementTreeModel.EMPTY;
+	private final UiAnimation.FrameClock clock = new UiAnimation.FrameClock();
+	private Object hoveredId;
+	private float hoverLift;
 
 	public FracturiaAdvancementsScreen(ClientAdvancements advancements, Screen lastScreen) {
 		super(TITLE);
@@ -78,11 +91,19 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			return;
 		}
 		selected = index;
+		refreshTree();
 		CategoryState state = categories.get(index);
 		lastSelectedKey = state.category().key();
 		if (!state.isEmpty()) {
 			advancements.setSelectedTab(state.root().holder(), true);
 		}
+	}
+
+	/** Reconstruit l'arbre affiché (seulement quand les données ou la catégorie changent). */
+	private void refreshTree() {
+		treeModel = selected < categories.size()
+			? AdvancementTreeModel.build(categories.get(selected), advancements.progress())
+			: AdvancementTreeModel.EMPTY;
 	}
 
 	private int indexOf(String key) {
@@ -129,9 +150,10 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		float dt = clock.tick();
 		if (selected < categories.size()) {
 			CategoryState state = categories.get(selected);
-			extractTree(graphics, state);
+			extractTree(graphics, state, mouseX, mouseY, dt);
 			extractInfo(graphics, state);
 		}
 	}
@@ -155,13 +177,53 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		graphics.horizontalLine(header.x(), header.right() - 1, header.bottom() - 1, SEPARATOR_COLOR);
 	}
 
-	/** Zone de l'arbre : l'arbre lui-même arrive à l'étape suivante. */
-	private void extractTree(GuiGraphicsExtractor graphics, CategoryState state) {
-		if (state.isEmpty()) {
-			UiRect tree = layout.tree();
+	/** Zone de l'arbre : l'arbre est dessiné uniquement à l'intérieur du cadre (clipping). */
+	private void extractTree(GuiGraphicsExtractor graphics, CategoryState state, int mouseX, int mouseY, float dt) {
+		UiRect tree = layout.tree();
+		if (treeModel.isEmpty()) {
 			boolean fracturia = state.category().root().equals(AdvancementCategories.FRACTURIA_ROOT);
 			graphics.centeredText(font, fracturia ? EMPTY : UNDISCOVERED, tree.centerX(), tree.centerY() - font.lineHeight / 2, EMPTY_COLOR);
+			return;
 		}
+		UiRect clip = tree.inset(TREE_BORDER);
+		TreeNode root = treeModel.nodes().getFirst();
+		int originX = treeOrigin(clip.x(), clip.width(), treeModel.minX(), treeModel.width(), root.x(), false);
+		int originY = treeOrigin(clip.y(), clip.height(), treeModel.minY(), treeModel.height(), root.y(), true);
+
+		TreeNode hovered = null;
+		if (clip.contains(mouseX, mouseY)) {
+			for (TreeNode node : treeModel.nodes()) {
+				if (node.contains(mouseX - originX, mouseY - originY)) {
+					hovered = node;
+				}
+			}
+		}
+		Object id = hovered == null ? null : hovered.holder().id();
+		if (id == null || !id.equals(hoveredId)) {
+			hoverLift = 0.0f;
+		}
+		hoveredId = id;
+		hoverLift = UiAnimation.approach(hoverLift, hovered == null ? 0.0f : 1.0f, HOVER_SPEED, dt);
+
+		graphics.enableScissor(clip.x(), clip.y(), clip.right(), clip.bottom());
+		AdvancementTreeRenderer.extract(graphics, font, treeModel, originX, originY, hovered, hoverLift);
+		graphics.disableScissor();
+	}
+
+	/**
+	 * Position de l'arbre sur un axe. S'il tient dans la zone, il est centré. Sinon, la racine est
+	 * placée au début de l'axe horizontal et au milieu de l'axe vertical (la navigation à la souris
+	 * arrive à l'étape suivante).
+	 */
+	private static int treeOrigin(int areaStart, int areaSize, int contentMin, int contentSize, int rootPos, boolean centerRoot) {
+		int available = areaSize - 2 * TREE_PADDING;
+		if (contentSize <= available) {
+			return areaStart + TREE_PADDING + (available - contentSize) / 2 - contentMin;
+		}
+		if (centerRoot) {
+			return areaStart + areaSize / 2 - TreeNode.SIZE / 2 - rootPos;
+		}
+		return areaStart + TREE_PADDING - rootPos;
 	}
 
 	/** Zone d'informations : la catégorie sélectionnée et son nombre d'avancements. */
@@ -193,6 +255,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		categories = updated;
 		int index = indexOf(selectedKey);
 		selected = index >= 0 ? index : 0;
+		refreshTree();
 		if (structureChanged && !initializing && layout != null) {
 			rebuildWidgets();
 		}
@@ -213,6 +276,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	@Override
 	public void onAdvancementsCleared() {
 		categories = List.of();
+		treeModel = AdvancementTreeModel.EMPTY;
 	}
 
 	@Override
@@ -223,7 +287,10 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		for (int i = 0; i < categories.size(); i++) {
 			CategoryState state = categories.get(i);
 			if (!state.isEmpty() && state.root().holder().id().equals(tab.id())) {
-				selected = i;
+				if (selected != i) {
+					selected = i;
+					refreshTree();
+				}
 				return;
 			}
 		}

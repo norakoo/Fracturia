@@ -1,6 +1,10 @@
 package com.norako.fracturia.client.advancement.ui;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.client.advancement.tree.NodeState;
+import java.util.EnumMap;
+import java.util.Map;
+import net.minecraft.advancements.AdvancementType;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -22,8 +26,27 @@ public final class FracturiaUiSprites {
 	/** Losange doré à droite de l'onglet sélectionné (sprite simple, non extensible). */
 	public static final Identifier TAB_MARKER = sprite("tab_marker");
 	public static final int TAB_MARKER_SIZE = 7;
+	/** Halo doré derrière un avancement obtenu (40 x 40). */
+	public static final Identifier NODE_GLOW = sprite("node/node_glow");
+
+	/** Cadres d'avancement : un par type (task, goal, challenge) et par état. */
+	private static final Map<AdvancementType, Map<NodeState, Identifier>> NODE_FRAMES = new EnumMap<>(AdvancementType.class);
+
+	static {
+		for (AdvancementType type : AdvancementType.values()) {
+			Map<NodeState, Identifier> byState = new EnumMap<>(NodeState.class);
+			for (NodeState state : NodeState.values()) {
+				byState.put(state, sprite("node/" + type.getSerializedName() + "_" + state.spriteSuffix()));
+			}
+			NODE_FRAMES.put(type, byState);
+		}
+	}
 
 	private FracturiaUiSprites() {
+	}
+
+	public static Identifier nodeFrame(AdvancementType type, NodeState state) {
+		return NODE_FRAMES.get(type).get(state);
 	}
 
 	private static Identifier sprite(String name) {
