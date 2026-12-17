@@ -38,14 +38,13 @@ public class FracturiaButton extends AbstractButton {
 	@Override
 	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		hover = UiAnimation.approach(hover, isHoveredOrFocused() ? 1.0f : 0.0f, HOVER_SPEED, clock.tick());
-		UiRect rect = new UiRect(getX(), getY(), getWidth(), getHeight());
-		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.BUTTON, rect);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.BUTTON, getX(), getY(), getWidth(), getHeight());
 		if (hover > 0.01f) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.BUTTON_HOVERED, rect.x(), rect.y(), rect.width(), rect.height(), hover);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.BUTTON_HOVERED, getX(), getY(), getWidth(), getHeight(), hover);
 		}
 		var font = Minecraft.getInstance().font;
 		int textY = getY() + (getHeight() - font.lineHeight) / 2 + 1;
-		graphics.centeredText(font, getMessage(), rect.centerX(), textY, ARGB.srgbLerp(hover, TEXT_COLOR, TEXT_COLOR_HOVERED));
+		graphics.centeredText(font, getMessage(), getX() + getWidth() / 2, textY, ARGB.srgbLerp(hover, TEXT_COLOR, TEXT_COLOR_HOVERED));
 	}
 
 	/** Petit clic discret à la place du clic de bouton de Minecraft. */

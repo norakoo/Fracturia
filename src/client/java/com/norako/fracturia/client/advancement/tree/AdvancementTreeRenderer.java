@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.advancement.tree;
 
 import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
+import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -32,22 +33,27 @@ public final class AdvancementTreeRenderer {
 	 */
 	public static void extract(GuiGraphicsExtractor graphics, Font font, AdvancementTreeModel model, int originX, int originY,
 							   TreeNode hovered, float lift, TreeNode selected, int selectionExpand, float[] visible) {
+		// Boucles par indice : aucun itérateur créé à chaque image.
+		List<TreeNode> nodes = model.nodes();
 		// Liens : un contour sombre pour tous, puis les liens gris, puis les liens dorés par-dessus,
 		// pour que les croisements restent propres et que le chemin accompli reste continu.
-		for (TreeNode node : model.nodes()) {
+		for (int i = 0; i < nodes.size(); i++) {
+			TreeNode node = nodes.get(i);
 			if (node.parent() != null && isLinkVisible(node, visible)) {
 				extractLink(graphics, node, originX, originY, true);
 			}
 		}
 		for (int pass = 0; pass < 2; pass++) {
 			boolean activePass = pass == 1;
-			for (TreeNode node : model.nodes()) {
+			for (int i = 0; i < nodes.size(); i++) {
+				TreeNode node = nodes.get(i);
 				if (node.parent() != null && isActive(node) == activePass && isLinkVisible(node, visible)) {
 					extractLink(graphics, node, originX, originY, false);
 				}
 			}
 		}
-		for (TreeNode node : model.nodes()) {
+		for (int i = 0; i < nodes.size(); i++) {
+			TreeNode node = nodes.get(i);
 			if (!isNodeVisible(node, visible)) {
 				continue;
 			}

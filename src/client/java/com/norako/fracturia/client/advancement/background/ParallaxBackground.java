@@ -2,6 +2,7 @@ package com.norako.fracturia.client.advancement.background;
 
 import com.norako.fracturia.client.advancement.ui.UiAnimation;
 import com.norako.fracturia.client.advancement.ui.UiRect;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
@@ -85,8 +86,9 @@ public final class ParallaxBackground {
 		graphics.fillGradient(clip.x(), clip.y(), clip.right(), clip.bottom(),
 			ARGB.color(alpha, theme.skyTop()), ARGB.color(alpha, theme.skyBottom()));
 		int color = ARGB.white(alpha);
-		for (ParallaxLayer layer : theme.layers()) {
-			extractLayer(graphics, layer, clip, shiftX, shiftY, color);
+		List<ParallaxLayer> layers = theme.layers();
+		for (int i = 0; i < layers.size(); i++) {
+			extractLayer(graphics, layers.get(i), clip, shiftX, shiftY, color);
 		}
 		slot.particles.extract(graphics, clip, shiftX, shiftY, alpha);
 	}

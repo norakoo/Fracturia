@@ -80,6 +80,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private final ClientAdvancements advancements;
 	private final Screen lastScreen;
 	private AdvancementsLayout layout;
+	/** Zones dérivées de la mise en page, calculées une fois par init() (pas à chaque image). */
+	private UiRect treeClip;
+	private UiRect infoContent;
 	private List<CategoryState> categories = List.of();
 	private int selected;
 	private boolean initializing;
@@ -134,6 +137,8 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	protected void init() {
 		initializing = true;
 		layout = AdvancementsLayout.compute(width, height);
+		treeClip = layout.tree().inset(TREE_BORDER);
+		infoContent = layout.info().inset(8);
 		camera.setViewport(treeClip());
 		camera.setGuiScale(minecraft.getWindow().getGuiScale());
 		cameraCategoryKey = null;
@@ -244,9 +249,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		return new float[] {centerX, centerY};
 	}
 
-	/** Intérieur du cadre de l'arbre : l'arbre ne dessine jamais en dehors. */
+	/** Intérieur du cadre de l'arbre : l'arbre ne dessine jamais en dehors. Calculé dans init(). */
 	private UiRect treeClip() {
-		return layout.tree().inset(TREE_BORDER);
+		return treeClip;
 	}
 
 	private int indexOf(String key) {
@@ -455,9 +460,10 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		if (!camera.isDragging() && clip.contains(mouseX, mouseY)) {
 			float treeX = camera.toTreeX(mouseX);
 			float treeY = camera.toTreeY(mouseY);
-			for (TreeNode node : treeModel.nodes()) {
-				if (node.contains(treeX, treeY)) {
-					hovered = node;
+			List<TreeNode> nodes = treeModel.nodes();
+			for (int i = 0; i < nodes.size(); i++) {
+				if (nodes.get(i).contains(treeX, treeY)) {
+					hovered = nodes.get(i);
 				}
 			}
 		}
@@ -495,7 +501,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	 * sélectionnée et son nombre d'avancements.
 	 */
 	private void extractInfo(GuiGraphicsExtractor graphics, CategoryState state) {
-		UiRect info = layout.info().inset(8);
+		UiRect info = infoContent;
 		if (selectedNode != null) {
 			details.extract(graphics, font, selectedNode, info);
 			return;
