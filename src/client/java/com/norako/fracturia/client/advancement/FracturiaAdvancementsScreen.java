@@ -2,6 +2,8 @@ package com.norako.fracturia.client.advancement;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
+import com.norako.fracturia.client.advancement.background.CategoryThemes;
+import com.norako.fracturia.client.advancement.background.ParallaxBackground;
 import com.norako.fracturia.client.advancement.camera.TreeCamera;
 import com.norako.fracturia.client.advancement.category.AdvancementCategories;
 import com.norako.fracturia.client.advancement.category.CategoryState;
@@ -91,6 +93,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private int tooltipTop;
 	private int tooltipRight;
 	private final AnimatedProgressBar progressBar = new AnimatedProgressBar();
+	private final ParallaxBackground background = new ParallaxBackground();
+	/** Faux jusqu'au premier choix d'ambiance : la première s'affiche sans fondu. */
+	private boolean backgroundReady;
 	/** Textes de progression, recréés seulement quand les nombres changent (pas à chaque image). */
 	private Component progressCount = Component.empty();
 	private int progressCountObtained = -1;
@@ -156,7 +161,11 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			: AdvancementTreeModel.EMPTY;
 		selectedNode = treeModel.find(selectedNode);
 		progressBar.setTarget(selected < categories.size() ? categories.get(selected).ratio() : 0.0f);
-		if (layout == null || treeModel.isEmpty()) {
+		if (layout == null || selected >= categories.size()) {
+			return;
+		}
+		if (treeModel.isEmpty()) {
+			updateBackground();
 			return;
 		}
 		camera.setContent(treeModel.minX(), treeModel.minY(), treeModel.minX() + treeModel.width(), treeModel.minY() + treeModel.height());
@@ -167,6 +176,14 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			float[] home = homePosition();
 			camera.placeAt(home[0], home[1]);
 		}
+		updateBackground();
+	}
+
+	/** Ambiance de la catégorie sélectionnée (fondu si elle change, sauf à l'ouverture). */
+	private void updateBackground() {
+		background.setTheme(CategoryThemes.forCategory(categories.get(selected).category().key()),
+			camera.centerX(), camera.centerY(), !backgroundReady);
+		backgroundReady = true;
 	}
 
 	/** Bouton « Recentrer » : retour en douceur sur la racine, au zoom 1. */
@@ -245,6 +262,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		hoveredNode = null;
 		camera.tick(dt);
 		progressBar.tick(dt);
+		background.tick(dt);
 		recenterButton.visible = !treeModel.isEmpty();
 		if (selected < categories.size()) {
 			CategoryState state = categories.get(selected);
@@ -349,6 +367,10 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	/** Zone de l'arbre : dessinée à travers la caméra, uniquement à l'intérieur du cadre (clipping). */
 	private void extractTree(GuiGraphicsExtractor graphics, CategoryState state, int mouseX, int mouseY, float dt) {
 		UiRect tree = layout.tree();
+		UiRect backgroundClip = treeClip();
+		graphics.enableScissor(backgroundClip.x(), backgroundClip.y(), backgroundClip.right(), backgroundClip.bottom());
+		background.extract(graphics, backgroundClip, camera.centerX(), camera.centerY());
+		graphics.disableScissor();
 		if (treeModel.isEmpty()) {
 			boolean fracturia = state.category().root().equals(AdvancementCategories.FRACTURIA_ROOT);
 			graphics.centeredText(font, fracturia ? EMPTY : UNDISCOVERED, tree.centerX(), tree.centerY() - font.lineHeight / 2, EMPTY_COLOR);

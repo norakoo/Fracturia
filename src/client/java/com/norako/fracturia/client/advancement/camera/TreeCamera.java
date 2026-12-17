@@ -253,6 +253,15 @@ public final class TreeCamera {
 		pose.translate(-x, -y);
 	}
 
+	/** Point de l'arbre au centre de la zone, en pixels d'arbre. */
+	public float centerX() {
+		return x;
+	}
+
+	public float centerY() {
+		return y;
+	}
+
 	/** Position à l'écran d'un point de l'arbre (l'inverse de {@link #toTreeX}). */
 	public int toScreenX(float treeX) {
 		return Math.round(viewport.centerX() + (treeX - x) * zoom);
