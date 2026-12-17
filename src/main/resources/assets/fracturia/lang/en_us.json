@@ -24,5 +24,6 @@
 	"gui.fracturia.advancements.category.husbandry.description": "Breeding and farming.",
 	"gui.fracturia.advancements.category.fracturia": "Fracturia",
 	"gui.fracturia.advancements.category.fracturia.description": "The mysteries of Fracturia.",
-	"gui.fracturia.advancements.undiscovered": "Not discovered yet."
+	"gui.fracturia.advancements.undiscovered": "Not discovered yet.",
+	"gui.fracturia.advancements.recenter": "Recenter"
 }

@@ -1,5 +1,8 @@
 package com.norako.fracturia.client.advancement;
 
+import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
+import com.norako.fracturia.client.advancement.camera.TreeCamera;
 import com.norako.fracturia.client.advancement.category.AdvancementCategories;
 import com.norako.fracturia.client.advancement.category.CategoryState;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeModel;
@@ -16,6 +19,7 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ClientAdvancements;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
@@ -32,6 +36,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private static final Component BACK = Component.translatable("gui.fracturia.advancements.back");
 	private static final Component EMPTY = Component.translatable("gui.fracturia.advancements.empty");
 	private static final Component UNDISCOVERED = Component.translatable("gui.fracturia.advancements.undiscovered");
+	private static final Component RECENTER = Component.translatable("gui.fracturia.advancements.recenter");
 
 	private static final int BACKGROUND_TOP = 0xFF110E22;
 	private static final int BACKGROUND_BOTTOM = 0xFF06050C;
@@ -46,6 +51,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	/** Bordure du cadre de la zone de l'arbre, que l'arbre ne recouvre jamais. */
 	private static final int TREE_BORDER = 2;
 	private static final float HOVER_SPEED = 18.0f;
+	private static final int RECENTER_HEIGHT = 16;
 
 	/** Dernière catégorie ouverte, retrouvée à la prochaine ouverture du menu. */
 	private static String lastSelectedKey;
@@ -60,6 +66,12 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private final UiAnimation.FrameClock clock = new UiAnimation.FrameClock();
 	private Object hoveredId;
 	private float hoverLift;
+	private final TreeCamera camera = new TreeCamera();
+	/** Catégorie pour laquelle la caméra a été placée : on la replace seulement si elle change. */
+	private String cameraCategoryKey;
+	/** Partie visible de l'arbre, réutilisée à chaque image (gauche, haut, droite, bas). */
+	private final float[] visibleTree = new float[4];
+	private FracturiaButton recenterButton;
 
 	public FracturiaAdvancementsScreen(ClientAdvancements advancements, Screen lastScreen) {
 		super(TITLE);
@@ -71,6 +83,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	protected void init() {
 		initializing = true;
 		layout = AdvancementsLayout.compute(width, height);
+		camera.setViewport(treeClip());
+		camera.setGuiScale(minecraft.getWindow().getGuiScale());
+		cameraCategoryKey = null;
 		advancements.setListener(this);
 
 		List<UiRect> tabs = layout.tabs(categories.size());
@@ -79,6 +94,10 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			addRenderableWidget(new CategoryTabButton(tabs.get(i), () -> categories.get(index), () -> selected == index, () -> select(index)));
 		}
 		addRenderableWidget(new FracturiaButton(layout.back(), BACK, this::onClose));
+		int recenterWidth = font.width(RECENTER) + 14;
+		UiRect clip = treeClip();
+		recenterButton = addRenderableWidget(new FracturiaButton(
+			new UiRect(clip.right() - recenterWidth - 4, clip.y() + 4, recenterWidth, RECENTER_HEIGHT), RECENTER, this::recenter));
 
 		int remembered = indexOf(lastSelectedKey);
 		select(remembered >= 0 ? remembered : selected);
@@ -99,11 +118,53 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		}
 	}
 
-	/** Reconstruit l'arbre affiché (seulement quand les données ou la catégorie changent). */
+	/**
+	 * Reconstruit l'arbre affiché (seulement quand les données ou la catégorie changent).
+	 * La caméra est replacée sur la racine quand on change de catégorie, pas quand un avancement est obtenu.
+	 */
 	private void refreshTree() {
 		treeModel = selected < categories.size()
 			? AdvancementTreeModel.build(categories.get(selected), advancements.progress())
 			: AdvancementTreeModel.EMPTY;
+		if (layout == null || treeModel.isEmpty()) {
+			return;
+		}
+		camera.setContent(treeModel.minX(), treeModel.minY(), treeModel.minX() + treeModel.width(), treeModel.minY() + treeModel.height());
+		String key = categories.get(selected).category().key();
+		if (!key.equals(cameraCategoryKey)) {
+			cameraCategoryKey = key;
+			float[] home = homePosition();
+			camera.placeAt(home[0], home[1]);
+		}
+	}
+
+	/** Bouton « Recentrer » : retour en douceur sur la racine, au zoom 1. */
+	private void recenter() {
+		if (!treeModel.isEmpty()) {
+			float[] home = homePosition();
+			camera.recenterOn(home[0], home[1]);
+		}
+	}
+
+	/**
+	 * Position de départ de la caméra : l'arbre centré s'il tient dans la zone. Sinon, la racine
+	 * est placée près du bord gauche et au milieu de la hauteur.
+	 */
+	private float[] homePosition() {
+		UiRect clip = treeClip();
+		TreeNode root = treeModel.nodes().getFirst();
+		float centerX = treeModel.width() <= clip.width() - 2 * TREE_PADDING
+			? treeModel.minX() + treeModel.width() / 2.0f
+			: root.x() - TREE_PADDING + clip.width() / 2.0f;
+		float centerY = treeModel.height() <= clip.height() - 2 * TREE_PADDING
+			? treeModel.minY() + treeModel.height() / 2.0f
+			: root.centerY();
+		return new float[] {centerX, centerY};
+	}
+
+	/** Intérieur du cadre de l'arbre : l'arbre ne dessine jamais en dehors. */
+	private UiRect treeClip() {
+		return layout.tree().inset(TREE_BORDER);
 	}
 
 	private int indexOf(String key) {
@@ -145,17 +206,58 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.sidebar());
 		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.tree());
 		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.info());
-	}
 
-	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		// L'arbre et les infos sont dessinés ici, sous les boutons (Recentrer reste par-dessus l'arbre).
 		float dt = clock.tick();
+		camera.tick(dt);
+		recenterButton.visible = !treeModel.isEmpty();
 		if (selected < categories.size()) {
 			CategoryState state = categories.get(selected);
 			extractTree(graphics, state, mouseX, mouseY, dt);
 			extractInfo(graphics, state);
 		}
+		if (camera.isDragging()) {
+			graphics.requestCursor(CursorTypes.RESIZE_ALL);
+		}
+	}
+
+	@Override
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (super.mouseClicked(event, doubleClick)) {
+			return true;
+		}
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && !treeModel.isEmpty() && treeClip().contains(event.x(), event.y())) {
+			camera.startDrag(event.x(), event.y());
+			return true;
+		}
+		return false;
+	}
+
+	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		if (camera.isDragging()) {
+			camera.dragTo(event.x(), event.y());
+			return true;
+		}
+		return super.mouseDragged(event, dx, dy);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		if (camera.isDragging() && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
+			camera.endDrag();
+			return true;
+		}
+		return super.mouseReleased(event);
+	}
+
+	@Override
+	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+		if (!treeModel.isEmpty() && treeClip().contains(mouseX, mouseY)) {
+			camera.zoomAt(mouseX, mouseY, scrollY);
+			return true;
+		}
+		return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 	}
 
 	private void extractHeader(GuiGraphicsExtractor graphics) {
@@ -177,7 +279,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		graphics.horizontalLine(header.x(), header.right() - 1, header.bottom() - 1, SEPARATOR_COLOR);
 	}
 
-	/** Zone de l'arbre : l'arbre est dessiné uniquement à l'intérieur du cadre (clipping). */
+	/** Zone de l'arbre : dessinée à travers la caméra, uniquement à l'intérieur du cadre (clipping). */
 	private void extractTree(GuiGraphicsExtractor graphics, CategoryState state, int mouseX, int mouseY, float dt) {
 		UiRect tree = layout.tree();
 		if (treeModel.isEmpty()) {
@@ -185,15 +287,13 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			graphics.centeredText(font, fracturia ? EMPTY : UNDISCOVERED, tree.centerX(), tree.centerY() - font.lineHeight / 2, EMPTY_COLOR);
 			return;
 		}
-		UiRect clip = tree.inset(TREE_BORDER);
-		TreeNode root = treeModel.nodes().getFirst();
-		int originX = treeOrigin(clip.x(), clip.width(), treeModel.minX(), treeModel.width(), root.x(), false);
-		int originY = treeOrigin(clip.y(), clip.height(), treeModel.minY(), treeModel.height(), root.y(), true);
-
+		UiRect clip = treeClip();
 		TreeNode hovered = null;
-		if (clip.contains(mouseX, mouseY)) {
+		if (!camera.isDragging() && clip.contains(mouseX, mouseY)) {
+			float treeX = camera.toTreeX(mouseX);
+			float treeY = camera.toTreeY(mouseY);
 			for (TreeNode node : treeModel.nodes()) {
-				if (node.contains(mouseX - originX, mouseY - originY)) {
+				if (node.contains(treeX, treeY)) {
 					hovered = node;
 				}
 			}
@@ -205,25 +305,18 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		hoveredId = id;
 		hoverLift = UiAnimation.approach(hoverLift, hovered == null ? 0.0f : 1.0f, HOVER_SPEED, dt);
 
-		graphics.enableScissor(clip.x(), clip.y(), clip.right(), clip.bottom());
-		AdvancementTreeRenderer.extract(graphics, font, treeModel, originX, originY, hovered, hoverLift);
-		graphics.disableScissor();
-	}
+		visibleTree[0] = camera.visibleLeft();
+		visibleTree[1] = camera.visibleTop();
+		visibleTree[2] = camera.visibleRight();
+		visibleTree[3] = camera.visibleBottom();
 
-	/**
-	 * Position de l'arbre sur un axe. S'il tient dans la zone, il est centré. Sinon, la racine est
-	 * placée au début de l'axe horizontal et au milieu de l'axe vertical (la navigation à la souris
-	 * arrive à l'étape suivante).
-	 */
-	private static int treeOrigin(int areaStart, int areaSize, int contentMin, int contentSize, int rootPos, boolean centerRoot) {
-		int available = areaSize - 2 * TREE_PADDING;
-		if (contentSize <= available) {
-			return areaStart + TREE_PADDING + (available - contentSize) / 2 - contentMin;
-		}
-		if (centerRoot) {
-			return areaStart + areaSize / 2 - TreeNode.SIZE / 2 - rootPos;
-		}
-		return areaStart + TREE_PADDING - rootPos;
+		graphics.enableScissor(clip.x(), clip.y(), clip.right(), clip.bottom());
+		Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
+		camera.apply(pose);
+		AdvancementTreeRenderer.extract(graphics, font, treeModel, 0, 0, hovered, hoverLift, visibleTree);
+		pose.popMatrix();
+		graphics.disableScissor();
 	}
 
 	/** Zone d'informations : la catégorie sélectionnée et son nombre d'avancements. */
