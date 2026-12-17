@@ -27,6 +27,7 @@ public class CategoryTabButton extends AbstractButton {
 	private static final int PROGRESS_COLOR = 0xFF8C6FE0;
 	private static final int PROGRESS_COLOR_DONE = 0xFFC9A24A;
 	private static final float ANIMATION_SPEED = 14.0f;
+	private static final float PROGRESS_SPEED = 5.0f;
 
 	private final Supplier<CategoryState> state;
 	private final BooleanSupplier selected;
@@ -34,6 +35,8 @@ public class CategoryTabButton extends AbstractButton {
 	private final UiAnimation.FrameClock clock = new UiAnimation.FrameClock();
 	private float hover;
 	private float selection;
+	/** Progression affichée, qui rejoint en douceur la vraie progression. */
+	private float shownRatio;
 
 	public CategoryTabButton(UiRect rect, Supplier<CategoryState> state, BooleanSupplier selected, Runnable onSelect) {
 		super(rect.x(), rect.y(), rect.width(), rect.height(), state.get().category().name());
@@ -56,6 +59,7 @@ public class CategoryTabButton extends AbstractButton {
 		selection = UiAnimation.approach(selection, isSelected ? 1.0f : 0.0f, ANIMATION_SPEED, dt);
 
 		CategoryState current = state.get();
+		shownRatio = UiAnimation.approach(shownRatio, current.ratio(), PROGRESS_SPEED, dt);
 		Font font = Minecraft.getInstance().font;
 		int x = getX();
 		int y = getY();
@@ -97,7 +101,7 @@ public class CategoryTabButton extends AbstractButton {
 			int barW = textWidth;
 			int barY = y + h - 4;
 			graphics.fill(barX, barY, barX + barW, barY + 1, PROGRESS_BACK);
-			int filled = Math.round(barW * current.ratio());
+			int filled = Math.round(barW * shownRatio);
 			if (filled > 0) {
 				graphics.fill(barX, barY, barX + filled, barY + 1, current.obtained() == current.total() ? PROGRESS_COLOR_DONE : PROGRESS_COLOR);
 			}

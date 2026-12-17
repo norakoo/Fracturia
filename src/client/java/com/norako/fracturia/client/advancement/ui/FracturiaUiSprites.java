@@ -28,6 +28,11 @@ public final class FracturiaUiSprites {
 	/** Coins dorés autour de l'avancement sélectionné (30 x 30). */
 	public static final Identifier NODE_SELECTION = sprite("node/node_selection");
 	public static final int NODE_SELECTION_SIZE = 30;
+	/** Barre de progression : fond, remplissage, remplissage à 100 % (extensibles, 5 px de haut). */
+	public static final Identifier PROGRESS_BACK = sprite("progress_back");
+	public static final Identifier PROGRESS_FILL = sprite("progress_fill");
+	public static final Identifier PROGRESS_FILL_COMPLETE = sprite("progress_fill_complete");
+	public static final int PROGRESS_HEIGHT = 5;
 	/** Losange doré à droite de l'onglet sélectionné (sprite simple, non extensible). */
 	public static final Identifier TAB_MARKER = sprite("tab_marker");
 	public static final int TAB_MARKER_SIZE = 7;

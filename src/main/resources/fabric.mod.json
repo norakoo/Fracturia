@@ -19,6 +19,7 @@
 		]
 	},
 	"mixins": [
+		"fracturia.mixins.json",
 		{
 			"config": "fracturia.client.mixins.json",
 			"environment": "client"

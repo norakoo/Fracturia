@@ -7,6 +7,8 @@ import com.norako.fracturia.client.advancement.category.AdvancementCategories;
 import com.norako.fracturia.client.advancement.category.CategoryState;
 import com.norako.fracturia.client.advancement.info.AdvancementDetails;
 import com.norako.fracturia.client.advancement.info.AdvancementTooltip;
+import com.norako.fracturia.client.advancement.progress.AnimatedProgressBar;
+import com.norako.fracturia.client.advancement.progress.ClientAdvancementCounts;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeModel;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeRenderer;
 import com.norako.fracturia.client.advancement.tree.TreeNode;
@@ -56,6 +58,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private static final int RECENTER_HEIGHT = 16;
 	/** En dessous de ce déplacement (pixels d'interface), un appui-relâché est un clic, pas un glisser. */
 	private static final double CLICK_TOLERANCE = 3.0;
+	private static final int PROGRESS_BAR_MIN_WIDTH = 70;
 
 	/** Dernière catégorie ouverte, retrouvée à la prochaine ouverture du menu. */
 	private static String lastSelectedKey;
@@ -87,6 +90,13 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private int tooltipLeft;
 	private int tooltipTop;
 	private int tooltipRight;
+	private final AnimatedProgressBar progressBar = new AnimatedProgressBar();
+	/** Textes de progression, recréés seulement quand les nombres changent (pas à chaque image). */
+	private Component progressCount = Component.empty();
+	private int progressCountObtained = -1;
+	private int progressCountTotal = -1;
+	private Component progressPercent = Component.empty();
+	private int progressPercentValue = -1;
 	private double pressX;
 	private double pressY;
 
@@ -104,6 +114,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		camera.setGuiScale(minecraft.getWindow().getGuiScale());
 		cameraCategoryKey = null;
 		advancements.setListener(this);
+		ClientAdvancementCounts.setListener(this::onAdvancementsUpdated);
 
 		List<UiRect> tabs = layout.tabs(categories.size());
 		for (int i = 0; i < categories.size(); i++) {
@@ -144,6 +155,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			? AdvancementTreeModel.build(categories.get(selected), advancements.progress())
 			: AdvancementTreeModel.EMPTY;
 		selectedNode = treeModel.find(selectedNode);
+		progressBar.setTarget(selected < categories.size() ? categories.get(selected).ratio() : 0.0f);
 		if (layout == null || treeModel.isEmpty()) {
 			return;
 		}
@@ -198,6 +210,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	@Override
 	public void removed() {
 		advancements.setListener(null);
+		ClientAdvancementCounts.setListener(null);
 		ClientPacketListener connection = minecraft.getConnection();
 		if (connection != null) {
 			connection.send(ServerboundSeenAdvancementsPacket.closedScreen());
@@ -231,6 +244,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		frameDt = dt;
 		hoveredNode = null;
 		camera.tick(dt);
+		progressBar.tick(dt);
 		recenterButton.visible = !treeModel.isEmpty();
 		if (selected < categories.size()) {
 			CategoryState state = categories.get(selected);
@@ -386,19 +400,46 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		int iconY = info.centerY() - 8;
 		graphics.item(state.category().icon(), info.x(), iconY);
 
-		Component count = state.isEmpty()
-			? Component.empty()
-			: Component.translatable("gui.fracturia.advancements.count", state.obtained(), state.total());
-		int countWidth = font.width(count);
+		int progressWidth = state.total() > 0 ? extractProgress(graphics, state, info) : 0;
 		int textX = info.x() + 16 + 8;
-		int textWidth = info.right() - countWidth - 12 - textX;
+		int textWidth = info.right() - progressWidth - 12 - textX;
 		boolean withDescription = !state.category().description().getString().isEmpty();
 		int nameY = withDescription ? info.centerY() - font.lineHeight - 1 : info.centerY() - font.lineHeight / 2;
 		graphics.text(font, UiText.ellipsize(font, state.category().name(), textWidth), textX, nameY, INFO_NAME_COLOR, true);
 		if (withDescription) {
 			graphics.text(font, UiText.ellipsize(font, state.category().description(), textWidth), textX, nameY + font.lineHeight + 2, INFO_TEXT_COLOR, false);
 		}
-		graphics.text(font, count, info.right() - countWidth, info.centerY() - font.lineHeight / 2, INFO_TEXT_COLOR, false);
+	}
+
+	/**
+	 * Progression de la catégorie, à droite de la zone d'informations :
+	 * « Accomplis : 24 / 50 », puis la barre animée et le pourcentage.
+	 *
+	 * @return la largeur occupée
+	 */
+	private int extractProgress(GuiGraphicsExtractor graphics, CategoryState state, UiRect info) {
+		if (state.obtained() != progressCountObtained || state.total() != progressCountTotal) {
+			progressCountObtained = state.obtained();
+			progressCountTotal = state.total();
+			progressCount = Component.translatable("gui.fracturia.advancements.progress.obtained", state.obtained(), state.total());
+		}
+		// Arrondi vers le bas : « 100 % » seulement quand tout est vraiment accompli.
+		int percent = (int) Math.floor(progressBar.shown() * 100.0f + 0.0001f);
+		if (percent != progressPercentValue) {
+			progressPercentValue = percent;
+			progressPercent = Component.translatable("gui.fracturia.advancements.progress.percent", percent);
+		}
+		int percentSlot = font.width("100 %");
+		int blockWidth = Math.max(font.width(progressCount), PROGRESS_BAR_MIN_WIDTH + 4 + percentSlot);
+		int top = info.centerY() - (font.lineHeight + 3 + font.lineHeight) / 2;
+		graphics.text(font, progressCount, info.right() - font.width(progressCount), top, INFO_NAME_COLOR, false);
+
+		int lineY = top + font.lineHeight + 3;
+		graphics.text(font, progressPercent, info.right() - font.width(progressPercent), lineY, INFO_TEXT_COLOR, false);
+		int barRight = info.right() - percentSlot - 4;
+		int barY = lineY + (font.lineHeight - FracturiaUiSprites.PROGRESS_HEIGHT) / 2;
+		progressBar.extract(graphics, info.right() - blockWidth, barY, barRight - (info.right() - blockWidth), FracturiaUiSprites.PROGRESS_HEIGHT);
+		return blockWidth;
 	}
 
 	@Override

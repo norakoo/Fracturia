@@ -1,9 +1,11 @@
 package com.norako.fracturia.client;
 
+import com.norako.fracturia.client.advancement.progress.ClientAdvancementCounts;
 import com.norako.fracturia.client.bossbar.BossBarStyles;
 import com.norako.fracturia.client.bossbar.HdBossBarOverlay;
 import com.norako.fracturia.client.bossbar.HdBossBarStyles;
 import com.norako.fracturia.client.render.TestBossRenderer;
+import com.norako.fracturia.network.AdvancementCountsPayload;
 import com.norako.fracturia.network.BossBarStylePayload;
 import com.norako.fracturia.registry.FracturiaEntities;
 import net.fabricmc.api.ClientModInitializer;
@@ -22,9 +24,12 @@ public final class FracturiaClient implements ClientModInitializer {
 
 		ClientPlayNetworking.registerGlobalReceiver(BossBarStylePayload.TYPE,
 			(payload, context) -> BossBarStyles.put(payload.barId(), payload.style()));
+		ClientPlayNetworking.registerGlobalReceiver(AdvancementCountsPayload.TYPE,
+			(payload, context) -> ClientAdvancementCounts.update(payload));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			BossBarStyles.clear();
 			HdBossBarOverlay.clear();
+			ClientAdvancementCounts.clear();
 		});
 	}
 }

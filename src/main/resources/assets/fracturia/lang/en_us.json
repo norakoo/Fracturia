@@ -11,7 +11,6 @@
 	"gui.fracturia.advancements.subtitle": "Track your progress across every world.",
 	"gui.fracturia.advancements.back": "Back",
 	"gui.fracturia.advancements.empty": "No advancements yet.",
-	"gui.fracturia.advancements.count": "%s / %s advancements",
 	"gui.fracturia.advancements.category.adventure": "Adventure",
 	"gui.fracturia.advancements.category.adventure.description": "The basics of the world.",
 	"gui.fracturia.advancements.category.story": "Main",
@@ -34,5 +33,7 @@
 	"gui.fracturia.advancements.secret.description": "Keep exploring to discover it.",
 	"gui.fracturia.advancements.type.task": "Task",
 	"gui.fracturia.advancements.type.goal": "Goal",
-	"gui.fracturia.advancements.type.challenge": "Challenge"
+	"gui.fracturia.advancements.type.challenge": "Challenge",
+	"gui.fracturia.advancements.progress.obtained": "Completed: %s / %s",
+	"gui.fracturia.advancements.progress.percent": "%s%%"
 }

@@ -1,6 +1,8 @@
 package com.norako.fracturia.client.advancement.category;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.client.advancement.progress.ClientAdvancementCounts;
+import com.norako.fracturia.network.AdvancementCountsPayload;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -70,6 +72,12 @@ public final class AdvancementCategories {
 		if (root == null) {
 			return new CategoryState(category, null, 0, 0);
 		}
+		// Vraie progression envoyée par le serveur (avancements pas encore découverts compris).
+		AdvancementCountsPayload.RootCount serverCount = ClientAdvancementCounts.get(category.root());
+		if (serverCount != null) {
+			return new CategoryState(category, root, serverCount.obtained(), serverCount.total());
+		}
+		// Sinon (serveur sans Fracturia) : seulement les avancements que Minecraft nous a montrés.
 		int total = 0;
 		int obtained = 0;
 		Deque<AdvancementNode> pending = new ArrayDeque<>();

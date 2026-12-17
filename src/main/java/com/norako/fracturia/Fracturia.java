@@ -1,5 +1,6 @@
 package com.norako.fracturia;
 
+import com.norako.fracturia.advancement.AdvancementCountRules;
 import com.norako.fracturia.command.FracturiaCommands;
 import com.norako.fracturia.network.FracturiaNetworking;
 import com.norako.fracturia.progression.FracturiaAttachments;
@@ -20,6 +21,7 @@ public final class Fracturia implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		AdvancementCountRules.load();
 		FracturiaNetworking.register();
 		FracturiaItems.register();
 		FracturiaEntities.register();

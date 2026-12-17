@@ -11,5 +11,6 @@ public final class FracturiaNetworking {
 
 	public static void register() {
 		PayloadTypeRegistry.clientboundPlay().register(BossBarStylePayload.TYPE, BossBarStylePayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(AdvancementCountsPayload.TYPE, AdvancementCountsPayload.CODEC);
 	}
 }
