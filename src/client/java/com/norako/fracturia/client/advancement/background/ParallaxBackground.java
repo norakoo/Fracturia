@@ -60,16 +60,24 @@ public final class ParallaxBackground {
 
 	/** Dessine le fond dans {@code clip} (le découpage doit déjà être actif). */
 	public void extract(GuiGraphicsExtractor graphics, UiRect clip, float cameraX, float cameraY) {
-		if (current.theme == null) {
+		extract(graphics, clip, cameraX, cameraY, 1.0f);
+	}
+
+	/**
+	 * Dessine le fond avec une opacité globale. Redessiné par-dessus l'arbre avec une opacité qui
+	 * baisse, il fait apparaître l'arbre en fondu sans assombrir le décor.
+	 */
+	public void extract(GuiGraphicsExtractor graphics, UiRect clip, float cameraX, float cameraY, float alpha) {
+		if (current.theme == null || alpha <= 0.0f) {
 			return;
 		}
 		float shiftX = cameraX - anchorX;
 		float shiftY = cameraY - anchorY;
 		if (previous.theme != null) {
-			extractTheme(graphics, previous, clip, shiftX, shiftY, 1.0f);
+			extractTheme(graphics, previous, clip, shiftX, shiftY, alpha);
 		}
-		extractTheme(graphics, current, clip, shiftX, shiftY, fade);
-		graphics.fill(clip.x(), clip.y(), clip.right(), clip.bottom(), current.theme.veil());
+		extractTheme(graphics, current, clip, shiftX, shiftY, fade * alpha);
+		graphics.fill(clip.x(), clip.y(), clip.right(), clip.bottom(), ARGB.multiplyAlpha(current.theme.veil(), alpha));
 	}
 
 	private static void extractTheme(GuiGraphicsExtractor graphics, Slot slot, UiRect clip, float shiftX, float shiftY, float alpha) {

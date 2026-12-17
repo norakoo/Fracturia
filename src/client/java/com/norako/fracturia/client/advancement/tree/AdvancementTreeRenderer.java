@@ -26,11 +26,12 @@ public final class AdvancementTreeRenderer {
 	/**
 	 * @param hovered  avancement survolé (ou {@code null})
 	 * @param selected avancement sélectionné (ou {@code null}), entouré de coins dorés
+	 * @param selectionExpand écart supplémentaire des coins dorés, en pixels (animation de sélection)
 	 * @param lift    décalage vers le haut de l'avancement survolé, entre 0 et 1
 	 * @param visible partie visible de l'arbre (gauche, haut, droite, bas), en pixels d'arbre
 	 */
 	public static void extract(GuiGraphicsExtractor graphics, Font font, AdvancementTreeModel model, int originX, int originY,
-							   TreeNode hovered, float lift, TreeNode selected, float[] visible) {
+							   TreeNode hovered, float lift, TreeNode selected, int selectionExpand, float[] visible) {
 		// Liens : un contour sombre pour tous, puis les liens gris, puis les liens dorés par-dessus,
 		// pour que les croisements restent propres et que le chemin accompli reste continu.
 		for (TreeNode node : model.nodes()) {
@@ -53,10 +54,10 @@ public final class AdvancementTreeRenderer {
 			int offset = node == hovered ? Math.round(lift * 2.0f) : 0;
 			extractNode(graphics, font, node, originX + node.x(), originY + node.y() - offset);
 			if (node == selected) {
-				int margin = (FracturiaUiSprites.NODE_SELECTION_SIZE - TreeNode.SIZE) / 2;
+				int margin = (FracturiaUiSprites.NODE_SELECTION_SIZE - TreeNode.SIZE) / 2 + selectionExpand;
+				int size = TreeNode.SIZE + 2 * margin;
 				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.NODE_SELECTION,
-					originX + node.x() - margin, originY + node.y() - offset - margin,
-					FracturiaUiSprites.NODE_SELECTION_SIZE, FracturiaUiSprites.NODE_SELECTION_SIZE);
+					originX + node.x() - margin, originY + node.y() - offset - margin, size, size);
 			}
 		}
 	}

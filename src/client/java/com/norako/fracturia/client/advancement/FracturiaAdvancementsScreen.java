@@ -17,6 +17,7 @@ import com.norako.fracturia.client.advancement.tree.TreeNode;
 import com.norako.fracturia.client.advancement.ui.CategoryTabButton;
 import com.norako.fracturia.client.advancement.ui.FracturiaButton;
 import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
+import com.norako.fracturia.client.advancement.ui.ScreenTransition;
 import com.norako.fracturia.client.advancement.ui.UiAnimation;
 import com.norako.fracturia.client.advancement.ui.UiRect;
 import com.norako.fracturia.client.advancement.ui.UiText;
@@ -30,6 +31,7 @@ import net.minecraft.client.multiplayer.ClientAdvancements;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundSeenAdvancementsPacket;
+import net.minecraft.util.ARGB;
 import org.joml.Matrix3x2fStack;
 
 /**
@@ -61,6 +63,15 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	/** En dessous de ce déplacement (pixels d'interface), un appui-relâché est un clic, pas un glisser. */
 	private static final double CLICK_TOLERANCE = 3.0;
 	private static final int PROGRESS_BAR_MIN_WIDTH = 70;
+	/** Changement de catégorie : durée d'apparition de l'arbre (secondes) et glissement (pixels). */
+	private static final float TREE_REVEAL_DURATION = 0.25f;
+	private static final int TREE_REVEAL_SLIDE = 10;
+	/** Sélection d'un avancement : les coins dorés se resserrent depuis cet écart (pixels). */
+	private static final int SELECTION_POP = 4;
+	private static final float SELECTION_POP_SPEED = 14.0f;
+	/** Ouverture et fermeture : l'écran grandit légèrement depuis cette échelle et remonte de quelques pixels. */
+	private static final float OPEN_SCALE = 0.96f;
+	private static final int OPEN_SLIDE = 8;
 
 	/** Dernière catégorie ouverte, retrouvée à la prochaine ouverture du menu. */
 	private static String lastSelectedKey;
@@ -96,6 +107,11 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private final ParallaxBackground background = new ParallaxBackground();
 	/** Faux jusqu'au premier choix d'ambiance : la première s'affiche sans fondu. */
 	private boolean backgroundReady;
+	private final ScreenTransition transition = new ScreenTransition();
+	/** Apparition de l'arbre après un changement de catégorie, de 0 à 1. */
+	private float treeReveal = 1.0f;
+	/** Animation de sélection, de 1 (vient d'être sélectionné) à 0. */
+	private float selectionPop;
 	/** Textes de progression, recréés seulement quand les nombres changent (pas à chaque image). */
 	private Component progressCount = Component.empty();
 	private int progressCountObtained = -1;
@@ -173,6 +189,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		if (!key.equals(cameraCategoryKey)) {
 			cameraCategoryKey = key;
 			selectedNode = null;
+			if (backgroundReady) {
+				treeReveal = 0.0f;
+			}
 			float[] home = homePosition();
 			camera.placeAt(home[0], home[1]);
 		}
@@ -234,9 +253,18 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		}
 	}
 
+	/** Échap, Retour ou la touche des avancements : on joue la fermeture, puis on quitte (voir {@link #tick()}). */
 	@Override
 	public void onClose() {
-		minecraft.gui.setScreen(lastScreen);
+		transition.startClosing();
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (transition.isClosed()) {
+			minecraft.gui.setScreen(lastScreen);
+		}
 	}
 
 	@Override
@@ -257,8 +285,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.info());
 
 		// L'arbre et les infos sont dessinés ici, sous les boutons (Recentrer reste par-dessus l'arbre).
-		float dt = clock.tick();
-		frameDt = dt;
+		float dt = frameDt;
+		treeReveal = Math.min(1.0f, treeReveal + dt / TREE_REVEAL_DURATION);
+		selectionPop = UiAnimation.approach(selectionPop, 0.0f, SELECTION_POP_SPEED, dt);
 		hoveredNode = null;
 		camera.tick(dt);
 		progressBar.tick(dt);
@@ -274,9 +303,29 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		}
 	}
 
-	/** Par-dessus tout le reste (widgets compris) : l'infobulle de l'avancement survolé. */
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+		frameDt = clock.tick();
+		transition.tick(frameDt);
+		float shown = transition.eased();
+
+		// Ouverture / fermeture : tout l'écran grandit légèrement et remonte en sortant de l'ombre.
+		Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
+		float scale = OPEN_SCALE + (1.0f - OPEN_SCALE) * shown;
+		pose.translate(width / 2.0f, height / 2.0f + (1.0f - shown) * OPEN_SLIDE);
+		pose.scale(scale, scale);
+		pose.translate(-width / 2.0f, -height / 2.0f);
+		extractContents(graphics, mouseX, mouseY, partialTick);
+		pose.popMatrix();
+		if (shown < 1.0f) {
+			graphics.nextStratum();
+			graphics.fill(0, 0, width, height, ARGB.color(1.0f - shown, BACKGROUND_BOTTOM));
+		}
+	}
+
+	/** Tout l'écran, puis par-dessus (widgets compris) l'infobulle de l'avancement survolé. */
+	private void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 		TreeNode hovered = recenterButton.isHovered() ? null : hoveredNode;
 		if (hovered != null) {
@@ -290,6 +339,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if (transition.isClosing()) {
+			return true;
+		}
 		if (super.mouseClicked(event, doubleClick)) {
 			return true;
 		}
@@ -334,6 +386,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			}
 		}
 		selectedNode = clicked == selectedNode ? null : clicked;
+		if (selectedNode != null) {
+			selectionPop = 1.0f;
+		}
 	}
 
 	@Override
@@ -403,9 +458,16 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		graphics.enableScissor(clip.x(), clip.y(), clip.right(), clip.bottom());
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
+		// Changement de catégorie : l'arbre glisse de quelques pixels et sort du décor en fondu.
+		float reveal = 1.0f - (1.0f - treeReveal) * (1.0f - treeReveal);
+		pose.translate((1.0f - reveal) * TREE_REVEAL_SLIDE, 0.0f);
 		camera.apply(pose);
-		AdvancementTreeRenderer.extract(graphics, font, treeModel, 0, 0, hovered, hoverLift, selectedNode, visibleTree);
+		AdvancementTreeRenderer.extract(graphics, font, treeModel, 0, 0, hovered, hoverLift, selectedNode,
+			Math.round(selectionPop * SELECTION_POP), visibleTree);
 		pose.popMatrix();
+		if (reveal < 1.0f) {
+			background.extract(graphics, clip, camera.centerX(), camera.centerY(), 1.0f - reveal);
+		}
 		graphics.disableScissor();
 	}
 
