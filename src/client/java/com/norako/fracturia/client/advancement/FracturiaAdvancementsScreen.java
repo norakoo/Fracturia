@@ -5,6 +5,8 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import com.norako.fracturia.client.advancement.camera.TreeCamera;
 import com.norako.fracturia.client.advancement.category.AdvancementCategories;
 import com.norako.fracturia.client.advancement.category.CategoryState;
+import com.norako.fracturia.client.advancement.info.AdvancementDetails;
+import com.norako.fracturia.client.advancement.info.AdvancementTooltip;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeModel;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeRenderer;
 import com.norako.fracturia.client.advancement.tree.TreeNode;
@@ -52,6 +54,8 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private static final int TREE_BORDER = 2;
 	private static final float HOVER_SPEED = 18.0f;
 	private static final int RECENTER_HEIGHT = 16;
+	/** En dessous de ce déplacement (pixels d'interface), un appui-relâché est un clic, pas un glisser. */
+	private static final double CLICK_TOLERANCE = 3.0;
 
 	/** Dernière catégorie ouverte, retrouvée à la prochaine ouverture du menu. */
 	private static String lastSelectedKey;
@@ -72,6 +76,19 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	/** Partie visible de l'arbre, réutilisée à chaque image (gauche, haut, droite, bas). */
 	private final float[] visibleTree = new float[4];
 	private FracturiaButton recenterButton;
+	private final AdvancementTooltip tooltip = new AdvancementTooltip();
+	private final AdvancementDetails details = new AdvancementDetails();
+	/** Avancement sous le curseur, calculé pendant le dessin de l'arbre. */
+	private TreeNode hoveredNode;
+	/** Avancement sélectionné d'un clic : ses détails remplacent ceux de la catégorie en bas. */
+	private TreeNode selectedNode;
+	private float frameDt;
+	/** Dernière position de l'avancement survolé à l'écran : l'infobulle y reste pendant son fondu de sortie. */
+	private int tooltipLeft;
+	private int tooltipTop;
+	private int tooltipRight;
+	private double pressX;
+	private double pressY;
 
 	public FracturiaAdvancementsScreen(ClientAdvancements advancements, Screen lastScreen) {
 		super(TITLE);
@@ -126,6 +143,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		treeModel = selected < categories.size()
 			? AdvancementTreeModel.build(categories.get(selected), advancements.progress())
 			: AdvancementTreeModel.EMPTY;
+		selectedNode = treeModel.find(selectedNode);
 		if (layout == null || treeModel.isEmpty()) {
 			return;
 		}
@@ -133,6 +151,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		String key = categories.get(selected).category().key();
 		if (!key.equals(cameraCategoryKey)) {
 			cameraCategoryKey = key;
+			selectedNode = null;
 			float[] home = homePosition();
 			camera.placeAt(home[0], home[1]);
 		}
@@ -209,6 +228,8 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 
 		// L'arbre et les infos sont dessinés ici, sous les boutons (Recentrer reste par-dessus l'arbre).
 		float dt = clock.tick();
+		frameDt = dt;
+		hoveredNode = null;
 		camera.tick(dt);
 		recenterButton.visible = !treeModel.isEmpty();
 		if (selected < categories.size()) {
@@ -221,6 +242,20 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		}
 	}
 
+	/** Par-dessus tout le reste (widgets compris) : l'infobulle de l'avancement survolé. */
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		TreeNode hovered = recenterButton.isHovered() ? null : hoveredNode;
+		if (hovered != null) {
+			tooltipLeft = camera.toScreenX(hovered.x());
+			tooltipTop = camera.toScreenY(hovered.y());
+			tooltipRight = camera.toScreenX(hovered.x() + TreeNode.SIZE);
+		}
+		tooltip.update(font, hovered, frameDt);
+		tooltip.extract(graphics, font, tooltipLeft, tooltipTop, tooltipRight, width, height);
+	}
+
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		if (super.mouseClicked(event, doubleClick)) {
@@ -228,6 +263,8 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		}
 		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && !treeModel.isEmpty() && treeClip().contains(event.x(), event.y())) {
 			camera.startDrag(event.x(), event.y());
+			pressX = event.x();
+			pressY = event.y();
 			return true;
 		}
 		return false;
@@ -246,9 +283,25 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	public boolean mouseReleased(MouseButtonEvent event) {
 		if (camera.isDragging() && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
 			camera.endDrag();
+			if (Math.abs(event.x() - pressX) < CLICK_TOLERANCE && Math.abs(event.y() - pressY) < CLICK_TOLERANCE) {
+				selectAt(event.x(), event.y());
+			}
 			return true;
 		}
 		return super.mouseReleased(event);
+	}
+
+	/** Clic sur l'arbre : sélectionne l'avancement sous le curseur, ou désélectionne sur le vide. */
+	private void selectAt(double mouseX, double mouseY) {
+		float treeX = camera.toTreeX(mouseX);
+		float treeY = camera.toTreeY(mouseY);
+		TreeNode clicked = null;
+		for (TreeNode node : treeModel.nodes()) {
+			if (node.contains(treeX, treeY)) {
+				clicked = node;
+			}
+		}
+		selectedNode = clicked == selectedNode ? null : clicked;
 	}
 
 	@Override
@@ -303,6 +356,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 			hoverLift = 0.0f;
 		}
 		hoveredId = id;
+		hoveredNode = hovered;
 		hoverLift = UiAnimation.approach(hoverLift, hovered == null ? 0.0f : 1.0f, HOVER_SPEED, dt);
 
 		visibleTree[0] = camera.visibleLeft();
@@ -314,14 +368,21 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
 		camera.apply(pose);
-		AdvancementTreeRenderer.extract(graphics, font, treeModel, 0, 0, hovered, hoverLift, visibleTree);
+		AdvancementTreeRenderer.extract(graphics, font, treeModel, 0, 0, hovered, hoverLift, selectedNode, visibleTree);
 		pose.popMatrix();
 		graphics.disableScissor();
 	}
 
-	/** Zone d'informations : la catégorie sélectionnée et son nombre d'avancements. */
+	/**
+	 * Zone d'informations : les détails de l'avancement sélectionné, ou sinon la catégorie
+	 * sélectionnée et son nombre d'avancements.
+	 */
 	private void extractInfo(GuiGraphicsExtractor graphics, CategoryState state) {
 		UiRect info = layout.info().inset(8);
+		if (selectedNode != null) {
+			details.extract(graphics, font, selectedNode, info);
+			return;
+		}
 		int iconY = info.centerY() - 8;
 		graphics.item(state.category().icon(), info.x(), iconY);
 
@@ -370,6 +431,8 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	public void onAdvancementsCleared() {
 		categories = List.of();
 		treeModel = AdvancementTreeModel.EMPTY;
+		selectedNode = null;
+		hoveredNode = null;
 	}
 
 	@Override

@@ -24,4 +24,11 @@ public final class UiText {
 		FormattedText cut = font.substrByWidth(text, available);
 		return Language.getInstance().getVisualOrder(FormattedText.composite(cut, FormattedText.of(ELLIPSIS)));
 	}
+
+	/** Le texte suivi de « ... » dans tous les cas, coupé pour tenir dans {@code maxWidth} pixels. */
+	public static FormattedCharSequence ellipsizeForced(Font font, FormattedText text, int maxWidth) {
+		int available = Math.max(0, maxWidth - font.width(ELLIPSIS));
+		FormattedText cut = font.substrByWidth(text, available);
+		return Language.getInstance().getVisualOrder(FormattedText.composite(cut, FormattedText.of(ELLIPSIS)));
+	}
 }

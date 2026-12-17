@@ -98,6 +98,22 @@ public final class AdvancementTreeModel {
 		return nodes;
 	}
 
+	/**
+	 * Le même avancement dans ce modèle (par identifiant), avec son état à jour ;
+	 * {@code null} s'il n'y est pas ou si {@code previous} est {@code null}.
+	 */
+	public TreeNode find(TreeNode previous) {
+		if (previous == null) {
+			return null;
+		}
+		for (TreeNode node : nodes) {
+			if (node.holder().id().equals(previous.holder().id())) {
+				return node;
+			}
+		}
+		return null;
+	}
+
 	public boolean isEmpty() {
 		return nodes.isEmpty();
 	}

@@ -23,6 +23,11 @@ public final class FracturiaUiSprites {
 	public static final Identifier TAB = sprite("tab");
 	public static final Identifier TAB_HOVERED = sprite("tab_hovered");
 	public static final Identifier TAB_SELECTED = sprite("tab_selected");
+	/** Fond de l'infobulle d'un avancement (extensible). */
+	public static final Identifier TOOLTIP = sprite("tooltip");
+	/** Coins dorés autour de l'avancement sélectionné (30 x 30). */
+	public static final Identifier NODE_SELECTION = sprite("node/node_selection");
+	public static final int NODE_SELECTION_SIZE = 30;
 	/** Losange doré à droite de l'onglet sélectionné (sprite simple, non extensible). */
 	public static final Identifier TAB_MARKER = sprite("tab_marker");
 	public static final int TAB_MARKER_SIZE = 7;

@@ -25,5 +25,14 @@
 	"gui.fracturia.advancements.category.fracturia": "Fracturia",
 	"gui.fracturia.advancements.category.fracturia.description": "Les mystères de Fracturia.",
 	"gui.fracturia.advancements.undiscovered": "Catégorie pas encore découverte.",
-	"gui.fracturia.advancements.recenter": "Recentrer"
+	"gui.fracturia.advancements.recenter": "Recentrer",
+	"gui.fracturia.advancements.state.obtained": "Accompli",
+	"gui.fracturia.advancements.state.available": "Disponible",
+	"gui.fracturia.advancements.state.locked": "Verrouillé",
+	"gui.fracturia.advancements.state.secret": "Secret",
+	"gui.fracturia.advancements.secret.title": "Avancement secret",
+	"gui.fracturia.advancements.secret.description": "Continuez à explorer pour le découvrir.",
+	"gui.fracturia.advancements.type.task": "Progrès",
+	"gui.fracturia.advancements.type.goal": "Objectif",
+	"gui.fracturia.advancements.type.challenge": "Défi"
 }
