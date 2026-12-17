@@ -1,11 +1,13 @@
 package com.norako.fracturia.client.advancement.ui;
 
+import com.norako.fracturia.client.advancement.sound.AdvancementSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 
@@ -44,6 +46,12 @@ public class FracturiaButton extends AbstractButton {
 		var font = Minecraft.getInstance().font;
 		int textY = getY() + (getHeight() - font.lineHeight) / 2 + 1;
 		graphics.centeredText(font, getMessage(), rect.centerX(), textY, ARGB.srgbLerp(hover, TEXT_COLOR, TEXT_COLOR_HOVERED));
+	}
+
+	/** Petit clic discret à la place du clic de bouton de Minecraft. */
+	@Override
+	public void playDownSound(SoundManager soundManager) {
+		AdvancementSounds.play(AdvancementSounds.BUTTON);
 	}
 
 	@Override

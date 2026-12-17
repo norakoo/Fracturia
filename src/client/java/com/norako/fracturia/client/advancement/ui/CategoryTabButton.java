@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.advancement.ui;
 
 import com.norako.fracturia.client.advancement.category.CategoryState;
+import com.norako.fracturia.client.advancement.sound.AdvancementSounds;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
@@ -10,6 +11,7 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.util.ARGB;
 
 /**
@@ -37,6 +39,8 @@ public class CategoryTabButton extends AbstractButton {
 	private float selection;
 	/** Progression affichée, qui rejoint en douceur la vraie progression. */
 	private float shownRatio;
+	/** Survolé à l'image précédente : le son de survol ne joue qu'à l'entrée de la souris. */
+	private boolean wasHovered;
 
 	public CategoryTabButton(UiRect rect, Supplier<CategoryState> state, BooleanSupplier selected, Runnable onSelect) {
 		super(rect.x(), rect.y(), rect.width(), rect.height(), state.get().category().name());
@@ -55,6 +59,11 @@ public class CategoryTabButton extends AbstractButton {
 	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		float dt = clock.tick();
 		boolean isSelected = selected.getAsBoolean();
+		boolean hoveredNow = isHovered();
+		if (hoveredNow && !wasHovered && !isSelected) {
+			AdvancementSounds.playTabHover();
+		}
+		wasHovered = hoveredNow;
 		hover = UiAnimation.approach(hover, isHoveredOrFocused() && !isSelected ? 1.0f : 0.0f, ANIMATION_SPEED, dt);
 		selection = UiAnimation.approach(selection, isSelected ? 1.0f : 0.0f, ANIMATION_SPEED, dt);
 
@@ -106,6 +115,11 @@ public class CategoryTabButton extends AbstractButton {
 				graphics.fill(barX, barY, barX + filled, barY + 1, current.obtained() == current.total() ? PROGRESS_COLOR_DONE : PROGRESS_COLOR);
 			}
 		}
+	}
+
+	/** Pas de clic de bouton : la sélection de catégorie joue son propre son. */
+	@Override
+	public void playDownSound(SoundManager soundManager) {
 	}
 
 	@Override

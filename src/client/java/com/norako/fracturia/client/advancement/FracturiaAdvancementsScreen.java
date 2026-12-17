@@ -11,6 +11,7 @@ import com.norako.fracturia.client.advancement.info.AdvancementDetails;
 import com.norako.fracturia.client.advancement.info.AdvancementTooltip;
 import com.norako.fracturia.client.advancement.progress.AnimatedProgressBar;
 import com.norako.fracturia.client.advancement.progress.ClientAdvancementCounts;
+import com.norako.fracturia.client.advancement.sound.AdvancementSounds;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeModel;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeRenderer;
 import com.norako.fracturia.client.advancement.tree.TreeNode;
@@ -112,6 +113,8 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	private float treeReveal = 1.0f;
 	/** Animation de sélection, de 1 (vient d'être sélectionné) à 0. */
 	private float selectionPop;
+	/** Le son d'ouverture ne joue qu'une fois (init() est rappelée quand la fenêtre change de taille). */
+	private boolean openSoundPlayed;
 	/** Textes de progression, recréés seulement quand les nombres changent (pas à chaque image). */
 	private Component progressCount = Component.empty();
 	private int progressCountObtained = -1;
@@ -140,7 +143,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		List<UiRect> tabs = layout.tabs(categories.size());
 		for (int i = 0; i < categories.size(); i++) {
 			int index = i;
-			addRenderableWidget(new CategoryTabButton(tabs.get(i), () -> categories.get(index), () -> selected == index, () -> select(index)));
+			addRenderableWidget(new CategoryTabButton(tabs.get(i), () -> categories.get(index), () -> selected == index, () -> onTabPressed(index)));
 		}
 		addRenderableWidget(new FracturiaButton(layout.back(), BACK, this::onClose));
 		int recenterWidth = font.width(RECENTER) + 14;
@@ -148,9 +151,21 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		recenterButton = addRenderableWidget(new FracturiaButton(
 			new UiRect(clip.right() - recenterWidth - 4, clip.y() + 4, recenterWidth, RECENTER_HEIGHT), RECENTER, this::recenter));
 
+		if (!openSoundPlayed) {
+			openSoundPlayed = true;
+			AdvancementSounds.play(AdvancementSounds.OPEN);
+		}
 		int remembered = indexOf(lastSelectedKey);
 		select(remembered >= 0 ? remembered : selected);
 		initializing = false;
+	}
+
+	/** Clic sur un onglet : son de sélection (seulement si la catégorie change), puis sélection. */
+	private void onTabPressed(int index) {
+		if (index != selected) {
+			AdvancementSounds.play(AdvancementSounds.CATEGORY_SELECT);
+		}
+		select(index);
 	}
 
 	/** Sélectionne une catégorie et prévient le serveur, comme le fait l'écran vanilla. */
@@ -256,6 +271,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	/** Échap, Retour ou la touche des avancements : on joue la fermeture, puis on quitte (voir {@link #tick()}). */
 	@Override
 	public void onClose() {
+		if (!transition.isClosing()) {
+			AdvancementSounds.play(AdvancementSounds.CLOSE);
+		}
 		transition.startClosing();
 	}
 
@@ -388,6 +406,7 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		selectedNode = clicked == selectedNode ? null : clicked;
 		if (selectedNode != null) {
 			selectionPop = 1.0f;
+			AdvancementSounds.play(AdvancementSounds.ADVANCEMENT_SELECT);
 		}
 	}
 

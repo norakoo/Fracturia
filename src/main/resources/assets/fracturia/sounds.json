@@ -1,0 +1,38 @@
+{
+	"ui.advancements.open": {
+		"sounds": [
+			{ "name": "minecraft:item/book/open_flip1", "volume": 0.45 },
+			{ "name": "minecraft:item/book/open_flip2", "volume": 0.45 },
+			{ "name": "minecraft:item/book/open_flip3", "volume": 0.45 }
+		]
+	},
+	"ui.advancements.close": {
+		"sounds": [
+			{ "name": "minecraft:item/book/open_flip1", "volume": 0.35, "pitch": 0.8 },
+			{ "name": "minecraft:item/book/open_flip2", "volume": 0.35, "pitch": 0.8 }
+		]
+	},
+	"ui.advancements.tab_hover": {
+		"sounds": [
+			{ "name": "minecraft:block/cherrywood_button/cherrywood_click", "volume": 0.12, "pitch": 1.7 }
+		]
+	},
+	"ui.advancements.category_select": {
+		"sounds": [
+			{ "name": "minecraft:block/amethyst/resonate1", "volume": 0.4 },
+			{ "name": "minecraft:block/amethyst/resonate2", "volume": 0.4 },
+			{ "name": "minecraft:block/amethyst/resonate3", "volume": 0.4 },
+			{ "name": "minecraft:block/amethyst/resonate4", "volume": 0.4 }
+		]
+	},
+	"ui.advancements.advancement_select": {
+		"sounds": [
+			{ "name": "minecraft:note/icechime", "volume": 0.18, "pitch": 1.5 }
+		]
+	},
+	"ui.advancements.button": {
+		"sounds": [
+			{ "name": "minecraft:block/cherrywood_button/cherrywood_click", "volume": 0.25, "pitch": 1.3 }
+		]
+	}
+}
