@@ -6,6 +6,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.norako.fracturia.lore.CelestialExecutor;
 import com.norako.fracturia.progression.FracturiaAttachments;
+import com.norako.fracturia.progression.FracturiaProgression;
 import com.norako.fracturia.progression.PlayerProgress;
 import java.util.Arrays;
 import java.util.stream.Collectors;
@@ -52,7 +53,7 @@ public final class FracturiaCommands {
 
 	private static int showProgress(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		ServerPlayer player = context.getSource().getPlayerOrException();
-		PlayerProgress progress = player.getAttachedOrCreate(FracturiaAttachments.PLAYER_PROGRESS);
+		PlayerProgress progress = FracturiaProgression.get(player);
 		String defeated = Arrays.stream(CelestialExecutor.values())
 			.filter(progress::hasDefeated)
 			.map(CelestialExecutor::id)
@@ -73,8 +74,7 @@ public final class FracturiaCommands {
 			.filter(candidate -> candidate.id().equals(id))
 			.findFirst()
 			.orElseThrow(() -> UNKNOWN_EXECUTOR.create(id));
-		PlayerProgress progress = player.getAttachedOrCreate(FracturiaAttachments.PLAYER_PROGRESS);
-		player.setAttached(FracturiaAttachments.PLAYER_PROGRESS, progress.withDefeated(executor));
+		FracturiaProgression.recordDefeat(player, executor);
 		context.getSource().sendSuccess(() -> Component.translatable("command.fracturia.defeated", executor.id()), true);
 		return 1;
 	}

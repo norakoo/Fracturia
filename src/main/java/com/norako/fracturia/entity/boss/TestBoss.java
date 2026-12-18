@@ -1,6 +1,7 @@
 package com.norako.fracturia.entity.boss;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.lore.CelestialExecutor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.Level;
  *
  * <p>Trois phases : il passe en phase 1 à 66 % de vie et en phase 2 à 33 %.
  * À chaque phase, il accélère et sa barre change de couleur.
+ * Pour tester la victoire, il compte TEMPORAIREMENT comme Arkonie (boss de la 1.0).
  */
 public class TestBoss extends FracturiaBoss {
 	private static final float[] PHASE_THRESHOLDS = {0.66f, 0.33f};
@@ -53,6 +55,12 @@ public class TestBoss extends FracturiaBoss {
 	@Override
 	protected Identifier barStyle() {
 		return Fracturia.id("test_boss");
+	}
+
+	/** TEMPORAIRE : le vrai boss d'Arkonie le remplacera. */
+	@Override
+	protected CelestialExecutor defeatedExecutor() {
+		return CelestialExecutor.ARKONIE;
 	}
 
 	@Override

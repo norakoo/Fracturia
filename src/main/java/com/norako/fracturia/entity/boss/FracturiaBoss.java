@@ -1,16 +1,24 @@
 package com.norako.fracturia.entity.boss;
 
+import com.norako.fracturia.lore.CelestialExecutor;
 import com.norako.fracturia.network.BossBarStylePayload;
+import com.norako.fracturia.progression.FracturiaProgression;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
@@ -27,13 +35,21 @@ import net.minecraft.world.level.storage.ValueOutput;
  * <p>Gère aussi les phases : chaque boss indique ses seuils de vie dans {@link #phaseThresholds()},
  * et {@link #onPhaseChanged(int, int)} est appelé à chaque changement de phase.
  * Un boss ne revient jamais à une phase précédente, même s'il se soigne.
+ *
+ * <p>Gère enfin la victoire : chaque joueur qui a blessé le boss pendant le combat est noté.
+ * À la mort du boss, si {@link #defeatedExecutor()} n'est pas {@code null}, tous ces joueurs
+ * (s'ils sont encore connectés) voient leur progression avancer, puis {@link #onDefeated} est appelé.
  */
 public abstract class FracturiaBoss extends Monster {
 	private static final EntityDataAccessor<Integer> PHASE =
 		SynchedEntityData.defineId(FracturiaBoss.class, EntityDataSerializers.INT);
 	private static final String PHASE_KEY = "fracturia_phase";
+	private static final String PARTICIPANTS_KEY = "fracturia_participants";
 
 	private final ServerBossEvent bossEvent;
+	/** Joueurs qui ont blessé le boss pendant ce combat (sauvegardé avec le boss). */
+	private final Set<UUID> participants = new HashSet<>();
+	private boolean victoryRecorded;
 
 	protected FracturiaBoss(EntityType<? extends FracturiaBoss> type, Level level, BossEvent.BossBarColor barColor) {
 		super(type, level);
@@ -67,6 +83,22 @@ public abstract class FracturiaBoss extends Monster {
 		return null;
 	}
 
+	/**
+	 * L'Exécuteur Céleste que représente ce boss, ou {@code null} si sa mort ne compte pas
+	 * dans la progression (Wardens spéciaux, mini-boss...).
+	 */
+	protected CelestialExecutor defeatedExecutor() {
+		return null;
+	}
+
+	/**
+	 * Appelé côté serveur à la mort du boss, une fois la progression enregistrée.
+	 * {@code winners} contient les joueurs connectés qui ont participé au combat.
+	 * À redéfinir pour les récompenses, cinématiques, etc.
+	 */
+	protected void onDefeated(ServerLevel level, Set<ServerPlayer> winners) {
+	}
+
 	/** La barre de boss, pour que chaque boss puisse la modifier (couleur, brouillard, musique...). */
 	protected ServerBossEvent bossEvent() {
 		return bossEvent;
@@ -93,7 +125,10 @@ public abstract class FracturiaBoss extends Monster {
 	private void updateBossState() {
 		float healthRatio = this.getHealth() / this.getMaxHealth();
 		bossEvent.setProgress(healthRatio);
-		updatePhase(healthRatio);
+		// Pas de changement de phase pendant l'animation de mort (coup fatal qui saute des phases).
+		if (!this.isDeadOrDying()) {
+			updatePhase(healthRatio);
+		}
 	}
 
 	private void updatePhase(float healthRatio) {
@@ -103,6 +138,54 @@ public abstract class FracturiaBoss extends Monster {
 			this.entityData.set(PHASE, current + 1);
 			onPhaseChanged(current, current + 1);
 			current++;
+		}
+	}
+
+	/** Note chaque joueur qui blesse vraiment le boss (directement ou avec un projectile). */
+	@Override
+	public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+		boolean hurt = super.hurtServer(level, source, damage);
+		if (hurt && source.getEntity() instanceof ServerPlayer player) {
+			participants.add(player.getUUID());
+		}
+		return hurt;
+	}
+
+	@Override
+	public void die(DamageSource source) {
+		super.die(source);
+		if (!(this.level() instanceof ServerLevel level) || victoryRecorded) {
+			return;
+		}
+		victoryRecorded = true;
+		if (source.getEntity() instanceof ServerPlayer killer) {
+			participants.add(killer.getUUID());
+		}
+		Set<ServerPlayer> winners = new HashSet<>();
+		for (UUID id : participants) {
+			ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
+			if (player != null) {
+				winners.add(player);
+			}
+		}
+		CelestialExecutor executor = defeatedExecutor();
+		if (executor != null) {
+			for (ServerPlayer player : winners) {
+				announceVictory(player, executor, FracturiaProgression.recordDefeat(player, executor));
+			}
+		}
+		onDefeated(level, winners);
+	}
+
+	private static void announceVictory(ServerPlayer player, CelestialExecutor executor, boolean firstTime) {
+		Component name = FracturiaProgression.executorName(executor);
+		if (firstTime) {
+			int defeated = FracturiaProgression.get(player).defeatedExecutors().size();
+			player.sendSystemMessage(Component.translatable("boss.fracturia.victory.first", name, defeated, CelestialExecutor.COUNT)
+				.withStyle(ChatFormatting.GOLD));
+		} else {
+			player.sendSystemMessage(Component.translatable("boss.fracturia.victory.again", name)
+				.withStyle(ChatFormatting.GRAY));
 		}
 	}
 
@@ -132,12 +215,15 @@ public abstract class FracturiaBoss extends Monster {
 	protected void addAdditionalSaveData(ValueOutput output) {
 		super.addAdditionalSaveData(output);
 		output.putInt(PHASE_KEY, getPhase());
+		output.store(PARTICIPANTS_KEY, UUIDUtil.CODEC_SET, participants);
 	}
 
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		super.readAdditionalSaveData(input);
 		this.entityData.set(PHASE, input.getIntOr(PHASE_KEY, 0));
+		participants.clear();
+		input.read(PARTICIPANTS_KEY, UUIDUtil.CODEC_SET).ifPresent(participants::addAll);
 		bossEvent.setName(this.getDisplayName());
 	}
 
