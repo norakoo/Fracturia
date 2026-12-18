@@ -1,6 +1,6 @@
 package com.norako.fracturia.client.advancement;
 
-import com.norako.fracturia.client.advancement.ui.UiRect;
+import com.norako.fracturia.client.ui.UiRect;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.util.Mth;

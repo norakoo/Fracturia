@@ -1,4 +1,4 @@
-package com.norako.fracturia.client.advancement.ui;
+package com.norako.fracturia.client.ui;
 
 import net.minecraft.util.Util;
 

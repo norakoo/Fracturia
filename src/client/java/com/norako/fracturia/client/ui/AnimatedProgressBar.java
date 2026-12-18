@@ -1,7 +1,6 @@
-package com.norako.fracturia.client.advancement.progress;
+package com.norako.fracturia.client.ui;
 
-import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
-import com.norako.fracturia.client.advancement.ui.UiAnimation;
+import com.norako.fracturia.client.ui.UiAnimation;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
@@ -44,7 +43,7 @@ public final class AnimatedProgressBar {
 	}
 
 	public void extract(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.PROGRESS_BACK, x, y, width, height);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UiSprites.PROGRESS_BACK, x, y, width, height);
 		int inner = width - 2;
 		int filled = Math.round(inner * shown);
 		if (filled <= 0) {
@@ -53,7 +52,7 @@ public final class AnimatedProgressBar {
 		boolean complete = target >= 1.0f && shown >= 0.999f;
 		graphics.enableScissor(x, y, x + 1 + filled, y + height);
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
-			complete ? FracturiaUiSprites.PROGRESS_FILL_COMPLETE : FracturiaUiSprites.PROGRESS_FILL, x, y, width, height);
+			complete ? UiSprites.PROGRESS_FILL_COMPLETE : UiSprites.PROGRESS_FILL, x, y, width, height);
 		graphics.disableScissor();
 
 		// Lueur au bout de la barre, qui s'efface quand la barre atteint sa valeur.

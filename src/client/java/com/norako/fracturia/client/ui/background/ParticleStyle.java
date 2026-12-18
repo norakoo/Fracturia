@@ -1,4 +1,4 @@
-package com.norako.fracturia.client.advancement.background;
+package com.norako.fracturia.client.ui.background;
 
 /**
  * Particules ambiantes d'une catégorie (poussière, braises, lucioles...).

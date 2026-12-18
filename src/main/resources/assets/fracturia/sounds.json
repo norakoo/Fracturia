@@ -30,7 +30,7 @@
 			{ "name": "minecraft:note/icechime", "volume": 0.18, "pitch": 1.5 }
 		]
 	},
-	"ui.advancements.button": {
+	"ui.button": {
 		"sounds": [
 			{ "name": "minecraft:block/cherrywood_button/cherrywood_click", "volume": 0.25, "pitch": 1.3 }
 		]

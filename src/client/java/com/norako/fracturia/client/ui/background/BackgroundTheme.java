@@ -1,4 +1,4 @@
-package com.norako.fracturia.client.advancement.background;
+package com.norako.fracturia.client.ui.background;
 
 import java.util.List;
 
@@ -12,5 +12,5 @@ import java.util.List;
  * @param particles particules ambiantes
  * @param veil      voile posé par-dessus le fond (ARGB, alpha = opacité)
  */
-public record CategoryTheme(int skyTop, int skyBottom, List<ParallaxLayer> layers, ParticleStyle particles, int veil) {
+public record BackgroundTheme(int skyTop, int skyBottom, List<ParallaxLayer> layers, ParticleStyle particles, int veil) {
 }

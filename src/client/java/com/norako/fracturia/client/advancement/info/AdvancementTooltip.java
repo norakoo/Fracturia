@@ -2,8 +2,8 @@ package com.norako.fracturia.client.advancement.info;
 
 import com.norako.fracturia.client.advancement.tree.NodeState;
 import com.norako.fracturia.client.advancement.tree.TreeNode;
-import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
-import com.norako.fracturia.client.advancement.ui.UiAnimation;
+import com.norako.fracturia.client.ui.UiAnimation;
+import com.norako.fracturia.client.ui.UiSprites;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -88,7 +88,7 @@ public final class AdvancementTooltip {
 		y = Math.max(4, Math.min(y, screenHeight - height - 4));
 
 		graphics.nextStratum();
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.TOOLTIP, x, y, width, height, alpha);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UiSprites.TOOLTIP, x, y, width, height, alpha);
 		int textAlpha = Math.max(4, Math.round(alpha * 255));
 
 		int cx = x + PADDING;

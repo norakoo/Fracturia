@@ -1,6 +1,6 @@
-package com.norako.fracturia.client.advancement.background;
+package com.norako.fracturia.client.ui.background;
 
-import com.norako.fracturia.client.advancement.ui.UiRect;
+import com.norako.fracturia.client.ui.UiRect;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;

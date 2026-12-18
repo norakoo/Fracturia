@@ -9,8 +9,8 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import net.minecraft.util.Mth;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.util.Mth;
 
 /**
  * Réglages côté joueur, dans {@code config/fracturia/client.json} (créé au premier lancement).

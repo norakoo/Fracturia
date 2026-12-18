@@ -1,6 +1,6 @@
 package com.norako.fracturia.client.advancement.tree;
 
-import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
+import com.norako.fracturia.client.advancement.ui.AdvancementSprites;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -60,9 +60,9 @@ public final class AdvancementTreeRenderer {
 			int offset = node == hovered ? Math.round(lift * 2.0f) : 0;
 			extractNode(graphics, font, node, originX + node.x(), originY + node.y() - offset);
 			if (node == selected) {
-				int margin = (FracturiaUiSprites.NODE_SELECTION_SIZE - TreeNode.SIZE) / 2 + selectionExpand;
+				int margin = (AdvancementSprites.NODE_SELECTION_SIZE - TreeNode.SIZE) / 2 + selectionExpand;
 				int size = TreeNode.SIZE + 2 * margin;
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.NODE_SELECTION,
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AdvancementSprites.NODE_SELECTION,
 					originX + node.x() - margin, originY + node.y() - offset - margin, size, size);
 			}
 		}
@@ -123,9 +123,9 @@ public final class AdvancementTreeRenderer {
 		NodeState state = node.state();
 		if (state == NodeState.OBTAINED) {
 			int glowOffset = (GLOW_SIZE - TreeNode.SIZE) / 2;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.NODE_GLOW, x - glowOffset, y - glowOffset, GLOW_SIZE, GLOW_SIZE);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AdvancementSprites.NODE_GLOW, x - glowOffset, y - glowOffset, GLOW_SIZE, GLOW_SIZE);
 		}
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.nodeFrame(node.display().type(), state), x, y, TreeNode.SIZE, TreeNode.SIZE);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AdvancementSprites.nodeFrame(node.display().type(), state), x, y, TreeNode.SIZE, TreeNode.SIZE);
 
 		if (state == NodeState.SECRET) {
 			graphics.centeredText(font, "?", x + TreeNode.SIZE / 2, y + (TreeNode.SIZE - font.lineHeight) / 2 + 1, SECRET_MARK_COLOR);

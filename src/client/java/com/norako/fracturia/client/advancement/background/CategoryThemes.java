@@ -1,5 +1,8 @@
 package com.norako.fracturia.client.advancement.background;
 
+import com.norako.fracturia.client.ui.background.BackgroundTheme;
+import com.norako.fracturia.client.ui.background.ParallaxLayer;
+import com.norako.fracturia.client.ui.background.ParticleStyle;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,7 +13,8 @@ import java.util.Map;
  * reçoit l'ambiance de la catégorie Principal.
  */
 public final class CategoryThemes {
-	private static final Map<String, CategoryTheme> THEMES = new HashMap<>();
+	private static final Map<String, BackgroundTheme> THEMES = new HashMap<>();
+	private static final String FOLDER = "advancements/backgrounds/";
 	private static final float FAR = 0.08f;
 	private static final float MID = 0.22f;
 	private static final float NEAR = 0.45f;
@@ -28,16 +32,16 @@ public final class CategoryThemes {
 	}
 
 	private static void register(String key, int skyTop, int skyBottom, ParticleStyle particles) {
-		THEMES.put(key, new CategoryTheme(skyTop, skyBottom, List.of(
-			ParallaxLayer.of(key, "far", FAR),
-			ParallaxLayer.of(key, "mid", MID),
-			ParallaxLayer.of(key, "near", NEAR)
+		THEMES.put(key, new BackgroundTheme(skyTop, skyBottom, List.of(
+			ParallaxLayer.of(FOLDER + key + "/far", FAR),
+			ParallaxLayer.of(FOLDER + key + "/mid", MID),
+			ParallaxLayer.of(FOLDER + key + "/near", NEAR)
 		), particles, 0x40070611));
 	}
 
 	/** L'ambiance d'une catégorie (ou celle de Principal pour une catégorie inconnue). */
-	public static CategoryTheme forCategory(String key) {
-		CategoryTheme theme = THEMES.get(key);
+	public static BackgroundTheme forCategory(String key) {
+		BackgroundTheme theme = THEMES.get(key);
 		return theme != null ? theme : THEMES.get("story");
 	}
 }

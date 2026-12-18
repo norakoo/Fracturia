@@ -1,6 +1,5 @@
-package com.norako.fracturia.client.advancement.ui;
+package com.norako.fracturia.client.ui;
 
-import com.norako.fracturia.client.advancement.sound.AdvancementSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -38,9 +37,9 @@ public class FracturiaButton extends AbstractButton {
 	@Override
 	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		hover = UiAnimation.approach(hover, isHoveredOrFocused() ? 1.0f : 0.0f, HOVER_SPEED, clock.tick());
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.BUTTON, getX(), getY(), getWidth(), getHeight());
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UiSprites.BUTTON, getX(), getY(), getWidth(), getHeight());
 		if (hover > 0.01f) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.BUTTON_HOVERED, getX(), getY(), getWidth(), getHeight(), hover);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, UiSprites.BUTTON_HOVERED, getX(), getY(), getWidth(), getHeight(), hover);
 		}
 		var font = Minecraft.getInstance().font;
 		int textY = getY() + (getHeight() - font.lineHeight) / 2 + 1;
@@ -50,7 +49,7 @@ public class FracturiaButton extends AbstractButton {
 	/** Petit clic discret à la place du clic de bouton de Minecraft. */
 	@Override
 	public void playDownSound(SoundManager soundManager) {
-		AdvancementSounds.play(AdvancementSounds.BUTTON);
+		UiSounds.play(UiSounds.BUTTON);
 	}
 
 	@Override

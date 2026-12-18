@@ -1,4 +1,4 @@
-package com.norako.fracturia.client.advancement.ui;
+package com.norako.fracturia.client.ui;
 
 /**
  * Animation d'ouverture et de fermeture d'un écran, au temps réel écoulé.

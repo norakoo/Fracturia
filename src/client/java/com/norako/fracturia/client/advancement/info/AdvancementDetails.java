@@ -2,8 +2,8 @@ package com.norako.fracturia.client.advancement.info;
 
 import com.norako.fracturia.client.advancement.tree.NodeState;
 import com.norako.fracturia.client.advancement.tree.TreeNode;
-import com.norako.fracturia.client.advancement.ui.UiRect;
-import com.norako.fracturia.client.advancement.ui.UiText;
+import com.norako.fracturia.client.ui.UiRect;
+import com.norako.fracturia.client.ui.UiText;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;

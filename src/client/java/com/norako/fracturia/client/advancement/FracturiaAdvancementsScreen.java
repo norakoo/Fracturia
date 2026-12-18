@@ -3,25 +3,25 @@ package com.norako.fracturia.client.advancement;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import com.norako.fracturia.client.advancement.background.CategoryThemes;
-import com.norako.fracturia.client.advancement.background.ParallaxBackground;
 import com.norako.fracturia.client.advancement.camera.TreeCamera;
 import com.norako.fracturia.client.advancement.category.AdvancementCategories;
 import com.norako.fracturia.client.advancement.category.CategoryState;
 import com.norako.fracturia.client.advancement.info.AdvancementDetails;
 import com.norako.fracturia.client.advancement.info.AdvancementTooltip;
-import com.norako.fracturia.client.advancement.progress.AnimatedProgressBar;
 import com.norako.fracturia.client.advancement.progress.ClientAdvancementCounts;
 import com.norako.fracturia.client.advancement.sound.AdvancementSounds;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeModel;
 import com.norako.fracturia.client.advancement.tree.AdvancementTreeRenderer;
 import com.norako.fracturia.client.advancement.tree.TreeNode;
 import com.norako.fracturia.client.advancement.ui.CategoryTabButton;
-import com.norako.fracturia.client.advancement.ui.FracturiaButton;
-import com.norako.fracturia.client.advancement.ui.FracturiaUiSprites;
-import com.norako.fracturia.client.advancement.ui.ScreenTransition;
-import com.norako.fracturia.client.advancement.ui.UiAnimation;
-import com.norako.fracturia.client.advancement.ui.UiRect;
-import com.norako.fracturia.client.advancement.ui.UiText;
+import com.norako.fracturia.client.ui.AnimatedProgressBar;
+import com.norako.fracturia.client.ui.FracturiaButton;
+import com.norako.fracturia.client.ui.ScreenTransition;
+import com.norako.fracturia.client.ui.UiAnimation;
+import com.norako.fracturia.client.ui.UiRect;
+import com.norako.fracturia.client.ui.UiSprites;
+import com.norako.fracturia.client.ui.UiText;
+import com.norako.fracturia.client.ui.background.ParallaxBackground;
 import java.util.List;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -303,9 +303,9 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		graphics.fillGradient(0, 0, width, height, BACKGROUND_TOP, BACKGROUND_BOTTOM);
 		extractHeader(graphics);
-		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.sidebar());
-		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.tree());
-		FracturiaUiSprites.draw(graphics, FracturiaUiSprites.PANEL, layout.info());
+		UiSprites.draw(graphics, UiSprites.PANEL, layout.sidebar());
+		UiSprites.draw(graphics, UiSprites.PANEL, layout.tree());
+		UiSprites.draw(graphics, UiSprites.PANEL, layout.info());
 
 		// L'arbre et les infos sont dessinés ici, sous les boutons (Recentrer reste par-dessus l'arbre).
 		float dt = frameDt;
@@ -546,8 +546,8 @@ public class FracturiaAdvancementsScreen extends Screen implements ClientAdvance
 		int lineY = top + font.lineHeight + 3;
 		graphics.text(font, progressPercent, info.right() - font.width(progressPercent), lineY, INFO_TEXT_COLOR, false);
 		int barRight = info.right() - percentSlot - 4;
-		int barY = lineY + (font.lineHeight - FracturiaUiSprites.PROGRESS_HEIGHT) / 2;
-		progressBar.extract(graphics, info.right() - blockWidth, barY, barRight - (info.right() - blockWidth), FracturiaUiSprites.PROGRESS_HEIGHT);
+		int barY = lineY + (font.lineHeight - UiSprites.PROGRESS_HEIGHT) / 2;
+		progressBar.extract(graphics, info.right() - blockWidth, barY, barRight - (info.right() - blockWidth), UiSprites.PROGRESS_HEIGHT);
 		return blockWidth;
 	}
 

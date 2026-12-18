@@ -1,7 +1,7 @@
-package com.norako.fracturia.client.advancement.background;
+package com.norako.fracturia.client.ui.background;
 
-import com.norako.fracturia.client.advancement.ui.UiAnimation;
-import com.norako.fracturia.client.advancement.ui.UiRect;
+import com.norako.fracturia.client.ui.UiAnimation;
+import com.norako.fracturia.client.ui.UiRect;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -30,7 +30,7 @@ public final class ParallaxBackground {
 	 *
 	 * @param instant sans fondu (à l'ouverture du menu)
 	 */
-	public void setTheme(CategoryTheme theme, float cameraX, float cameraY, boolean instant) {
+	public void setTheme(BackgroundTheme theme, float cameraX, float cameraY, boolean instant) {
 		if (theme == current.theme) {
 			return;
 		}
@@ -82,7 +82,7 @@ public final class ParallaxBackground {
 	}
 
 	private static void extractTheme(GuiGraphicsExtractor graphics, Slot slot, UiRect clip, float shiftX, float shiftY, float alpha) {
-		CategoryTheme theme = slot.theme;
+		BackgroundTheme theme = slot.theme;
 		graphics.fillGradient(clip.x(), clip.y(), clip.right(), clip.bottom(),
 			ARGB.color(alpha, theme.skyTop()), ARGB.color(alpha, theme.skyBottom()));
 		int color = ARGB.white(alpha);
@@ -110,7 +110,7 @@ public final class ParallaxBackground {
 
 	/** Une ambiance affichée, avec ses propres particules. */
 	private static final class Slot {
-		private CategoryTheme theme;
+		private BackgroundTheme theme;
 		private AmbientParticles particles = new AmbientParticles();
 
 		private void copyFrom(Slot other) {

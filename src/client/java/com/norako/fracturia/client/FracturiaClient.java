@@ -2,9 +2,9 @@ package com.norako.fracturia.client;
 
 import com.norako.fracturia.client.advancement.progress.ClientAdvancementCounts;
 import com.norako.fracturia.client.bossbar.BossBarStyles;
-import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.bossbar.HdBossBarOverlay;
 import com.norako.fracturia.client.bossbar.HdBossBarStyles;
+import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.render.TestBossRenderer;
 import com.norako.fracturia.network.AdvancementCountsPayload;
 import com.norako.fracturia.network.BossBarStylePayload;

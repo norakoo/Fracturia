@@ -1,19 +1,13 @@
 package com.norako.fracturia.client.advancement.sound;
 
-import com.norako.fracturia.Fracturia;
-import com.norako.fracturia.client.config.FracturiaClientConfig;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import com.norako.fracturia.client.ui.UiSounds;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Util;
 
 /**
- * Sons du menu des avancements. Ils passent par le canal « Interface » de Minecraft et peuvent
- * être coupés dans {@code config/fracturia/client.json}.
- *
- * <p>Chaque son a son propre nom ({@code fracturia:ui.advancements.*}) déclaré dans
- * {@code assets/fracturia/sounds.json}. Pour l'instant ils jouent des sons de Minecraft ; un
- * sound designer pourra les remplacer en ne changeant que ce fichier.
+ * Sons propres au menu des avancements ({@code fracturia:ui.advancements.*}, déclarés dans
+ * {@code assets/fracturia/sounds.json}). Ils passent par {@link UiSounds}, donc suivent le même
+ * réglage que les autres sons de menu.
  */
 public final class AdvancementSounds {
 	public static final SoundEvent OPEN = event("open");
@@ -21,7 +15,6 @@ public final class AdvancementSounds {
 	public static final SoundEvent TAB_HOVER = event("tab_hover");
 	public static final SoundEvent CATEGORY_SELECT = event("category_select");
 	public static final SoundEvent ADVANCEMENT_SELECT = event("advancement_select");
-	public static final SoundEvent BUTTON = event("button");
 
 	/** Écart minimal entre deux sons de survol, pour ne jamais crépiter en passant vite sur les onglets. */
 	private static final long HOVER_COOLDOWN_MS = 90L;
@@ -31,14 +24,11 @@ public final class AdvancementSounds {
 	}
 
 	private static SoundEvent event(String name) {
-		return SoundEvent.createVariableRangeEvent(Fracturia.id("ui.advancements." + name));
+		return UiSounds.event("ui.advancements." + name);
 	}
 
 	public static void play(SoundEvent sound) {
-		if (!FracturiaClientConfig.menuSounds() || FracturiaClientConfig.menuSoundsVolume() <= 0.0f) {
-			return;
-		}
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0f, FracturiaClientConfig.menuSoundsVolume()));
+		UiSounds.play(sound);
 	}
 
 	public static void playTabHover() {

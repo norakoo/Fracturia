@@ -2,6 +2,9 @@ package com.norako.fracturia.client.advancement.ui;
 
 import com.norako.fracturia.client.advancement.category.CategoryState;
 import com.norako.fracturia.client.advancement.sound.AdvancementSounds;
+import com.norako.fracturia.client.ui.UiAnimation;
+import com.norako.fracturia.client.ui.UiRect;
+import com.norako.fracturia.client.ui.UiText;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
@@ -76,14 +79,14 @@ public class CategoryTabButton extends AbstractButton {
 		int h = getHeight();
 
 		// Cadre : base, puis survol et sélection en fondu par-dessus.
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.TAB, x, y, w, h);
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AdvancementSprites.TAB, x, y, w, h);
 		if (hover > 0.01f) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.TAB_HOVERED, x, y, w, h, hover);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AdvancementSprites.TAB_HOVERED, x, y, w, h, hover);
 		}
 		if (selection > 0.01f) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.TAB_SELECTED, x, y, w, h, selection);
-			int marker = FracturiaUiSprites.TAB_MARKER_SIZE;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FracturiaUiSprites.TAB_MARKER,
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AdvancementSprites.TAB_SELECTED, x, y, w, h, selection);
+			int marker = AdvancementSprites.TAB_MARKER_SIZE;
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, AdvancementSprites.TAB_MARKER,
 				x + w - marker / 2 - 1, y + (h - marker) / 2, marker, marker, selection);
 		}
 

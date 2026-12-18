@@ -1,4 +1,4 @@
-package com.norako.fracturia.client.advancement.ui;
+package com.norako.fracturia.client.ui;
 
 /**
  * Rectangle en pixels d'interface.
