@@ -19,7 +19,7 @@ public record VersionArt(Identifier texture, int width, int height) {
 	/** Logo « Fracturia 1.0 – Rise of Arkonie ». */
 	public static final VersionArt LOGO = new VersionArt(Fracturia.id("textures/gui/title/logo.png"), 1024, 281);
 	/** Illustration du boss de la version. TEMPORAIRE : tirée de la maquette, à remplacer par l'officielle. */
-	public static final VersionArt BOSS = new VersionArt(Fracturia.id("textures/gui/title/boss/arkonie.png"), 1072, 941);
+	public static final VersionArt BOSS = new VersionArt(Fracturia.id("textures/gui/title/boss/arkonie.png"), 1672, 941);
 
 	/** Rapport largeur / hauteur. */
 	public float aspect() {
