@@ -58,6 +58,9 @@ public class FracturiaTitleScreen extends Screen {
 	private static final int BASE_BOTTOM = 0x1A0D30;
 	private static final int SHADE_COLOR = 0x07040F;
 	private static final float SHADE_ALPHA = 0.92f;
+	/** Largeur du dégradé sombre de gauche, et du fondu du bord gauche de l'illustration. */
+	private static final int SHADE_FADE_WIDTH = 150;
+	private static final int ART_EDGE_FADE = 60;
 	private static final int DIVIDER_COLOR = 0x9C7BEA;
 	private static final int DIVIDER_GEM = 0xFFE4D8FF;
 	private static final int DIVIDER_GEM_CORE = 0xFFB08CFF;
@@ -68,6 +71,8 @@ public class FracturiaTitleScreen extends Screen {
 	private static final float ART_ZOOM = 1.06f;
 	private static final float ART_BREATH = 0.015f;
 	private static final float ART_BREATH_SPEED = 0.25f;
+	/** Position verticale de l'illustration quand elle dépasse : 0 = haut, 0,5 = centre. */
+	private static final float ART_VERTICAL_ANCHOR = 0.3f;
 	private static final float MOUSE_PARALLAX = 0.03f;
 	private static final float MOUSE_FOLLOW_SPEED = 3.0f;
 	private static final float LOGO_FLOAT = 1.5f;
@@ -223,27 +228,47 @@ public class FracturiaTitleScreen extends Screen {
 		}
 	}
 
-	/** Fond sombre, puis l'illustration du boss calée à droite sur toute la hauteur. */
+	/**
+	 * Fond sombre, puis l'illustration du boss calée à droite. Elle couvre toujours toute la
+	 * hauteur ET tout l'espace à droite de la colonne (quitte à être rognée en haut et en bas sur
+	 * les écrans très larges), et son bord gauche se fond dans le dégradé.
+	 */
 	private void extractArt(GuiGraphicsExtractor graphics) {
 		graphics.fillGradient(0, 0, width, height, ARGB.opaque(BASE_TOP), ARGB.opaque(BASE_BOTTOM));
 		VersionArt art = VersionArt.BOSS;
 		float zoom = ART_ZOOM + ART_BREATH * Mth.sin(time * ART_BREATH_SPEED * Mth.TWO_PI);
-		float artHeight = height * zoom;
-		float artWidth = artHeight * art.aspect();
+		int artLeft = artLeft();
+		float coverWidth = Math.max(height * art.aspect(), width - artLeft);
+		float artWidth = coverWidth * zoom;
+		float artHeight = artWidth / art.aspect();
 		// Calée à droite ; le surplus dû au zoom est partagé de chaque côté pour ne jamais laisser de vide.
-		float artX = width - artWidth + (artWidth - artHeight / zoom * art.aspect()) / 2.0f - mouseShiftX;
-		float artY = (height - artHeight) / 2.0f - mouseShiftY;
+		float artX = width - artWidth + (artWidth - coverWidth) / 2.0f - mouseShiftX;
+		// Si l'image dépasse en hauteur, on garde plutôt le haut (la tête du boss).
+		float artY = (height - artHeight) * ART_VERTICAL_ANCHOR - mouseShiftY;
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
 		pose.translate(artX, artY);
 		pose.scale(artWidth / art.width(), artHeight / art.height());
 		graphics.blit(RenderPipelines.GUI_TEXTURED, art.texture(), 0, 0, 0.0f, 0.0f, art.width(), art.height(), art.width(), art.height(), art.width(), art.height(), -1);
 		pose.popMatrix();
+
+		// Bord gauche de l'image fondu dans le fond, pour qu'aucune coupure nette ne se voie.
+		int edge = Math.round(artX);
+		graphics.fill(0, 0, Math.max(0, edge), height, ARGB.opaque(SHADE_COLOR));
+		for (int x = 0; x < ART_EDGE_FADE; x += 2) {
+			float alpha = 1.0f - x / (float) ART_EDGE_FADE;
+			graphics.fill(edge + x, 0, edge + x + 2, height, ARGB.color(alpha * alpha, SHADE_COLOR));
+		}
+	}
+
+	/** Où commence l'illustration : sous la partie opaque du dégradé de gauche. */
+	private int artLeft() {
+		return Math.max(0, shadeEnd - SHADE_FADE_WIDTH);
 	}
 
 	/** Dégradé sombre à gauche (lisibilité de la colonne) et en bas (pied de page). */
 	private void extractShade(GuiGraphicsExtractor graphics) {
-		int solid = shadeEnd - 150;
+		int solid = shadeEnd - SHADE_FADE_WIDTH;
 		graphics.fill(0, 0, solid, height, ARGB.color(SHADE_ALPHA, SHADE_COLOR));
 		for (int x = solid; x < shadeEnd; x += 2) {
 			float t = (x - solid) / (float) (shadeEnd - solid);
