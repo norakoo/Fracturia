@@ -25,6 +25,13 @@ public final class UiSprites {
 	public static final Identifier PROGRESS_FILL = sprite("progress_fill");
 	public static final Identifier PROGRESS_FILL_COMPLETE = sprite("progress_fill_complete");
 	public static final int PROGRESS_HEIGHT = 5;
+	/** Icônes de boutons (12 x 12 à l'écran, fichiers 48 x 48 dans {@code sprites/ui/icon/}). */
+	public static final Identifier ICON_PLAY = sprite("icon/play");
+	public static final Identifier ICON_MULTIPLAYER = sprite("icon/multiplayer");
+	public static final Identifier ICON_OPTIONS = sprite("icon/options");
+	public static final Identifier ICON_LANGUAGE = sprite("icon/language");
+	public static final Identifier ICON_ACCESSIBILITY = sprite("icon/accessibility");
+	public static final Identifier ICON_QUIT = sprite("icon/quit");
 
 	private UiSprites() {
 	}
