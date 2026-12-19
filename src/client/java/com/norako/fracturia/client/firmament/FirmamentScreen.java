@@ -13,6 +13,7 @@ import com.norako.fracturia.client.ui.background.StarField;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -36,12 +37,9 @@ public class FirmamentScreen extends Screen {
 	private static final int LINE_COLOR = 0x9C7BEA;
 	private static final int SOON_COLOR = 0xFF8F88AE;
 	private static final int CAPTION_COLOR = 0xFFB79CFF;
-	private static final int FLASH_COLOR = 0xB07CFF;
-	/** Disparition de l'éclair violet quand on passe la fracture. */
-	private static final float FLASH_SPEED = 5.0f;
 	private static final int SKY_TOP = 0x05030C;
 	private static final int SKY_BOTTOM = 0x170A2C;
-	private static final float SKY_ALPHA = 0.9f;
+	private static final float SKY_ALPHA = 1.0f;
 	private static final int TITLE_Y = 10;
 	private static final int TABS_Y = 24;
 	private static final int TAB_HEIGHT = 16;
@@ -56,7 +54,6 @@ public class FirmamentScreen extends Screen {
 	private static final SoundEvent OPEN_SOUND = UiSounds.event("ui.advancements.open");
 	private static final SoundEvent CLOSE_SOUND = UiSounds.event("ui.advancements.close");
 	private static final SoundEvent TAB_SOUND = UiSounds.event("ui.advancements.category_select");
-	private static final SoundEvent FRACTURE_SOUND = UiSounds.event("ui.advancements.open");
 
 	private final Screen parent;
 	private final UiAnimation.FrameClock clock = new UiAnimation.FrameClock();
@@ -67,7 +64,11 @@ public class FirmamentScreen extends Screen {
 	private FirmamentTab tab = FirmamentTab.DIMENSIONS;
 	/** Vue « derrière la fracture » de l'onglet Dimensions. */
 	private boolean beyondFracture;
-	private float flash;
+	/** Effet de fissure quand on entre dans la fracture ou qu'on en sort. */
+	private final FractureTransition fractureTransition = new FractureTransition();
+	/** Où se trouve la fracture à l'écran (point de départ de la fissure). */
+	private UiRect fractureRect = new UiRect(0, 0, 0, 0);
+	private FractureButton fractureButton;
 	/** Apparition du contenu de l'onglet choisi (repart de 0 à chaque changement d'onglet). */
 	private float tabFade = 1.0f;
 	private boolean openSoundPlayed;
@@ -101,10 +102,10 @@ public class FirmamentScreen extends Screen {
 
 		if (tab == FirmamentTab.DIMENSIONS && !beyondFracture) {
 			// La fracture, en bas à droite : elle mène aux neuf dimensions célestes.
-			FractureButton fracture = addRenderableWidget(new FractureButton(
-				new UiRect(content.right() - FractureButton.WIDTH - 6, content.bottom() - FractureButton.HEIGHT, FractureButton.WIDTH, FractureButton.HEIGHT),
-				Component.translatable("firmament.fracturia.fracture"), () -> setBeyondFracture(true)));
-			fracture.setTooltip(Tooltip.create(Component.translatable("firmament.fracturia.fracture")
+			fractureRect = new UiRect(content.right() - FractureButton.WIDTH - 6, content.bottom() - FractureButton.HEIGHT, FractureButton.WIDTH, FractureButton.HEIGHT);
+			fractureButton = addRenderableWidget(new FractureButton(fractureRect,
+				Component.translatable("firmament.fracturia.fracture"), this::enterFracture));
+			fractureButton.setTooltip(Tooltip.create(Component.translatable("firmament.fracturia.fracture")
 				.append("\n").append(Component.translatable("firmament.fracturia.fracture.enter").withColor(SOON_COLOR))));
 		}
 
@@ -118,23 +119,45 @@ public class FirmamentScreen extends Screen {
 		rebuildWidgets();
 	}
 
-	/** Entre dans la fracture, ou en ressort. */
+	/** Une fissure part de la fracture et traverse l'écran ; on passe de l'autre côté. */
+	private void enterFracture() {
+		if (fractureTransition.isActive()) {
+			return;
+		}
+		// L'infobulle de la fracture disparaît pendant le passage.
+		fractureButton.setTooltip(null);
+		fractureTransition.start(true, fractureRect.centerX(), fractureRect.centerY(), width * 0.18f, height * 0.1f,
+			() -> setBeyondFracture(true));
+	}
+
+	/** Une fissure s'ouvre au milieu de la vue de la fracture ; on en ressort vers l'Overworld. */
+	private void leaveFracture() {
+		if (fractureTransition.isActive()) {
+			return;
+		}
+		fractureTransition.start(false, width * 0.55f, content.y(), width * 0.45f, content.bottom(), () -> setBeyondFracture(false));
+	}
+
 	private void setBeyondFracture(boolean beyond) {
 		beyondFracture = beyond;
-		tabFade = 0.0f;
-		if (beyond) {
-			flash = 1.0f;
-			UiSounds.play(FRACTURE_SOUND);
-		}
+		tabFade = 1.0f;
 		rebuildWidgets();
+	}
+
+	/** Pendant le passage de la fracture, les clics sont ignorés. */
+	@Override
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		return fractureTransition.isActive() || super.mouseClicked(event, doubleClick);
 	}
 
 	/** Échap ou Retour : sortir d'abord de la fracture, puis fermer le Firmament. */
 	@Override
 	public void onClose() {
+		if (fractureTransition.isActive()) {
+			return;
+		}
 		if (beyondFracture && tab == FirmamentTab.DIMENSIONS && !transition.isClosing()) {
-			UiSounds.play(UiSounds.BUTTON);
-			setBeyondFracture(false);
+			leaveFracture();
 			return;
 		}
 		if (!transition.isClosing()) {
@@ -167,7 +190,7 @@ public class FirmamentScreen extends Screen {
 		transition.tick(dt);
 		stars.tick(dt);
 		(beyondFracture ? fractureDimensions : vanillaDimensions).tick(dt);
-		flash = UiAnimation.approach(flash, 0.0f, FLASH_SPEED, dt);
+		fractureTransition.tick(dt);
 		tabFade = UiAnimation.approach(tabFade, 1.0f, TAB_FADE_SPEED, dt);
 		float shown = transition.eased();
 
@@ -177,6 +200,7 @@ public class FirmamentScreen extends Screen {
 		pose.translate(width / 2.0f, height / 2.0f);
 		pose.scale(scale, scale);
 		pose.translate(-width / 2.0f, -height / 2.0f);
+		pose.translate(fractureTransition.shake(), 0.0f);
 
 		extractTitle(graphics, shown);
 		// Le contenu de l'onglet arrive en fondu, en remontant légèrement.
@@ -190,8 +214,9 @@ public class FirmamentScreen extends Screen {
 		pose.popMatrix();
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 		pose.popMatrix();
-		if (flash > 0.01f) {
-			graphics.fill(0, 0, width, height, ARGB.color(flash * 0.45f, FLASH_COLOR));
+		if (fractureTransition.isActive()) {
+			graphics.nextStratum();
+			fractureTransition.extract(graphics, width, height);
 		}
 	}
 
