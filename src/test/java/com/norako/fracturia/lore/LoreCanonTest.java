@@ -1,6 +1,7 @@
 package com.norako.fracturia.lore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -62,6 +63,24 @@ class LoreCanonTest {
 			for (CelestialExecutor executor : CelestialExecutor.values()) {
 				assertNotEquals(executor.id(), dimension.id());
 			}
+		}
+	}
+
+	@Test
+	void chaqueExecuteurALaSienneEtUneSeule() {
+		Set<CelestialExecutor> linked = Arrays.stream(FracturiaDimension.values())
+			.filter(FracturiaDimension::isCelestial)
+			.map(dimension -> dimension.associatedExecutor().orElseThrow())
+			.collect(Collectors.toSet());
+		assertEquals(9, Arrays.stream(FracturiaDimension.values()).filter(FracturiaDimension::isCelestial).count());
+		assertEquals(Set.of(CelestialExecutor.values()), linked);
+		assertFalse(FracturiaDimension.THE_SIFT.isCelestial());
+	}
+
+	@Test
+	void uneDimensionCelesteArriveAvecLaVersionDeSonExecuteur() {
+		for (FracturiaDimension dimension : FracturiaDimension.values()) {
+			dimension.associatedExecutor().ifPresent(executor -> assertEquals(executor.majorVersion(), dimension.introducedIn()));
 		}
 	}
 

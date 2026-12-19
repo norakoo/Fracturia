@@ -1,5 +1,6 @@
 package com.norako.fracturia.client.pause;
 
+import com.norako.fracturia.client.firmament.FirmamentScreen;
 import com.norako.fracturia.client.ui.FeaturedButton;
 import com.norako.fracturia.client.ui.FracturiaButton;
 import com.norako.fracturia.client.ui.ScreenTransition;
@@ -37,7 +38,7 @@ import org.joml.Matrix3x2fStack;
  * F3 + Échap garde l'écran vanilla).
  *
  * <p>Le jeu reste visible, flouté et assombri. Au centre, une colonne : Reprendre, puis le grand
- * bouton mis en valeur de l'onglet spécial (dimensions et Exécuteurs, étapes suivantes), puis
+ * bouton mis en valeur du Firmament (dimensions et Exécuteurs Célestes), puis
  * les boutons habituels. Hérite de {@link PauseScreen} pour que le reste du jeu le reconnaisse.
  * Les petits boutons de Minecraft (signaler un bug, avis, amis, signalement) ne sont pas repris ;
  * les interactions sociales restent accessibles avec leur touche.
@@ -81,12 +82,10 @@ public class FracturiaPauseScreen extends PauseScreen {
 		}));
 		y += BUTTON_HEIGHT + SECTION_GAP;
 
-		// L'onglet spécial, mis en valeur. Il s'ouvrira à l'étape U2b ; pour l'instant il est grisé.
-		FeaturedButton codex = addRenderableWidget(new FeaturedButton(new UiRect(left, y, COLUMN_WIDTH, FEATURED_HEIGHT),
-			Component.translatable("menu.fracturia.codex"), Component.translatable("menu.fracturia.codex.subtitle"),
-			new ItemStack(Items.AMETHYST_CLUSTER), () -> { }));
-		codex.active = false;
-		codex.setTooltip(Tooltip.create(Component.translatable("menu.fracturia.codex.soon")));
+		// Le Firmament, mis en valeur : dimensions et Exécuteurs Célestes.
+		addRenderableWidget(new FeaturedButton(new UiRect(left, y, COLUMN_WIDTH, FEATURED_HEIGHT),
+			Component.translatable("menu.fracturia.firmament"), Component.translatable("menu.fracturia.firmament.subtitle"),
+			new ItemStack(Items.NETHER_STAR), () -> minecraft.gui.setScreen(new FirmamentScreen(this))));
 		y += FEATURED_HEIGHT + SECTION_GAP;
 
 		addRenderableWidget(openButton(new UiRect(left, y, half, BUTTON_HEIGHT), Component.translatable("gui.advancements"),
