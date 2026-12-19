@@ -7,6 +7,7 @@ import com.norako.fracturia.client.ui.UiAnimation;
 import com.norako.fracturia.client.ui.UiRect;
 import com.norako.fracturia.client.ui.UiSprites;
 import com.norako.fracturia.progression.PlayerProgress;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,8 +19,9 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 
 /**
- * Onglet Dimensions : un petit système de planètes cubiques. L'Overworld est au centre, le Nether,
- * l'End et le Sift tournent lentement autour, chacun sur son orbite.
+ * Un petit système de planètes cubiques : une planète au centre, les autres tournent lentement
+ * autour sur leurs orbites. Sert aux deux vues de l'onglet Dimensions (les dimensions « vanilla »,
+ * puis les neuf dimensions célestes derrière la fracture).
  *
  * <p>Une dimension où le joueur n'est jamais entré reste une silhouette sombre, avec un nom codé
  * dans l'alphabet galactique. Au survol, une infobulle donne le nom, l'état et la description.
@@ -33,6 +35,7 @@ public final class DimensionSystemView {
 	private static final int TOOLTIP_TITLE_COLOR = 0xFFF1EDFF;
 	private static final int VISITED_COLOR = 0xFFF3D68A;
 	private static final int UNKNOWN_COLOR = 0xFF8F88AE;
+	private static final int SEALED_COLOR = 0xFFB07CFF;
 	private static final int DESCRIPTION_COLOR = 0xFFB3ADCC;
 	private static final float UNKNOWN_LIGHT = 0.16f;
 	/** Rapport hauteur / largeur des orbites (vues de biais). */
@@ -42,16 +45,18 @@ public final class DimensionSystemView {
 	private static final int TOOLTIP_PADDING = 6;
 	private static final int TOOLTIP_WIDTH = 150;
 
-	private final List<FirmamentPlanet> planets = FirmamentPlanet.ALL;
-	private final int count = planets.size();
-	private final Component[] codedNames = new Component[count];
-	private final float[] hover = new float[count];
+	private final List<FirmamentPlanet> planets;
+	private final int count;
+	/** Rayons d'orbite distincts (une orbite partagée par plusieurs planètes n'est dessinée qu'une fois). */
+	private final float[] orbits;
+	private final Component[] codedNames;
+	private final float[] hover;
 	/** Position de chaque planète à l'image en cours (centre, haut, demi-largeur, profondeur). */
-	private final float[] centerX = new float[count];
-	private final float[] top = new float[count];
-	private final float[] halfWidth = new float[count];
-	private final float[] depth = new float[count];
-	private final int[] drawOrder = new int[count];
+	private final float[] centerX;
+	private final float[] top;
+	private final float[] halfWidth;
+	private final float[] depth;
+	private final int[] drawOrder;
 	private float time;
 	private int hovered = -1;
 
@@ -60,7 +65,27 @@ public final class DimensionSystemView {
 	private float tooltipAlpha;
 	private List<FormattedCharSequence> tooltipLines = List.of();
 
-	public DimensionSystemView() {
+	/** @param planets la planète centrale en premier, puis celles qui tournent autour */
+	public DimensionSystemView(List<FirmamentPlanet> planets) {
+		this.planets = planets;
+		this.count = planets.size();
+		this.codedNames = new Component[count];
+		this.hover = new float[count];
+		this.centerX = new float[count];
+		this.top = new float[count];
+		this.halfWidth = new float[count];
+		this.depth = new float[count];
+		this.drawOrder = new int[count];
+		List<Float> distinct = new ArrayList<>();
+		for (FirmamentPlanet planet : planets) {
+			if (planet.orbit() > 0.0f && !distinct.contains(planet.orbit())) {
+				distinct.add(planet.orbit());
+			}
+		}
+		this.orbits = new float[distinct.size()];
+		for (int i = 0; i < orbits.length; i++) {
+			orbits[i] = distinct.get(i);
+		}
 		for (int i = 0; i < count; i++) {
 			FirmamentPlanet planet = planets.get(i);
 			codedNames[i] = GalacticText.coded(planet.key(), 5 + planet.key().length() % 4);
@@ -89,8 +114,8 @@ public final class DimensionSystemView {
 		float maxRadius = maxOrbitRadius(area);
 
 		// Moitié arrière des orbites, planètes de derrière, planète centrale, puis l'avant.
-		for (int i = 1; i < count; i++) {
-			orbit(graphics, cx, cy, maxRadius * planets.get(i).orbit(), false, alpha);
+		for (float orbit : orbits) {
+			orbit(graphics, cx, cy, maxRadius * orbit, false, alpha);
 		}
 		for (int k = 0; k < count; k++) {
 			int i = drawOrder[k];
@@ -98,8 +123,8 @@ public final class DimensionSystemView {
 				planet(graphics, font, progress, i, alpha);
 			}
 		}
-		for (int i = 1; i < count; i++) {
-			orbit(graphics, cx, cy, maxRadius * planets.get(i).orbit(), true, alpha);
+		for (float orbit : orbits) {
+			orbit(graphics, cx, cy, maxRadius * orbit, true, alpha);
 		}
 		for (int k = 0; k < count; k++) {
 			int i = drawOrder[k];
@@ -139,7 +164,7 @@ public final class DimensionSystemView {
 			top[i] = y - CubeRenderer.height(half) / 2.0f + bob;
 			drawOrder[i] = i;
 		}
-		// Tri par profondeur (4 éléments : un tri par insertion suffit, sans rien allouer).
+		// Tri par profondeur (une dizaine d'éléments : un tri par insertion suffit, sans rien allouer).
 		for (int a = 1; a < count; a++) {
 			int value = drawOrder[a];
 			int b = a - 1;
@@ -189,6 +214,9 @@ public final class DimensionSystemView {
 
 		// Halo (« atmosphère ») derrière la planète, plus fort au survol.
 		float glowStrength = (known ? 0.6f : 0.18f) + 0.35f * hover[i];
+		if (planet.sealed()) {
+			glowStrength += 0.25f * Mth.sin(time * 2.4f);
+		}
 		int glowSize = Math.round(half * 4.2f);
 		graphics.blit(RenderPipelines.GUI_TEXTURED, GLOW, Math.round(x - glowSize / 2.0f), Math.round(y + height / 2.0f - glowSize / 2.0f),
 			0.0f, 0.0f, glowSize, glowSize, GLOW_SIZE, GLOW_SIZE, GLOW_SIZE, GLOW_SIZE, ARGB.color(alpha * glowStrength, planet.glowColor()));
@@ -232,8 +260,10 @@ public final class DimensionSystemView {
 		int cy = y + TOOLTIP_PADDING;
 		graphics.text(font, known ? planet.name() : codedNames[tooltipPlanet], cx, cy, ARGB.color(textAlpha, TOOLTIP_TITLE_COLOR), true);
 		cy += lineHeight;
-		Component state = Component.translatable(known ? "firmament.fracturia.dimension.visited" : "firmament.fracturia.dimension.unknown");
-		graphics.text(font, state, cx, cy, ARGB.color(textAlpha, known ? VISITED_COLOR : UNKNOWN_COLOR), false);
+		String stateKey = planet.sealed() ? "firmament.fracturia.dimension.sealed"
+			: known ? "firmament.fracturia.dimension.visited" : "firmament.fracturia.dimension.unknown";
+		int stateColor = planet.sealed() ? SEALED_COLOR : known ? VISITED_COLOR : UNKNOWN_COLOR;
+		graphics.text(font, Component.translatable(stateKey), cx, cy, ARGB.color(textAlpha, stateColor), false);
 		cy += lineHeight + 4;
 		for (FormattedCharSequence line : tooltipLines) {
 			graphics.text(font, line, cx, cy, ARGB.color(textAlpha, DESCRIPTION_COLOR), false);

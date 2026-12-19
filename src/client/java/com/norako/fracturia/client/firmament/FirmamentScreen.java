@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.firmament;
 
 import com.norako.fracturia.client.firmament.dimension.DimensionSystemView;
+import com.norako.fracturia.client.firmament.dimension.FirmamentPlanet;
 import com.norako.fracturia.client.firmament.dimension.FractureButton;
 import com.norako.fracturia.client.ui.FracturiaButton;
 import com.norako.fracturia.client.ui.ScreenTransition;
@@ -23,13 +24,21 @@ import org.joml.Matrix3x2fStack;
  * Le Firmament, ouvert depuis le menu pause : ce que le joueur sait des dimensions et des
  * Exécuteurs Célestes. Deux onglets en haut de l'écran : Dimensions et Exécuteurs Célestes.
  *
- * <p>Le jeu reste derrière, flouté, sous un ciel étoilé. Échap ou Retour ramène au menu pause.
+ * <p>L'onglet Dimensions a deux vues : les dimensions « vanilla » (Overworld, Nether, End, Sift),
+ * puis, en cliquant sur la fracture, les neuf dimensions célestes autour de la Fracture.
+ *
+ * <p>Le jeu reste derrière, flouté, sous un ciel étoilé. Échap ou Retour quitte d'abord la vue de
+ * la fracture, puis ramène au menu pause.
  */
 public class FirmamentScreen extends Screen {
 	private static final Component TITLE = Component.translatable("firmament.fracturia.title");
 	private static final int TITLE_COLOR = 0xFFF3D68A;
 	private static final int LINE_COLOR = 0x9C7BEA;
 	private static final int SOON_COLOR = 0xFF8F88AE;
+	private static final int CAPTION_COLOR = 0xFFB79CFF;
+	private static final int FLASH_COLOR = 0xB07CFF;
+	/** Disparition de l'éclair violet quand on passe la fracture. */
+	private static final float FLASH_SPEED = 5.0f;
 	private static final int SKY_TOP = 0x05030C;
 	private static final int SKY_BOTTOM = 0x170A2C;
 	private static final float SKY_ALPHA = 0.9f;
@@ -47,13 +56,18 @@ public class FirmamentScreen extends Screen {
 	private static final SoundEvent OPEN_SOUND = UiSounds.event("ui.advancements.open");
 	private static final SoundEvent CLOSE_SOUND = UiSounds.event("ui.advancements.close");
 	private static final SoundEvent TAB_SOUND = UiSounds.event("ui.advancements.category_select");
+	private static final SoundEvent FRACTURE_SOUND = UiSounds.event("ui.advancements.open");
 
 	private final Screen parent;
 	private final UiAnimation.FrameClock clock = new UiAnimation.FrameClock();
 	private final ScreenTransition transition = new ScreenTransition();
 	private final StarField stars = new StarField(0xF1A3E47L);
-	private final DimensionSystemView dimensions = new DimensionSystemView();
+	private final DimensionSystemView vanillaDimensions = new DimensionSystemView(FirmamentPlanet.VANILLA);
+	private final DimensionSystemView fractureDimensions = new DimensionSystemView(FirmamentPlanet.FRACTURE);
 	private FirmamentTab tab = FirmamentTab.DIMENSIONS;
+	/** Vue « derrière la fracture » de l'onglet Dimensions. */
+	private boolean beyondFracture;
+	private float flash;
 	/** Apparition du contenu de l'onglet choisi (repart de 0 à chaque changement d'onglet). */
 	private float tabFade = 1.0f;
 	private boolean openSoundPlayed;
@@ -85,14 +99,13 @@ public class FirmamentScreen extends Screen {
 			x += tabWidth + TAB_GAP;
 		}
 
-		if (tab == FirmamentTab.DIMENSIONS) {
-			// La fracture, en bas à droite : elle mènera aux neuf dimensions de Fracturia (étape suivante).
+		if (tab == FirmamentTab.DIMENSIONS && !beyondFracture) {
+			// La fracture, en bas à droite : elle mène aux neuf dimensions célestes.
 			FractureButton fracture = addRenderableWidget(new FractureButton(
 				new UiRect(content.right() - FractureButton.WIDTH - 6, content.bottom() - FractureButton.HEIGHT, FractureButton.WIDTH, FractureButton.HEIGHT),
-				Component.translatable("firmament.fracturia.fracture"), () -> { }));
-			fracture.active = false;
+				Component.translatable("firmament.fracturia.fracture"), () -> setBeyondFracture(true)));
 			fracture.setTooltip(Tooltip.create(Component.translatable("firmament.fracturia.fracture")
-				.append("\n").append(Component.translatable("firmament.fracturia.fracture.soon").withColor(SOON_COLOR))));
+				.append("\n").append(Component.translatable("firmament.fracturia.fracture.enter").withColor(SOON_COLOR))));
 		}
 
 		addRenderableWidget(new FracturiaButton(new UiRect(MARGIN, height - FOOTER_HEIGHT + 6, 100, 20), CommonComponents.GUI_BACK, this::onClose));
@@ -105,8 +118,25 @@ public class FirmamentScreen extends Screen {
 		rebuildWidgets();
 	}
 
+	/** Entre dans la fracture, ou en ressort. */
+	private void setBeyondFracture(boolean beyond) {
+		beyondFracture = beyond;
+		tabFade = 0.0f;
+		if (beyond) {
+			flash = 1.0f;
+			UiSounds.play(FRACTURE_SOUND);
+		}
+		rebuildWidgets();
+	}
+
+	/** Échap ou Retour : sortir d'abord de la fracture, puis fermer le Firmament. */
 	@Override
 	public void onClose() {
+		if (beyondFracture && tab == FirmamentTab.DIMENSIONS && !transition.isClosing()) {
+			UiSounds.play(UiSounds.BUTTON);
+			setBeyondFracture(false);
+			return;
+		}
 		if (!transition.isClosing()) {
 			UiSounds.play(CLOSE_SOUND);
 		}
@@ -136,7 +166,8 @@ public class FirmamentScreen extends Screen {
 		float dt = clock.tick();
 		transition.tick(dt);
 		stars.tick(dt);
-		dimensions.tick(dt);
+		(beyondFracture ? fractureDimensions : vanillaDimensions).tick(dt);
+		flash = UiAnimation.approach(flash, 0.0f, FLASH_SPEED, dt);
 		tabFade = UiAnimation.approach(tabFade, 1.0f, TAB_FADE_SPEED, dt);
 		float shown = transition.eased();
 
@@ -153,12 +184,25 @@ public class FirmamentScreen extends Screen {
 		pose.translate(0.0f, (1.0f - tabFade) * 8.0f);
 		float contentAlpha = shown * tabFade;
 		switch (tab) {
-			case DIMENSIONS -> dimensions.extract(graphics, font, content, mouseX, mouseY, contentAlpha);
+			case DIMENSIONS -> extractDimensions(graphics, mouseX, mouseY, contentAlpha);
 			case EXECUTORS -> extractSoon(graphics, contentAlpha);
 		}
 		pose.popMatrix();
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 		pose.popMatrix();
+		if (flash > 0.01f) {
+			graphics.fill(0, 0, width, height, ARGB.color(flash * 0.45f, FLASH_COLOR));
+		}
+	}
+
+	private void extractDimensions(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float alpha) {
+		if (beyondFracture) {
+			int textAlpha = Math.max(4, Math.round(alpha * 255));
+			graphics.centeredText(font, Component.translatable("firmament.fracturia.beyond"), width / 2, content.y(), ARGB.color(textAlpha, CAPTION_COLOR));
+			fractureDimensions.extract(graphics, font, content, mouseX, mouseY, alpha);
+		} else {
+			vanillaDimensions.extract(graphics, font, content, mouseX, mouseY, alpha);
+		}
 	}
 
 	/** « Firmament » en doré, entre deux traits qui s'estompent vers l'extérieur. */
