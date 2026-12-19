@@ -3,6 +3,7 @@ package com.norako.fracturia.client.firmament;
 import com.norako.fracturia.client.firmament.dimension.DimensionSystemView;
 import com.norako.fracturia.client.firmament.dimension.FirmamentPlanet;
 import com.norako.fracturia.client.firmament.dimension.FractureButton;
+import com.norako.fracturia.client.firmament.executor.ExecutorsView;
 import com.norako.fracturia.client.ui.FracturiaButton;
 import com.norako.fracturia.client.ui.ScreenTransition;
 import com.norako.fracturia.client.ui.TabButton;
@@ -61,6 +62,7 @@ public class FirmamentScreen extends Screen {
 	private final StarField stars = new StarField(0xF1A3E47L);
 	private final DimensionSystemView vanillaDimensions = new DimensionSystemView(FirmamentPlanet.VANILLA);
 	private final DimensionSystemView fractureDimensions = new DimensionSystemView(FirmamentPlanet.FRACTURE);
+	private final ExecutorsView executors = new ExecutorsView();
 	private FirmamentTab tab = FirmamentTab.DIMENSIONS;
 	/** Vue « derrière la fracture » de l'onglet Dimensions. */
 	private boolean beyondFracture;
@@ -115,6 +117,9 @@ public class FirmamentScreen extends Screen {
 	private void select(FirmamentTab newTab) {
 		tab = newTab;
 		tabFade = 0.0f;
+		if (newTab == FirmamentTab.EXECUTORS) {
+			executors.restartAppear();
+		}
 		UiSounds.play(TAB_SOUND);
 		rebuildWidgets();
 	}
@@ -189,7 +194,11 @@ public class FirmamentScreen extends Screen {
 		float dt = clock.tick();
 		transition.tick(dt);
 		stars.tick(dt);
-		(beyondFracture ? fractureDimensions : vanillaDimensions).tick(dt);
+		if (tab == FirmamentTab.EXECUTORS) {
+			executors.tick(dt);
+		} else {
+			(beyondFracture ? fractureDimensions : vanillaDimensions).tick(dt);
+		}
 		fractureTransition.tick(dt);
 		tabFade = UiAnimation.approach(tabFade, 1.0f, TAB_FADE_SPEED, dt);
 		float shown = transition.eased();
@@ -209,7 +218,7 @@ public class FirmamentScreen extends Screen {
 		float contentAlpha = shown * tabFade;
 		switch (tab) {
 			case DIMENSIONS -> extractDimensions(graphics, mouseX, mouseY, contentAlpha);
-			case EXECUTORS -> extractSoon(graphics, contentAlpha);
+			case EXECUTORS -> executors.extract(graphics, font, content, mouseX, mouseY, contentAlpha);
 		}
 		pose.popMatrix();
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
@@ -242,11 +251,5 @@ public class FirmamentScreen extends Screen {
 			graphics.fill(center - textWidth / 2 - 8 - i, lineY, center - textWidth / 2 - 7 - i, lineY + 1, ARGB.color(a, LINE_COLOR));
 			graphics.fill(center + textWidth / 2 + 7 + i, lineY, center + textWidth / 2 + 8 + i, lineY + 1, ARGB.color(a, LINE_COLOR));
 		}
-	}
-
-	/** Onglet des Exécuteurs Célestes : à venir (étape U2c). */
-	private void extractSoon(GuiGraphicsExtractor graphics, float alpha) {
-		int textAlpha = Math.max(4, Math.round(alpha * 255));
-		graphics.centeredText(font, Component.translatable("firmament.fracturia.executors.soon"), width / 2, content.centerY(), ARGB.color(textAlpha, SOON_COLOR));
 	}
 }
