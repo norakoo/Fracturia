@@ -30,8 +30,12 @@ public final class FractureTransition {
 	private static final int EDGE_COLOR = 0x8B4DFF;
 	private static final int GLOW_COLOR = 0xB07CFF;
 	private static final int VOID_COLOR = 0x07030F;
-	/** Largeur maximale de la fissure ouverte, en pixels d'interface. */
-	private static final float OPEN_WIDTH = 36.0f;
+	/** Largeur de la fissure ouverte par rapport au plus grand côté de l'écran : elle finit par tout recouvrir. */
+	private static final float OPEN_SCALE = 1.4f;
+	/** Largeur de la fissure quand elle vient de se propager, en pixels d'interface. */
+	private static final float THIN_WIDTH = 1.5f;
+	/** La lueur ne dépasse jamais la fissure de plus de ce nombre de pixels. */
+	private static final float MAX_GLOW = 40.0f;
 
 	private static final SoundEvent CRACK_SOUND = UiSounds.event("ui.firmament.fracture_crack");
 	private static final SoundEvent ENTER_SOUND = UiSounds.event("ui.firmament.fracture_enter");
@@ -133,25 +137,29 @@ public final class FractureTransition {
 		float open = Mth.clamp((time - CRACK_DURATION) / OPEN_DURATION, 0.0f, 1.0f);
 		float reveal = Mth.clamp((time - CRACK_DURATION - OPEN_DURATION) / REVEAL_DURATION, 0.0f, 1.0f);
 
-		// Le vide qui recouvre l'écran : monte pendant l'ouverture, redescend après le changement de vue.
-		float voidAlpha = switched ? 1.0f - smooth(reveal) : smooth(open) * smooth(open);
-		// La fissure : fine pendant la propagation, large à l'ouverture, se referme pendant la révélation.
-		float crackWidth = switched ? OPEN_WIDTH * (1.0f - smooth(reveal)) : 1.5f + (OPEN_WIDTH - 1.5f) * smooth(open);
-		float crackAlpha = switched ? 1.0f - reveal : 1.0f;
+		// La fissure : fine pendant la propagation, puis elle s'ouvre jusqu'à recouvrir tout l'écran
+		// (lentement d'abord, puis d'un coup), et se referme pendant la révélation.
+		float openWidth = Math.max(width, height) * OPEN_SCALE;
+		float opening = open * open * open;
+		float crackWidth = switched ? openWidth * (1.0f - smooth(reveal)) * (1.0f - smooth(reveal)) : THIN_WIDTH + (openWidth - THIN_WIDTH) * opening;
+		float crackAlpha = switched ? 1.0f - smooth(reveal) : 1.0f;
+		// Le vide plein écran ne sert qu'à garantir le noir total au moment du changement de vue.
+		float voidAlpha = switched ? 1.0f - smooth(Math.min(1.0f, reveal * 3.0f)) : Mth.clamp((open - 0.85f) / 0.15f, 0.0f, 1.0f);
 
-		if (voidAlpha > 0.01f) {
-			graphics.fill(0, 0, width, height, ARGB.color(voidAlpha, VOID_COLOR));
-		}
 		if (crackAlpha > 0.01f && crackWidth > 0.5f) {
 			float drawn = switched ? 1.0f : smooth(growth);
 			// Lueur, bord violet, puis l'intérieur : blanc quand la fissure est fine, le vide quand elle s'ouvre.
-			int interior = ARGB.srgbLerp(switched ? 1.0f : smooth(open), ARGB.opaque(CORE_COLOR), ARGB.opaque(VOID_COLOR));
-			crack(graphics, drawn, crackWidth * 2.2f + 6.0f, ARGB.color(crackAlpha * 0.22f, GLOW_COLOR));
+			int interior = ARGB.srgbLerp(switched ? 1.0f : smooth(Math.min(1.0f, open * 4.0f)), ARGB.opaque(CORE_COLOR), ARGB.opaque(VOID_COLOR));
+			float glow = Math.min(crackWidth * 1.2f + 6.0f, MAX_GLOW);
+			crack(graphics, drawn, crackWidth + glow, ARGB.color(crackAlpha * 0.22f, GLOW_COLOR));
 			crack(graphics, drawn, crackWidth + 3.0f, ARGB.color(crackAlpha, EDGE_COLOR));
 			crack(graphics, drawn, crackWidth + 1.0f, ARGB.color(crackAlpha, CORE_COLOR));
 			if (crackWidth > 3.0f) {
 				crack(graphics, drawn, crackWidth - 1.0f, ARGB.color(crackAlpha, interior));
 			}
+		}
+		if (voidAlpha > 0.01f) {
+			graphics.fill(0, 0, width, height, ARGB.color(voidAlpha, VOID_COLOR));
 		}
 	}
 
