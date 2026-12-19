@@ -6,7 +6,13 @@
 		"AdvancementsScreenAccessor",
 		"BossHealthOverlayAccessor",
 		"BossHealthOverlayMixin",
-		"GuiSetScreenMixin"
+		"GuiSetScreenMixin",
+		"KeyBindsCategoryEntryMixin",
+		"LanguageEntryMixin",
+		"OptionsListEntryMixin",
+		"OptionsSubScreenAccessor",
+		"ScreenOptionsFrameMixin",
+		"SelectionListFrameMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -16,7 +16,7 @@ import net.minecraft.util.Mth;
  * Réglages côté joueur, dans {@code config/fracturia/client.json} (créé au premier lancement).
  *
  * <ul>
- *   <li>{@code menu_sounds} : sons du menu des avancements (oui par défaut) ;</li>
+ *   <li>{@code menu_sounds} : sons des menus de Fracturia (oui par défaut) ;</li>
  *   <li>{@code menu_sounds_volume} : leur volume, de 0 à 1 (1 par défaut). Ils suivent aussi le
  *       curseur « Interface » des options de son de Minecraft.</li>
  * </ul>
@@ -37,9 +37,34 @@ public final class FracturiaClientConfig {
 		return menuSoundsVolume;
 	}
 
+	public static void setMenuSounds(boolean value) {
+		menuSounds = value;
+	}
+
+	public static void setMenuSoundsVolume(float value) {
+		menuSoundsVolume = Mth.clamp(value, 0.0f, 1.0f);
+	}
+
+	private static Path path() {
+		return FabricLoader.getInstance().getConfigDir().resolve(Fracturia.MOD_ID).resolve("client.json");
+	}
+
+	/** Enregistre les réglages actuels (depuis le menu Options). */
+	public static void save() {
+		Path path = path();
+		try {
+			Files.createDirectories(path.getParent());
+			try (Writer writer = Files.newBufferedWriter(path)) {
+				GSON.toJson(new FileData(menuSounds, menuSoundsVolume), writer);
+			}
+		} catch (IOException e) {
+			Fracturia.LOGGER.warn("Impossible d'enregistrer les réglages client ({})", path, e);
+		}
+	}
+
 	/** Lit le fichier de réglages, ou le crée avec les valeurs par défaut s'il n'existe pas. */
 	public static void load() {
-		Path path = FabricLoader.getInstance().getConfigDir().resolve(Fracturia.MOD_ID).resolve("client.json");
+		Path path = path();
 		try {
 			if (Files.exists(path)) {
 				try (Reader reader = Files.newBufferedReader(path)) {

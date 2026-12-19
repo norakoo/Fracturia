@@ -109,5 +109,19 @@
 	"firmament.fracturia.executor.iridir.description": "Description à venir.",
 	"firmament.fracturia.executor.iceiyna.description": "Description à venir.",
 	"firmament.fracturia.executor.birune.description": "Description à venir.",
-	"firmament.fracturia.executor.arkonie.description": "Description à venir."
+	"firmament.fracturia.executor.arkonie.description": "Description à venir.",
+	"options.fracturia.category.general": "Général",
+	"options.fracturia.category.video": "Graphismes",
+	"options.fracturia.category.sound": "Sons",
+	"options.fracturia.category.controls": "Commandes",
+	"options.fracturia.category.language": "Langue",
+	"options.fracturia.category.chat": "Chat",
+	"options.fracturia.category.skin": "Apparence",
+	"options.fracturia.category.accessibility": "Accessibilité",
+	"options.fracturia.category.online": "En ligne",
+	"options.fracturia.category.fracturia": "Fracturia",
+	"options.fracturia.header.menus": "Menus de Fracturia",
+	"options.fracturia.menu_sounds": "Sons des menus",
+	"options.fracturia.menu_sounds.tooltip": "Sons des menus de Fracturia (avancements, Firmament, boutons).",
+	"options.fracturia.menu_sounds_volume": "Volume des menus"
 }

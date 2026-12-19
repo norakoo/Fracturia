@@ -2,6 +2,8 @@ package com.norako.fracturia.client.title;
 
 import com.mojang.authlib.minecraft.BanDetails;
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.client.options.FracturiaOptionsScreen;
+import com.norako.fracturia.client.options.OptionsCategory;
 import com.norako.fracturia.client.ui.FracturiaButton;
 import com.norako.fracturia.client.ui.ScreenTransition;
 import com.norako.fracturia.client.ui.UiAnimation;
@@ -18,8 +20,6 @@ import net.minecraft.client.gui.screens.CreditsAndAttributionScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
-import net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen;
-import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -157,9 +157,9 @@ public class FracturiaTitleScreen extends Screen {
 		int left = columnCenter - BUTTON_WIDTH / 2;
 		int half = (BUTTON_WIDTH - BUTTON_GAP) / 2;
 		addRenderableWidget(new FracturiaButton(new UiRect(left, y, half, BUTTON_HEIGHT), Component.translatable("options.language"), UiSprites.ICON_LANGUAGE,
-			() -> minecraft.gui.setScreen(new LanguageSelectScreen(this, minecraft.options, minecraft.getLanguageManager()))));
+			() -> minecraft.gui.setScreen(FracturiaOptionsScreen.open(this, OptionsCategory.LANGUAGE))));
 		addRenderableWidget(new FracturiaButton(new UiRect(left + BUTTON_WIDTH - half, y, half, BUTTON_HEIGHT), Component.translatable("menu.fracturia.accessibility"), UiSprites.ICON_ACCESSIBILITY,
-			() -> minecraft.gui.setScreen(new AccessibilityOptionsScreen(this, minecraft.options))));
+			() -> minecraft.gui.setScreen(FracturiaOptionsScreen.open(this, OptionsCategory.ACCESSIBILITY))));
 		y += BUTTON_HEIGHT + BUTTON_GAP;
 
 		addRenderableWidget(new FracturiaButton(row(y), Component.translatable("menu.quit"), UiSprites.ICON_QUIT, () -> minecraft.stop()));
