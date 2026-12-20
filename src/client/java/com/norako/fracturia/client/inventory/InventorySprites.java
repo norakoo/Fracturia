@@ -16,6 +16,11 @@ public final class InventorySprites {
 	/** Socle éclairé sous le personnage, 48 x 14. */
 	public static final Identifier PEDESTAL = Fracturia.id("inventory/pedestal");
 
+	/** Petit socle de l'onglet Inventaire du mode créatif, 32 x 10. */
+	public static final Identifier PEDESTAL_SMALL = Fracturia.id("inventory/pedestal_small");
+	/** Case de destruction du mode créatif (croix rouge), 18 x 18. */
+	public static final Identifier SLOT_DESTROY = Fracturia.id("inventory/slot_destroy");
+
 	private InventorySprites() {
 	}
 }

@@ -5,6 +5,7 @@ import com.norako.fracturia.client.ui.UiSprites;
 import com.norako.fracturia.client.ui.background.MenuSky;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
@@ -35,9 +36,9 @@ public final class InventoryStyle {
 	private InventoryStyle() {
 	}
 
-	/** Vrai si l'écran prend l'habillage (pour l'instant : l'inventaire de survie). */
+	/** Vrai si l'écran prend l'habillage : inventaire de survie et mode créatif. */
 	public static boolean styles(Screen screen) {
-		return screen instanceof InventoryScreen;
+		return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen;
 	}
 
 	/** Tout le fond de l'inventaire, à la place de la texture de Minecraft. */
@@ -54,7 +55,7 @@ public final class InventoryStyle {
 			}
 		}
 		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, InventorySprites.CRAFT_ARROW, left + ARROW_X, top + ARROW_Y, 16, 13);
-		PlayerPedestal.extract(graphics, playerWindow(left, top));
+		PlayerPedestal.extract(graphics, playerWindow(left, top), PlayerPedestal.LARGE);
 	}
 
 	/** Zone du personnage en coordonnées d'écran (là où Minecraft le dessine). */
