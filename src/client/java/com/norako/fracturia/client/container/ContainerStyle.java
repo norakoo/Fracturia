@@ -1,0 +1,142 @@
+package com.norako.fracturia.client.container;
+
+import com.norako.fracturia.client.inventory.InventorySprites;
+import com.norako.fracturia.client.ui.UiRect;
+import com.norako.fracturia.client.ui.UiSprites;
+import com.norako.fracturia.client.ui.background.MenuSky;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
+import net.minecraft.client.gui.screens.inventory.CraftingScreen;
+import net.minecraft.client.gui.screens.inventory.DispenserScreen;
+import net.minecraft.client.gui.screens.inventory.HopperScreen;
+import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ResultSlot;
+import net.minecraft.world.inventory.Slot;
+
+/**
+ * Habillage Fracturia des conteneurs simples : coffres (simple, double, tonneau, coffre de
+ * l'Ender), boîtes de Shulker, entonnoir, distributeur, dropper et établi.
+ *
+ * <p>Même recette que l'inventaire : voile violet, panneau, cases sombres et survol doré. Les
+ * cases du conteneur sont posées dans un « bac » creusé qui les sépare du sac du joueur. Le bac
+ * prend la couleur du {@link ContainerTheme} (violet, End, couleur de la Shulker). Tout est
+ * placé d'après les cases du menu : aucune position n'est écrite en dur, sauf la flèche.
+ */
+public final class ContainerStyle {
+	private static final int TRAY_FILL = 0xB00A0616;
+	private static final int TRAY_SHADOW = 0xFF04030A;
+	private static final int MOTES = 9;
+	private static final float MOTE_LIFE = 4.0f;
+
+	private ContainerStyle() {
+	}
+
+	/** Vrai si l'écran prend cet habillage. */
+	public static boolean styles(Screen screen) {
+		return screen instanceof ContainerScreen || screen instanceof ShulkerBoxScreen || screen instanceof HopperScreen
+			|| screen instanceof DispenserScreen || screen instanceof CraftingScreen;
+	}
+
+	/** Tout le fond du conteneur, à la place de la texture de Minecraft. */
+	public static void extractBackground(GuiGraphicsExtractor graphics, Screen screen, AbstractContainerMenu menu,
+		int left, int top, int imageWidth, int imageHeight) {
+		ContainerTheme theme = ContainerTheme.of(screen);
+		MenuSky.extractVeil(graphics, screen.width, screen.height);
+		UiRect panel = new UiRect(left, top, imageWidth, imageHeight);
+		UiSprites.draw(graphics, UiSprites.PANEL, panel);
+		if (theme.panelShade() != 0) {
+			graphics.fill(panel.x() + 3, panel.y() + 3, panel.right() - 3, panel.bottom() - 3, theme.panelShade());
+		}
+
+		UiRect tray = trayBounds(menu, left, top);
+		if (tray != null) {
+			tray(graphics, tray, theme);
+		}
+		Slot result = null;
+		for (int i = 0; i < menu.slots.size(); i++) {
+			Slot slot = menu.slots.get(i);
+			if (!slot.isActive()) {
+				continue;
+			}
+			boolean isResult = slot instanceof ResultSlot;
+			if (isResult) {
+				result = slot;
+			}
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, isResult ? InventorySprites.SLOT_RESULT : InventorySprites.SLOT,
+				left + slot.x - 1, top + slot.y - 1, 18, 18);
+		}
+		if (result != null && tray != null) {
+			// Flèche entre la grille et le résultat, centrée dans l'espace libre.
+			int gapStart = tray.right();
+			int gapEnd = left + result.x - 1;
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, InventorySprites.CRAFT_ARROW,
+				(gapStart + gapEnd) / 2 - 8, top + result.y + 2, 16, 13);
+		}
+		if (theme.motes() && tray != null) {
+			motes(graphics, tray, theme);
+		}
+	}
+
+	/** Rectangle qui entoure les cases du conteneur (ni le sac du joueur, ni la case résultat). */
+	private static UiRect trayBounds(AbstractContainerMenu menu, int left, int top) {
+		int minX = Integer.MAX_VALUE;
+		int minY = Integer.MAX_VALUE;
+		int maxX = Integer.MIN_VALUE;
+		int maxY = Integer.MIN_VALUE;
+		for (int i = 0; i < menu.slots.size(); i++) {
+			Slot slot = menu.slots.get(i);
+			if (!slot.isActive() || slot.container instanceof Inventory || slot instanceof ResultSlot) {
+				continue;
+			}
+			minX = Math.min(minX, slot.x);
+			minY = Math.min(minY, slot.y);
+			maxX = Math.max(maxX, slot.x + 16);
+			maxY = Math.max(maxY, slot.y + 16);
+		}
+		if (minX == Integer.MAX_VALUE) {
+			return null;
+		}
+		return new UiRect(left + minX - 2, top + minY - 2, maxX - minX + 4, maxY - minY + 4);
+	}
+
+	/** Bac creusé : fond sombre, ombre en haut à gauche, liseré de couleur en bas à droite et halo autour. */
+	private static void tray(GuiGraphicsExtractor graphics, UiRect tray, ContainerTheme theme) {
+		int x0 = tray.x();
+		int y0 = tray.y();
+		int x1 = tray.right();
+		int y1 = tray.bottom();
+		int glow = ARGB.color(0.35f, theme.accent());
+		graphics.fill(x0 - 1, y0 - 1, x1 + 1, y0, glow);
+		graphics.fill(x0 - 1, y1, x1 + 1, y1 + 1, glow);
+		graphics.fill(x0 - 1, y0, x0, y1, glow);
+		graphics.fill(x1, y0, x1 + 1, y1, glow);
+		graphics.fill(x0, y0, x1, y1, TRAY_FILL);
+		graphics.fill(x0, y0, x1, y0 + 1, TRAY_SHADOW);
+		graphics.fill(x0, y0, x0 + 1, y1, TRAY_SHADOW);
+		int rim = ARGB.color(0.85f, theme.accent());
+		graphics.fill(x0 + 1, y1 - 1, x1, y1, rim);
+		graphics.fill(x1 - 1, y0 + 1, x1, y1 - 1, rim);
+	}
+
+	/** Éclats qui montent lentement dans le bac, par-dessus le fond des cases et sous les objets. */
+	private static void motes(GuiGraphicsExtractor graphics, UiRect tray, ContainerTheme theme) {
+		float time = (Util.getMillis() % 600_000L) / 1000.0f;
+		int travel = tray.height() - 4;
+		int spread = tray.width() - 6;
+		for (int i = 0; i < MOTES; i++) {
+			float phase = (time / MOTE_LIFE + i * 0.618f) % 1.0f;
+			float sway = Mth.sin(time * 1.1f + i * 2.3f) * 2.0f;
+			int x = tray.x() + 3 + Math.floorMod(i * 41 + 7, spread) + Math.round(sway);
+			int y = tray.bottom() - 2 - Math.round(phase * travel);
+			float alpha = Mth.sin(phase * Mth.PI) * 0.8f;
+			graphics.fill(x, y, x + 1, y + 1, ARGB.color(alpha, i % 2 == 0 ? theme.accent() : theme.moteAlt()));
+		}
+	}
+}

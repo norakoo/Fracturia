@@ -1,5 +1,6 @@
 package com.norako.fracturia.client.inventory;
 
+import com.norako.fracturia.client.container.ContainerStyle;
 import com.norako.fracturia.client.ui.UiRect;
 import com.norako.fracturia.client.ui.UiSprites;
 import com.norako.fracturia.client.ui.background.MenuSky;
@@ -36,9 +37,9 @@ public final class InventoryStyle {
 	private InventoryStyle() {
 	}
 
-	/** Vrai si l'écran prend l'habillage : inventaire de survie et mode créatif. */
+	/** Vrai si l'écran prend l'habillage : inventaire de survie, mode créatif et conteneurs ({@link ContainerStyle}). */
 	public static boolean styles(Screen screen) {
-		return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen;
+		return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen || ContainerStyle.styles(screen);
 	}
 
 	/** Tout le fond de l'inventaire, à la place de la texture de Minecraft. */
