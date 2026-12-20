@@ -22,6 +22,14 @@ public final class MenuSky {
 	private MenuSky() {
 	}
 
+	/**
+	 * Voile violet seul, sans flou, pour les écrans de jeu qu'on ouvre souvent (inventaire) :
+	 * le monde reste visible derrière, assombri aux couleurs de Fracturia.
+	 */
+	public static void extractVeil(GuiGraphicsExtractor graphics, int width, int height) {
+		graphics.fillGradient(0, 0, width, height, ARGB.color(0.55f, VEIL_TOP), ARGB.color(0.72f, VEIL_BOTTOM));
+	}
+
 	/** @param blur floute le jeu derrière l'écran (une seule fois par image) */
 	public static void extract(GuiGraphicsExtractor graphics, int width, int height, Runnable blur) {
 		float dt = CLOCK.tick();
