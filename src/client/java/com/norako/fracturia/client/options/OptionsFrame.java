@@ -91,6 +91,12 @@ public final class OptionsFrame {
 		return null;
 	}
 
+	/** Vrai si l'écran affiché est un écran du menu Options (ses widgets prennent alors le style Fracturia). */
+	public static boolean isShowing() {
+		Screen screen = Minecraft.getInstance().gui.screen();
+		return screen != null && screen == owner && isFramed(screen);
+	}
+
 	public static boolean isFramed(@Nullable Screen screen) {
 		return rootOf(screen) != null;
 	}

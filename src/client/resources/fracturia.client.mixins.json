@@ -3,6 +3,7 @@
 	"package": "com.norako.fracturia.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AbstractWidgetAccessor",
 		"AdvancementsScreenAccessor",
 		"BossHealthOverlayAccessor",
 		"BossHealthOverlayMixin",
@@ -12,7 +13,11 @@
 		"OptionsListEntryMixin",
 		"OptionsSubScreenAccessor",
 		"ScreenOptionsFrameMixin",
-		"SelectionListFrameMixin"
+		"SelectionListFrameMixin",
+		"WidgetStyleButtonMixin",
+		"WidgetStyleFieldMixin",
+		"WidgetStyleSliderMixin",
+		"WidgetStyleSoundMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
