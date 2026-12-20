@@ -5,13 +5,10 @@ import com.norako.fracturia.client.ui.UiSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.ConfirmScreen;
-import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ARGB;
@@ -28,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Remplace l'écran de mort de Minecraft (voir GuiSetScreenMixin) avec le même comportement : les
  * boutons ne répondent qu'au bout d'une seconde, « Menu principal » demande confirmation hors
- * Hardcore, et en Hardcore le premier bouton passe en spectateur.
+ * Hardcore (la question s'affiche dans la faille), et en Hardcore le premier bouton passe en spectateur.
  */
 public final class FracturiaDeathScreen extends Screen {
 	private static final float CRACK_DURATION = 0.5f;
@@ -54,6 +51,8 @@ public final class FracturiaDeathScreen extends Screen {
 	private static final int HARDCORE_TITLE_COLOR = 0xFF6B6B;
 	private static final int CAUSE_COLOR = 0xC9C2E0;
 	private static final int SCORE_COLOR = 0x9C95BA;
+	private static final int QUESTION_COLOR = 0xF3D68A;
+	private static final Component QUIT_QUESTION = Component.translatable("deathScreen.quit.confirm");
 	private static final int TINT_TOP = 0x12041F;
 	private static final int TINT_BOTTOM = 0x2A0838;
 	private static final int SPACE_TOP = 0x05020C;
@@ -75,6 +74,8 @@ public final class FracturiaDeathScreen extends Screen {
 	private @Nullable Button respawnButton;
 	private @Nullable Button titleButton;
 	private int delayTicker;
+	/** Vrai quand la faille demande de confirmer le retour au menu principal. */
+	private boolean confirmingQuit;
 	private float time;
 	private boolean openSoundPlayed;
 	/** Instant (dans {@link #time}) du clic sur Réapparaître, ou négatif. */
@@ -101,7 +102,7 @@ public final class FracturiaDeathScreen extends Screen {
 		respawnButton = addRenderableWidget(Button.builder(respawn, button -> startRespawn())
 			.bounds(width / 2 - BUTTON_WIDTH - 2, buttonsY, BUTTON_WIDTH, BUTTON_HEIGHT).build());
 		titleButton = addRenderableWidget(Button.builder(Component.translatable("deathScreen.titleScreen"),
-				button -> minecraft.getReportingContext().draftReportHandled(minecraft, this, this::handleExitToTitleScreen, true))
+				button -> onTitleButton())
 			.bounds(width / 2 + 2, buttonsY, BUTTON_WIDTH, BUTTON_HEIGHT).build());
 		updateButtons();
 	}
@@ -114,22 +115,25 @@ public final class FracturiaDeathScreen extends Screen {
 		}
 	}
 
+	/** Bouton Menu principal : demande d'abord confirmation (dans la faille), sauf en Hardcore. */
+	private void onTitleButton() {
+		if (confirmingQuit) {
+			exitToTitleScreen();
+		} else {
+			minecraft.getReportingContext().draftReportHandled(minecraft, this, this::handleExitToTitleScreen, true);
+		}
+	}
+
 	private void handleExitToTitleScreen() {
 		if (hardcore) {
 			exitToTitleScreen();
 			return;
 		}
-		ConfirmScreen confirm = new DeathScreen.TitleConfirmScreen(result -> {
-			if (result) {
-				exitToTitleScreen();
-			} else {
-				player.respawn();
-				minecraft.gui.setScreen(null);
-			}
-		}, Component.translatable("deathScreen.quit.confirm"), CommonComponents.EMPTY,
-			Component.translatable("deathScreen.titleScreen"), Component.translatable("deathScreen.respawn"));
-		minecraft.gui.setScreen(confirm);
-		confirm.setDelay(BUTTON_DELAY_TICKS);
+		// Comme l'écran de confirmation de Minecraft : la question, puis « Ressusciter » ou « Menu principal »,
+		// avec de nouveau une seconde avant que les boutons répondent.
+		confirmingQuit = true;
+		delayTicker = 0;
+		updateButtons();
 	}
 
 	private void exitToTitleScreen() {
@@ -277,6 +281,10 @@ public final class FracturiaDeathScreen extends Screen {
 		pose.scale(2.0f, 2.0f);
 		graphics.centeredText(font, title, 0, 0, ARGB.color(alpha, hardcore ? HARDCORE_TITLE_COLOR : TITLE_COLOR));
 		pose.popMatrix();
+		if (confirmingQuit) {
+			graphics.centeredText(font, QUIT_QUESTION, center, cy - 10, ARGB.color(alpha, QUESTION_COLOR));
+			return;
+		}
 		if (causeOfDeath != null) {
 			graphics.centeredText(font, causeOfDeath, center, cy - 16, ARGB.color(alpha, CAUSE_COLOR));
 		}
