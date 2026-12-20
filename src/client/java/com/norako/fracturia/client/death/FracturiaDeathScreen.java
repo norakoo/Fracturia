@@ -22,8 +22,9 @@ import org.jspecify.annotations.Nullable;
 /**
  * Écran de mort de Fracturia. À la mort, l'écran se fissure depuis son centre et la fissure s'ouvre
  * en une faille ({@link DeathRift}) ; le titre, la cause de la mort, le score et les boutons sont
- * dans la faille. En réapparaissant, la faille se referme, un flash violet ({@link RespawnFlash})
- * remplit l'écran, et il s'efface sur le joueur réapparu.
+ * dans la faille. En cliquant sur Réapparaître, l'interface s'efface, on plonge dans la faille,
+ * on traverse l'espace ({@link WarpStars}), puis un flash violet ({@link RespawnFlash}) remplit
+ * l'écran et s'efface sur le joueur réapparu.
  *
  * <p>Remplace l'écran de mort de Minecraft (voir GuiSetScreenMixin) avec le même comportement : les
  * boutons ne répondent qu'au bout d'une seconde, « Menu principal » demande confirmation hors
@@ -33,9 +34,17 @@ public final class FracturiaDeathScreen extends Screen {
 	private static final float CRACK_DURATION = 0.5f;
 	private static final float OPEN_DURATION = 0.45f;
 	private static final float CONTENT_FADE = 0.35f;
-	private static final float CLOSE_DURATION = 0.4f;
-	/** Demi-hauteur de la faille ouverte au milieu de l'écran : de quoi y loger textes et boutons. */
-	private static final float RIFT_HALF_HEIGHT = 52.0f;
+	/** Après le clic sur Réapparaître : l'interface s'efface... */
+	private static final float UI_FADE = 0.25f;
+	/** ... on plonge dans la faille (zoom de plus en plus rapide)... */
+	private static final float ZOOM_DURATION = 0.9f;
+	private static final float ZOOM_MAX = 16.0f;
+	/** ... puis on file dans l'espace avant le flash. */
+	private static final float SPACE_DURATION = 1.1f;
+	/** Demi-hauteur de la faille ouverte au milieu de l'écran, en part de la hauteur de l'écran (bornée). */
+	private static final float RIFT_HALF_RATIO = 0.2f;
+	private static final float RIFT_HALF_MIN = 60.0f;
+	private static final float RIFT_HALF_MAX = 120.0f;
 	private static final int BUTTON_WIDTH = 98;
 	private static final int BUTTON_HEIGHT = 20;
 	/** Comme Minecraft : les boutons ne répondent qu'au bout d'une seconde, pour ne pas cliquer par erreur. */
@@ -47,16 +56,20 @@ public final class FracturiaDeathScreen extends Screen {
 	private static final int SCORE_COLOR = 0x9C95BA;
 	private static final int TINT_TOP = 0x12041F;
 	private static final int TINT_BOTTOM = 0x2A0838;
+	private static final int SPACE_TOP = 0x05020C;
+	private static final int SPACE_BOTTOM = 0x150828;
 
 	private static final SoundEvent CRACK_SOUND = UiSounds.event("ui.firmament.fracture_crack");
 	private static final SoundEvent OPEN_SOUND = UiSounds.event("ui.firmament.fracture_enter");
-	private static final SoundEvent CLOSE_SOUND = UiSounds.event("ui.firmament.fracture_exit");
+	private static final SoundEvent DIVE_SOUND = UiSounds.event("ui.firmament.fracture_enter");
+	private static final SoundEvent FLASH_SOUND = UiSounds.event("ui.firmament.fracture_exit");
 
 	private final @Nullable Component causeOfDeath;
 	private final boolean hardcore;
 	private final LocalPlayer player;
 	private final Component deathScore;
 	private final DeathRift rift = new DeathRift();
+	private final WarpStars stars = new WarpStars();
 	private final UiAnimation.FrameClock clock = new UiAnimation.FrameClock();
 
 	private @Nullable Button respawnButton;
@@ -64,8 +77,9 @@ public final class FracturiaDeathScreen extends Screen {
 	private int delayTicker;
 	private float time;
 	private boolean openSoundPlayed;
-	/** Instant (dans {@link #time}) où la faille a commencé à se refermer, ou négatif. */
-	private float closeStart = -1.0f;
+	/** Instant (dans {@link #time}) du clic sur Réapparaître, ou négatif. */
+	private float respawnStart = -1.0f;
+	private boolean diveSoundPlayed;
 	private boolean flashStarted;
 	private boolean respawnSent;
 
@@ -82,7 +96,7 @@ public final class FracturiaDeathScreen extends Screen {
 	@Override
 	protected void init() {
 		rift.build(width, height);
-		int buttonsY = Math.round(rift.centerY(width / 2)) + 16;
+		int buttonsY = Math.round(rift.centerY(width / 2)) + 18;
 		Component respawn = Component.translatable(hardcore ? "deathScreen.spectate" : "deathScreen.respawn");
 		respawnButton = addRenderableWidget(Button.builder(respawn, button -> startRespawn())
 			.bounds(width / 2 - BUTTON_WIDTH - 2, buttonsY, BUTTON_WIDTH, BUTTON_HEIGHT).build());
@@ -92,11 +106,10 @@ public final class FracturiaDeathScreen extends Screen {
 		updateButtons();
 	}
 
-	/** Bouton Réapparaître : la faille se referme, puis on demande la réapparition au serveur. */
+	/** Bouton Réapparaître : plongée dans la faille, traversée de l'espace, flash, puis réapparition. */
 	private void startRespawn() {
-		if (closeStart < 0.0f) {
-			closeStart = time;
-			UiSounds.play(CLOSE_SOUND);
+		if (respawnStart < 0.0f) {
+			respawnStart = time;
 			updateButtons();
 		}
 	}
@@ -139,7 +152,7 @@ public final class FracturiaDeathScreen extends Screen {
 	}
 
 	private void updateButtons() {
-		boolean usable = delayTicker >= BUTTON_DELAY_TICKS && closeStart < 0.0f && contentAlpha() > 0.5f;
+		boolean usable = delayTicker >= BUTTON_DELAY_TICKS && respawnStart < 0.0f && contentAlpha() > 0.5f;
 		if (respawnButton != null && titleButton != null) {
 			respawnButton.active = usable;
 			titleButton.active = usable;
@@ -148,38 +161,65 @@ public final class FracturiaDeathScreen extends Screen {
 
 	/** Avancement des phases, une fois par image. */
 	private void advance() {
-		time += clock.tick();
+		float dt = clock.tick();
+		time += dt;
 		if (!openSoundPlayed && time >= CRACK_DURATION) {
 			openSoundPlayed = true;
 			UiSounds.play(OPEN_SOUND);
 		}
-		if (closeStart >= 0.0f && !flashStarted && time - closeStart >= CLOSE_DURATION * 0.7f) {
-			flashStarted = true;
-			RespawnFlash.start(player, rift.centerY(width / 2) / height);
+		if (respawnStart < 0.0f) {
+			return;
 		}
-		if (closeStart >= 0.0f && !respawnSent && time - closeStart >= CLOSE_DURATION) {
+		if (!diveSoundPlayed && sinceRespawn() >= UI_FADE) {
+			diveSoundPlayed = true;
+			UiSounds.play(DIVE_SOUND);
+		}
+		float space = spaceProgress();
+		if (zoomProgress() > 0.7f) {
+			// Les étoiles accélèrent pendant la traversée.
+			stars.tick(dt, 1.0f + 2.5f * space);
+		}
+		if (!flashStarted && space >= 0.8f) {
+			flashStarted = true;
+			UiSounds.play(FLASH_SOUND);
+			RespawnFlash.start(player, 0.5f);
+		}
+		if (!respawnSent && space >= 1.0f) {
 			respawnSent = true;
 			player.respawn();
 		}
 	}
 
-	/** Opacité des textes et boutons : ils apparaissent quand la faille est ouverte, partent quand elle se referme. */
+	private float sinceRespawn() {
+		return respawnStart < 0.0f ? -1.0f : time - respawnStart;
+	}
+
+	/** Plongée dans la faille, de 0 à 1 (après l'effacement de l'interface). */
+	private float zoomProgress() {
+		return respawnStart < 0.0f ? 0.0f : Mth.clamp((sinceRespawn() - UI_FADE) / ZOOM_DURATION, 0.0f, 1.0f);
+	}
+
+	/** Traversée de l'espace, de 0 à 1 (après la plongée). */
+	private float spaceProgress() {
+		return respawnStart < 0.0f ? 0.0f : Mth.clamp((sinceRespawn() - UI_FADE - ZOOM_DURATION) / SPACE_DURATION, 0.0f, 1.0f);
+	}
+
+	/** Opacité des textes et boutons : ils apparaissent quand la faille est ouverte, s'effacent au clic sur Réapparaître. */
 	private float contentAlpha() {
 		float in = Mth.clamp((time - CRACK_DURATION - OPEN_DURATION * 0.6f) / CONTENT_FADE, 0.0f, 1.0f);
-		if (closeStart >= 0.0f) {
-			in = Math.min(in, 1.0f - Mth.clamp((time - closeStart) / (CLOSE_DURATION * 0.5f), 0.0f, 1.0f));
+		if (respawnStart >= 0.0f) {
+			in = Math.min(in, 1.0f - Mth.clamp(sinceRespawn() / UI_FADE, 0.0f, 1.0f));
 		}
 		return in;
 	}
 
 	/** Ouverture de la faille, de 0 (fissure) à 1 (grande ouverte). */
 	private float openness() {
-		float open = smooth(Mth.clamp((time - CRACK_DURATION) / OPEN_DURATION, 0.0f, 1.0f));
-		if (closeStart >= 0.0f) {
-			float close = Mth.clamp((time - closeStart) / CLOSE_DURATION, 0.0f, 1.0f);
-			open = Math.min(open, 1.0f - close * close);
-		}
-		return open;
+		return smooth(Mth.clamp((time - CRACK_DURATION) / OPEN_DURATION, 0.0f, 1.0f));
+	}
+
+	private float riftHalfHeight() {
+		return Mth.clamp(height * RIFT_HALF_RATIO, RIFT_HALF_MIN, RIFT_HALF_MAX);
 	}
 
 	@Override
@@ -192,12 +232,25 @@ public final class FracturiaDeathScreen extends Screen {
 
 		float shake = time < CRACK_DURATION + OPEN_DURATION ? Mth.sin(time * 70.0f) * 1.4f * Mth.clamp(time / CRACK_DURATION, 0.0f, 1.0f)
 			* (1.0f - Mth.clamp((time - CRACK_DURATION) / OPEN_DURATION, 0.0f, 1.0f)) : 0.0f;
-		float riftAlpha = respawnSent ? 0.0f : 1.0f;
+		// Plongée : la faille grossit autour de son centre, de plus en plus vite, jusqu'à remplir l'écran.
+		float zoom = zoomProgress();
+		float scale = 1.0f + (ZOOM_MAX - 1.0f) * zoom * zoom * zoom;
+		float centerX = width / 2.0f;
+		float centerY = rift.centerY(width / 2);
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
-		pose.translate(shake, 0.0f);
-		rift.extract(graphics, growth, RIFT_HALF_HEIGHT * openness(), riftAlpha, time);
+		pose.translate(centerX + shake, centerY);
+		pose.scale(scale, scale);
+		pose.translate(-centerX, -centerY);
+		rift.extract(graphics, growth, riftHalfHeight() * openness(), 1.0f, time);
 		pose.popMatrix();
+
+		// L'espace : le vide remplit l'écran à la fin de la plongée, et les étoiles filent.
+		float space = Math.max(Mth.clamp((zoom - 0.7f) / 0.3f, 0.0f, 1.0f), spaceProgress() > 0.0f ? 1.0f : 0.0f);
+		if (space > 0.0f) {
+			graphics.fillGradient(0, 0, width, height, ARGB.color(space, SPACE_TOP), ARGB.color(space, SPACE_BOTTOM));
+			stars.extract(graphics, width, height, space, 0.02f + 0.08f * spaceProgress());
+		}
 	}
 
 	@Override
@@ -220,14 +273,14 @@ public final class FracturiaDeathScreen extends Screen {
 		int cy = Math.round(rift.centerY(center));
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
-		pose.translate(center, cy - 38);
+		pose.translate(center, cy - 44);
 		pose.scale(2.0f, 2.0f);
 		graphics.centeredText(font, title, 0, 0, ARGB.color(alpha, hardcore ? HARDCORE_TITLE_COLOR : TITLE_COLOR));
 		pose.popMatrix();
 		if (causeOfDeath != null) {
-			graphics.centeredText(font, causeOfDeath, center, cy - 12, ARGB.color(alpha, CAUSE_COLOR));
+			graphics.centeredText(font, causeOfDeath, center, cy - 16, ARGB.color(alpha, CAUSE_COLOR));
 		}
-		graphics.centeredText(font, deathScore, center, cy + 1, ARGB.color(alpha, SCORE_COLOR));
+		graphics.centeredText(font, deathScore, center, cy - 2, ARGB.color(alpha, SCORE_COLOR));
 	}
 
 	@Override
