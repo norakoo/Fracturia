@@ -1,12 +1,11 @@
 package com.norako.fracturia.client.mixin;
 
 import com.norako.fracturia.client.ui.ListPanelStyle;
+import com.norako.fracturia.client.ui.StyledScreens;
 import com.norako.fracturia.client.ui.background.MenuSky;
 import com.norako.fracturia.client.worlds.CreateWorldStyle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.DirectJoinServerScreen;
-import net.minecraft.client.gui.screens.ManageServerScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
@@ -17,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Décor Fracturia à la place de celui de Minecraft pour les écrans de choix et de création du monde solo et pour la liste des serveurs (avec l'ajout d'un serveur et la connexion rapide). */
+/** Décor Fracturia à la place de celui de Minecraft pour les écrans de choix et de création du monde solo et pour la liste des serveurs, et le ciel seul pour les écrans simples (voir StyledScreens.isSkyOnly). */
 @Mixin(Screen.class)
 public abstract class ScreenStyleMixin {
 	@Shadow
@@ -34,7 +33,7 @@ public abstract class ScreenStyleMixin {
 			CreateWorldStyle.extractBackground(create, graphics, () -> extractBlurredBackground(graphics));
 			Minecraft.getInstance().gui.hud.extractDeferredSubtitles();
 			ci.cancel();
-		} else if (self instanceof ManageServerScreen || self instanceof DirectJoinServerScreen) {
+		} else if (StyledScreens.isSkyOnly(self)) {
 			MenuSky.extract(graphics, self.width, self.height, () -> extractBlurredBackground(graphics));
 			Minecraft.getInstance().gui.hud.extractDeferredSubtitles();
 			ci.cancel();
