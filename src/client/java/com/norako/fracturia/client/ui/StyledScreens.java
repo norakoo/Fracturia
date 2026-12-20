@@ -1,5 +1,6 @@
 package com.norako.fracturia.client.ui;
 
+import com.norako.fracturia.client.death.FracturiaDeathScreen;
 import com.norako.fracturia.client.options.OptionsFrame;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractSelectionList;
@@ -18,7 +19,7 @@ import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 
 /**
  * Les écrans de Minecraft qui prennent l'habillage Fracturia sans être réécrits : menu Options,
- * choix et création du monde solo, serveurs multijoueur, chargement et connexion. Leurs widgets
+ * choix et création du monde solo, serveurs multijoueur, chargement et connexion ; les boutons de l'écran de mort. Leurs widgets
  * ({@link WidgetStyle}) et leurs listes changent d'apparence, leur comportement reste celui de
  * Minecraft. Ajouter ici les prochains écrans refaits.
  */
@@ -31,7 +32,7 @@ public final class StyledScreens {
 		Screen screen = Minecraft.getInstance().gui.screen();
 		return screen != null && (OptionsFrame.isShowing() || screen instanceof SelectWorldScreen || screen instanceof CreateWorldScreen
 			|| screen instanceof JoinMultiplayerScreen || screen instanceof LevelLoadingScreen || screen instanceof GenericMessageScreen
-			|| isSkyOnly(screen));
+			|| screen instanceof FracturiaDeathScreen || isSkyOnly(screen));
 	}
 
 	/**

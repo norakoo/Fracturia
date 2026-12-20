@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.mixin;
 
 import com.norako.fracturia.client.advancement.FracturiaAdvancementsScreen;
+import com.norako.fracturia.client.death.FracturiaDeathScreen;
 import com.norako.fracturia.client.options.FracturiaOptionsScreen;
 import com.norako.fracturia.client.options.OptionsCategory;
 import com.norako.fracturia.client.options.OptionsFrame;
@@ -8,6 +9,7 @@ import com.norako.fracturia.client.pause.FracturiaPauseScreen;
 import com.norako.fracturia.client.title.FracturiaTitleScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -20,7 +22,8 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 /**
  * Remplace des écrans de Minecraft par ceux de Fracturia, quelle que soit la façon de les ouvrir :
  * le menu des avancements (touche, menu pause...), le menu principal (hors version démo) et le
- * menu pause (sauf F3 + Échap, qui met en pause sans afficher de menu) et le menu Options.
+ * menu pause (sauf F3 + Échap, qui met en pause sans afficher de menu), le menu Options et
+ * l'écran de mort.
  * Gère aussi la navigation entre les catégories du menu Options ({@link OptionsFrame#redirect}).
  */
 @Mixin(Gui.class)
@@ -44,6 +47,16 @@ public abstract class GuiSetScreenMixin {
 		}
 		if (screen instanceof PauseScreen pause && screen.getClass() == PauseScreen.class && pause.showsPauseMenu()) {
 			return new FracturiaPauseScreen();
+		}
+		Minecraft minecraft = Minecraft.getInstance();
+		if (screen == null && minecraft.level != null && minecraft.player != null && minecraft.player.isDeadOrDying()
+			&& minecraft.player.shouldShowDeathScreen()) {
+			// Minecraft crée lui-même l'écran de mort quand on ferme un écran en étant mort (monde rechargé...).
+			return new FracturiaDeathScreen(null, minecraft.level.getLevelData().isHardcore(), minecraft.player);
+		}
+		if (screen != null && screen.getClass() == DeathScreen.class) {
+			DeathScreenAccessor vanilla = (DeathScreenAccessor) screen;
+			return new FracturiaDeathScreen(vanilla.fracturia$getCauseOfDeath(), vanilla.fracturia$isHardcore(), vanilla.fracturia$getPlayer());
 		}
 		return screen;
 	}
