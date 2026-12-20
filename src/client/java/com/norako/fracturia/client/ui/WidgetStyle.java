@@ -1,6 +1,5 @@
 package com.norako.fracturia.client.ui;
 
-import com.norako.fracturia.client.options.OptionsFrame;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.util.ARGB;
@@ -10,8 +9,8 @@ import net.minecraft.util.ARGB;
  * texte), utilisé par les mixins {@code WidgetStyle*Mixin}. Seule l'apparence change : le
  * comportement des widgets reste celui de Minecraft.
  *
- * <p>Pour l'instant l'habillage s'applique aux écrans du menu Options ; les prochains écrans
- * refaits l'activeront aussi en élargissant {@link #enabled()}.
+ * <p>L'habillage s'applique aux écrans listés dans {@link StyledScreens} ; les prochains écrans
+ * refaits s'y ajoutent.
  */
 public final class WidgetStyle {
 	private static final float DISABLED_ALPHA = 0.45f;
@@ -31,7 +30,7 @@ public final class WidgetStyle {
 
 	/** Vrai si les widgets de Minecraft doivent prendre le style Fracturia sur l'écran actuel. */
 	public static boolean enabled() {
-		return OptionsFrame.isShowing();
+		return StyledScreens.isShowing();
 	}
 
 	/**

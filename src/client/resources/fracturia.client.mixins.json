@@ -13,6 +13,7 @@
 		"OptionsListEntryMixin",
 		"OptionsSubScreenAccessor",
 		"ScreenOptionsFrameMixin",
+		"ScreenStyleMixin",
 		"SelectionListFrameMixin",
 		"WidgetStyleButtonMixin",
 		"WidgetStyleFieldMixin",

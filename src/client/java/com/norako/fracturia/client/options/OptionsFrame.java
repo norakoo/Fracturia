@@ -2,10 +2,9 @@ package com.norako.fracturia.client.options;
 
 import com.norako.fracturia.client.mixin.OptionsSubScreenAccessor;
 import com.norako.fracturia.client.ui.SideTabButton;
-import com.norako.fracturia.client.ui.UiAnimation;
 import com.norako.fracturia.client.ui.UiRect;
 import com.norako.fracturia.client.ui.UiSprites;
-import com.norako.fracturia.client.ui.background.StarField;
+import com.norako.fracturia.client.ui.background.MenuSky;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -45,14 +44,8 @@ public final class OptionsFrame {
 	private static final int LIST_PADDING = 4;
 	private static final int TITLE_COLOR = 0xFFF3D68A;
 	private static final int LINE_COLOR = 0x9C7BEA;
-	private static final int SKY_TOP = 0x05030C;
-	private static final int SKY_BOTTOM = 0x170A2C;
-	private static final int VEIL_TOP = 0x07040F;
-	private static final int VEIL_BOTTOM = 0x1A0D30;
 	private static final Component TITLE = Component.translatable("options.title");
 
-	private static final StarField STARS = new StarField(0x0F7105L);
-	private static final UiAnimation.FrameClock CLOCK = new UiAnimation.FrameClock();
 
 	/** Écran qui porte les onglets actuels, et ces onglets (retirés à chaque nouvelle mise en page). */
 	private static @Nullable Screen owner;
@@ -205,12 +198,6 @@ public final class OptionsFrame {
 		return screen != null && screen == owner ? layout.panel().x() + LIST_PADDING : 0;
 	}
 
-	/** Vrai si la liste appartient à l'écran affiché dans le cadre (son fond est alors le nôtre). */
-	public static boolean ownsList(AbstractSelectionList<?> list) {
-		Screen screen = Minecraft.getInstance().gui.screen();
-		return screen != null && screen == owner && screen.children().contains(list);
-	}
-
 	/**
 	 * Décor de tous les écrans du menu : le jeu flouté et assombri en partie, ou un ciel étoilé depuis
 	 * le menu principal ; puis les panneaux de la barre latérale et du contenu.
@@ -219,17 +206,9 @@ public final class OptionsFrame {
 	 */
 	public static void extractBackground(Screen screen, GuiGraphicsExtractor graphics, Runnable blur) {
 		Minecraft minecraft = Minecraft.getInstance();
-		float dt = CLOCK.tick();
 		int width = screen.width;
 		int height = screen.height;
-		if (minecraft.level != null) {
-			blur.run();
-			graphics.fillGradient(0, 0, width, height, ARGB.color(0.6f, VEIL_TOP), ARGB.color(0.8f, VEIL_BOTTOM));
-		} else {
-			STARS.tick(dt);
-			graphics.fillGradient(0, 0, width, height, ARGB.color(1.0f, SKY_TOP), ARGB.color(1.0f, SKY_BOTTOM));
-			STARS.extract(graphics, new UiRect(0, 0, width, height), 1.0f);
-		}
+		MenuSky.extract(graphics, width, height, blur);
 		Layout current = screen == owner ? layout : layout(width, height);
 		UiSprites.draw(graphics, UiSprites.PANEL, current.sidebar());
 		UiSprites.draw(graphics, UiSprites.PANEL, current.panel());

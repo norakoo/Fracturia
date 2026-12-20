@@ -1,0 +1,29 @@
+package com.norako.fracturia.client.ui;
+
+import com.norako.fracturia.client.options.OptionsFrame;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractSelectionList;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
+
+/**
+ * Les écrans de Minecraft qui prennent l'habillage Fracturia sans être réécrits : menu Options et
+ * choix du monde solo. Leurs widgets ({@link WidgetStyle}) et leurs listes changent d'apparence,
+ * leur comportement reste celui de Minecraft. Ajouter ici les prochains écrans refaits.
+ */
+public final class StyledScreens {
+	private StyledScreens() {
+	}
+
+	/** Vrai si l'écran affiché est un écran habillé par Fracturia. */
+	public static boolean isShowing() {
+		Screen screen = Minecraft.getInstance().gui.screen();
+		return screen != null && (OptionsFrame.isShowing() || screen instanceof SelectWorldScreen);
+	}
+
+	/** Vrai si la liste appartient à l'écran habillé affiché (son fond et sa sélection sont alors les nôtres). */
+	public static boolean ownsList(AbstractSelectionList<?> list) {
+		Screen screen = Minecraft.getInstance().gui.screen();
+		return isShowing() && screen.children().contains(list);
+	}
+}
