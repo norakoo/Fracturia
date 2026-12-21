@@ -1,6 +1,5 @@
 package com.norako.fracturia.client.hud;
 
-import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.client.inventory.InventorySprites;
 import com.norako.fracturia.client.ui.UiAnimation;
 import com.norako.fracturia.client.ui.UiSprites;
@@ -25,8 +24,6 @@ public final class HotbarStyle {
 	private static final Identifier VANILLA_OFFHAND_LEFT = Identifier.withDefaultNamespace("hud/hotbar_offhand_left");
 	private static final Identifier VANILLA_OFFHAND_RIGHT = Identifier.withDefaultNamespace("hud/hotbar_offhand_right");
 
-	private static final Identifier GLOW = Fracturia.id("textures/gui/firmament/glow.png");
-	private static final int GLOW_TEXTURE = 64;
 	private static final int GLOW_COLOR = 0xF3D68A;
 	private static final int SELECTED_BACK = 0xF3D68A;
 
@@ -103,9 +100,8 @@ public final class HotbarStyle {
 		// Halo doré qui respire doucement derrière la case.
 		float pulse = 0.5f + 0.5f * Mth.sin((Util.getMillis() % 3000L) / 3000.0f * Mth.TWO_PI);
 		int glowSize = 40;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, GLOW, sx + 11 - glowSize / 2, y + 11 - glowSize / 2, 0.0f, 0.0f,
-			glowSize, glowSize, GLOW_TEXTURE, GLOW_TEXTURE, GLOW_TEXTURE, GLOW_TEXTURE,
-			ARGB.color(0.18f + 0.10f * pulse, GLOW_COLOR));
+		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HudSprites.GLOW, sx + 11 - glowSize / 2, y + 11 - glowSize / 2,
+			glowSize, glowSize, ARGB.color(0.30f + 0.15f * pulse, GLOW_COLOR));
 
 		// Reflet chaud au fond de la case, sous l'objet.
 		graphics.fill(sx + 3, y + 3, sx + 19, y + 19, ARGB.color(0.16f, SELECTED_BACK));

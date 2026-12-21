@@ -10,6 +10,8 @@ public final class HudSprites {
 	public static final int SELECTION_WIDTH = 22;
 	public static final int SELECTION_HEIGHT = 25;
 	public static final int SELECTION_GEM = 3;
+	/** Halo blanc et flou de 32 x 32, à teinter et étirer (lueurs du HUD). */
+	public static final Identifier GLOW = Fracturia.id("hud/glow");
 
 	private HudSprites() {
 	}

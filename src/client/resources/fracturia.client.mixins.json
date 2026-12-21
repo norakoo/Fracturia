@@ -24,6 +24,7 @@
 		"GuiFlashMixin",
 		"GuiSetScreenMixin",
 		"HudHotbarMixin",
+		"HudStatusMixin",
 		"InventoryScreenMixin",
 		"ItemCombinerScreenMixin",
 		"KeyBindsCategoryEntryMixin",
