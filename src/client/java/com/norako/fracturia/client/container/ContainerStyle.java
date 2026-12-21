@@ -6,6 +6,7 @@ import com.norako.fracturia.client.ui.UiSprites;
 import com.norako.fracturia.client.ui.background.MenuSky;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.DispenserScreen;
@@ -17,12 +18,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.AbstractFurnaceMenu;
+import net.minecraft.world.inventory.FurnaceResultSlot;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 
 /**
  * Habillage Fracturia des conteneurs simples : coffres (simple, double, tonneau, coffre de
- * l'Ender), boîtes de Shulker, entonnoir, distributeur, dropper et établi.
+ * l'Ender), boîtes de Shulker, entonnoir, distributeur, dropper, établi et fours ({@link FurnaceStyle}).
  *
  * <p>Même recette que l'inventaire : voile violet, panneau, cases sombres et survol doré. Les
  * cases du conteneur sont posées dans un « bac » creusé qui les sépare du sac du joueur. Le bac
@@ -40,7 +43,7 @@ public final class ContainerStyle {
 
 	/** Vrai si l'écran prend cet habillage. */
 	public static boolean styles(Screen screen) {
-		return screen instanceof ContainerScreen || screen instanceof ShulkerBoxScreen || screen instanceof HopperScreen
+		return screen instanceof ContainerScreen || screen instanceof AbstractFurnaceScreen<?> || screen instanceof ShulkerBoxScreen || screen instanceof HopperScreen
 			|| screen instanceof DispenserScreen || screen instanceof CraftingScreen;
 	}
 
@@ -65,7 +68,7 @@ public final class ContainerStyle {
 			if (!slot.isActive()) {
 				continue;
 			}
-			boolean isResult = slot instanceof ResultSlot;
+			boolean isResult = isResult(slot);
 			if (isResult) {
 				result = slot;
 			}
@@ -73,15 +76,22 @@ public final class ContainerStyle {
 				left + slot.x - 1, top + slot.y - 1, 18, 18);
 		}
 		if (result != null && tray != null) {
-			// Flèche entre la grille et le résultat, centrée dans l'espace libre.
-			int gapStart = tray.right();
-			int gapEnd = left + result.x - 1;
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, InventorySprites.CRAFT_ARROW,
-				(gapStart + gapEnd) / 2 - 8, top + result.y + 2, 16, 13);
+			// Flèche entre le bac et le résultat, centrée dans l'espace libre.
+			int arrowX = (tray.right() + left + result.x - 1) / 2 - 8;
+			int arrowY = top + result.y + 2;
+			if (menu instanceof AbstractFurnaceMenu furnace) {
+				FurnaceStyle.extract(graphics, furnace, left, top, arrowX, arrowY);
+			} else {
+				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, InventorySprites.CRAFT_ARROW, arrowX, arrowY, 16, 13);
+			}
 		}
 		if (theme.motes() && tray != null) {
 			motes(graphics, tray, theme);
 		}
+	}
+
+	private static boolean isResult(Slot slot) {
+		return slot instanceof ResultSlot || slot instanceof FurnaceResultSlot;
 	}
 
 	/** Rectangle qui entoure les cases du conteneur (ni le sac du joueur, ni la case résultat). */
@@ -92,7 +102,7 @@ public final class ContainerStyle {
 		int maxY = Integer.MIN_VALUE;
 		for (int i = 0; i < menu.slots.size(); i++) {
 			Slot slot = menu.slots.get(i);
-			if (!slot.isActive() || slot.container instanceof Inventory || slot instanceof ResultSlot) {
+			if (!slot.isActive() || slot.container instanceof Inventory || isResult(slot)) {
 				continue;
 			}
 			minX = Math.min(minX, slot.x);

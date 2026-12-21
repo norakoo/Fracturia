@@ -3,6 +3,7 @@ package com.norako.fracturia.client.mixin;
 import com.norako.fracturia.client.container.ContainerStyle;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.DispenserScreen;
@@ -17,10 +18,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Coffres, Shulker, entonnoir, distributeur/dropper et établi : décor Fracturia
+ * Coffres, Shulker, entonnoir, distributeur/dropper, établi et fours : décor Fracturia
  * ({@link ContainerStyle}) à la place de la texture de Minecraft. Les cases ne bougent pas.
  */
-@Mixin({ContainerScreen.class, ShulkerBoxScreen.class, HopperScreen.class, DispenserScreen.class, CraftingScreen.class})
+@Mixin({AbstractFurnaceScreen.class, ContainerScreen.class, ShulkerBoxScreen.class, HopperScreen.class, DispenserScreen.class, CraftingScreen.class})
 public abstract class ContainerScreensMixin extends AbstractContainerScreen<AbstractContainerMenu> {
 	private ContainerScreensMixin(AbstractContainerMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
