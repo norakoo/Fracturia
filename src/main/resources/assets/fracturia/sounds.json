@@ -51,5 +51,17 @@
 		"sounds": [
 			{ "name": "minecraft:block/beacon/deactivate", "volume": 0.35, "pitch": 1.4 }
 		]
+	},
+	"ui.advancement.rift_open": {
+		"sounds": [
+			{ "name": "minecraft:block/amethyst/resonate1", "volume": 0.6, "pitch": 1.1 },
+			{ "name": "minecraft:block/amethyst/resonate2", "volume": 0.6, "pitch": 1.1 }
+		]
+	},
+	"ui.advancement.rift_close": {
+		"sounds": [
+			{ "name": "minecraft:block/amethyst/resonate3", "volume": 0.35, "pitch": 1.5 },
+			{ "name": "minecraft:block/amethyst/resonate4", "volume": 0.35, "pitch": 1.5 }
+		]
 	}
 }

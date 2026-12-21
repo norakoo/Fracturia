@@ -5,6 +5,7 @@ import com.norako.fracturia.client.bossbar.BossBarStyles;
 import com.norako.fracturia.client.bossbar.HdBossBarOverlay;
 import com.norako.fracturia.client.bossbar.HdBossBarStyles;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
+import com.norako.fracturia.client.hud.AdvancementRift;
 import com.norako.fracturia.client.progress.ClientPlayerProgress;
 import com.norako.fracturia.client.render.TestBossRenderer;
 import com.norako.fracturia.network.AdvancementCountsPayload;
@@ -37,6 +38,7 @@ public final class FracturiaClient implements ClientModInitializer {
 			HdBossBarOverlay.clear();
 			ClientAdvancementCounts.clear();
 			ClientPlayerProgress.clear();
+			AdvancementRift.clear();
 		});
 	}
 }

@@ -123,5 +123,8 @@
 	"options.fracturia.header.menus": "Fracturia menus",
 	"options.fracturia.menu_sounds": "Menu sounds",
 	"options.fracturia.menu_sounds.tooltip": "Sounds of the Fracturia menus (advancements, Firmament, buttons).",
-	"options.fracturia.menu_sounds_volume": "Menu volume"
+	"options.fracturia.menu_sounds_volume": "Menu volume",
+	"hud.fracturia.advancement.task": "Advancement made!",
+	"hud.fracturia.advancement.goal": "Goal reached!",
+	"hud.fracturia.advancement.challenge": "Challenge complete!"
 }

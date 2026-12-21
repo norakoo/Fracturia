@@ -4,7 +4,9 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"AbstractWidgetAccessor",
+		"AdvancementAnnounceMixin",
 		"AdvancementsScreenAccessor",
+		"AdvancementToastAccessor",
 		"AnvilScreenMixin",
 		"BeaconButtonMixin",
 		"BeaconScreenMixin",
@@ -23,6 +25,7 @@
 		"FabricPageButtonMixin",
 		"FocusableTextWidgetMixin",
 		"GenericMessageScreenMixin",
+		"GuiAdvancementRiftMixin",
 		"GuiFlashMixin",
 		"GuiSetScreenMixin",
 		"HudHotbarMixin",
