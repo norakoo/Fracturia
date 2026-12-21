@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractFurnaceScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.client.gui.screens.inventory.DispenserScreen;
+import net.minecraft.client.gui.screens.inventory.GrindstoneScreen;
 import net.minecraft.client.gui.screens.inventory.HopperScreen;
 import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
 import net.minecraft.network.chat.Component;
@@ -18,10 +19,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Coffres, Shulker, entonnoir, distributeur/dropper, établi et fours : décor Fracturia
+ * Coffres, Shulker, entonnoir, distributeur/dropper, établi, fours et meule : décor Fracturia
  * ({@link ContainerStyle}) à la place de la texture de Minecraft. Les cases ne bougent pas.
  */
-@Mixin({AbstractFurnaceScreen.class, ContainerScreen.class, ShulkerBoxScreen.class, HopperScreen.class, DispenserScreen.class, CraftingScreen.class})
+@Mixin({AbstractFurnaceScreen.class, ContainerScreen.class, ShulkerBoxScreen.class, HopperScreen.class, DispenserScreen.class, CraftingScreen.class,
+	GrindstoneScreen.class})
 public abstract class ContainerScreensMixin extends AbstractContainerScreen<AbstractContainerMenu> {
 	private ContainerScreensMixin(AbstractContainerMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
