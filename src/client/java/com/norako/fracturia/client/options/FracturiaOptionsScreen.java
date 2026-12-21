@@ -1,6 +1,9 @@
 package com.norako.fracturia.client.options;
 
+import com.mojang.serialization.Codec;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
+import com.norako.fracturia.client.theme.UiTheme;
+import com.norako.fracturia.client.theme.UiThemes;
 import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
@@ -84,6 +87,15 @@ public class FracturiaOptionsScreen extends OptionsSubScreen {
 			OptionInstance.UnitDouble.INSTANCE, (double) FracturiaClientConfig.menuSoundsVolume(),
 			value -> FracturiaClientConfig.setMenuSoundsVolume(value.floatValue()));
 		list.addSmall(menuSounds, menuVolume);
+
+		// Thème de l'interface en jeu : Automatique (selon la dimension) ou un thème débloqué.
+		list.addHeader(Component.translatable("options.fracturia.header.interface"));
+		OptionInstance<UiTheme> theme = new OptionInstance<>("options.fracturia.ui_theme",
+			OptionInstance.cachedConstantTooltip(Component.translatable("options.fracturia.ui_theme.tooltip")),
+			(caption, value) -> value.displayName(),
+			new OptionInstance.Enum<>(UiThemes.choices(), Codec.STRING.xmap(UiTheme::byKey, UiTheme::key)),
+			FracturiaClientConfig.uiTheme(), FracturiaClientConfig::setUiTheme);
+		list.addSmall(theme, null);
 	}
 
 	private void applyPacks(PackRepository repository) {

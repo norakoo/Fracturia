@@ -126,5 +126,16 @@
 	"options.fracturia.menu_sounds_volume": "Volume des menus",
 	"hud.fracturia.advancement.task": "Progrès accompli !",
 	"hud.fracturia.advancement.goal": "Objectif accompli !",
-	"hud.fracturia.advancement.challenge": "Défi accompli !"
+	"hud.fracturia.advancement.challenge": "Défi accompli !",
+	"options.fracturia.header.interface": "Interface en jeu",
+	"options.fracturia.ui_theme": "Thème",
+	"options.fracturia.ui_theme.tooltip": "Style de l'inventaire, des coffres, de l'écran de mort et des cœurs. Automatique suit la dimension où tu te trouves. Un thème se débloque en visitant sa dimension.",
+	"options.fracturia.ui_theme.auto": "Automatique",
+	"options.fracturia.ui_theme.fracturia": "Fracturia",
+	"options.fracturia.ui_theme.overworld": "Overworld",
+	"options.fracturia.ui_theme.nether": "Nether",
+	"options.fracturia.ui_theme.end": "End",
+	"options.fracturia.ui_theme.sift": "The Sift",
+	"toast.fracturia.theme_unlocked": "Thème débloqué !",
+	"toast.fracturia.theme_unlocked.detail": "%s (Options > Fracturia)"
 }

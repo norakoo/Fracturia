@@ -51,6 +51,8 @@
 		"StationSpritesMixin",
 		"SubtitleOverlayMixin",
 		"SystemToastMixin",
+		"ThemeGraphicsMixin",
+		"ThemeScreenScopeMixin",
 		"ToastStyleMixin",
 		"TutorialToastMixin",
 		"WidgetStyleButtonMixin",

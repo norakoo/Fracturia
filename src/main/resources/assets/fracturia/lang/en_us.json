@@ -126,5 +126,16 @@
 	"options.fracturia.menu_sounds_volume": "Menu volume",
 	"hud.fracturia.advancement.task": "Advancement made!",
 	"hud.fracturia.advancement.goal": "Goal reached!",
-	"hud.fracturia.advancement.challenge": "Challenge complete!"
+	"hud.fracturia.advancement.challenge": "Challenge complete!",
+	"options.fracturia.header.interface": "In-game interface",
+	"options.fracturia.ui_theme": "Theme",
+	"options.fracturia.ui_theme.tooltip": "Style of the inventory, containers, death screen and hearts. Automatic follows the dimension you are in. A theme is unlocked by visiting its dimension.",
+	"options.fracturia.ui_theme.auto": "Automatic",
+	"options.fracturia.ui_theme.fracturia": "Fracturia",
+	"options.fracturia.ui_theme.overworld": "Overworld",
+	"options.fracturia.ui_theme.nether": "Nether",
+	"options.fracturia.ui_theme.end": "End",
+	"options.fracturia.ui_theme.sift": "The Sift",
+	"toast.fracturia.theme_unlocked": "Theme unlocked!",
+	"toast.fracturia.theme_unlocked.detail": "%s (Options > Fracturia)"
 }
