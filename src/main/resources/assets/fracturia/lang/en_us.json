@@ -136,6 +136,15 @@
 	"options.fracturia.ui_theme.nether": "Nether",
 	"options.fracturia.ui_theme.end": "End",
 	"options.fracturia.ui_theme.sift": "The Sift",
+	"options.fracturia.ui_theme.arkonia": "Arkonia",
+	"options.fracturia.ui_theme.birunia": "Birunia",
+	"options.fracturia.ui_theme.iceolia": "Iceolia",
+	"options.fracturia.ui_theme.iridia": "Iridia",
+	"options.fracturia.ui_theme.luminia": "Luminia",
+	"options.fracturia.ui_theme.stellaria": "Stellaria",
+	"options.fracturia.ui_theme.velia": "Velia",
+	"options.fracturia.ui_theme.zyphia": "Zyphia",
+	"options.fracturia.ui_theme.xylogia": "Xylogia",
 	"toast.fracturia.theme_unlocked": "Theme unlocked!",
 	"toast.fracturia.theme_unlocked.detail": "%s (Options > Fracturia)"
 }

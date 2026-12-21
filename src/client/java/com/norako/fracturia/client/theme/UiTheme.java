@@ -24,7 +24,16 @@ public enum UiTheme {
 	OVERWORLD("overworld", Identifier.withDefaultNamespace("overworld"), 105, 0.75f, 1.15f, 40, 1.0f, 1.0f),
 	NETHER("nether", Identifier.withDefaultNamespace("the_nether"), 358, 1.05f, 1.3f, 25, 1.5f, 1.05f),
 	END("end", Identifier.withDefaultNamespace("the_end"), 300, 0.6f, 1.15f, 58, 0.7f, 1.05f),
-	SIFT("sift", Fracturia.id("the_sift"), 15, 1.0f, 1.3f, 178, 1.4f, 1.0f);
+	SIFT("sift", Fracturia.id("the_sift"), 15, 1.0f, 1.3f, 178, 1.4f, 1.0f),
+	ARKONIA("arkonia", Fracturia.id("arkonia"), 280, 1.0f, 1.15f, 100, 1.2f, 1.0f),
+	BIRUNIA("birunia", Fracturia.id("birunia"), 210, 1.0f, 1.2f, 45, 1.0f, 1.0f),
+	ICEOLIA("iceolia", Fracturia.id("iceolia"), 198, 0.45f, 1.35f, 190, 0.6f, 1.15f),
+	IRIDIA("iridia", Fracturia.id("iridia"), 18, 1.1f, 1.3f, 50, 1.5f, 1.1f),
+	LUMINIA("luminia", Fracturia.id("luminia"), 45, 0.55f, 1.45f, 52, 0.9f, 1.15f),
+	STELLARIA("stellaria", Fracturia.id("stellaria"), 225, 1.0f, 1.2f, 43, 1.0f, 1.05f),
+	VELIA("velia", Fracturia.id("velia"), 140, 0.7f, 1.0f, 75, 1.1f, 1.0f),
+	ZYPHIA("zyphia", Fracturia.id("zyphia"), 195, 1.0f, 1.05f, 182, 1.4f, 1.0f),
+	XYLOGIA("xylogia", Fracturia.id("xylogia"), 325, 0.8f, 1.25f, 50, 0.9f, 1.1f);
 
 	private final String key;
 	private final @Nullable Identifier dimension;

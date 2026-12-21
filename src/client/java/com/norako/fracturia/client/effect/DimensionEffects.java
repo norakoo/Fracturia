@@ -15,7 +15,10 @@ public final class DimensionEffects {
 			case NETHER -> new NetherEffect();
 			case END -> new EndEffect();
 			case SIFT -> new SiftEffect();
-			default -> new FracturiaEffect();
+			default -> {
+				DimensionEffect celestial = CelestialEffects.create(theme);
+				yield celestial != null ? celestial : new FracturiaEffect();
+			}
 		};
 	}
 
