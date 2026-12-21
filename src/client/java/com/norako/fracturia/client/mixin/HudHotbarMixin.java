@@ -4,6 +4,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.norako.fracturia.client.hud.ExperienceStyle;
 import com.norako.fracturia.client.hud.HeldItemName;
 import com.norako.fracturia.client.hud.HotbarStyle;
+import com.norako.fracturia.client.hud.StatusIcons;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -14,8 +15,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * HUD Fracturia, partie basse : fonds de la barre d'objets ({@link HotbarStyle}), chiffre du niveau
- * d'expérience ({@link ExperienceStyle}) et nom de l'objet tenu ({@link HeldItemName}).
+ * HUD Fracturia, partie basse : fonds de la barre d'objets ({@link HotbarStyle}) et indicateur
+ * d'attaque, chiffre du niveau d'expérience ({@link ExperienceStyle}) et nom de l'objet tenu
+ * ({@link HeldItemName}).
  */
 @Mixin(Hud.class)
 public abstract class HudHotbarMixin {
@@ -23,8 +25,16 @@ public abstract class HudHotbarMixin {
 		target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
 	private void fracturia$hotbarSprite(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height) {
 		if (!HotbarStyle.blit(graphics, sprite, x, y, width, height)) {
-			graphics.blitSprite(pipeline, sprite, x, y, width, height);
+			StatusIcons.blit(graphics, pipeline, sprite, x, y, width, height);
 		}
+	}
+
+	/** Remplissage de l'indicateur d'attaque à côté de la barre. */
+	@Redirect(method = "extractItemHotbar", at = @At(value = "INVOKE",
+		target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V"))
+	private void fracturia$hotbarRegion(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int spriteWidth, int spriteHeight,
+		int u, int v, int x, int y, int width, int height) {
+		StatusIcons.blitRegion(graphics, pipeline, sprite, spriteWidth, spriteHeight, u, v, x, y, width, height);
 	}
 
 	@Redirect(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE",

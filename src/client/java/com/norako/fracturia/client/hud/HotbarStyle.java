@@ -15,8 +15,9 @@ import net.minecraft.util.Util;
  * dans l'inventaire, et un cadre doré qui glisse d'une case à l'autre au lieu de sauter.
  *
  * <p>Minecraft garde toute sa logique (objets, animation de ramassage, main secondaire,
- * indicateur d'attaque) : on remplace seulement les trois sprites de fond, que le mixin
- * {@code HudHotbarMixin} détourne vers {@link #blit}.
+ * indicateur d'attaque) : on remplace seulement les sprites de fond, que le mixin
+ * {@code HudHotbarMixin} détourne vers {@link #blit} (l'indicateur d'attaque passe par
+ * {@link StatusIcons}).
  */
 public final class HotbarStyle {
 	private static final Identifier VANILLA_HOTBAR = Identifier.withDefaultNamespace("hud/hotbar");

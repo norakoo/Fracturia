@@ -13,15 +13,19 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * HUD Fracturia, jauges du joueur : cœurs, armure, faim et air ({@link StatusIcons}), plus la
- * lueur rouge de vie basse sous les cœurs.
+ * HUD Fracturia, jauges et icônes ({@link StatusIcons}) : cœurs, armure, faim, air, cœurs de
+ * monture, fonds des effets actifs, viseur et indicateur d'attaque, plus la lueur rouge de vie
+ * basse sous les cœurs.
  */
 @Mixin(Hud.class)
 public abstract class HudStatusMixin {
 	private static final String BLIT_SPRITE =
 		"Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V";
+	private static final String BLIT_REGION =
+		"Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIIIIII)V";
 
-	@Redirect(method = {"extractHeart", "extractAirBubbles", "extractFood"}, at = @At(value = "INVOKE", target = BLIT_SPRITE))
+	@Redirect(method = {"extractHeart", "extractAirBubbles", "extractFood", "extractVehicleHealth", "extractEffects"},
+		at = @At(value = "INVOKE", target = BLIT_SPRITE))
 	private void fracturia$statusIcon(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height) {
 		StatusIcons.blit(graphics, sprite, x, y, width, height);
 	}
@@ -30,6 +34,18 @@ public abstract class HudStatusMixin {
 	@Redirect(method = "extractArmor", at = @At(value = "INVOKE", target = BLIT_SPRITE))
 	private static void fracturia$armorIcon(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height) {
 		StatusIcons.blit(graphics, sprite, x, y, width, height);
+	}
+
+	/** Viseur et indicateur d'attaque sous le viseur. */
+	@Redirect(method = "extractCrosshair", at = @At(value = "INVOKE", target = BLIT_SPRITE))
+	private void fracturia$crosshair(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int x, int y, int width, int height) {
+		StatusIcons.blit(graphics, pipeline, sprite, x, y, width, height);
+	}
+
+	@Redirect(method = "extractCrosshair", at = @At(value = "INVOKE", target = BLIT_REGION))
+	private void fracturia$crosshairRegion(GuiGraphicsExtractor graphics, RenderPipeline pipeline, Identifier sprite, int spriteWidth, int spriteHeight,
+		int u, int v, int x, int y, int width, int height) {
+		StatusIcons.blitRegion(graphics, pipeline, sprite, spriteWidth, spriteHeight, u, v, x, y, width, height);
 	}
 
 	@Inject(method = "extractHearts", at = @At("HEAD"))
