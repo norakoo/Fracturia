@@ -24,6 +24,9 @@ import org.jspecify.annotations.Nullable;
  * écran de mort. Le HUD garde le style de Fracturia, sauf les cœurs qui prennent la couleur du
  * thème. Les menus (pause, options, Firmament, avancements, menu principal) restent violets.
  *
+ * <p>Les fractures dessinées hors de ces écrans (annonce des succès, flash de réapparition) prennent
+ * aussi le thème, grâce à {@link #begin(UiTheme)}.
+ *
  * <p>Pendant le dessin d'un de ces écrans, chaque sprite {@code fracturia:<chemin>} est remplacé par
  * {@code fracturia:theme/<thème>/<chemin>} s'il existe, et les couleurs de la palette de Fracturia
  * passées aux fonctions de dessin sont transformées ({@link ThemeColors}).
@@ -97,6 +100,15 @@ public final class UiThemes {
 	public static void beginScreen(Screen screen) {
 		screenScope = isThemed(screen);
 		scopeTheme = screenScope ? current() : UiTheme.FRACTURIA;
+	}
+
+	/**
+	 * Applique un thème à ce qui est dessiné ensuite hors d'un écran (faille d'annonce des succès,
+	 * flash de réapparition), jusqu'à {@link #endScreen()}.
+	 */
+	public static void begin(UiTheme theme) {
+		screenScope = true;
+		scopeTheme = theme;
 	}
 
 	public static void endScreen() {

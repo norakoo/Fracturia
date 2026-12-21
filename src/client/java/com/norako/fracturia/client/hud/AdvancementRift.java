@@ -2,6 +2,7 @@ package com.norako.fracturia.client.hud;
 
 import com.norako.fracturia.client.advancement.info.AdvancementTexts;
 import com.norako.fracturia.client.death.DeathRift;
+import com.norako.fracturia.client.theme.UiThemes;
 import com.norako.fracturia.client.ui.UiSounds;
 import com.norako.fracturia.client.ui.UiText;
 import java.util.ArrayDeque;
@@ -152,7 +153,10 @@ public final class AdvancementRift {
 		graphics.nextStratum();
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(left, TOP);
+		// La faille prend le thème de la dimension ; son contenu garde les couleurs des progrès.
+		UiThemes.begin(UiThemes.current());
 		RIFT.extract(graphics, length, open, alpha, t);
+		UiThemes.endScreen();
 		graphics.pose().popMatrix();
 
 		// Le contenu apparaît une fois la faille ouverte et disparaît dès qu'elle se referme.
