@@ -19,8 +19,15 @@ public final class WarpStars {
 	private final float[] depth = new float[COUNT];
 	private final float[] speed = new float[COUNT];
 	private final int[] color = new int[COUNT];
+	private final int[] palette;
 
 	public WarpStars() {
+		this(COLORS);
+	}
+
+	/** Étoiles des couleurs données (une couleur tirée au hasard par étoile). */
+	public WarpStars(int[] palette) {
+		this.palette = palette;
 		for (int i = 0; i < COUNT; i++) {
 			respawn(i);
 			depth[i] = 0.1f + random.nextFloat() * 0.9f;
@@ -31,7 +38,7 @@ public final class WarpStars {
 		angle[i] = random.nextFloat() * Mth.TWO_PI;
 		depth[i] = 1.0f;
 		speed[i] = 0.6f + random.nextFloat() * 0.6f;
-		color[i] = COLORS[random.nextInt(COLORS.length)];
+		color[i] = palette[random.nextInt(palette.length)];
 	}
 
 	/** @param rate vitesse d'ensemble (1 = croisière) */

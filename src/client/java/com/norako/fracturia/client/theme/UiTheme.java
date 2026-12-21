@@ -21,10 +21,10 @@ import org.jspecify.annotations.Nullable;
 public enum UiTheme {
 	AUTO("auto", null, 0, 1, 1, 0, 1, 1),
 	FRACTURIA("fracturia", null, 0, 1, 1, 0, 1, 1),
-	OVERWORLD("overworld", Identifier.withDefaultNamespace("overworld"), 30, 0.55f, 1.0f, 95, 1.1f, 0.95f),
-	NETHER("nether", Identifier.withDefaultNamespace("the_nether"), 355, 0.9f, 0.95f, 28, 1.4f, 1.0f),
-	END("end", Identifier.withDefaultNamespace("the_end"), 280, 0.5f, 0.9f, 150, 1.3f, 0.95f),
-	SIFT("sift", Fracturia.id("the_sift"), 18, 0.9f, 1.05f, 175, 1.3f, 0.95f);
+	OVERWORLD("overworld", Identifier.withDefaultNamespace("overworld"), 105, 0.75f, 1.15f, 40, 1.0f, 1.0f),
+	NETHER("nether", Identifier.withDefaultNamespace("the_nether"), 358, 1.05f, 1.3f, 25, 1.5f, 1.05f),
+	END("end", Identifier.withDefaultNamespace("the_end"), 300, 0.6f, 1.15f, 58, 0.7f, 1.05f),
+	SIFT("sift", Fracturia.id("the_sift"), 15, 1.0f, 1.3f, 178, 1.4f, 1.0f);
 
 	private final String key;
 	private final @Nullable Identifier dimension;

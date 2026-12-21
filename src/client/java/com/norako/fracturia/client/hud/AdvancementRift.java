@@ -1,8 +1,10 @@
 package com.norako.fracturia.client.hud;
 
 import com.norako.fracturia.client.advancement.info.AdvancementTexts;
-import com.norako.fracturia.client.death.DeathRift;
-import com.norako.fracturia.client.theme.UiThemes;
+import com.norako.fracturia.client.effect.Breach;
+import com.norako.fracturia.client.effect.DimensionEffect;
+import com.norako.fracturia.client.effect.DimensionEffects;
+import com.norako.fracturia.client.theme.UiTheme;
 import com.norako.fracturia.client.ui.UiSounds;
 import com.norako.fracturia.client.ui.UiText;
 import java.util.ArrayDeque;
@@ -31,16 +33,14 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Annonce d'un progrès accompli : une fracture se fissure en haut de l'écran, s'ouvre sur le vide
- * étoilé et montre dedans l'icône du progrès, « Progrès / Objectif / Défi accompli ! », son nom et
+ * étoilé (ou l'ouverture propre à la dimension : pierre, magma, portail, sculk) et montre dedans l'icône du progrès, « Progrès / Objectif / Défi accompli ! », son nom et
  * sa description. Puis la fracture se referme. Elle remplace la notification de Minecraft.
  *
  * <p>Plusieurs progrès d'un coup sont annoncés l'un après l'autre ; s'il y en a beaucoup en
- * attente, chacun reste moins longtemps. La faille est celle de l'écran de mort ({@link DeathRift}),
- * dessinée dans une bande en haut de l'écran.
+ * attente, chacun reste moins longtemps. L'ouverture est celle de l'écran de mort de la dimension
+ * ({@link DimensionEffect#newBreach()}), dessinée dans une bande en haut de l'écran.
  */
 public final class AdvancementRift {
-	private static final SoundEvent OPEN_SOUND = UiSounds.event("ui.advancement.rift_open");
-	private static final SoundEvent CLOSE_SOUND = UiSounds.event("ui.advancement.rift_close");
 
 	/** Étapes de l'animation, en secondes. */
 	private static final float CRACK = 0.35f;
@@ -65,7 +65,9 @@ public final class AdvancementRift {
 	private static final int TITLE_COLOR = 0xFFFFFFFF;
 
 	private static final Deque<Entry> QUEUE = new ArrayDeque<>();
-	private static final DeathRift RIFT = new DeathRift();
+	/** Effet de la dimension où l'on est quand le progrès s'annonce (sa forme d'ouverture et ses sons). */
+	private static DimensionEffect effect = DimensionEffects.create(UiTheme.FRACTURIA);
+	private static Breach rift = effect.newBreach();
 	private static @Nullable Entry current;
 	private static long startMillis;
 	private static boolean closeSoundPlayed;
@@ -119,7 +121,7 @@ public final class AdvancementRift {
 		}
 		if (t >= closeStart && !closeSoundPlayed) {
 			closeSoundPlayed = true;
-			UiSounds.play(CLOSE_SOUND);
+			UiSounds.play(effect.notifyCloseSound());
 		}
 
 		float length;
@@ -146,17 +148,14 @@ public final class AdvancementRift {
 
 		int width = riftWidth(graphics);
 		if (width != builtWidth) {
-			RIFT.build(width, BAND_HEIGHT);
+			rift.build(width, BAND_HEIGHT);
 			builtWidth = width;
 		}
 		int left = (graphics.guiWidth() - width) / 2;
 		graphics.nextStratum();
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(left, TOP);
-		// La faille prend le thème de la dimension ; son contenu garde les couleurs des progrès.
-		UiThemes.begin(UiThemes.current());
-		RIFT.extract(graphics, length, open, alpha, t);
-		UiThemes.endScreen();
+		rift.extract(graphics, length, open, alpha, t);
 		graphics.pose().popMatrix();
 
 		// Le contenu apparaît une fois la faille ouverte et disparaît dès qu'elle se referme.
@@ -169,7 +168,7 @@ public final class AdvancementRift {
 			content = 1.0f - Mth.clamp((t - closeStart) / (CLOSE * 0.6f), 0.0f, 1.0f);
 		}
 		if (content > 0.02f) {
-			int centerY = TOP + Math.round(RIFT.centerY(width / 2));
+			int centerY = TOP + Math.round(rift.centerY(width / 2));
 			extractContent(graphics, minecraft.font, current, graphics.guiWidth() / 2, centerY, content);
 		}
 	}
@@ -177,9 +176,11 @@ public final class AdvancementRift {
 	private static void start(GuiGraphicsExtractor graphics, long now) {
 		startMillis = now;
 		closeSoundPlayed = false;
-		// Une nouvelle forme de faille pour chaque progrès.
+		// L'ouverture de la dimension où l'on est, avec une nouvelle forme pour chaque progrès.
+		effect = DimensionEffects.current();
+		rift = effect.newBreach();
 		builtWidth = riftWidth(graphics);
-		RIFT.build(builtWidth, BAND_HEIGHT);
+		rift.build(builtWidth, BAND_HEIGHT);
 		if (current != null) {
 			Font font = Minecraft.getInstance().font;
 			List<FormattedText> parts = font.getSplitter().splitLines(current.description(), TEXT_MAX_WIDTH, Style.EMPTY);
@@ -193,7 +194,7 @@ public final class AdvancementRift {
 			List<FormattedCharSequence> lines = descriptionLines;
 			halfOpen = HALF_OPEN + (Math.max(1, lines.size()) - 1) * EXTRA_OPEN_PER_LINE;
 		}
-		UiSounds.play(OPEN_SOUND);
+		UiSounds.play(effect.notifyOpenSound());
 		if (current != null && current.type() == AdvancementType.CHALLENGE) {
 			Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0f, 1.0f));
 		}

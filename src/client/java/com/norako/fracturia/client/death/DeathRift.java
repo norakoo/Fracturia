@@ -1,5 +1,6 @@
 package com.norako.fracturia.client.death;
 
+import com.norako.fracturia.client.effect.Breach;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -14,7 +15,7 @@ import net.minecraft.util.RandomSource;
  * et une demi-hauteur (plus grande au milieu, avec des bords déchiquetés). Les formes sont tirées
  * à l'ouverture et quand l'écran change de taille ; rien n'est créé pendant le rendu.
  */
-public final class DeathRift {
+public final class DeathRift implements Breach {
 	private static final int POINTS = 14;
 	private static final int CORE_COLOR = 0xF0DCFF;
 	private static final int EDGE_COLOR = 0x8B4DFF;
@@ -32,6 +33,7 @@ public final class DeathRift {
 	private int height;
 
 	/** Tire une nouvelle forme pour un écran de cette taille. */
+	@Override
 	public void build(int width, int height) {
 		this.width = width;
 		this.height = height;
@@ -59,6 +61,7 @@ public final class DeathRift {
 	}
 
 	/** Centre vertical de la faille dans la colonne {@code x}. */
+	@Override
 	public float centerY(int x) {
 		float t = Mth.clamp(x / (float) width, 0.0f, 1.0f) * POINTS;
 		int i = Math.min(POINTS - 1, (int) t);
@@ -73,6 +76,7 @@ public final class DeathRift {
 	 * @param alpha     opacité de l'ensemble
 	 * @param time      temps en secondes, pour le scintillement des étoiles
 	 */
+	@Override
 	public void extract(GuiGraphicsExtractor graphics, float length, float halfOpen, float alpha, float time) {
 		if (alpha <= 0.01f || length <= 0.0f) {
 			return;

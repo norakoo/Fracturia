@@ -111,6 +111,20 @@ public final class UiThemes {
 		scopeTheme = theme;
 	}
 
+	/**
+	 * Suspend le thème pour un dessin qui a déjà ses propres couleurs (effets des dimensions), puis
+	 * {@link #resume(boolean)} avec la valeur rendue.
+	 */
+	public static boolean suspend() {
+		boolean was = screenScope;
+		screenScope = false;
+		return was;
+	}
+
+	public static void resume(boolean was) {
+		screenScope = was;
+	}
+
 	public static void endScreen() {
 		screenScope = false;
 		scopeTheme = UiTheme.FRACTURIA;

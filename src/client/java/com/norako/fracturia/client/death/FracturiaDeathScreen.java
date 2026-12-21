@@ -1,5 +1,9 @@
 package com.norako.fracturia.client.death;
 
+import com.norako.fracturia.client.effect.Breach;
+import com.norako.fracturia.client.effect.DimensionEffect;
+import com.norako.fracturia.client.effect.DimensionEffects;
+import com.norako.fracturia.client.theme.UiThemes;
 import com.norako.fracturia.client.ui.UiAnimation;
 import com.norako.fracturia.client.ui.UiSounds;
 import net.minecraft.ChatFormatting;
@@ -10,7 +14,6 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import org.joml.Matrix3x2fStack;
@@ -18,10 +21,10 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Écran de mort de Fracturia. À la mort, l'écran se fissure depuis son centre et la fissure s'ouvre
- * en une faille ({@link DeathRift}) ; le titre, la cause de la mort, le score et les boutons sont
- * dans la faille. En cliquant sur Réapparaître, l'interface s'efface, on plonge dans la faille,
- * on traverse l'espace ({@link WarpStars}), puis un flash violet ({@link RespawnFlash}) remplit
- * l'écran et s'efface sur le joueur réapparu.
+ * (fracture, pierre brisée, magma, portail de l'End ou sculk, selon la dimension : voir
+ * {@link DimensionEffect}) ; le titre, la cause de la mort, le score et les boutons sont dedans. En
+ * cliquant sur Réapparaître, l'interface s'efface, on plonge dans l'ouverture, on traverse la
+ * dimension, puis un flash ({@link RespawnFlash}) remplit l'écran et s'efface sur le joueur réapparu.
  *
  * <p>Remplace l'écran de mort de Minecraft (voir GuiSetScreenMixin) avec le même comportement : les
  * boutons ne répondent qu'au bout d'une seconde, « Menu principal » demande confirmation hors
@@ -36,7 +39,7 @@ public final class FracturiaDeathScreen extends Screen {
 	/** ... on plonge dans la faille (zoom de plus en plus rapide)... */
 	private static final float ZOOM_DURATION = 0.9f;
 	private static final float ZOOM_MAX = 16.0f;
-	/** ... puis on file dans l'espace avant le flash. */
+	/** ... puis on traverse la dimension avant le flash. */
 	private static final float SPACE_DURATION = 1.1f;
 	/** Demi-hauteur de la faille ouverte au milieu de l'écran, en part de la hauteur de l'écran (bornée). */
 	private static final float RIFT_HALF_RATIO = 0.2f;
@@ -53,22 +56,14 @@ public final class FracturiaDeathScreen extends Screen {
 	private static final int SCORE_COLOR = 0x9C95BA;
 	private static final int QUESTION_COLOR = 0xF3D68A;
 	private static final Component QUIT_QUESTION = Component.translatable("deathScreen.quit.confirm");
-	private static final int TINT_TOP = 0x12041F;
-	private static final int TINT_BOTTOM = 0x2A0838;
-	private static final int SPACE_TOP = 0x05020C;
-	private static final int SPACE_BOTTOM = 0x150828;
-
-	private static final SoundEvent CRACK_SOUND = UiSounds.event("ui.firmament.fracture_crack");
-	private static final SoundEvent OPEN_SOUND = UiSounds.event("ui.firmament.fracture_enter");
-	private static final SoundEvent DIVE_SOUND = UiSounds.event("ui.firmament.fracture_enter");
-	private static final SoundEvent FLASH_SOUND = UiSounds.event("ui.firmament.fracture_exit");
 
 	private final @Nullable Component causeOfDeath;
 	private final boolean hardcore;
 	private final LocalPlayer player;
 	private final Component deathScore;
-	private final DeathRift rift = new DeathRift();
-	private final WarpStars stars = new WarpStars();
+	/** Effet de la dimension où l'on est mort. */
+	private final DimensionEffect effect = DimensionEffects.current();
+	private final Breach rift = effect.newBreach();
 	private final UiAnimation.FrameClock clock = new UiAnimation.FrameClock();
 
 	private @Nullable Button respawnButton;
@@ -91,7 +86,7 @@ public final class FracturiaDeathScreen extends Screen {
 		this.player = player;
 		Component score = Component.literal(Integer.toString(player.getScore())).withStyle(ChatFormatting.YELLOW);
 		this.deathScore = Component.translatable("deathScreen.score.value", score);
-		UiSounds.play(CRACK_SOUND);
+		UiSounds.play(effect.crackSound());
 	}
 
 	@Override
@@ -107,7 +102,7 @@ public final class FracturiaDeathScreen extends Screen {
 		updateButtons();
 	}
 
-	/** Bouton Réapparaître : plongée dans la faille, traversée de l'espace, flash, puis réapparition. */
+	/** Bouton Réapparaître : plongée dans l'ouverture, traversée de la dimension, flash, puis réapparition. */
 	private void startRespawn() {
 		if (respawnStart < 0.0f) {
 			respawnStart = time;
@@ -169,24 +164,24 @@ public final class FracturiaDeathScreen extends Screen {
 		time += dt;
 		if (!openSoundPlayed && time >= CRACK_DURATION) {
 			openSoundPlayed = true;
-			UiSounds.play(OPEN_SOUND);
+			UiSounds.play(effect.openSound());
 		}
 		if (respawnStart < 0.0f) {
 			return;
 		}
 		if (!diveSoundPlayed && sinceRespawn() >= UI_FADE) {
 			diveSoundPlayed = true;
-			UiSounds.play(DIVE_SOUND);
+			UiSounds.play(effect.diveSound());
 		}
 		float space = spaceProgress();
 		if (zoomProgress() > 0.7f) {
-			// Les étoiles accélèrent pendant la traversée.
-			stars.tick(dt, 1.0f + 2.5f * space);
+			// La traversée s'anime (et accélère).
+			effect.tickPassage(dt, space);
 		}
 		if (!flashStarted && space >= 0.8f) {
 			flashStarted = true;
-			UiSounds.play(FLASH_SOUND);
-			RespawnFlash.start(player, 0.5f);
+			UiSounds.play(effect.flashSound());
+			RespawnFlash.start(player, 0.5f, effect);
 		}
 		if (!respawnSent && space >= 1.0f) {
 			respawnSent = true;
@@ -203,7 +198,7 @@ public final class FracturiaDeathScreen extends Screen {
 		return respawnStart < 0.0f ? 0.0f : Mth.clamp((sinceRespawn() - UI_FADE) / ZOOM_DURATION, 0.0f, 1.0f);
 	}
 
-	/** Traversée de l'espace, de 0 à 1 (après la plongée). */
+	/** Traversée de la dimension, de 0 à 1 (après la plongée). */
 	private float spaceProgress() {
 		return respawnStart < 0.0f ? 0.0f : Mth.clamp((sinceRespawn() - UI_FADE - ZOOM_DURATION) / SPACE_DURATION, 0.0f, 1.0f);
 	}
@@ -229,10 +224,12 @@ public final class FracturiaDeathScreen extends Screen {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
 		advance();
+		// L'effet a ses propres couleurs : le thème ne les transforme pas.
+		boolean themed = UiThemes.suspend();
 		float growth = smooth(Mth.clamp(time / CRACK_DURATION, 0.0f, 1.0f));
 		// Le monde s'assombrit autour de la faille.
 		float tint = growth;
-		graphics.fillGradient(0, 0, width, height, ARGB.color(0.55f * tint, TINT_TOP), ARGB.color(0.75f * tint, TINT_BOTTOM));
+		graphics.fillGradient(0, 0, width, height, ARGB.color(0.55f * tint, effect.tintTop()), ARGB.color(0.75f * tint, effect.tintBottom()));
 
 		float shake = time < CRACK_DURATION + OPEN_DURATION ? Mth.sin(time * 70.0f) * 1.4f * Mth.clamp(time / CRACK_DURATION, 0.0f, 1.0f)
 			* (1.0f - Mth.clamp((time - CRACK_DURATION) / OPEN_DURATION, 0.0f, 1.0f)) : 0.0f;
@@ -249,12 +246,12 @@ public final class FracturiaDeathScreen extends Screen {
 		rift.extract(graphics, growth, riftHalfHeight() * openness(), 1.0f, time);
 		pose.popMatrix();
 
-		// L'espace : le vide remplit l'écran à la fin de la plongée, et les étoiles filent.
+		// La traversée remplit l'écran à la fin de la plongée.
 		float space = Math.max(Mth.clamp((zoom - 0.7f) / 0.3f, 0.0f, 1.0f), spaceProgress() > 0.0f ? 1.0f : 0.0f);
 		if (space > 0.0f) {
-			graphics.fillGradient(0, 0, width, height, ARGB.color(space, SPACE_TOP), ARGB.color(space, SPACE_BOTTOM));
-			stars.extract(graphics, width, height, space, 0.02f + 0.08f * spaceProgress());
+			effect.extractPassage(graphics, width, height, space, spaceProgress(), time);
 		}
+		UiThemes.resume(themed);
 	}
 
 	@Override
