@@ -18,7 +18,10 @@ public final class FracturiaCreativeTabs {
 		FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.fracturia.main"))
 			.icon(() -> new ItemStack(FracturiaItems.DEBUG_TOOL))
-			.displayItems((parameters, output) -> output.accept(FracturiaItems.DEBUG_TOOL))
+			.displayItems((parameters, output) -> {
+				output.accept(FracturiaItems.DEBUG_TOOL);
+				output.accept(FracturiaBlocks.SONOROUS_DEEPSLATE);
+			})
 			.build()
 	);
 

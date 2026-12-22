@@ -4,6 +4,7 @@
 	"advancements.fracturia.kill_all_corrupted_mobs.title": "Purge totale",
 	"advancements.fracturia.kill_all_corrupted_mobs.description": "Tuez chaque créature corrompue au moins une fois.",
 	"itemGroup.fracturia.main": "Fracturia",
+	"block.fracturia.sonorous_deepslate": "Ardoise des abîmes sonore",
 	"item.fracturia.debug_tool": "Outil de test",
 	"command.fracturia.progression": "Exécuteurs Célestes vaincus : %s/%s (%s)",
 	"command.fracturia.progression.discovered": "Exécuteurs découverts : %s",

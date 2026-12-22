@@ -4,6 +4,7 @@
 	"advancements.fracturia.kill_all_corrupted_mobs.title": "Total Purge",
 	"advancements.fracturia.kill_all_corrupted_mobs.description": "Kill every corrupted creature at least once.",
 	"itemGroup.fracturia.main": "Fracturia",
+	"block.fracturia.sonorous_deepslate": "Sonorous Deepslate",
 	"item.fracturia.debug_tool": "Debug Tool",
 	"command.fracturia.progression": "Celestial Executors defeated: %s/%s (%s)",
 	"command.fracturia.progression.discovered": "Discovered Executors: %s",

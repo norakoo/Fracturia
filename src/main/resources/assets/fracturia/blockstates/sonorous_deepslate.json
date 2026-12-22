@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"activated=false": {
+			"model": "fracturia:block/sonorous_deepslate"
+		},
+		"activated=true": {
+			"model": "fracturia:block/sonorous_deepslate_activated"
+		}
+	}
+}

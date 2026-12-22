@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"bottom": "fracturia:block/sonorous_deepslate_bottom",
+		"side": "fracturia:block/sonorous_deepslate_side_note",
+		"top": "fracturia:block/sonorous_deepslate_top"
+	}
+}

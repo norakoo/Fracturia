@@ -6,6 +6,7 @@ import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.network.FracturiaNetworking;
 import com.norako.fracturia.progression.FracturiaProgression;
 import com.norako.fracturia.registry.FracturiaAttachments;
+import com.norako.fracturia.registry.FracturiaBlocks;
 import com.norako.fracturia.registry.FracturiaCreativeTabs;
 import com.norako.fracturia.registry.FracturiaEffects;
 import com.norako.fracturia.registry.FracturiaEntities;
@@ -27,6 +28,7 @@ public final class Fracturia implements ModInitializer {
 	public void onInitialize() {
 		AdvancementCountRules.load();
 		FracturiaNetworking.register();
+		FracturiaBlocks.register();
 		FracturiaItems.register();
 		FracturiaEffects.register();
 		FracturiaEntities.register();
