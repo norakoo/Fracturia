@@ -50,7 +50,7 @@ public final class AdvancementCategories {
 	/** La membrane du portail n'a pas d'objet : un objet quelconque en prend l'apparence. */
 	private static ItemStack siftIcon() {
 		ItemStack icon = new ItemStack(Items.PAPER);
-		icon.set(DataComponents.ITEM_MODEL, Fracturia.id("sift_portal"));
+		icon.set(DataComponents.ITEM_MODEL, Fracturia.id("dreammoss"));
 		return icon;
 	}
 
