@@ -74,8 +74,15 @@ vec4 veils(vec3 dir) {
 }
 
 void main() {
-    vec4 point = rayStart + rayDepth * 0.5;
-    vec3 dir = normalize(point.xyz / point.w);
+    // Direction entre un point proche et un point lointain du même rayon. Viser depuis le centre de la caméra
+    // ferait bouger le ciel à chaque pas, car le balancement de la marche déplace l'œil.
+    #ifdef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
+    vec4 far = rayStart;
+    #else
+    vec4 far = rayStart - rayDepth;
+    #endif
+    vec4 near = rayStart + rayDepth;
+    vec3 dir = normalize(far.xyz / far.w - near.xyz / near.w);
     if (dir.y <= 0.0) {
         discard;
     }
