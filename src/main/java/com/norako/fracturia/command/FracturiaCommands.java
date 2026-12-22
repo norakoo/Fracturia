@@ -9,6 +9,7 @@ import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.lore.CelestialExecutor;
 import com.norako.fracturia.progression.FracturiaProgression;
 import com.norako.fracturia.progression.PlayerProgress;
+import com.norako.fracturia.sift.ritual.SiftRituals;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
@@ -39,6 +40,7 @@ import net.minecraft.world.phys.EntityHitResult;
  *   <li>/fracturia visiter &lt;dimension&gt; : marque une dimension comme visitée (test, opérateurs seulement).</li>
  *   <li>/fracturia reinitialiser : remet la progression à zéro (test, opérateurs seulement).</li>
  *   <li>/fracturia corrompre [cibles] : corrompt la créature visée, ou les cibles (test, opérateurs seulement).</li>
+ *   <li>/fracturia melodie : affiche la mélodie de l'autel du Sift le plus proche (test, opérateurs seulement).</li>
  * </ul>
  */
 public final class FracturiaCommands {
@@ -47,6 +49,9 @@ public final class FracturiaCommands {
 	);
 	private static final SimpleCommandExceptionType NO_MOB_IN_SIGHT = new SimpleCommandExceptionType(
 		Component.translatable("command.fracturia.corrupt.no_target")
+	);
+	private static final SimpleCommandExceptionType NO_MELODY = new SimpleCommandExceptionType(
+		Component.translatable("command.fracturia.melody.none")
 	);
 	private static final double CORRUPT_RANGE = 20.0;
 
@@ -79,6 +84,9 @@ public final class FracturiaCommands {
 					.executes(context -> corrupt(context, List.of(mobInSight(context))))
 					.then(Commands.argument("cibles", EntityArgument.entities())
 						.executes(context -> corrupt(context, EntityArgument.getEntities(context, "cibles")))))
+				.then(Commands.literal("melodie")
+					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+					.executes(FracturiaCommands::showMelody))
 				.then(Commands.literal("reinitialiser")
 					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 					.executes(FracturiaCommands::resetProgress)))
@@ -173,6 +181,16 @@ public final class FracturiaCommands {
 
 	private static String stat(double value) {
 		return String.format(Locale.ROOT, "%.1f", value);
+	}
+
+	/** Les blocs sont numérotés de 1 à 8, de gauche à droite face au cadre. */
+	private static int showMelody(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		String melody = SiftRituals.melodyNear(player.level(), player.blockPosition()).orElseThrow(NO_MELODY::create).stream()
+			.map(slot -> String.valueOf(slot + 1))
+			.collect(Collectors.joining(" "));
+		context.getSource().sendSuccess(() -> Component.translatable("command.fracturia.melody", melody), false);
+		return 1;
 	}
 
 	private static int resetProgress(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {

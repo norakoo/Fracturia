@@ -21,6 +21,8 @@
 	"command.fracturia.corrupt.already": "%s est déjà corrompu",
 	"command.fracturia.corrupt.impossible": "%s ne peut pas être corrompu",
 	"command.fracturia.corrupt.no_target": "Regarde une créature à moins de 20 blocs",
+	"command.fracturia.melody": "Mélodie, de gauche à droite de 1 à 8 : %s",
+	"command.fracturia.melody.none": "Aucun rituel commencé près d'ici",
 	"command.fracturia.unknown_executor": "Exécuteur Céleste inconnu : %s",
 	"effect.fracturia.webbed": "Englué",
 	"entity.fracturia.corrupted": "%s Corrompu",

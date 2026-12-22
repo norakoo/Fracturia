@@ -21,7 +21,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Bloc musical des âmes. Il ne tient que sur une ardoise sonore allumée,
+ * Bloc musical des âmes. Il se pose sur une ardoise sonore allumée, y reste si elle s'éteint,
  * et joue toujours la note de cette ardoise : contrairement au bloc de base, il ne s'accorde pas.
  */
 public final class SoulNoteBlock extends Block {
@@ -38,7 +38,7 @@ public final class SoulNoteBlock extends Block {
 	@Override
 	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
 		Direction direction, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
-		return state.canSurvive(level, pos)
+		return level.getBlockState(pos.below()).is(FracturiaBlocks.SONOROUS_DEEPSLATE)
 			? super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbourState, random)
 			: Blocks.AIR.defaultBlockState();
 	}
@@ -54,7 +54,7 @@ public final class SoulNoteBlock extends Block {
 	@Override
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
 		if (level instanceof ServerLevel serverLevel) {
-			SiftRituals.playNote(serverLevel, pos.below());
+			SiftRituals.onNotePlayed(serverLevel, pos.below());
 		}
 		return InteractionResult.SUCCESS;
 	}

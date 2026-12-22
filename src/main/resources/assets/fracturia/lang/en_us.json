@@ -21,6 +21,8 @@
 	"command.fracturia.corrupt.already": "%s is already corrupted",
 	"command.fracturia.corrupt.impossible": "%s cannot be corrupted",
 	"command.fracturia.corrupt.no_target": "Look at a creature within 20 blocks",
+	"command.fracturia.melody": "Melody, left to right from 1 to 8: %s",
+	"command.fracturia.melody.none": "No ritual started nearby",
 	"command.fracturia.unknown_executor": "Unknown Celestial Executor: %s",
 	"effect.fracturia.webbed": "Webbed",
 	"entity.fracturia.corrupted": "Corrupted %s",
