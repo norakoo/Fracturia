@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "chest_boat",
+	"ingredients": [
+		"minecraft:chest",
+		"fracturia:soulwillow_boat"
+	],
+	"result": {
+		"id": "fracturia:soulwillow_chest_boat"
+	}
+}

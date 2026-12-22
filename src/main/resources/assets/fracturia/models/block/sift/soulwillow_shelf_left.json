@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/template_shelf_left",
+	"textures": {
+		"all": "fracturia:block/sift/soulwillow_shelf",
+		"particle": "fracturia:block/sift/stripped_soulwillow_log"
+	}
+}

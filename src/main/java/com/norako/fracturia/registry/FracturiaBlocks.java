@@ -8,10 +8,16 @@ import com.norako.fracturia.dimension.sift.block.SonorousDeepslateBlock;
 import com.norako.fracturia.dimension.sift.block.SoulNoteBlock;
 import com.norako.fracturia.dimension.sift.block.SoulwillowLogBlock;
 import com.norako.fracturia.dimension.sift.block.SoulwillowSaplingBlock;
+import java.util.Optional;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.BlockSetTypeBuilder;
+import net.fabricmc.fabric.api.object.builder.v1.block.type.WoodTypeBuilder;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,16 +25,37 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
+import net.minecraft.world.item.HangingSignItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.StandingAndWallBlockItem;
+import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
+import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.ShelfBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.WallHangingSignBlock;
+import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -100,6 +127,7 @@ public final class FracturiaBlocks {
 
 	private static final int SOULWILLOW_LEAVES_LIGHT = 4;
 	private static final int SOULWILLOW_LEAF_COLOR = 0xFF8BE0EC;
+	private static final int WOODEN_BUTTON_TICKS = 30;
 
 	public static final Block STRIPPED_SOULWILLOW_LOG = register("stripped_soulwillow_log", RotatedPillarBlock::new, soulwillow(), wood());
 	public static final Block STRIPPED_SOULWILLOW_WOOD = register("stripped_soulwillow_wood", RotatedPillarBlock::new, soulwillow(), wood());
@@ -140,6 +168,44 @@ public final class FracturiaBlocks {
 			.pushReaction(PushReaction.POPPED),
 		new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW).cookingFuel(ContextIntProviders.COOKING_TIME_DRY_PLANTS));
 
+	public static final Block POTTED_SOULWILLOW_SAPLING = registerWithoutItem("potted_soulwillow_sapling",
+		properties -> new FlowerPotBlock(SOULWILLOW_SAPLING, properties), Blocks.flowerPotProperties().lightLevel(state -> SOULWILLOW_LEAVES_LIGHT));
+
+	/** Les sons du bois de Saulâme sont ceux du cerisier. */
+	private static final BlockSetType SOULWILLOW_SET = BlockSetTypeBuilder.copyOf(BlockSetType.CHERRY).register(Fracturia.id("soulwillow"));
+	private static final WoodType SOULWILLOW_TYPE = WoodTypeBuilder.copyOf(WoodType.CHERRY).register(Fracturia.id("soulwillow"), SOULWILLOW_SET);
+
+	public static final Block SOULWILLOW_STAIRS = register("soulwillow_stairs",
+		properties -> new StairBlock(SOULWILLOW_PLANKS.defaultBlockState(), properties), soulwillowLike(Blocks.CHERRY_STAIRS), wood());
+	public static final Block SOULWILLOW_SLAB = register("soulwillow_slab", SlabBlock::new, soulwillowLike(Blocks.CHERRY_SLAB),
+		new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
+	public static final Block SOULWILLOW_FENCE = register("soulwillow_fence", FenceBlock::new, soulwillowLike(Blocks.CHERRY_FENCE), wood());
+	public static final Block SOULWILLOW_FENCE_GATE = register("soulwillow_fence_gate",
+		properties -> new FenceGateBlock(SOULWILLOW_TYPE, properties), soulwillowLike(Blocks.CHERRY_FENCE_GATE), wood());
+	public static final Block SOULWILLOW_DOOR = register("soulwillow_door", properties -> new DoorBlock(SOULWILLOW_SET, properties),
+		soulwillowLike(Blocks.CHERRY_DOOR), DoubleHighBlockItem::new, new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE));
+	public static final Block SOULWILLOW_TRAPDOOR = register("soulwillow_trapdoor", properties -> new TrapDoorBlock(SOULWILLOW_SET, properties),
+		soulwillowLike(Blocks.CHERRY_TRAPDOOR), wood());
+	public static final Block SOULWILLOW_BUTTON = register("soulwillow_button",
+		properties -> new ButtonBlock(SOULWILLOW_SET, WOODEN_BUTTON_TICKS, properties), soulwillowLike(Blocks.CHERRY_BUTTON),
+		new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL));
+	public static final Block SOULWILLOW_PRESSURE_PLATE = register("soulwillow_pressure_plate",
+		properties -> new PressurePlateBlock(SOULWILLOW_SET, properties), soulwillowLike(Blocks.CHERRY_PRESSURE_PLATE), wood());
+	public static final Block SOULWILLOW_SHELF = register("soulwillow_shelf", ShelfBlock::new, soulwillowLike(Blocks.CHERRY_SHELF),
+		wood().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY));
+
+	public static final Block SOULWILLOW_WALL_SIGN = registerWithoutItem("soulwillow_wall_sign",
+		properties -> new WallSignBlock(SOULWILLOW_TYPE, properties), onWall("soulwillow_sign", Blocks.CHERRY_WALL_SIGN));
+	public static final Block SOULWILLOW_SIGN = register("soulwillow_sign", properties -> new StandingSignBlock(SOULWILLOW_TYPE, properties),
+		soulwillowLike(Blocks.CHERRY_SIGN), (block, properties) -> new StandingAndWallBlockItem(block, SOULWILLOW_WALL_SIGN, Direction.DOWN, properties),
+		new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE).stacksTo(16).signText());
+	public static final Block SOULWILLOW_WALL_HANGING_SIGN = registerWithoutItem("soulwillow_wall_hanging_sign",
+		properties -> new WallHangingSignBlock(SOULWILLOW_TYPE, properties), onWall("soulwillow_hanging_sign", Blocks.CHERRY_WALL_HANGING_SIGN));
+	public static final Block SOULWILLOW_HANGING_SIGN = register("soulwillow_hanging_sign",
+		properties -> new CeilingHangingSignBlock(SOULWILLOW_TYPE, properties), soulwillowLike(Blocks.CHERRY_HANGING_SIGN),
+		(block, properties) -> new HangingSignItem(block, SOULWILLOW_WALL_HANGING_SIGN, properties),
+		new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16).signText());
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====
@@ -172,6 +238,18 @@ public final class FracturiaBlocks {
 			.strength(2.0F).ignitedByLava();
 	}
 
+	/** Mêmes réglages qu'un bloc en cerisier, à la couleur du Saulâme sur les cartes. */
+	private static BlockBehaviour.Properties soulwillowLike(Block cherry) {
+		return BlockBehaviour.Properties.ofFullCopy(cherry).mapColor(MapColor.TERRACOTTA_PINK);
+	}
+
+	/** La version murale d'une pancarte : elle partage le nom et le butin de la pancarte posée. */
+	private static BlockBehaviour.Properties onWall(String sign, Block cherry) {
+		return soulwillowLike(cherry)
+			.overrideLootTable(Optional.of(ResourceKey.create(Registries.LOOT_TABLE, Fracturia.id("blocks/" + sign))))
+			.overrideDescription("block.fracturia." + sign);
+	}
+
 	private static Function<BlockBehaviour.Properties, Block> bark(Supplier<Block> stripped) {
 		return properties -> new SoulwillowLogBlock(stripped, properties);
 	}
@@ -187,8 +265,14 @@ public final class FracturiaBlocks {
 
 	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory,
 		BlockBehaviour.Properties properties, Item.Properties itemProperties) {
+		return register(name, factory, properties, BlockItem::new, itemProperties);
+	}
+
+	/** Pour les blocs dont l'objet se pose d'une façon particulière : porte, pancartes. */
+	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory,
+		BlockBehaviour.Properties properties, BiFunction<Block, Item.Properties, Item> itemFactory, Item.Properties itemProperties) {
 		T block = registerWithoutItem(name, factory, properties);
-		FracturiaItems.register(name, finalProperties -> new BlockItem(block, finalProperties), itemProperties.useBlockDescriptionPrefix());
+		FracturiaItems.register(name, finalProperties -> itemFactory.apply(block, finalProperties), itemProperties.useBlockDescriptionPrefix());
 		return block;
 	}
 
@@ -198,14 +282,22 @@ public final class FracturiaBlocks {
 		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
 	}
 
-	/** Force le chargement de la classe, donc l'enregistrement des blocs, puis règle ceux qui brûlent. */
+	/** Force le chargement de la classe, donc l'enregistrement des blocs, puis complète leurs réglages. */
 	public static void register() {
 		FlammableBlockRegistry fire = FlammableBlockRegistry.getDefaultInstance();
 		for (Block log : new Block[]{SOULWILLOW_LOG, SOULWILLOW_WOOD, STRIPPED_SOULWILLOW_LOG, STRIPPED_SOULWILLOW_WOOD}) {
 			fire.add(log, 5, 5);
 		}
-		fire.add(SOULWILLOW_PLANKS, 5, 20);
+		for (Block plank : new Block[]{SOULWILLOW_PLANKS, SOULWILLOW_STAIRS, SOULWILLOW_SLAB, SOULWILLOW_FENCE, SOULWILLOW_FENCE_GATE}) {
+			fire.add(plank, 5, 20);
+		}
 		fire.add(SOULWILLOW_LEAVES, 30, 60);
 		fire.add(HANGING_SOULWILLOW_LEAVES, 5, 100);
+
+		BlockEntityTypes.SIGN.addValidBlock(SOULWILLOW_SIGN);
+		BlockEntityTypes.SIGN.addValidBlock(SOULWILLOW_WALL_SIGN);
+		BlockEntityTypes.HANGING_SIGN.addValidBlock(SOULWILLOW_HANGING_SIGN);
+		BlockEntityTypes.HANGING_SIGN.addValidBlock(SOULWILLOW_WALL_HANGING_SIGN);
+		BlockEntityTypes.SHELF.addValidBlock(SOULWILLOW_SHELF);
 	}
 }

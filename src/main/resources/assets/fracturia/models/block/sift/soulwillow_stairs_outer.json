@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/outer_stairs",
+	"textures": {
+		"bottom": "fracturia:block/sift/soulwillow_planks",
+		"side": "fracturia:block/sift/soulwillow_planks",
+		"top": "fracturia:block/sift/soulwillow_planks"
+	}
+}

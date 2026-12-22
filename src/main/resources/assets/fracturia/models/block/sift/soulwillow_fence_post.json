@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/fence_post",
+	"textures": {
+		"texture": "fracturia:block/sift/soulwillow_planks"
+	}
+}

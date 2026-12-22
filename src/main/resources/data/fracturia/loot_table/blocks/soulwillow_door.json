@@ -1,0 +1,25 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"condition": {
+						"type": "minecraft:match_block",
+						"blocks": "fracturia:soulwillow_door",
+						"state": {
+							"half": "lower"
+						}
+					},
+					"name": "fracturia:soulwillow_door"
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "fracturia:blocks/soulwillow_door"
+}

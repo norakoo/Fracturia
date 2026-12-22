@@ -3,10 +3,14 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /**
  * Registre des objets de Fracturia, rangés par dimension. Les objets des blocs viennent de {@link FracturiaBlocks}.
@@ -27,6 +31,11 @@ public final class FracturiaItems {
 
 	/** Matière tirée du minerai de Siftite. */
 	public static final Item SIFTITE_SHARD = register("siftite_shard", Item::new, new Item.Properties());
+
+	public static final Item SOULWILLOW_BOAT = register("soulwillow_boat",
+		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_BOAT, properties), boat());
+	public static final Item SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
+		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_CHEST_BOAT, properties), boat());
 
 	// ===== ARKONIA =====
 
@@ -49,13 +58,19 @@ public final class FracturiaItems {
 	private FracturiaItems() {
 	}
 
+	private static Item.Properties boat() {
+		return new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_BOATS).stacksTo(1);
+	}
+
 	public static <T extends Item> T register(String name, Function<Item.Properties, T> factory, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Fracturia.id(name));
 		T item = factory.apply(properties.setId(key));
 		return Registry.register(BuiltInRegistries.ITEM, key, item);
 	}
 
-	/** Force le chargement de la classe, donc l'enregistrement des objets. */
+	/** Force le chargement de la classe, donc l'enregistrement des objets, puis apprend aux distributeurs à poser les bateaux. */
 	public static void register() {
+		DispenserBlock.registerBehavior(SOULWILLOW_BOAT, new BoatDispenseItemBehavior(FracturiaEntities.SOULWILLOW_BOAT));
+		DispenserBlock.registerBehavior(SOULWILLOW_CHEST_BOAT, new BoatDispenseItemBehavior(FracturiaEntities.SOULWILLOW_CHEST_BOAT));
 	}
 }

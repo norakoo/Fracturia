@@ -14,6 +14,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.entity.vehicle.boat.Boat;
+import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 
 /**
  * Registre des entités de Fracturia, rangées par dimension.
@@ -54,6 +57,11 @@ public final class FracturiaEntities {
 			.passengerAttachments(3.15f).attach(EntityAttachment.WARDEN_CHEST, 0.0f, 1.6f, 0.0f).clientTrackingRange(16)
 	);
 
+	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
+		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
+	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
+		boat((type, level) -> new ChestBoat(type, level, () -> FracturiaItems.SOULWILLOW_CHEST_BOAT)));
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====
@@ -73,6 +81,11 @@ public final class FracturiaEntities {
 	// ===== XYLOGIA =====
 
 	private FracturiaEntities() {
+	}
+
+	/** Les mesures de tous les bateaux du jeu. */
+	private static <T extends AbstractBoat> EntityType.Builder<T> boat(EntityType.EntityFactory<T> factory) {
+		return EntityType.Builder.of(factory, MobCategory.MISC).noLootTable().sized(1.375f, 0.5625f).eyeHeight(0.5625f).clientTrackingRange(10);
 	}
 
 	private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
