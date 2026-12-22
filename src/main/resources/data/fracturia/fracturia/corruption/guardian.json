@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:guardian",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:guardian"
+}

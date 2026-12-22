@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Vex;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -13,7 +14,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @param texture remplace la texture normale
  * @param glow    partie qui brille dans le noir, dessinée par-dessus
- * @param outer     vêtements dessinés sur un second modèle (vagabond, squelette des marais)
+ * @param outer     vêtements dessinés sur un second modèle (vagabond, squelette des marais), ou vent du breeze
  * @param outerGlow partie des vêtements qui brille
  * @param alpha   1 pour une créature corrompue ; pendant la résurrection, monte de 0 à 1
  */
@@ -28,10 +29,10 @@ public record CorruptedLook(Identifier texture, Identifier glow, Identifier oute
 			return null;
 		}
 		float alpha = corrupted ? 1.0f : CorruptionRevival.progress(entity, partialTicks);
-		String age = entity.isBaby() ? "_baby" : "";
+		String form = entity.isBaby() ? "_baby" : entity instanceof Vex vex && vex.isCharging() ? "_charging" : "";
 		return Corruption.variantOf(entity.level(), entity.getType())
 			.flatMap(variant -> variant.texture())
-			.map(id -> new CorruptedLook(path(id, age), path(id, age + "_glow"),
+			.map(id -> new CorruptedLook(path(id, form), path(id, form + "_glow"),
 				path(id, "_outer"), path(id, "_outer_glow"), alpha))
 			.orElse(null);
 	}

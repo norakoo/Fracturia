@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:breeze",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:breeze"
+}

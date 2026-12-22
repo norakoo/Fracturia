@@ -13,6 +13,7 @@ import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -100,11 +101,16 @@ public final class Corruption {
 	}
 
 	/**
-	 * Multiplicateur des dégâts à distance d'une créature corrompue (flèches, magie...). Ses coups directs
-	 * passent déjà par son attribut de dégâts.
+	 * Multiplicateur des dégâts à distance d'une créature corrompue (flèches, magie, rayon, onde sonore...).
+	 * Ses coups directs passent déjà par son attribut de dégâts.
 	 */
 	public static float rangedDamageMultiplier(DamageSource source) {
-		return source.getEntity() instanceof Mob attacker && source.getDirectEntity() != attacker ? damageMultiplier(attacker) : 1.0f;
+		return source.getEntity() instanceof Mob attacker && !isMeleeHit(source, attacker) ? damageMultiplier(attacker) : 1.0f;
+	}
+
+	private static boolean isMeleeHit(DamageSource source, Mob attacker) {
+		return source.getDirectEntity() == attacker && !source.is(DamageTypes.INDIRECT_MAGIC)
+			&& !source.is(DamageTypes.THORNS) && !source.is(DamageTypes.SONIC_BOOM);
 	}
 
 	/** Multiplicateur de dégâts de la créature, 1 si elle n'est pas corrompue. */

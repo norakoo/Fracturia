@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:evoker",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:evoker"
+}

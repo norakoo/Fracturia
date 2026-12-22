@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:pillager",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:pillager"
+}

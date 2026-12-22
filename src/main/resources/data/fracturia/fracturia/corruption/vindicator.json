@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:vindicator",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:vindicator"
+}

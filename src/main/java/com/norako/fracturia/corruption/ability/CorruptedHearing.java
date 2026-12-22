@@ -10,6 +10,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TraceableEntity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.memory.MemoryStatus;
+import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
 import net.minecraft.world.level.gameevent.EntityPositionSource;
@@ -70,6 +73,19 @@ public final class CorruptedHearing implements VibrationSystem, VibrationSystem.
 		}
 	}
 
+	/** Le breeze choisit sa cible avec son cerveau et n'en accepte aucune qu'il ne voit pas : il va voir d'où vient le bruit. */
+	private boolean targetsWithBrain() {
+		return mob.getBrain().checkMemory(MemoryModuleType.ATTACK_TARGET, MemoryStatus.REGISTERED);
+	}
+
+	private void investigate(BlockPos pos) {
+		if (targetsWithBrain()) {
+			mob.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(pos, 0.6f, 1));
+		} else {
+			mob.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
+		}
+	}
+
 	private void remember(LivingEntity target) {
 		heard = target;
 		memory = MEMORY;
@@ -120,13 +136,13 @@ public final class CorruptedHearing implements VibrationSystem, VibrationSystem.
 		if (target == null) {
 			mob.playSound(SoundEvents.WARDEN_TENDRIL_CLICKS, 1.0f, mob.getVoicePitch());
 		}
-		if (source instanceof Player player && mob.canAttack(player)) {
+		if (source instanceof Player player && mob.canAttack(player) && !targetsWithBrain()) {
 			if (target == null || target == player) {
 				mob.setTarget(player);
 				remember(player);
 			}
 		} else if (target == null) {
-			mob.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
+			investigate(pos);
 		}
 	}
 

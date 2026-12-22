@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:vex",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:vex"
+}

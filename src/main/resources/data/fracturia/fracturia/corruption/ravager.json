@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:ravager",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:ravager"
+}

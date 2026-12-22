@@ -16,6 +16,8 @@
 		"container.StationErrorMixin",
 		"container.StationScreensMixin",
 		"container.StationSpritesMixin",
+		"corruption.CorruptedBreezeEyesMixin",
+		"corruption.CorruptedBreezeWindMixin",
 		"corruption.CorruptedClothesMixin",
 		"corruption.CorruptedDrownedLayerMixin",
 		"corruption.CorruptedEyesLayerMixin",
