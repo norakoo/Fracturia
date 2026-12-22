@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:warden",
 	"abilities": [],
+	"revival": { "chance": 0.05, "touching_chance": 0.05 },
 	"texture": "fracturia:warden"
 }
