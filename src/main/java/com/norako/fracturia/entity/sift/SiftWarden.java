@@ -1,6 +1,7 @@
 package com.norako.fracturia.entity.sift;
 
 import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.sift.ritual.SiftRituals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -17,7 +18,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Warden appelé par le rituel du Sift : 30 % moins résistant et moins fort que celui de base.
- * Il lâche un bloc musical des âmes, et replonge dans le sol si tous les joueurs sont partis.
+ * À sa mort, il lâche un bloc musical des âmes et révèle un morceau de la mélodie.
+ * Il replonge dans le sol si tous les joueurs sont partis.
  */
 public final class SiftWarden extends Warden {
 	/** Appliqué à l'attaque sonique, dont les dégâts ne dépendent pas des attributs. */
@@ -71,6 +73,9 @@ public final class SiftWarden extends Warden {
 		ItemEntity item = spawnAtLocation(level, FracturiaBlocks.SOUL_NOTE_BLOCK);
 		if (item != null) {
 			item.setUnlimitedLifetime();
+		}
+		if (altar != null) {
+			SiftRituals.onWardenKilled(level, altar);
 		}
 	}
 }

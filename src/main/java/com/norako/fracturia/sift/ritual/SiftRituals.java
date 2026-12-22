@@ -22,6 +22,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.SpawnUtil;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.entity.player.Player;
@@ -45,8 +46,8 @@ public final class SiftRituals extends SavedData {
 	private static final int WARDEN_SPREAD = 3;
 	private static final int WARDEN_SPREAD_HEIGHT = 6;
 	private static final int WARDEN_ATTEMPTS = 40;
-	/** Distance à laquelle les joueurs subissent l'Obscurité quand la mélodie est fausse. */
-	private static final int PUNISHMENT_RANGE = 24;
+	/** Distance à laquelle les joueurs subissent l'Obscurité quand la mélodie est fausse, et en sont libérés pour un indice. */
+	private static final int DARKNESS_RANGE = 24;
 	/** Temps entre deux nuages d'âmes au-dessus des notes déjà jouées. */
 	private static final int PLAYED_NOTE_INTERVAL = 10;
 
@@ -57,6 +58,8 @@ public final class SiftRituals extends SavedData {
 		new SavedDataType<>(Fracturia.id("sift_rituals"), SiftRituals::new, CODEC, null);
 
 	private final List<SiftRitual> rituals;
+	/** Les indices en train d'être joués. Ils durent quelques secondes : inutile de les sauvegarder. */
+	private final List<SiftClue> clues = new ArrayList<>();
 
 	private SiftRituals() {
 		this(List.of());
@@ -79,7 +82,7 @@ public final class SiftRituals extends SavedData {
 		ItemStack stack = player.getItemInHand(hand);
 		if (level instanceof ServerLevel serverLevel && !player.isSpectator()
 			&& isSingHorn(stack) && !player.getCooldowns().isOnCooldown(stack)) {
-			SiftAltar.find(level, player.blockPosition()).ifPresent(slots -> get(serverLevel).onHorn(serverLevel, player, slots));
+			SiftAltar.find(level, player.blockPosition()).ifPresent(slots -> get(serverLevel).onHorn(serverLevel, slots));
 		}
 		// La corne sonne normalement dans tous les cas.
 		return InteractionResult.PASS;
@@ -94,7 +97,7 @@ public final class SiftRituals extends SavedData {
 	 * L'Echo Golem vient au premier appel, et quand l'autel s'est éteint après une erreur.
 	 * Sinon, un Warden sort s'il manque des blocs musicaux.
 	 */
-	private void onHorn(ServerLevel level, Player player, List<BlockPos> slots) {
+	private void onHorn(ServerLevel level, List<BlockPos> slots) {
 		Optional<SiftRitual> ritual = rituals.stream().filter(known -> known.slots().equals(slots)).findFirst();
 		if (ritual.isEmpty()) {
 			rituals.add(SiftRitual.create(slots, level.getRandom()));
@@ -103,8 +106,7 @@ public final class SiftRituals extends SavedData {
 		} else if (ritual.get().silenced()) {
 			replace(ritual.get(), ritual.get().recall());
 			callGolem(level, slots);
-		} else if (!player.getInventory().hasAnyMatching(stack -> stack.is(FracturiaBlocks.SOUL_NOTE_BLOCK.asItem()))) {
-			// Un joueur qui a déjà un bloc en poche doit d'abord le poser.
+		} else {
 			callWarden(level, ritual.get());
 		}
 	}
@@ -126,10 +128,10 @@ public final class SiftRituals extends SavedData {
 		level.addFreshEntity(golem);
 	}
 
-	/** Fait sortir un Warden du sol, sauf s'il y en a déjà un pour cet autel ou si les 8 blocs sont posés. */
+	/** Fait sortir un Warden du sol, sauf s'il y en a déjà un pour cet autel, si les 8 blocs sont posés ou si le portail est ouvert. */
 	private static void callWarden(ServerLevel level, SiftRitual ritual) {
 		BlockPos altar = ritual.slots().getFirst();
-		if (ritual.isRevealing() || isComplete(level, ritual)
+		if (ritual.isRevealing() || ritual.isSolved() || isComplete(level, ritual)
 			|| !level.getEntities(FracturiaEntities.SIFT_WARDEN, warden -> warden.isAlive() && warden.belongsTo(altar)).isEmpty()) {
 			return;
 		}
@@ -175,7 +177,40 @@ public final class SiftRituals extends SavedData {
 				rituals.set(i, ritual.tick());
 				setDirty();
 			}
+			if (ritual.isOpening() && SiftOpening.grow(level, ritual.slots(), ritual.opening())) {
+				rituals.set(i, ritual.open());
+				setDirty();
+				if (ritual.opening() == SiftOpening.DURATION) {
+					level.playSound(null, center(ritual), SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.0F, 0.6F);
+				}
+			}
 		}
+		tickClues(level);
+	}
+
+	private void tickClues(ServerLevel level) {
+		for (SiftClue clue : clues) {
+			int slot = clue.slotToPlay();
+			if (slot >= 0) {
+				BlockPos pos = clue.slots().get(slot);
+				playNote(level, pos, slot);
+				soulsAbove(level, pos, 25);
+			}
+		}
+		clues.replaceAll(SiftClue::tick);
+		clues.removeIf(SiftClue::isFinished);
+	}
+
+	/** Un Warden du rituel meurt : l'autel joue un morceau de la mélodie, que les joueurs doivent retenir. */
+	public static void onWardenKilled(ServerLevel level, BlockPos altar) {
+		SiftRituals rituals = get(level);
+		rituals.ritualAt(altar).ifPresent(ritual -> {
+			int placed = (int) ritual.slots().stream().filter(slot -> hasNote(level, slot)).count();
+			rituals.clues.add(SiftClue.create(ritual, placed));
+			// L'Obscurité du Warden cacherait les blocs qui résonnent.
+			level.getPlayers(player -> player.blockPosition().closerThan(altar, DARKNESS_RANGE))
+				.forEach(player -> player.removeEffect(MobEffects.DARKNESS));
+		});
 	}
 
 	private static void reveal(ServerLevel level, SiftRitual ritual, int slot) {
@@ -190,6 +225,10 @@ public final class SiftRituals extends SavedData {
 		} else {
 			level.playSound(null, pos, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.BLOCKS, 0.6F, 1.4F);
 		}
+	}
+
+	private static BlockPos center(SiftRitual ritual) {
+		return ritual.slots().get(ritual.slots().size() / 2);
 	}
 
 	private static void setActivated(ServerLevel level, BlockPos slot, boolean activated) {
@@ -235,7 +274,7 @@ public final class SiftRituals extends SavedData {
 	/** La mélodie n'est jugée qu'à la dernière note : on ne peut pas la deviner note par note. */
 	private void addToMelody(ServerLevel level, SiftRitual ritual, int index) {
 		SiftRitual next = ritual.play(index);
-		BlockPos center = ritual.slots().get(ritual.slots().size() / 2);
+		BlockPos center = center(ritual);
 		if (next.played().size() < next.melody().size()) {
 			replace(ritual, next);
 		} else if (next.isSolved()) {
@@ -246,7 +285,7 @@ public final class SiftRituals extends SavedData {
 			replace(ritual, ritual.silence());
 			ritual.slots().forEach(slot -> setActivated(level, slot, false));
 			level.playSound(null, center, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.BLOCKS, 3.0F, 0.6F);
-			Warden.applyDarknessAround(level, Vec3.atCenterOf(center), null, PUNISHMENT_RANGE);
+			Warden.applyDarknessAround(level, Vec3.atCenterOf(center), null, DARKNESS_RANGE);
 		}
 	}
 

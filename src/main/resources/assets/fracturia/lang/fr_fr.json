@@ -5,6 +5,7 @@
 	"advancements.fracturia.kill_all_corrupted_mobs.description": "Tuez chaque créature corrompue au moins une fois.",
 	"itemGroup.fracturia.main": "Fracturia",
 	"block.fracturia.sonorous_deepslate": "Ardoise des abîmes sonore",
+	"block.fracturia.sift_membrane": "Membrane du Sift",
 	"block.fracturia.soul_note_block": "Bloc musical des âmes",
 	"subtitles.fracturia.block.sift.note": "Note du Sift",
 	"entity.fracturia.echo_golem": "Echo Golem",

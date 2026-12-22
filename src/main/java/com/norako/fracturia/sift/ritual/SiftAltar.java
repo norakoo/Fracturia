@@ -8,6 +8,7 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 /**
  * Retrouve l'autel autour d'un joueur : les 8 ardoises sonores, rangées de gauche à droite
@@ -43,6 +44,11 @@ public final class SiftAltar {
 		double forwardZ = averageZ(frame) - averageZ(slots);
 		slots.sort(Comparator.comparingDouble(pos -> pos.getZ() * forwardX - pos.getX() * forwardZ));
 		return Optional.of(List.copyOf(slots));
+	}
+
+	/** Les limites du cadre en reinforced deepslate, qui se trouve devant les ardoises. */
+	public static Optional<BoundingBox> frame(Level level, List<BlockPos> slots) {
+		return BoundingBox.encapsulatingPositions(blocksAround(level, slots.get(SLOTS / 2), SIZE, HEIGHT, FRAME_HEIGHT, false));
 	}
 
 	private static List<BlockPos> blocksAround(Level level, BlockPos center, int range, int down, int up, boolean slots) {

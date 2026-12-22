@@ -1,0 +1,41 @@
+{
+	"textures": {
+		"particle": "fracturia:block/sift_membrane",
+		"membrane": "fracturia:block/sift_membrane"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				6
+			],
+			"to": [
+				16,
+				16,
+				10
+			],
+			"light_emission": 12,
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						8,
+						12,
+						12
+					],
+					"texture": "#membrane"
+				},
+				"south": {
+					"uv": [
+						12,
+						8,
+						16,
+						12
+					],
+					"texture": "#membrane"
+				}
+			}
+		}
+	]
+}
