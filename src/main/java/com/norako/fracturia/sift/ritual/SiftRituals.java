@@ -64,16 +64,16 @@ public final class SiftRituals extends SavedData {
 	private static InteractionResult onUseItem(Player player, Level level, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (level instanceof ServerLevel serverLevel && !player.isSpectator()
-			&& isCallHorn(stack) && !player.getCooldowns().isOnCooldown(stack)) {
+			&& isSingHorn(stack) && !player.getCooldowns().isOnCooldown(stack)) {
 			SiftAltar.find(level, player.blockPosition()).ifPresent(slots -> get(serverLevel).start(serverLevel, slots));
 		}
 		// La corne sonne normalement dans tous les cas.
 		return InteractionResult.PASS;
 	}
 
-	private static boolean isCallHorn(ItemStack stack) {
+	private static boolean isSingHorn(ItemStack stack) {
 		InstrumentComponent instrument = stack.get(DataComponents.INSTRUMENT);
-		return instrument != null && instrument.instrument().is(Instruments.CALL_GOAT_HORN);
+		return instrument != null && instrument.instrument().is(Instruments.SING_GOAT_HORN);
 	}
 
 	private void start(ServerLevel level, List<BlockPos> slots) {
@@ -86,7 +86,7 @@ public final class SiftRituals extends SavedData {
 		spawnGolem(level, slots);
 	}
 
-	/** Fait sortir l'Echo Golem devant l'autel, tourné vers les blocs musicaux. */
+	/** Fait sortir l'Echo Golem devant l'autel, dos aux blocs musicaux et face aux joueurs. */
 	private static void spawnGolem(ServerLevel level, List<BlockPos> slots) {
 		Vec3 left = Vec3.atBottomCenterOf(slots.getFirst());
 		Vec3 right = Vec3.atBottomCenterOf(slots.getLast());
@@ -96,7 +96,7 @@ public final class SiftRituals extends SavedData {
 		Vec3 pos = left.add(right).scale(0.5).subtract(forward.scale(GOLEM_DISTANCE));
 
 		EchoGolem golem = new EchoGolem(FracturiaEntities.ECHO_GOLEM, level);
-		float yaw = (float) Math.toDegrees(Math.atan2(-forward.x, forward.z));
+		float yaw = (float) Math.toDegrees(Math.atan2(forward.x, -forward.z));
 		golem.snapTo(pos.x, pos.y, pos.z, yaw, 0.0F);
 		level.addFreshEntity(golem);
 	}

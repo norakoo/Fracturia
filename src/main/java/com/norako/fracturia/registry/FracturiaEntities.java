@@ -32,7 +32,7 @@ public final class FracturiaEntities {
 	/** Golem qui danse devant l'autel du Sift pendant que le rituel commence. */
 	public static final EntityType<EchoGolem> ECHO_GOLEM = register(
 		"echo_golem",
-		EntityType.Builder.<EchoGolem>of(EchoGolem::new, MobCategory.MISC).noLootTable().noSave().fireImmune().sized(1.4f, 2.6f).clientTrackingRange(8)
+		EntityType.Builder.<EchoGolem>of(EchoGolem::new, MobCategory.MISC).noLootTable().noSave().fireImmune().sized(1.6f, 3.0f).clientTrackingRange(8)
 	);
 
 	private FracturiaEntities() {
