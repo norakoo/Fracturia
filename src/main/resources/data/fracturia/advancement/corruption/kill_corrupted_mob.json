@@ -1,5 +1,5 @@
 {
-	"parent": "fracturia:root",
+	"parent": "minecraft:adventure/kill_mob_near_sculk_catalyst",
 	"display": {
 		"icon": {
 			"id": "minecraft:echo_shard"

@@ -2,7 +2,7 @@
 	"parent": "fracturia:corruption/kill_corrupted_mob",
 	"display": {
 		"icon": {
-			"id": "minecraft:sculk_catalyst"
+			"id": "minecraft:sculk_shrieker"
 		},
 		"title": {
 			"translate": "advancements.fracturia.kill_all_corrupted_mobs.title"
