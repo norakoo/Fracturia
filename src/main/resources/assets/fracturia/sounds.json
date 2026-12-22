@@ -1,4 +1,36 @@
 {
+	"block.sift.note1": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note1" ]
+	},
+	"block.sift.note2": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note2" ]
+	},
+	"block.sift.note3": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note3" ]
+	},
+	"block.sift.note4": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note4" ]
+	},
+	"block.sift.note5": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note5" ]
+	},
+	"block.sift.note6": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note6" ]
+	},
+	"block.sift.note7": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note7" ]
+	},
+	"block.sift.note8": {
+		"subtitle": "subtitles.fracturia.block.sift.note",
+		"sounds": [ "fracturia:block/sift/note8" ]
+	},
 	"ui.advancements.open": {
 		"sounds": [
 			{ "name": "minecraft:item/book/open_flip1", "volume": 0.45 },

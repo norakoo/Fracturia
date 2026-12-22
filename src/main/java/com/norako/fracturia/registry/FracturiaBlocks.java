@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.block.SonorousDeepslateBlock;
+import com.norako.fracturia.block.SoulNoteBlock;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,6 +28,14 @@ public final class FracturiaBlocks {
 			.strength(55.0F, 1200.0F)
 			.pushReaction(PushReaction.IMMOVEABLE)
 			.noLootTable());
+
+	/** Se pose seulement sur une ardoise sonore allumée. */
+	public static final Block SOUL_NOTE_BLOCK = register("soul_note_block", SoulNoteBlock::new,
+		BlockBehaviour.Properties.of()
+			.mapColor(MapColor.WOOD)
+			.sound(SoundType.WOOD)
+			.strength(0.8F)
+			.pushReaction(PushReaction.IMMOVEABLE));
 
 	private FracturiaBlocks() {
 	}

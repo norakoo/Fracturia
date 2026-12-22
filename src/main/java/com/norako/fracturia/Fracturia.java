@@ -11,7 +11,9 @@ import com.norako.fracturia.registry.FracturiaCreativeTabs;
 import com.norako.fracturia.registry.FracturiaEffects;
 import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaItems;
+import com.norako.fracturia.registry.FracturiaSounds;
 import com.norako.fracturia.registry.FracturiaTriggers;
+import com.norako.fracturia.sift.ritual.SiftRituals;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -28,6 +30,7 @@ public final class Fracturia implements ModInitializer {
 	public void onInitialize() {
 		AdvancementCountRules.load();
 		FracturiaNetworking.register();
+		FracturiaSounds.register();
 		FracturiaBlocks.register();
 		FracturiaItems.register();
 		FracturiaEffects.register();
@@ -35,6 +38,7 @@ public final class Fracturia implements ModInitializer {
 		FracturiaCreativeTabs.register();
 		FracturiaAttachments.register();
 		Corruption.register();
+		SiftRituals.register();
 		FracturiaTriggers.register();
 		FracturiaCommands.register();
 		FracturiaProgression.register();

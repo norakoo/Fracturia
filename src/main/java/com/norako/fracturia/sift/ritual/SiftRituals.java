@@ -1,0 +1,148 @@
+package com.norako.fracturia.sift.ritual;
+
+import com.mojang.serialization.Codec;
+import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.block.SonorousDeepslateBlock;
+import com.norako.fracturia.entity.sift.EchoGolem;
+import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.registry.FracturiaEntities;
+import com.norako.fracturia.registry.FracturiaSounds;
+import java.util.ArrayList;
+import java.util.List;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Instruments;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.InstrumentComponent;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Les rituels de toutes les Ancient Cities d'une dimension, sauvegardés avec le monde.
+ */
+public final class SiftRituals extends SavedData {
+	/** Distance entre l'Echo Golem et les ardoises. */
+	private static final double GOLEM_DISTANCE = 2.0;
+
+	private static final Codec<SiftRituals> CODEC = SiftRitual.CODEC.listOf()
+		.xmap(SiftRituals::new, rituals -> rituals.rituals)
+		.fieldOf("rituals").codec();
+	private static final SavedDataType<SiftRituals> TYPE =
+		new SavedDataType<>(Fracturia.id("sift_rituals"), SiftRituals::new, CODEC, null);
+
+	private final List<SiftRitual> rituals;
+
+	private SiftRituals() {
+		this(List.of());
+	}
+
+	private SiftRituals(List<SiftRitual> rituals) {
+		this.rituals = new ArrayList<>(rituals);
+	}
+
+	public static void register() {
+		UseItemCallback.EVENT.register(SiftRituals::onUseItem);
+		ServerTickEvents.END_LEVEL_TICK.register(level -> get(level).tick(level));
+	}
+
+	private static SiftRituals get(ServerLevel level) {
+		return level.getDataStorage().computeIfAbsent(TYPE);
+	}
+
+	private static InteractionResult onUseItem(Player player, Level level, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
+		if (level instanceof ServerLevel serverLevel && !player.isSpectator()
+			&& isCallHorn(stack) && !player.getCooldowns().isOnCooldown(stack)) {
+			SiftAltar.find(level, player.blockPosition()).ifPresent(slots -> get(serverLevel).start(serverLevel, slots));
+		}
+		// La corne sonne normalement dans tous les cas.
+		return InteractionResult.PASS;
+	}
+
+	private static boolean isCallHorn(ItemStack stack) {
+		InstrumentComponent instrument = stack.get(DataComponents.INSTRUMENT);
+		return instrument != null && instrument.instrument().is(Instruments.CALL_GOAT_HORN);
+	}
+
+	private void start(ServerLevel level, List<BlockPos> slots) {
+		if (rituals.stream().anyMatch(ritual -> ritual.slots().equals(slots))) {
+			return;
+		}
+		rituals.add(SiftRitual.create(slots, level.getRandom()));
+		setDirty();
+		level.playSound(null, slots.get(slots.size() / 2), SoundEvents.SCULK_CATALYST_BLOOM, SoundSource.BLOCKS, 2.0F, 0.6F);
+		spawnGolem(level, slots);
+	}
+
+	/** Fait sortir l'Echo Golem devant l'autel, tourné vers les blocs musicaux. */
+	private static void spawnGolem(ServerLevel level, List<BlockPos> slots) {
+		Vec3 left = Vec3.atBottomCenterOf(slots.getFirst());
+		Vec3 right = Vec3.atBottomCenterOf(slots.getLast());
+		Vec3 along = right.subtract(left).normalize();
+		// Un quart de tour depuis l'axe gauche-droite donne la direction du cadre.
+		Vec3 forward = new Vec3(along.z, 0.0, -along.x);
+		Vec3 pos = left.add(right).scale(0.5).subtract(forward.scale(GOLEM_DISTANCE));
+
+		EchoGolem golem = new EchoGolem(FracturiaEntities.ECHO_GOLEM, level);
+		float yaw = (float) Math.toDegrees(Math.atan2(-forward.x, forward.z));
+		golem.snapTo(pos.x, pos.y, pos.z, yaw, 0.0F);
+		level.addFreshEntity(golem);
+	}
+
+	private void tick(ServerLevel level) {
+		for (int i = 0; i < rituals.size(); i++) {
+			SiftRitual ritual = rituals.get(i);
+			if (ritual.isRevealing() && ritual.slots().stream().allMatch(level::isLoaded)) {
+				int slot = ritual.slotToReveal();
+				if (slot >= 0) {
+					reveal(level, ritual, slot);
+				}
+				rituals.set(i, ritual.tick());
+				setDirty();
+			}
+		}
+	}
+
+	private static void reveal(ServerLevel level, SiftRitual ritual, int slot) {
+		BlockPos pos = ritual.slots().get(slot);
+		BlockState state = level.getBlockState(pos);
+		if (state.is(FracturiaBlocks.SONOROUS_DEEPSLATE)) {
+			level.setBlockAndUpdate(pos, state.setValue(SonorousDeepslateBlock.ACTIVATED, true));
+		}
+		if (ritual.given().contains(slot)) {
+			level.destroyBlock(pos.above(), true);
+			level.setBlockAndUpdate(pos.above(), FracturiaBlocks.SOUL_NOTE_BLOCK.defaultBlockState());
+			playNote(level, pos, slot);
+		} else {
+			level.playSound(null, pos, SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.BLOCKS, 0.6F, 1.4F);
+		}
+	}
+
+	/** Joue la note de cette ardoise, quand un joueur touche le bloc musical posé dessus. */
+	public static void playNote(ServerLevel level, BlockPos slot) {
+		for (SiftRitual ritual : get(level).rituals) {
+			int index = ritual.slots().indexOf(slot);
+			if (index >= 0) {
+				playNote(level, slot, index);
+				return;
+			}
+		}
+	}
+
+	private static void playNote(ServerLevel level, BlockPos slot, int index) {
+		level.playSound(null, slot.above(), FracturiaSounds.SIFT_NOTES.get(index), SoundSource.RECORDS, 2.0F, 1.0F);
+		level.sendParticles(ParticleTypes.SCULK_SOUL, slot.getX() + 0.5, slot.getY() + 2.1, slot.getZ() + 0.5, 8, 0.2, 0.2, 0.2, 0.03);
+	}
+}

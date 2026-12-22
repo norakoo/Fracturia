@@ -21,6 +21,7 @@ public final class FracturiaCreativeTabs {
 			.displayItems((parameters, output) -> {
 				output.accept(FracturiaItems.DEBUG_TOOL);
 				output.accept(FracturiaBlocks.SONOROUS_DEEPSLATE);
+				output.accept(FracturiaBlocks.SOUL_NOTE_BLOCK);
 			})
 			.build()
 	);
