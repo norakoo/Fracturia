@@ -1,0 +1,19 @@
+{
+	"parent": "fracturia:root",
+	"display": {
+		"icon": {
+			"id": "minecraft:echo_shard"
+		},
+		"title": {
+			"translate": "advancements.fracturia.kill_corrupted_mob.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.kill_corrupted_mob.description"
+		}
+	},
+	"criteria": {
+		"killed": {
+			"trigger": "fracturia:corrupted_mob_killed"
+		}
+	}
+}

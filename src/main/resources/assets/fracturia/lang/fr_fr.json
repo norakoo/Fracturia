@@ -1,4 +1,10 @@
 {
+	"advancements.fracturia.root.title": "Fracturia",
+	"advancements.fracturia.root.description": "Les mystères de Fracturia.",
+	"advancements.fracturia.kill_corrupted_mob.title": "Corruption repoussée",
+	"advancements.fracturia.kill_corrupted_mob.description": "Tuez une créature corrompue.",
+	"advancements.fracturia.kill_all_corrupted_mobs.title": "Purge totale",
+	"advancements.fracturia.kill_all_corrupted_mobs.description": "Tuez chaque créature corrompue au moins une fois.",
 	"itemGroup.fracturia.main": "Fracturia",
 	"item.fracturia.debug_tool": "Outil de test",
 	"command.fracturia.progression": "Exécuteurs Célestes vaincus : %s/%s (%s)",

@@ -10,6 +10,7 @@ import com.norako.fracturia.registry.FracturiaCreativeTabs;
 import com.norako.fracturia.registry.FracturiaEffects;
 import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaItems;
+import com.norako.fracturia.registry.FracturiaTriggers;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -32,6 +33,7 @@ public final class Fracturia implements ModInitializer {
 		FracturiaCreativeTabs.register();
 		FracturiaAttachments.register();
 		Corruption.register();
+		FracturiaTriggers.register();
 		FracturiaCommands.register();
 		FracturiaProgression.register();
 		LOGGER.info("Fracturia initialisé");

@@ -1,0 +1,45 @@
+{
+	"parent": "fracturia:corruption/kill_corrupted_mob",
+	"display": {
+		"icon": {
+			"id": "minecraft:sculk_catalyst"
+		},
+		"title": {
+			"translate": "advancements.fracturia.kill_all_corrupted_mobs.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.kill_all_corrupted_mobs.description"
+		},
+		"frame": "challenge"
+	},
+	"rewards": {
+		"experience": 100
+	},
+	"criteria": {
+		"bogged": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:bogged" } },
+		"breeze": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:breeze" } },
+		"cave_spider": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:cave_spider" } },
+		"creeper": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:creeper" } },
+		"drowned": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:drowned" } },
+		"elder_guardian": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:elder_guardian" } },
+		"enderman": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:enderman" } },
+		"evoker": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:evoker" } },
+		"guardian": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:guardian" } },
+		"husk": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:husk" } },
+		"parched": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:parched" } },
+		"phantom": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:phantom" } },
+		"pillager": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:pillager" } },
+		"ravager": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:ravager" } },
+		"silverfish": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:silverfish" } },
+		"skeleton": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:skeleton" } },
+		"slime": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:slime" } },
+		"spider": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:spider" } },
+		"stray": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:stray" } },
+		"vex": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:vex" } },
+		"vindicator": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:vindicator" } },
+		"warden": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:warden" } },
+		"witch": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:witch" } },
+		"zombie": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:zombie" } },
+		"zombie_villager": { "trigger": "fracturia:corrupted_mob_killed", "conditions": { "mob": "minecraft:zombie_villager" } }
+	}
+}

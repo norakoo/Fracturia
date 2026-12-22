@@ -1,4 +1,10 @@
 {
+	"advancements.fracturia.root.title": "Fracturia",
+	"advancements.fracturia.root.description": "The mysteries of Fracturia.",
+	"advancements.fracturia.kill_corrupted_mob.title": "Corruption Repelled",
+	"advancements.fracturia.kill_corrupted_mob.description": "Kill a corrupted creature.",
+	"advancements.fracturia.kill_all_corrupted_mobs.title": "Total Purge",
+	"advancements.fracturia.kill_all_corrupted_mobs.description": "Kill every corrupted creature at least once.",
 	"itemGroup.fracturia.main": "Fracturia",
 	"item.fracturia.debug_tool": "Debug Tool",
 	"command.fracturia.progression": "Celestial Executors defeated: %s/%s (%s)",
