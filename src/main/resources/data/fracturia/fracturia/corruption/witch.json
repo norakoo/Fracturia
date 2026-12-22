@@ -1,0 +1,6 @@
+{
+	"entity": "minecraft:witch",
+	"abilities": ["darkness", "hearing", "dark_potions"],
+	"texture": "fracturia:witch",
+	"name": "entity.fracturia.corrupted.feminine"
+}

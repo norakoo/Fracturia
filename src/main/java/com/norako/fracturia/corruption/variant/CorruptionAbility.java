@@ -20,7 +20,9 @@ public enum CorruptionAbility implements StringRepresentable {
 	/** Un joueur qui la regarde est plongé dans l'Obscurité (Enderman). */
 	DARK_GAZE("dark_gaze"),
 	/** Elle ne craint plus l'eau (Enderman). */
-	WATERPROOF("waterproof");
+	WATERPROOF("waterproof"),
+	/** Ses potions ont des effets deux fois plus forts et donnent l'Obscurité (sorcière). */
+	DARK_POTIONS("dark_potions");
 
 	public static final Codec<CorruptionAbility> CODEC = StringRepresentable.fromEnum(CorruptionAbility::values);
 

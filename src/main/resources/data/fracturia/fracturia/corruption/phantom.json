@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:phantom",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:phantom"
+}

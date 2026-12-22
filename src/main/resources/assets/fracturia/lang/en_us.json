@@ -15,6 +15,7 @@
 	"command.fracturia.unknown_executor": "Unknown Celestial Executor: %s",
 	"effect.fracturia.webbed": "Webbed",
 	"entity.fracturia.corrupted": "Corrupted %s",
+	"entity.fracturia.corrupted.feminine": "Corrupted %s",
 	"entity.fracturia.corrupted_web": "Corrupted Web",
 	"entity.fracturia.test_boss": "Test Boss",
 	"entity.fracturia.test_boss.phase": "The test boss enters phase %s!",

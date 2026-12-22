@@ -23,9 +23,13 @@ import net.minecraft.world.entity.EntityType;
  * @param texture   son apparence : {@code fracturia:zombie} utilise {@code textures/entity/corrupted/zombie.png}
  *                  et {@code zombie_glow.png} (partie lumineuse), plus {@code zombie_baby.png} et
  *                  {@code zombie_baby_glow.png} pour les bébés. Absente : apparence normale.
+ * @param name      clé de traduction de son nom, qui reçoit le nom normal. Par défaut « %s Corrompu » ;
+ *                  {@code entity.fracturia.corrupted.feminine} donne « %s Corrompue »
  */
 public record CorruptionVariant(EntityType<?> entity, CorruptionStats stats, List<CorruptionAbility> abilities,
-		RevivalRules revival, Optional<Identifier> texture) {
+		RevivalRules revival, Optional<Identifier> texture, String name) {
+	private static final String DEFAULT_NAME = "entity.fracturia.corrupted";
+
 	public static final ResourceKey<Registry<CorruptionVariant>> REGISTRY =
 		ResourceKey.createRegistryKey(Fracturia.id("corruption"));
 
@@ -34,7 +38,8 @@ public record CorruptionVariant(EntityType<?> entity, CorruptionStats stats, Lis
 		CorruptionStats.CODEC.optionalFieldOf("stats", CorruptionStats.DEFAULT).forGetter(CorruptionVariant::stats),
 		CorruptionAbility.CODEC.listOf().optionalFieldOf("abilities", List.of()).forGetter(CorruptionVariant::abilities),
 		RevivalRules.CODEC.optionalFieldOf("revival", RevivalRules.DEFAULT).forGetter(CorruptionVariant::revival),
-		Identifier.CODEC.optionalFieldOf("texture").forGetter(CorruptionVariant::texture)
+		Identifier.CODEC.optionalFieldOf("texture").forGetter(CorruptionVariant::texture),
+		Codec.STRING.optionalFieldOf("name", DEFAULT_NAME).forGetter(CorruptionVariant::name)
 	).apply(instance, CorruptionVariant::new));
 
 	public boolean has(CorruptionAbility ability) {

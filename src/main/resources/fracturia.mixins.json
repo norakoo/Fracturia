@@ -10,7 +10,9 @@
 		"corruption.CorruptedEndermanMixin",
 		"corruption.CorruptedMobMixin",
 		"corruption.CorruptedNameMixin",
+		"corruption.CorruptedSilverfishMixin",
 		"corruption.CorruptedVoiceMixin",
+		"corruption.CorruptedWitchMixin",
 		"corruption.IncurableCorruptionMixin",
 		"corruption.RevivalImmobileMixin"
 	],

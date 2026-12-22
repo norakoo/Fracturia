@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:cave_spider",
 	"abilities": ["darkness", "hearing", "web_shot"],
-	"texture": "fracturia:cave_spider"
+	"texture": "fracturia:cave_spider",
+	"name": "entity.fracturia.corrupted.feminine"
 }

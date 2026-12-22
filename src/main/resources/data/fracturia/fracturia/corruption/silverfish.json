@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:silverfish",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:silverfish"
+}

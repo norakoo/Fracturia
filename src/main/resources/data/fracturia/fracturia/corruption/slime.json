@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:slime",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:slime"
+}

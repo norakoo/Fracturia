@@ -33,7 +33,7 @@ public final class Corruption {
 	private static final Identifier MODIFIER = Fracturia.id("corruption");
 
 	/** Durée de l'Obscurité infligée par un coup (5 secondes). */
-	private static final int DARKNESS_TICKS = 100;
+	public static final int DARKNESS_TICKS = 100;
 
 	private Corruption() {
 	}

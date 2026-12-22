@@ -20,6 +20,7 @@
 		"corruption.CorruptedDrownedLayerMixin",
 		"corruption.CorruptedEyesLayerMixin",
 		"corruption.CorruptedRendererMixin",
+		"corruption.CorruptedSlimeLayerMixin",
 		"corruption.CorruptedVillagerLayerMixin",
 		"corruption.WebbedFovMixin",
 		"hud.BossHealthOverlayAccessor",
