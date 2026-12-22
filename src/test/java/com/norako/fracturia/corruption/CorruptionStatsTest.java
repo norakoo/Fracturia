@@ -14,9 +14,9 @@ class CorruptionStatsTest {
 	}
 
 	@Test
-	void missingValuesAreDoubled() {
-		assertEquals(CorruptionStats.DOUBLED, parse("{}").getOrThrow());
-		assertEquals(new CorruptionStats(3.0, 2.0, 2.0, 2.0), parse("{\"health\": 3}").getOrThrow());
+	void missingValuesUseDefault() {
+		assertEquals(CorruptionStats.DEFAULT, parse("{}").getOrThrow());
+		assertEquals(new CorruptionStats(3.0, 2.0, 1.0, 2.0), parse("{\"health\": 3}").getOrThrow());
 	}
 
 	@Test

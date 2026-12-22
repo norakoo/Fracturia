@@ -4,7 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /**
- * Multiplicateurs de statistiques d'une variante corrompue. Une valeur absente du JSON vaut {@link #DEFAULT}.
+ * Multiplicateurs de statistiques d'une variante corrompue. Une valeur absente du JSON prend celle de
+ * {@link #DEFAULT}.
  *
  * @param health vie maximale
  * @param damage dégâts au corps à corps
@@ -12,17 +13,16 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
  * @param armor  armure naturelle (celle de l'équipement s'ajoute puis est multipliée aussi)
  */
 public record CorruptionStats(double health, double damage, double speed, double armor) {
-	/** Un mob corrompu est deux fois plus fort. */
-	public static final double DEFAULT = 2.0;
-	public static final CorruptionStats DOUBLED = new CorruptionStats(DEFAULT, DEFAULT, DEFAULT, DEFAULT);
+	/** Un mob corrompu est deux fois plus fort, mais garde sa vitesse. */
+	public static final CorruptionStats DEFAULT = new CorruptionStats(2.0, 2.0, 1.0, 2.0);
 
 	private static final Codec<Double> MULTIPLIER = Codec.doubleRange(0.1, 100.0);
 
 	public static final Codec<CorruptionStats> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-		MULTIPLIER.optionalFieldOf("health", DEFAULT).forGetter(CorruptionStats::health),
-		MULTIPLIER.optionalFieldOf("damage", DEFAULT).forGetter(CorruptionStats::damage),
-		MULTIPLIER.optionalFieldOf("speed", DEFAULT).forGetter(CorruptionStats::speed),
-		MULTIPLIER.optionalFieldOf("armor", DEFAULT).forGetter(CorruptionStats::armor)
+		MULTIPLIER.optionalFieldOf("health", DEFAULT.health).forGetter(CorruptionStats::health),
+		MULTIPLIER.optionalFieldOf("damage", DEFAULT.damage).forGetter(CorruptionStats::damage),
+		MULTIPLIER.optionalFieldOf("speed", DEFAULT.speed).forGetter(CorruptionStats::speed),
+		MULTIPLIER.optionalFieldOf("armor", DEFAULT.armor).forGetter(CorruptionStats::armor)
 	).apply(instance, CorruptionStats::new));
 
 	/**

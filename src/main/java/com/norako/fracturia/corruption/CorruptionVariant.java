@@ -29,7 +29,7 @@ public record CorruptionVariant(EntityType<?> entity, CorruptionStats stats, Lis
 
 	public static final Codec<CorruptionVariant> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 		BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("entity").forGetter(CorruptionVariant::entity),
-		CorruptionStats.CODEC.optionalFieldOf("stats", CorruptionStats.DOUBLED).forGetter(CorruptionVariant::stats),
+		CorruptionStats.CODEC.optionalFieldOf("stats", CorruptionStats.DEFAULT).forGetter(CorruptionVariant::stats),
 		CorruptionAbility.CODEC.listOf().optionalFieldOf("abilities", List.of()).forGetter(CorruptionVariant::abilities),
 		Identifier.CODEC.optionalFieldOf("texture").forGetter(CorruptionVariant::texture)
 	).apply(instance, CorruptionVariant::new));
