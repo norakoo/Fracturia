@@ -7,6 +7,7 @@ import com.norako.fracturia.network.FracturiaNetworking;
 import com.norako.fracturia.progression.FracturiaProgression;
 import com.norako.fracturia.registry.FracturiaAttachments;
 import com.norako.fracturia.registry.FracturiaCreativeTabs;
+import com.norako.fracturia.registry.FracturiaEffects;
 import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaItems;
 import net.fabricmc.api.ModInitializer;
@@ -26,6 +27,7 @@ public final class Fracturia implements ModInitializer {
 		AdvancementCountRules.load();
 		FracturiaNetworking.register();
 		FracturiaItems.register();
+		FracturiaEffects.register();
 		FracturiaEntities.register();
 		FracturiaCreativeTabs.register();
 		FracturiaAttachments.register();

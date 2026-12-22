@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:creeper",
+	"abilities": ["darkness", "hearing", "sculk_blast"],
+	"texture": "fracturia:creeper"
+}

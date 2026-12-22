@@ -16,6 +16,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 /**
  * Point d'entrée client : rendu, écrans, modèles animés.
@@ -26,6 +27,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		FracturiaClientConfig.load();
 		HdBossBarStyles.registerDefaults();
 		EntityRendererRegistry.register(FracturiaEntities.TEST_BOSS, TestBossRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.CORRUPTED_WEB, ThrownItemRenderer::new);
 
 		ClientPlayNetworking.registerGlobalReceiver(BossBarStylePayload.TYPE,
 			(payload, context) -> BossBarStyles.put(payload.barId(), payload.style()));

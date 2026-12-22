@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:enderman",
+	"abilities": ["darkness", "hearing", "aggressive", "dark_gaze", "waterproof"],
+	"texture": "fracturia:enderman"
+}

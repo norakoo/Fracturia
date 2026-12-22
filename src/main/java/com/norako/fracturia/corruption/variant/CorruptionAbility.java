@@ -10,7 +10,17 @@ public enum CorruptionAbility implements StringRepresentable {
 	/** Elle entend les vibrations et repère les joueurs à travers les murs, sauf s'ils s'accroupissent. */
 	HEARING("hearing"),
 	/** Elle crie au début d'un combat et appelle les créatures corrompues proches. */
-	CALL("call");
+	CALL("call"),
+	/** Son explosion est multipliée par ses dégâts et laisse du Sculk (creeper). */
+	SCULK_BLAST("sculk_blast"),
+	/** Elle tire de loin une toile qui fixe sa cible sur place (araignées). */
+	WEB_SHOT("web_shot"),
+	/** Elle attaque les joueurs sans avoir été provoquée. */
+	AGGRESSIVE("aggressive"),
+	/** Un joueur qui la regarde est plongé dans l'Obscurité (Enderman). */
+	DARK_GAZE("dark_gaze"),
+	/** Elle ne craint plus l'eau (Enderman). */
+	WATERPROOF("waterproof");
 
 	public static final Codec<CorruptionAbility> CODEC = StringRepresentable.fromEnum(CorruptionAbility::values);
 

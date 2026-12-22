@@ -17,6 +17,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -55,9 +56,14 @@ public final class Corruption {
 		});
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> {
 			if (!blocked && source.getEntity() instanceof Mob attacker && hasAbility(attacker, CorruptionAbility.DARKNESS)) {
-				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, DARKNESS_TICKS), attacker);
+				darken(victim, attacker);
 			}
 		});
+	}
+
+	/** Plonge la victime dans l'Obscurité. */
+	public static void darken(LivingEntity victim, Mob source) {
+		victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, DARKNESS_TICKS), source);
 	}
 
 	/** Disponible côté serveur et côté client. */
@@ -98,10 +104,15 @@ public final class Corruption {
 	 * passent déjà par son attribut de dégâts.
 	 */
 	public static float rangedDamageMultiplier(DamageSource source) {
-		if (source.getEntity() instanceof Mob attacker && source.getDirectEntity() != attacker && isCorrupted(attacker)) {
-			return variantOf(attacker.level(), attacker.getType()).map(variant -> (float) variant.stats().damage()).orElse(1.0f);
+		return source.getEntity() instanceof Mob attacker && source.getDirectEntity() != attacker ? damageMultiplier(attacker) : 1.0f;
+	}
+
+	/** Multiplicateur de dégâts de la créature, 1 si elle n'est pas corrompue. */
+	public static float damageMultiplier(Mob mob) {
+		if (!isCorrupted(mob)) {
+			return 1.0f;
 		}
-		return 1.0f;
+		return variantOf(mob.level(), mob.getType()).map(variant -> (float) variant.stats().damage()).orElse(1.0f);
 	}
 
 	private static void applyStats(Mob mob) {

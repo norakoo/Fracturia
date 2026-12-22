@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:spider",
+	"abilities": ["darkness", "hearing", "web_shot"],
+	"texture": "fracturia:spider"
+}

@@ -2,7 +2,9 @@ package com.norako.fracturia.mixin.corruption;
 
 import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.corruption.ability.CorruptedCall;
+import com.norako.fracturia.corruption.ability.CorruptedGoals;
 import com.norako.fracturia.corruption.ability.CorruptedHearing;
+import com.norako.fracturia.corruption.ability.DarkGaze;
 import com.norako.fracturia.corruption.revival.CorruptionRevival;
 import com.norako.fracturia.corruption.variant.CorruptionAbility;
 import java.util.function.BiConsumer;
@@ -12,10 +14,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gameevent.DynamicGameEventListener;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -31,6 +36,18 @@ public abstract class CorruptedMobMixin extends LivingEntity {
 
 	@Unique
 	private CorruptedHearing fracturia$hearing;
+
+	/** Les comportements corrompus ont été ajoutés à cette créature. */
+	@Unique
+	private boolean fracturia$goalsAdded;
+
+	@Shadow
+	@Final
+	protected GoalSelector goalSelector;
+
+	@Shadow
+	@Final
+	protected GoalSelector targetSelector;
 
 	protected CorruptedMobMixin(EntityType<? extends LivingEntity> type, Level level) {
 		super(type, level);
@@ -50,6 +67,10 @@ public abstract class CorruptedMobMixin extends LivingEntity {
 			return;
 		}
 		if (this.level() instanceof ServerLevel level) {
+			if (!fracturia$goalsAdded) {
+				fracturia$goalsAdded = true;
+				CorruptedGoals.add((Mob) (Object) this, this.goalSelector, this.targetSelector);
+			}
 			if (fracturia$hearing == null && Corruption.hasAbility((Mob) (Object) this, CorruptionAbility.HEARING)) {
 				fracturia$hearing = new CorruptedHearing((Mob) (Object) this);
 				fracturia$hearing.listener().add(level);
@@ -58,6 +79,7 @@ public abstract class CorruptedMobMixin extends LivingEntity {
 				fracturia$hearing.tick(level);
 			}
 			CorruptedCall.tick(level, (Mob) (Object) this);
+			DarkGaze.tick(level, (Mob) (Object) this);
 		} else if (!this.isInvisible() && this.getRandom().nextInt(FRACTURIA$SOUL_INTERVAL) == 0) {
 			this.level().addParticle(ParticleTypes.SCULK_SOUL,
 				this.getRandomX(0.6), this.getRandomY(), this.getRandomZ(0.6), 0.0, 0.03, 0.0);

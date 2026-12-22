@@ -5,7 +5,9 @@
 	"mixins": [
 		"advancement.PlayerAdvancementsMixin",
 		"corruption.CorruptedArrowMixin",
+		"corruption.CorruptedCreeperMixin",
 		"corruption.CorruptedDamageMixin",
+		"corruption.CorruptedEndermanMixin",
 		"corruption.CorruptedMobMixin",
 		"corruption.CorruptedNameMixin",
 		"corruption.CorruptedVoiceMixin",

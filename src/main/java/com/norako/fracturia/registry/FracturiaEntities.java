@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.entity.boss.test.TestBoss;
+import com.norako.fracturia.entity.projectile.CorruptedWeb;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,6 +20,12 @@ public final class FracturiaEntities {
 	public static final EntityType<TestBoss> TEST_BOSS = register(
 		"test_boss",
 		EntityType.Builder.of(TestBoss::new, MobCategory.MONSTER).sized(0.6f, 1.95f)
+	);
+
+	/** Toile tirée par les araignées corrompues. */
+	public static final EntityType<CorruptedWeb> CORRUPTED_WEB = register(
+		"corrupted_web",
+		EntityType.Builder.<CorruptedWeb>of(CorruptedWeb::new, MobCategory.MISC).noLootTable().sized(0.4f, 0.4f).clientTrackingRange(4).updateInterval(10)
 	);
 
 	private FracturiaEntities() {
