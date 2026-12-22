@@ -37,7 +37,7 @@ public final class SiftOpening {
 			for (int up = 1; up < height; up++) {
 				BlockPos pos = new BlockPos(frame.minX() + (alongX ? side : 0), frame.minY() + up, frame.minZ() + (alongX ? 0 : side));
 				if (appearsAt(pos, side, width, up, height) == ticks && level.getBlockState(pos).canBeReplaced()) {
-					level.setBlockAndUpdate(pos, FracturiaBlocks.SIFT_MEMBRANE.stateAt(pos, axis));
+					level.setBlockAndUpdate(pos, FracturiaBlocks.SIFT_MEMBRANE.stateAt(level, pos, axis));
 					level.playSound(null, pos, SoundEvents.SCULK_BLOCK_SPREAD, SoundSource.BLOCKS, 1.0F, 0.7F);
 				}
 			}

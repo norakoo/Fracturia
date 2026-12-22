@@ -15,22 +15,23 @@
 				16,
 				10
 			],
-			"light_emission": 12,
+			"shade_direction_override": "up",
+			"light_emission": 15,
 			"faces": {
 				"north": {
 					"uv": [
-						16,
+						8,
 						12,
-						12,
+						6,
 						16
 					],
 					"texture": "#membrane"
 				},
 				"south": {
 					"uv": [
+						6,
 						12,
-						12,
-						16,
+						8,
 						16
 					],
 					"texture": "#membrane"

@@ -1,116 +1,752 @@
 {
-	"variants": {
-		"axis=x,column=0,row=0": {
-			"model": "fracturia:block/sift_membrane/0_0"
+	"multipart": [
+		{
+			"when": {
+				"axis": "x",
+				"column": "0",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_0"
+			}
 		},
-		"axis=x,column=0,row=1": {
-			"model": "fracturia:block/sift_membrane/0_1"
+		{
+			"when": {
+				"axis": "x",
+				"column": "0",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_1"
+			}
 		},
-		"axis=x,column=0,row=2": {
-			"model": "fracturia:block/sift_membrane/0_2"
+		{
+			"when": {
+				"axis": "x",
+				"column": "0",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_2"
+			}
 		},
-		"axis=x,column=0,row=3": {
-			"model": "fracturia:block/sift_membrane/0_3"
+		{
+			"when": {
+				"axis": "x",
+				"column": "0",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_3"
+			}
 		},
-		"axis=x,column=1,row=0": {
-			"model": "fracturia:block/sift_membrane/1_0"
+		{
+			"when": {
+				"axis": "x",
+				"column": "1",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_0"
+			}
 		},
-		"axis=x,column=1,row=1": {
-			"model": "fracturia:block/sift_membrane/1_1"
+		{
+			"when": {
+				"axis": "x",
+				"column": "1",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_1"
+			}
 		},
-		"axis=x,column=1,row=2": {
-			"model": "fracturia:block/sift_membrane/1_2"
+		{
+			"when": {
+				"axis": "x",
+				"column": "1",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_2"
+			}
 		},
-		"axis=x,column=1,row=3": {
-			"model": "fracturia:block/sift_membrane/1_3"
+		{
+			"when": {
+				"axis": "x",
+				"column": "1",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_3"
+			}
 		},
-		"axis=x,column=2,row=0": {
-			"model": "fracturia:block/sift_membrane/2_0"
+		{
+			"when": {
+				"axis": "x",
+				"column": "2",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_0"
+			}
 		},
-		"axis=x,column=2,row=1": {
-			"model": "fracturia:block/sift_membrane/2_1"
+		{
+			"when": {
+				"axis": "x",
+				"column": "2",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_1"
+			}
 		},
-		"axis=x,column=2,row=2": {
-			"model": "fracturia:block/sift_membrane/2_2"
+		{
+			"when": {
+				"axis": "x",
+				"column": "2",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_2"
+			}
 		},
-		"axis=x,column=2,row=3": {
-			"model": "fracturia:block/sift_membrane/2_3"
+		{
+			"when": {
+				"axis": "x",
+				"column": "2",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_3"
+			}
 		},
-		"axis=x,column=3,row=0": {
-			"model": "fracturia:block/sift_membrane/3_0"
+		{
+			"when": {
+				"axis": "x",
+				"column": "3",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_0"
+			}
 		},
-		"axis=x,column=3,row=1": {
-			"model": "fracturia:block/sift_membrane/3_1"
+		{
+			"when": {
+				"axis": "x",
+				"column": "3",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_1"
+			}
 		},
-		"axis=x,column=3,row=2": {
-			"model": "fracturia:block/sift_membrane/3_2"
+		{
+			"when": {
+				"axis": "x",
+				"column": "3",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_2"
+			}
 		},
-		"axis=x,column=3,row=3": {
-			"model": "fracturia:block/sift_membrane/3_3"
+		{
+			"when": {
+				"axis": "x",
+				"column": "3",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_3"
+			}
 		},
-		"axis=z,column=0,row=0": {
-			"model": "fracturia:block/sift_membrane/0_0",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "4",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_0"
+			}
 		},
-		"axis=z,column=0,row=1": {
-			"model": "fracturia:block/sift_membrane/0_1",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "4",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_1"
+			}
 		},
-		"axis=z,column=0,row=2": {
-			"model": "fracturia:block/sift_membrane/0_2",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "4",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_2"
+			}
 		},
-		"axis=z,column=0,row=3": {
-			"model": "fracturia:block/sift_membrane/0_3",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "4",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_3"
+			}
 		},
-		"axis=z,column=1,row=0": {
-			"model": "fracturia:block/sift_membrane/1_0",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "5",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_0"
+			}
 		},
-		"axis=z,column=1,row=1": {
-			"model": "fracturia:block/sift_membrane/1_1",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "5",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_1"
+			}
 		},
-		"axis=z,column=1,row=2": {
-			"model": "fracturia:block/sift_membrane/1_2",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "5",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_2"
+			}
 		},
-		"axis=z,column=1,row=3": {
-			"model": "fracturia:block/sift_membrane/1_3",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "5",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_3"
+			}
 		},
-		"axis=z,column=2,row=0": {
-			"model": "fracturia:block/sift_membrane/2_0",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "6",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_0"
+			}
 		},
-		"axis=z,column=2,row=1": {
-			"model": "fracturia:block/sift_membrane/2_1",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "6",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_1"
+			}
 		},
-		"axis=z,column=2,row=2": {
-			"model": "fracturia:block/sift_membrane/2_2",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "6",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_2"
+			}
 		},
-		"axis=z,column=2,row=3": {
-			"model": "fracturia:block/sift_membrane/2_3",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "6",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_3"
+			}
 		},
-		"axis=z,column=3,row=0": {
-			"model": "fracturia:block/sift_membrane/3_0",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "7",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_0"
+			}
 		},
-		"axis=z,column=3,row=1": {
-			"model": "fracturia:block/sift_membrane/3_1",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "7",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_1"
+			}
 		},
-		"axis=z,column=3,row=2": {
-			"model": "fracturia:block/sift_membrane/3_2",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "7",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_2"
+			}
 		},
-		"axis=z,column=3,row=3": {
-			"model": "fracturia:block/sift_membrane/3_3",
-			"y": 90
+		{
+			"when": {
+				"axis": "x",
+				"column": "7",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_3"
+			}
+		},
+		{
+			"when": {
+				"axis": "x",
+				"top": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_top"
+			}
+		},
+		{
+			"when": {
+				"axis": "x",
+				"bottom": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_bottom"
+			}
+		},
+		{
+			"when": {
+				"axis": "x",
+				"start": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_start"
+			}
+		},
+		{
+			"when": {
+				"axis": "x",
+				"end": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_end"
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "0",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "0",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "0",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "0",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/0_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "1",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "1",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "1",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "1",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/1_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "2",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "2",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "2",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "2",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/2_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "3",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "3",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "3",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "3",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/3_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "4",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "4",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "4",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "4",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/4_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "5",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "5",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "5",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "5",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/5_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "6",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "6",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "6",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "6",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/6_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "7",
+				"row": "0"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_0",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "7",
+				"row": "1"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_1",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "7",
+				"row": "2"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_2",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"column": "7",
+				"row": "3"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/7_3",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"top": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_top",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"bottom": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_bottom",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"start": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_start",
+				"y": 90
+			}
+		},
+		{
+			"when": {
+				"axis": "z",
+				"end": "true"
+			},
+			"apply": {
+				"model": "fracturia:block/sift_membrane/edge_end",
+				"y": 90
+			}
 		}
-	}
+	]
 }
