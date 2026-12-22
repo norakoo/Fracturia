@@ -8,6 +8,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -23,6 +25,9 @@ import net.minecraft.world.level.Level;
  */
 public final class Corruption {
 	private static final Identifier MODIFIER = Fracturia.id("corruption");
+
+	/** Durée de l'Obscurité infligée par un coup (5 secondes). */
+	private static final int DARKNESS_TICKS = 100;
 
 	private Corruption() {
 	}
@@ -42,6 +47,11 @@ public final class Corruption {
 				corrupt(converted);
 			}
 		});
+		ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> {
+			if (!blocked && source.getDirectEntity() instanceof Mob attacker && hasAbility(attacker, CorruptionAbility.DARKNESS)) {
+				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, DARKNESS_TICKS), attacker);
+			}
+		});
 	}
 
 	/** Disponible côté serveur et côté client. */
@@ -56,8 +66,13 @@ public final class Corruption {
 			.findFirst();
 	}
 
+	/** {@code true} si la créature est corrompue et que sa variante possède cette capacité. */
+	public static boolean hasAbility(Mob mob, CorruptionAbility ability) {
+		return isCorrupted(mob) && variantOf(mob.level(), mob.getType()).filter(variant -> variant.has(ability)).isPresent();
+	}
+
 	/**
-	 * Corrompt la créature et lui rend toute sa vie (côté serveur).
+	 * Corrompt la créature et lui rend toute sa vie, feu éteint (côté serveur).
 	 *
 	 * @return {@code false} si elle est déjà corrompue ou n'a pas de variante corrompue
 	 */
@@ -68,6 +83,7 @@ public final class Corruption {
 		mob.setAttached(FracturiaAttachments.CORRUPTION, CorruptionState.CORRUPTED);
 		applyStats(mob);
 		mob.setHealth(mob.getMaxHealth());
+		mob.clearFire();
 		return true;
 	}
 

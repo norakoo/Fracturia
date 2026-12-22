@@ -3,6 +3,9 @@
 	"package": "com.norako.fracturia.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"CorruptedMobMixin",
+		"CorruptedNameMixin",
+		"CorruptedVoiceMixin",
 		"PlayerAdvancementsMixin"
 	],
 	"injectors": {

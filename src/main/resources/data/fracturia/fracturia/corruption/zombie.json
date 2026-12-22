@@ -5,5 +5,7 @@
 		"damage": 2.0,
 		"speed": 2.0,
 		"armor": 2.0
-	}
+	},
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:zombie"
 }
