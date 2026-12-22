@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:zombie_villager",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:zombie_villager"
+}

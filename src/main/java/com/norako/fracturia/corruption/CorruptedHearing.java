@@ -21,13 +21,13 @@ import org.jspecify.annotations.Nullable;
 /**
  * Ouïe d'une créature corrompue, avec les vibrations du Warden : la laine les bloque et un joueur accroupi
  * n'en fait pas. Un joueur entendu devient la cible, même derrière un mur ; un projectile qui tombe
- * attire seulement la créature à son point de chute.
+ * attire seulement la créature à son point de chute. Un joueur silencieux et hors de vue finit par être oublié.
  */
 public final class CorruptedHearing implements VibrationSystem, VibrationSystem.User {
 	private static final int RADIUS = 16;
 	/** Temps minimal entre deux vibrations entendues. */
 	private static final int COOLDOWN = 40;
-	/** Un joueur entendu puis silencieux et hors de vue est oublié après ce temps. */
+	/** Un joueur silencieux et hors de vue est oublié après ce temps. */
 	private static final int MEMORY = 200;
 
 	private final Mob mob;
@@ -54,12 +54,25 @@ public final class CorruptedHearing implements VibrationSystem, VibrationSystem.
 			cooldown--;
 		}
 		VibrationSystem.Ticker.tick(level, data, this);
-		if (heard != null && --memory <= 0) {
-			if (mob.getTargetUnchecked() == heard && !mob.getSensing().hasLineOfSight(heard)) {
+		if (mob.getTarget() instanceof Player player && player != heard) {
+			remember(player);
+		}
+		if (heard == null) {
+			return;
+		}
+		if (mob.getSensing().hasLineOfSight(heard)) {
+			memory = MEMORY;
+		} else if (--memory <= 0) {
+			if (mob.getTargetUnchecked() == heard) {
 				mob.setTarget(null);
 			}
 			heard = null;
 		}
+	}
+
+	private void remember(LivingEntity target) {
+		heard = target;
+		memory = MEMORY;
 	}
 
 	@Override
@@ -110,8 +123,7 @@ public final class CorruptedHearing implements VibrationSystem, VibrationSystem.
 		if (source instanceof Player player && mob.canAttack(player)) {
 			if (target == null || target == player) {
 				mob.setTarget(player);
-				heard = player;
-				memory = MEMORY;
+				remember(player);
 			}
 		} else if (target == null) {
 			mob.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);

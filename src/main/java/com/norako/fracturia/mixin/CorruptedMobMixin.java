@@ -1,5 +1,6 @@
 package com.norako.fracturia.mixin;
 
+import com.norako.fracturia.corruption.CorruptedCall;
 import com.norako.fracturia.corruption.CorruptedHearing;
 import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.corruption.CorruptionAbility;
@@ -56,6 +57,7 @@ public abstract class CorruptedMobMixin extends LivingEntity {
 			if (fracturia$hearing != null) {
 				fracturia$hearing.tick(level);
 			}
+			CorruptedCall.tick(level, (Mob) (Object) this);
 		} else if (!this.isInvisible() && this.getRandom().nextInt(FRACTURIA$SOUL_INTERVAL) == 0) {
 			this.level().addParticle(ParticleTypes.SCULK_SOUL,
 				this.getRandomX(0.6), this.getRandomY(), this.getRandomZ(0.6), 0.0, 0.03, 0.0);

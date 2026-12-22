@@ -37,6 +37,9 @@ public final class FracturiaAttachments {
 			.syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.all())
 	);
 
+	/** Moment jusqu'auquel une créature ne peut pas appeler les autres (non sauvegardé). */
+	public static final AttachmentType<Long> CALL_COOLDOWN = AttachmentRegistry.create(Fracturia.id("call_cooldown"));
+
 	private FracturiaAttachments() {
 	}
 

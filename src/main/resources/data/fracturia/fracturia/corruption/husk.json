@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:husk",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:husk"
+}

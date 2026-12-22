@@ -47,8 +47,8 @@ public abstract class CorruptedRendererMixin<T extends LivingEntity, S extends L
 
 	@ModifyExpressionValue(method = "getRenderType", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;getTextureLocation(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Lnet/minecraft/resources/Identifier;"))
 	private Identifier fracturia$corruptedTexture(Identifier texture, S state) {
-		CorruptedLook look = state.getData(CorruptedLook.KEY);
-		return look != null && look.alpha() >= 1.0f ? look.texture() : texture;
+		CorruptedLook look = CorruptedLook.complete(state);
+		return look != null ? look.texture() : texture;
 	}
 
 	@Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",

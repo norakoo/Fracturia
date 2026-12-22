@@ -3,6 +3,7 @@ package com.norako.fracturia.client.corruption;
 import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.corruption.CorruptionRevival;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.Nullable;
@@ -12,9 +13,11 @@ import org.jspecify.annotations.Nullable;
  *
  * @param texture remplace la texture normale
  * @param glow    partie qui brille dans le noir, dessinée par-dessus
+ * @param outer     vêtements dessinés sur un second modèle (vagabond, squelette des marais)
+ * @param outerGlow partie des vêtements qui brille
  * @param alpha   1 pour une créature corrompue ; pendant la résurrection, monte de 0 à 1
  */
-public record CorruptedLook(Identifier texture, Identifier glow, float alpha) {
+public record CorruptedLook(Identifier texture, Identifier glow, Identifier outer, Identifier outerGlow, float alpha) {
 	/** Range l'apparence dans l'état de rendu de la créature. */
 	public static final RenderStateDataKey<CorruptedLook> KEY = RenderStateDataKey.create(() -> "fracturia:corrupted_look");
 
@@ -28,8 +31,15 @@ public record CorruptedLook(Identifier texture, Identifier glow, float alpha) {
 		String age = entity.isBaby() ? "_baby" : "";
 		return Corruption.variantOf(entity.level(), entity.getType())
 			.flatMap(variant -> variant.texture())
-			.map(id -> new CorruptedLook(path(id, age), path(id, age + "_glow"), alpha))
+			.map(id -> new CorruptedLook(path(id, age), path(id, age + "_glow"),
+				path(id, "_outer"), path(id, "_outer_glow"), alpha))
 			.orElse(null);
+	}
+
+	/** L'apparence corrompue complète, ou {@code null} tant que la créature est normale ou en train de revivre. */
+	public static @Nullable CorruptedLook complete(EntityRenderState state) {
+		CorruptedLook look = state.getData(KEY);
+		return look != null && look.alpha >= 1.0f ? look : null;
 	}
 
 	private static Identifier path(Identifier id, String suffix) {

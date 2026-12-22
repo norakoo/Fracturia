@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -49,7 +50,7 @@ public final class Corruption {
 			}
 		});
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, baseDamage, damageTaken, blocked) -> {
-			if (!blocked && source.getDirectEntity() instanceof Mob attacker && hasAbility(attacker, CorruptionAbility.DARKNESS)) {
+			if (!blocked && source.getEntity() instanceof Mob attacker && hasAbility(attacker, CorruptionAbility.DARKNESS)) {
 				victim.addEffect(new MobEffectInstance(MobEffects.DARKNESS, DARKNESS_TICKS), attacker);
 			}
 		});
@@ -86,6 +87,17 @@ public final class Corruption {
 		mob.setHealth(mob.getMaxHealth());
 		mob.clearFire();
 		return true;
+	}
+
+	/**
+	 * Multiplicateur des dégâts à distance d'une créature corrompue (flèches, magie...). Ses coups directs
+	 * passent déjà par son attribut de dégâts.
+	 */
+	public static float rangedDamageMultiplier(DamageSource source) {
+		if (source.getEntity() instanceof Mob attacker && source.getDirectEntity() != attacker && isCorrupted(attacker)) {
+			return variantOf(attacker.level(), attacker.getType()).map(variant -> (float) variant.stats().damage()).orElse(1.0f);
+		}
+		return 1.0f;
 	}
 
 	private static void applyStats(Mob mob) {

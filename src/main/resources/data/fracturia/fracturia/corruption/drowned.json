@@ -1,10 +1,5 @@
 {
 	"entity": "minecraft:drowned",
-	"stats": {
-		"health": 2.0,
-		"damage": 2.0,
-		"speed": 1.0,
-		"armor": 2.0
-	},
-	"abilities": ["darkness", "hearing"]
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:drowned"
 }

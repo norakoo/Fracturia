@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:parched",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:parched"
+}

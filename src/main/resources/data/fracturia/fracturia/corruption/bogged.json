@@ -1,0 +1,5 @@
+{
+	"entity": "minecraft:bogged",
+	"abilities": ["darkness", "hearing"],
+	"texture": "fracturia:bogged"
+}
