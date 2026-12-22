@@ -1,5 +1,6 @@
 package com.norako.fracturia.client.mixin.screen;
 
+import com.norako.fracturia.client.hud.overlay.SiftVeins;
 import com.norako.fracturia.client.screen.loading.LoadingStyle;
 import com.norako.fracturia.client.ui.StyledScreens;
 import com.norako.fracturia.client.ui.background.MenuSky;
@@ -18,7 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Chargement du monde aux couleurs de Fracturia ({@link LoadingStyle}) à la place de la carte des
- * chunks et de la barre verte. Pendant un voyage par portail, le décor du portail est gardé.
+ * chunks et de la barre verte. Pendant un voyage par portail, le décor du portail est gardé
+ * (le Sculk pour le Sift).
  */
 @Mixin(LevelLoadingScreen.class)
 public abstract class LevelLoadingScreenMixin extends Screen {
@@ -50,13 +52,18 @@ public abstract class LevelLoadingScreenMixin extends Screen {
 			triggerImmediateNarration(true);
 		}
 		float progress = loadTracker.hasProgress() ? smoothedProgress : -1.0f;
-		LoadingStyle.extract(graphics, font, width, height, DOWNLOADING_TERRAIN_TEXT, progress, reason == LevelLoadingScreen.Reason.OTHER);
+		LoadingStyle.extract(graphics, font, width, height, DOWNLOADING_TERRAIN_TEXT, progress,
+			reason == LevelLoadingScreen.Reason.OTHER && !SiftVeins.isCrossing());
 		ci.cancel();
 	}
 
 	@Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
 	private void fracturia$styledBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-		if (reason == LevelLoadingScreen.Reason.OTHER && StyledScreens.isShowing()) {
+		if (SiftVeins.isCrossing()) {
+			graphics.fill(0, 0, width, height, 0xFF000000);
+			SiftVeins.extract(graphics, a);
+			ci.cancel();
+		} else if (reason == LevelLoadingScreen.Reason.OTHER && StyledScreens.isShowing()) {
 			MenuSky.extract(graphics, width, height, () -> extractBlurredBackground(graphics));
 			ci.cancel();
 		}

@@ -6,6 +6,7 @@ import com.norako.fracturia.client.entity.sift.EchoGolemRenderer;
 import com.norako.fracturia.client.hud.bossbar.BossBarStyles;
 import com.norako.fracturia.client.hud.bossbar.HdBossBarOverlay;
 import com.norako.fracturia.client.hud.bossbar.HdBossBarStyles;
+import com.norako.fracturia.client.hud.overlay.SiftVeins;
 import com.norako.fracturia.client.hud.toast.AdvancementRift;
 import com.norako.fracturia.client.progression.ClientPlayerProgress;
 import com.norako.fracturia.client.screen.advancement.progress.ClientAdvancementCounts;
@@ -28,6 +29,7 @@ public final class FracturiaClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		FracturiaClientConfig.load();
 		HdBossBarStyles.registerDefaults();
+		SiftVeins.register();
 		EntityRendererRegistry.register(FracturiaEntities.TEST_BOSS, TestBossRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.CORRUPTED_WEB, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.ECHO_GOLEM, EchoGolemRenderer::new);
@@ -45,6 +47,7 @@ public final class FracturiaClient implements ClientModInitializer {
 			ClientAdvancementCounts.clear();
 			ClientPlayerProgress.clear();
 			AdvancementRift.clear();
+			SiftVeins.clear();
 		});
 	}
 }

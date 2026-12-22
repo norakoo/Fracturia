@@ -29,8 +29,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Instruments;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.InstrumentComponent;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.Vec3;
@@ -48,6 +50,8 @@ public final class SiftRituals extends SavedData {
 	private static final int WARDEN_ATTEMPTS = 40;
 	/** Distance à laquelle les joueurs subissent l'Obscurité quand la mélodie est fausse, et en sont libérés pour un indice. */
 	private static final int DARKNESS_RANGE = 24;
+	/** Distance maximale entre l'autel et une colonne de son portail. */
+	private static final int PORTAL_RANGE = 32;
 	/** Temps entre deux nuages d'âmes au-dessus des notes déjà jouées. */
 	private static final int PLAYED_NOTE_INTERVAL = 10;
 
@@ -292,6 +296,19 @@ public final class SiftRituals extends SavedData {
 	/** La mélodie de l'autel le plus proche, si son rituel a commencé. */
 	public static Optional<List<Integer>> melodyNear(ServerLevel level, BlockPos center) {
 		return SiftAltar.find(level, center).flatMap(slots -> get(level).ritualAt(slots.getFirst())).map(SiftRitual::melody);
+	}
+
+	/** Le cadre du portail déjà ouvert qui passe par cette colonne, quelle que soit sa hauteur. */
+	public static Optional<BoundingBox> openFrameAt(ServerLevel level, BlockPos column) {
+		return get(level).rituals.stream()
+			.filter(ritual -> ritual.isSolved() && center(ritual).atY(column.getY()).closerThan(column, PORTAL_RANGE))
+			.flatMap(ritual -> {
+				// Personne n'est encore là-bas : il faut charger la cité pour y chercher le cadre.
+				ChunkPos.rangeClosed(ChunkPos.containing(center(ritual)), 2).forEach(chunk -> level.getChunk(chunk.x(), chunk.z()));
+				return SiftAltar.frame(level, ritual.slots()).stream();
+			})
+			.filter(frame -> frame.isInside(column.atY(frame.minY())))
+			.findFirst();
 	}
 
 	private static void playNote(ServerLevel level, BlockPos slot, int index) {
