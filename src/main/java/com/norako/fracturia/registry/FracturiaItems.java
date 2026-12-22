@@ -9,14 +9,42 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 
 /**
- * Registre des objets de Fracturia.
+ * Registre des objets de Fracturia, rangés par dimension. Les objets des blocs viennent de {@link FracturiaBlocks}.
  */
 public final class FracturiaItems {
+	// ===== COMMUN =====
+
 	/** Objet de test du jalon J0. Il sera retiré quand le vrai contenu arrivera. */
 	public static final Item DEBUG_TOOL = register("debug_tool", Item::new, new Item.Properties().stacksTo(1));
 
+	// ===== OVERWORLD =====
+
+	// ===== NETHER =====
+
+	// ===== END =====
+
+	// ===== THE SIFT =====
+
 	/** Matière tirée du minerai de Siftite. */
 	public static final Item SIFTITE_SHARD = register("siftite_shard", Item::new, new Item.Properties());
+
+	// ===== ARKONIA =====
+
+	// ===== BIRUNIA =====
+
+	// ===== ICEOLIA =====
+
+	// ===== IRIDIA =====
+
+	// ===== LUMINIA =====
+
+	// ===== STELLARIA =====
+
+	// ===== VELIA =====
+
+	// ===== ZYPHIA =====
+
+	// ===== XYLOGIA =====
 
 	private FracturiaItems() {
 	}

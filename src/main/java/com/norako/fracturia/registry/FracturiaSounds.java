@@ -9,13 +9,41 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 
 /**
- * Registre des sons joués par le serveur.
+ * Registre des sons joués par le serveur, rangés par dimension.
  */
 public final class FracturiaSounds {
+	// ===== COMMUN =====
+
+	// ===== OVERWORLD =====
+
+	// ===== NETHER =====
+
+	// ===== END =====
+
+	// ===== THE SIFT =====
+
 	/** Les 8 notes de l'autel du Sift, de gauche à droite. */
 	public static final List<SoundEvent> SIFT_NOTES = IntStream.rangeClosed(1, 8)
 		.mapToObj(note -> register("block.sift.note" + note))
 		.toList();
+
+	// ===== ARKONIA =====
+
+	// ===== BIRUNIA =====
+
+	// ===== ICEOLIA =====
+
+	// ===== IRIDIA =====
+
+	// ===== LUMINIA =====
+
+	// ===== STELLARIA =====
+
+	// ===== VELIA =====
+
+	// ===== ZYPHIA =====
+
+	// ===== XYLOGIA =====
 
 	private FracturiaSounds() {
 	}

@@ -1,12 +1,12 @@
 package com.norako.fracturia.client;
 
 import com.norako.fracturia.client.config.FracturiaClientConfig;
+import com.norako.fracturia.client.dimension.sift.entity.EchoGolemRenderer;
+import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.entity.boss.TestBossRenderer;
-import com.norako.fracturia.client.entity.sift.EchoGolemRenderer;
 import com.norako.fracturia.client.hud.bossbar.BossBarStyles;
 import com.norako.fracturia.client.hud.bossbar.HdBossBarOverlay;
 import com.norako.fracturia.client.hud.bossbar.HdBossBarStyles;
-import com.norako.fracturia.client.hud.overlay.SiftVeins;
 import com.norako.fracturia.client.hud.toast.AdvancementRift;
 import com.norako.fracturia.client.progression.ClientPlayerProgress;
 import com.norako.fracturia.client.screen.advancement.progress.ClientAdvancementCounts;

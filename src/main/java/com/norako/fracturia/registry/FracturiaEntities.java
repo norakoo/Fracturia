@@ -1,10 +1,10 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.dimension.sift.entity.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.SiftWarden;
 import com.norako.fracturia.entity.boss.test.TestBoss;
 import com.norako.fracturia.entity.projectile.CorruptedWeb;
-import com.norako.fracturia.entity.sift.EchoGolem;
-import com.norako.fracturia.entity.sift.SiftWarden;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,9 +16,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
 /**
- * Registre des entités de Fracturia.
+ * Registre des entités de Fracturia, rangées par dimension.
  */
 public final class FracturiaEntities {
+	// ===== COMMUN =====
+
 	/** Boss de test temporaire (étape 6). */
 	public static final EntityType<TestBoss> TEST_BOSS = register(
 		"test_boss",
@@ -30,6 +32,14 @@ public final class FracturiaEntities {
 		"corrupted_web",
 		EntityType.Builder.<CorruptedWeb>of(CorruptedWeb::new, MobCategory.MISC).noLootTable().sized(0.4f, 0.4f).clientTrackingRange(4).updateInterval(10)
 	);
+
+	// ===== OVERWORLD =====
+
+	// ===== NETHER =====
+
+	// ===== END =====
+
+	// ===== THE SIFT =====
 
 	/** Golem qui danse devant l'autel du Sift pendant que le rituel commence. */
 	public static final EntityType<EchoGolem> ECHO_GOLEM = register(
@@ -43,6 +53,24 @@ public final class FracturiaEntities {
 		EntityType.Builder.of(SiftWarden::new, MobCategory.MONSTER).noLootTable().noSave().fireImmune().notInPeaceful().sized(0.9f, 2.9f)
 			.passengerAttachments(3.15f).attach(EntityAttachment.WARDEN_CHEST, 0.0f, 1.6f, 0.0f).clientTrackingRange(16)
 	);
+
+	// ===== ARKONIA =====
+
+	// ===== BIRUNIA =====
+
+	// ===== ICEOLIA =====
+
+	// ===== IRIDIA =====
+
+	// ===== LUMINIA =====
+
+	// ===== STELLARIA =====
+
+	// ===== VELIA =====
+
+	// ===== ZYPHIA =====
+
+	// ===== XYLOGIA =====
 
 	private FracturiaEntities() {
 	}

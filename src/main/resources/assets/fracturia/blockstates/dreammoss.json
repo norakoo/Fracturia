@@ -2,63 +2,63 @@
 	"variants": {
 		"": [
 			{
-				"model": "fracturia:block/dreammoss"
+				"model": "fracturia:block/sift/dreammoss"
 			},
 			{
-				"model": "fracturia:block/dreammoss",
+				"model": "fracturia:block/sift/dreammoss",
 				"y": 90
 			},
 			{
-				"model": "fracturia:block/dreammoss",
+				"model": "fracturia:block/sift/dreammoss",
 				"y": 180
 			},
 			{
-				"model": "fracturia:block/dreammoss",
+				"model": "fracturia:block/sift/dreammoss",
 				"y": 270
 			},
 			{
-				"model": "fracturia:block/dreammoss_1"
+				"model": "fracturia:block/sift/dreammoss_1"
 			},
 			{
-				"model": "fracturia:block/dreammoss_1",
+				"model": "fracturia:block/sift/dreammoss_1",
 				"y": 90
 			},
 			{
-				"model": "fracturia:block/dreammoss_1",
+				"model": "fracturia:block/sift/dreammoss_1",
 				"y": 180
 			},
 			{
-				"model": "fracturia:block/dreammoss_1",
+				"model": "fracturia:block/sift/dreammoss_1",
 				"y": 270
 			},
 			{
-				"model": "fracturia:block/dreammoss_2"
+				"model": "fracturia:block/sift/dreammoss_2"
 			},
 			{
-				"model": "fracturia:block/dreammoss_2",
+				"model": "fracturia:block/sift/dreammoss_2",
 				"y": 90
 			},
 			{
-				"model": "fracturia:block/dreammoss_2",
+				"model": "fracturia:block/sift/dreammoss_2",
 				"y": 180
 			},
 			{
-				"model": "fracturia:block/dreammoss_2",
+				"model": "fracturia:block/sift/dreammoss_2",
 				"y": 270
 			},
 			{
-				"model": "fracturia:block/dreammoss_3"
+				"model": "fracturia:block/sift/dreammoss_3"
 			},
 			{
-				"model": "fracturia:block/dreammoss_3",
+				"model": "fracturia:block/sift/dreammoss_3",
 				"y": 90
 			},
 			{
-				"model": "fracturia:block/dreammoss_3",
+				"model": "fracturia:block/sift/dreammoss_3",
 				"y": 180
 			},
 			{
-				"model": "fracturia:block/dreammoss_3",
+				"model": "fracturia:block/sift/dreammoss_3",
 				"y": 270
 			}
 		]

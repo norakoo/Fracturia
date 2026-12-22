@@ -1,6 +1,6 @@
 package com.norako.fracturia.mixin.sift;
 
-import com.norako.fracturia.entity.sift.SiftWarden;
+import com.norako.fracturia.dimension.sift.entity.SiftWarden;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;

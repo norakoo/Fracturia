@@ -1,10 +1,10 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
-import com.norako.fracturia.block.DreammossBlock;
-import com.norako.fracturia.block.SiftMembraneBlock;
-import com.norako.fracturia.block.SonorousDeepslateBlock;
-import com.norako.fracturia.block.SoulNoteBlock;
+import com.norako.fracturia.dimension.sift.block.DreammossBlock;
+import com.norako.fracturia.dimension.sift.block.SiftMembraneBlock;
+import com.norako.fracturia.dimension.sift.block.SonorousDeepslateBlock;
+import com.norako.fracturia.dimension.sift.block.SoulNoteBlock;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,9 +22,19 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
 /**
- * Registre des blocs de Fracturia. Chaque bloc reçoit aussi son objet, sauf la membrane.
+ * Registre des blocs de Fracturia, rangés par dimension. Chaque bloc reçoit aussi son objet, sauf la membrane.
  */
 public final class FracturiaBlocks {
+	// ===== COMMUN =====
+
+	// ===== OVERWORLD =====
+
+	// ===== NETHER =====
+
+	// ===== END =====
+
+	// ===== THE SIFT =====
+
 	/** Les éclats de Siftite éclairent un peu autour d'eux. */
 	private static final int SIFTITE_LIGHT = 4;
 
@@ -75,6 +85,24 @@ public final class FracturiaBlocks {
 
 	public static final Block SOMNOLITH_SIFTITE_ORE = register("somnolith_siftite_ore", FracturiaBlocks::siftiteOre,
 		stone(MapColor.COLOR_PURPLE, SoundType.DEEPSLATE).strength(4.5F, 3.0F).lightLevel(state -> SIFTITE_LIGHT), new Item.Properties());
+
+	// ===== ARKONIA =====
+
+	// ===== BIRUNIA =====
+
+	// ===== ICEOLIA =====
+
+	// ===== IRIDIA =====
+
+	// ===== LUMINIA =====
+
+	// ===== STELLARIA =====
+
+	// ===== VELIA =====
+
+	// ===== ZYPHIA =====
+
+	// ===== XYLOGIA =====
 
 	private FracturiaBlocks() {
 	}

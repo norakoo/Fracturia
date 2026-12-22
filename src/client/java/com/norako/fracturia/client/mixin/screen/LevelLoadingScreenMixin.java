@@ -1,6 +1,6 @@
 package com.norako.fracturia.client.mixin.screen;
 
-import com.norako.fracturia.client.hud.overlay.SiftVeins;
+import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.screen.loading.LoadingStyle;
 import com.norako.fracturia.client.ui.StyledScreens;
 import com.norako.fracturia.client.ui.background.MenuSky;

@@ -9,7 +9,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Onglet du mode créatif regroupant tout le contenu de Fracturia.
+ * Onglet du mode créatif regroupant tout le contenu de Fracturia, rangé par dimension.
  */
 public final class FracturiaCreativeTabs {
 	public static final CreativeModeTab MAIN = Registry.register(
@@ -19,7 +19,16 @@ public final class FracturiaCreativeTabs {
 			.title(Component.translatable("itemGroup.fracturia.main"))
 			.icon(() -> new ItemStack(FracturiaItems.DEBUG_TOOL))
 			.displayItems((parameters, output) -> {
+				// ===== COMMUN =====
 				output.accept(FracturiaItems.DEBUG_TOOL);
+
+				// ===== OVERWORLD =====
+
+				// ===== NETHER =====
+
+				// ===== END =====
+
+				// ===== THE SIFT =====
 				output.accept(FracturiaBlocks.SONOROUS_DEEPSLATE);
 				output.accept(FracturiaBlocks.SOUL_NOTE_BLOCK);
 				output.accept(FracturiaBlocks.DREAMMOSS);
@@ -28,6 +37,24 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.ECHORITE_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.SOMNOLITH_SIFTITE_ORE);
 				output.accept(FracturiaItems.SIFTITE_SHARD);
+
+				// ===== ARKONIA =====
+
+				// ===== BIRUNIA =====
+
+				// ===== ICEOLIA =====
+
+				// ===== IRIDIA =====
+
+				// ===== LUMINIA =====
+
+				// ===== STELLARIA =====
+
+				// ===== VELIA =====
+
+				// ===== ZYPHIA =====
+
+				// ===== XYLOGIA =====
 			})
 			.build()
 	);

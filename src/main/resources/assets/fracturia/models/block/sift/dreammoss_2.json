@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"bottom": "fracturia:block/sift/echorite",
+		"side": "fracturia:block/sift/dreammoss_side",
+		"top": "fracturia:block/sift/dreammoss_top_2"
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "fracturia:block/sift/siftite_ore",
+	"textures": {
+		"stone": "fracturia:block/sift/echorite_siftite_ore"
+	}
+}

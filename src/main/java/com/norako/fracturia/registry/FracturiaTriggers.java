@@ -3,7 +3,7 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.advancement.CorruptedMobKilledTrigger;
 import com.norako.fracturia.corruption.Corruption;
-import com.norako.fracturia.sift.ritual.SiftAltarDiscovery;
+import com.norako.fracturia.dimension.sift.ritual.SiftAltarDiscovery;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.core.Registry;

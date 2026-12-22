@@ -32,29 +32,36 @@ Dans IntelliJ IDEA (2025.3 ou plus récent), ouvrir le dossier comme projet Grad
 ```
 src/main/java/com/norako/fracturia/          code commun (serveur + client)
   Fracturia.java       point d'entrée
-  registry/            enregistrements : objets, entités, onglets créatifs, attachments
+  dimension/<nom>/     tout ce qui est propre à une dimension : block/, item/, entity/, et ses mécaniques
+                       (exemple : dimension/sift/ritual, dimension/sift/portal)
+  registry/            enregistrements, avec une section par dimension : blocs, objets, entités, sons...
   command/             commandes /fracturia
   network/             réseau, payload/ = les paquets
   lore/                canon : Exécuteurs Célestes, dimensions
   progression/         progression du joueur
   advancement/         compteurs des avancements
-  entity/boss/         boss et leurs phases
+  entity/              commun à toutes les dimensions : boss/, projectile/
   corruption/          ability/ capacités, revival/ résurrection, variant/ format des JSON
   mixin/<catégorie>/   modifications de Minecraft
 
 src/client/java/com/norako/fracturia/client/ code client seulement
   FracturiaClient.java point d'entrée client
+  dimension/<nom>/     affichage propre à une dimension : entity/, hud/
   config/              réglages du joueur
   progression/         copie client de la progression
-  entity/              rendu des créatures : boss/, corruption/
+  entity/              rendu commun des créatures : boss/, corruption/
   hud/                 affichage en jeu, bossbar/ barres de boss, toast/ notifications
   screen/<écran>/      un dossier par écran : title, pause, options, death, container...
   ui/                  outils communs : widget/, text/, theme/, background/, effect/
   mixin/<catégorie>/   modifications de Minecraft
 
 src/main/resources/
-  assets/fracturia/textures/entity/corrupted/<mob>/   textures des corrompus
-  data/fracturia/fracturia/corruption/<mob>.json      réglages des corrompus
+  assets/fracturia/textures/{block,item,entity}/<dimension>/   textures
+  assets/fracturia/models/{block,item}/<dimension>/            modèles
+  assets/fracturia/{blockstates,items}/                        à plat : Minecraft l'impose
+  assets/fracturia/textures/entity/corrupted/<mob>/            textures des corrompus
+  data/fracturia/advancement/<dimension>/                      succès
+  data/fracturia/fracturia/corruption/<mob>.json               réglages des corrompus
 ```
 
 ## Règles du projet

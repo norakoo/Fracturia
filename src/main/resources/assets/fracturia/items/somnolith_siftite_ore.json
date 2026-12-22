@@ -1,6 +1,6 @@
 {
 	"model": {
 		"type": "minecraft:model",
-		"model": "fracturia:block/somnolith_siftite_ore"
+		"model": "fracturia:block/sift/somnolith_siftite_ore"
 	}
 }

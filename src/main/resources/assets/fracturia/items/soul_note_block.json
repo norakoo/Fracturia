@@ -1,6 +1,6 @@
 {
 	"model": {
 		"type": "minecraft:model",
-		"model": "fracturia:block/soul_note_block"
+		"model": "fracturia:block/sift/soul_note_block"
 	}
 }

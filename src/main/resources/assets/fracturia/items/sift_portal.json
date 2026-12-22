@@ -1,6 +1,6 @@
 {
 	"model": {
 		"type": "minecraft:model",
-		"model": "fracturia:item/sift_portal"
+		"model": "fracturia:item/sift/sift_portal"
 	}
 }
