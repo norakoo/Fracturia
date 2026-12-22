@@ -37,6 +37,14 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.ECHORITE_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.SOMNOLITH_SIFTITE_ORE);
 				output.accept(FracturiaItems.SIFTITE_SHARD);
+				output.accept(FracturiaBlocks.SOULWILLOW_LOG);
+				output.accept(FracturiaBlocks.SOULWILLOW_WOOD);
+				output.accept(FracturiaBlocks.STRIPPED_SOULWILLOW_LOG);
+				output.accept(FracturiaBlocks.STRIPPED_SOULWILLOW_WOOD);
+				output.accept(FracturiaBlocks.SOULWILLOW_PLANKS);
+				output.accept(FracturiaBlocks.SOULWILLOW_LEAVES);
+				output.accept(FracturiaBlocks.HANGING_SOULWILLOW_LEAVES);
+				output.accept(FracturiaBlocks.SOULWILLOW_SAPLING);
 
 				// ===== ARKONIA =====
 

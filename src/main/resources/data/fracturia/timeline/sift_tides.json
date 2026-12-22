@@ -253,6 +253,19 @@
 			],
 			"modifier": "multiply"
 		},
+		"fracturia:gameplay/souls_awake": {
+			"keyframes": [
+				{
+					"ticks": 18300,
+					"value": true
+				},
+				{
+					"ticks": 23700,
+					"value": false
+				}
+			],
+			"modifier": "or"
+		},
 		"fracturia:visual/aurora_brightness": {
 			"keyframes": [
 				{

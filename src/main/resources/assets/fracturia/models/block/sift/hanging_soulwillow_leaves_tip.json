@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "fracturia:block/sift/hanging_soulwillow_leaves_tip"
+	}
+}

@@ -24,6 +24,9 @@ public final class FracturiaEnvironmentAttributes {
 	/** Couleur et opacité de la brume au fond des gouffres. */
 	public static final EnvironmentAttribute<Vector4fc> CHASM_MIST_COLOR = register("visual/chasm_mist_color",
 		EnvironmentAttribute.builder(AttributeTypes.ARGB_COLOR).defaultValue(ARGB.vector4fFromARGB32(0)).spatiallyInterpolated().syncable());
+	/** Vrai pendant l'Endurance : les rideaux des Saulâmes s'éveillent. */
+	public static final EnvironmentAttribute<Boolean> SOULS_AWAKE = register("gameplay/souls_awake",
+		EnvironmentAttribute.builder(AttributeTypes.BOOLEAN).defaultValue(false));
 
 	private FracturiaEnvironmentAttributes() {
 	}

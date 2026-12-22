@@ -1,0 +1,15 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/soulwillow_leaves"
+			},
+			{
+				"model": "fracturia:block/sift/soulwillow_leaves_1"
+			},
+			{
+				"model": "fracturia:block/sift/soulwillow_leaves_2"
+			}
+		]
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cross",
+	"textures": {
+		"cross": "fracturia:block/sift/soulwillow_sapling"
+	}
+}

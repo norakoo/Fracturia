@@ -25,6 +25,17 @@
 			"fracturia:sift/pillar_valley_arches",
 			"fracturia:sift/pillar_valley_pillars",
 			"fracturia:sift/pillar_valley_small_pillars"
+		],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[
+			"fracturia:sift/pillar_valley_giant_soulwillows",
+			"fracturia:sift/pillar_valley_soulwillows",
+			"fracturia:sift/pillar_valley_small_soulwillows"
 		]
 	],
 	"has_precipitation": false,

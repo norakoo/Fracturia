@@ -1,0 +1,6 @@
+{
+	"parent": "fracturia:block/sift/glowing_cross",
+	"textures": {
+		"cross": "fracturia:block/sift/hanging_soulwillow_leaves"
+	}
+}

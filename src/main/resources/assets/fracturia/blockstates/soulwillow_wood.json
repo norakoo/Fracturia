@@ -1,0 +1,37 @@
+{
+	"variants": {
+		"axis=x": [
+			{
+				"model": "fracturia:block/sift/soulwillow_wood_plain",
+				"weight": 3,
+				"x": 90,
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/soulwillow_wood",
+				"x": 90,
+				"y": 90
+			}
+		],
+		"axis=y": [
+			{
+				"model": "fracturia:block/sift/soulwillow_wood_plain",
+				"weight": 3
+			},
+			{
+				"model": "fracturia:block/sift/soulwillow_wood"
+			}
+		],
+		"axis=z": [
+			{
+				"model": "fracturia:block/sift/soulwillow_wood_plain",
+				"weight": 3,
+				"x": 90
+			},
+			{
+				"model": "fracturia:block/sift/soulwillow_wood",
+				"x": 90
+			}
+		]
+	}
+}

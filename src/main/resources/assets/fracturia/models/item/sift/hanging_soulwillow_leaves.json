@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "fracturia:block/sift/hanging_soulwillow_leaves_tip"
+	}
+}

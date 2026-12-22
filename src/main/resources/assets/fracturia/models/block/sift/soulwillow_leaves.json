@@ -1,0 +1,6 @@
+{
+	"parent": "fracturia:block/sift/glowing_leaves",
+	"textures": {
+		"all": "fracturia:block/sift/soulwillow_leaves"
+	}
+}

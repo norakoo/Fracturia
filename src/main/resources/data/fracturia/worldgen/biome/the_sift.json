@@ -25,6 +25,17 @@
 			"fracturia:sift/rare_arches",
 			"fracturia:sift/rare_pillars",
 			"fracturia:sift/floating_rocks"
+		],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[
+			"fracturia:sift/plateau_giant_soulwillows",
+			"fracturia:sift/plateau_soulwillows",
+			"fracturia:sift/plateau_small_soulwillows"
 		]
 	],
 	"has_precipitation": false,

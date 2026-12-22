@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/cube_column",
+	"textures": {
+		"end": "fracturia:block/sift/soulwillow_log_plain",
+		"side": "fracturia:block/sift/soulwillow_log_plain"
+	}
+}
