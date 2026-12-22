@@ -1,6 +1,7 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.block.DreammossBlock;
 import com.norako.fracturia.block.SiftMembraneBlock;
 import com.norako.fracturia.block.SonorousDeepslateBlock;
 import com.norako.fracturia.block.SoulNoteBlock;
@@ -9,11 +10,14 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -21,6 +25,9 @@ import net.minecraft.world.level.material.PushReaction;
  * Registre des blocs de Fracturia. Chaque bloc reçoit aussi son objet, sauf la membrane.
  */
 public final class FracturiaBlocks {
+	/** Les éclats de Siftite éclairent un peu autour d'eux. */
+	private static final int SIFTITE_LIGHT = 4;
+
 	/** Aussi solide que le cadre du portail, et sans butin : casser l'autel bloquerait le rituel. */
 	public static final Block SONOROUS_DEEPSLATE = register("sonorous_deepslate", SonorousDeepslateBlock::new,
 		BlockBehaviour.Properties.of()
@@ -51,7 +58,34 @@ public final class FracturiaBlocks {
 			.pushReaction(PushReaction.IMMOVEABLE)
 			.noLootTable());
 
+	/** La roche rouge du Sift. */
+	public static final Block ECHORITE = register("echorite", Block::new,
+		stone(MapColor.CRIMSON_NYLIUM, SoundType.TUFF).strength(1.5F, 6.0F), new Item.Properties());
+
+	/** L'herbe du Sift, qui coule sur l'échorite. */
+	public static final Block DREAMMOSS = register("dreammoss", DreammossBlock::new,
+		stone(MapColor.WARPED_NYLIUM, SoundType.NYLIUM).strength(1.0F, 3.0F).randomTicks(), new Item.Properties());
+
+	/** La roche violette des profondeurs du Sift. */
+	public static final Block SOMNOLITH = register("somnolith", Block::new,
+		stone(MapColor.COLOR_PURPLE, SoundType.DEEPSLATE).strength(3.0F, 6.0F), new Item.Properties());
+
+	public static final Block ECHORITE_SIFTITE_ORE = register("echorite_siftite_ore", FracturiaBlocks::siftiteOre,
+		stone(MapColor.CRIMSON_NYLIUM, SoundType.TUFF).strength(3.0F, 3.0F).lightLevel(state -> SIFTITE_LIGHT), new Item.Properties());
+
+	public static final Block SOMNOLITH_SIFTITE_ORE = register("somnolith_siftite_ore", FracturiaBlocks::siftiteOre,
+		stone(MapColor.COLOR_PURPLE, SoundType.DEEPSLATE).strength(4.5F, 3.0F).lightLevel(state -> SIFTITE_LIGHT), new Item.Properties());
+
 	private FracturiaBlocks() {
+	}
+
+	/** Une pierre : il faut une pioche pour la récupérer. */
+	private static BlockBehaviour.Properties stone(MapColor color, SoundType sound) {
+		return BlockBehaviour.Properties.of().mapColor(color).sound(sound).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
+	}
+
+	private static Block siftiteOre(BlockBehaviour.Properties properties) {
+		return new DropExperienceBlock(UniformInt.of(2, 5), properties);
 	}
 
 	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory,

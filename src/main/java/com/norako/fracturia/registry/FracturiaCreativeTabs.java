@@ -22,6 +22,12 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.DEBUG_TOOL);
 				output.accept(FracturiaBlocks.SONOROUS_DEEPSLATE);
 				output.accept(FracturiaBlocks.SOUL_NOTE_BLOCK);
+				output.accept(FracturiaBlocks.DREAMMOSS);
+				output.accept(FracturiaBlocks.ECHORITE);
+				output.accept(FracturiaBlocks.SOMNOLITH);
+				output.accept(FracturiaBlocks.ECHORITE_SIFTITE_ORE);
+				output.accept(FracturiaBlocks.SOMNOLITH_SIFTITE_ORE);
+				output.accept(FracturiaItems.SIFTITE_SHARD);
 			})
 			.build()
 	);

@@ -1,0 +1,6 @@
+{
+	"parent": "fracturia:block/siftite_ore",
+	"textures": {
+		"stone": "fracturia:block/somnolith_siftite_ore"
+	}
+}

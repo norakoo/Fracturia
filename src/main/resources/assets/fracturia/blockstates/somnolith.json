@@ -1,0 +1,18 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/somnolith"
+			},
+			{
+				"model": "fracturia:block/somnolith_1"
+			},
+			{
+				"model": "fracturia:block/somnolith_2"
+			},
+			{
+				"model": "fracturia:block/somnolith_3"
+			}
+		]
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/echorite"
+			},
+			{
+				"model": "fracturia:block/echorite_1"
+			},
+			{
+				"model": "fracturia:block/echorite_2"
+			},
+			{
+				"model": "fracturia:block/echorite_3"
+			}
+		]
+	}
+}
