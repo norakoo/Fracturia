@@ -18,12 +18,13 @@ import net.minecraft.world.entity.EntityType;
  * @param entity    la créature concernée
  * @param stats     ses multiplicateurs de statistiques
  * @param abilities ses capacités
+ * @param revival   ses chances de revivre corrompue en mourant près du Sculk
  * @param texture   son apparence : {@code fracturia:zombie} utilise {@code textures/entity/corrupted/zombie.png}
  *                  et {@code zombie_glow.png} (partie lumineuse), plus {@code zombie_baby.png} et
  *                  {@code zombie_baby_glow.png} pour les bébés. Absente : apparence normale.
  */
 public record CorruptionVariant(EntityType<?> entity, CorruptionStats stats, List<CorruptionAbility> abilities,
-		Optional<Identifier> texture) {
+		RevivalRules revival, Optional<Identifier> texture) {
 	public static final ResourceKey<Registry<CorruptionVariant>> REGISTRY =
 		ResourceKey.createRegistryKey(Fracturia.id("corruption"));
 
@@ -31,6 +32,7 @@ public record CorruptionVariant(EntityType<?> entity, CorruptionStats stats, Lis
 		BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("entity").forGetter(CorruptionVariant::entity),
 		CorruptionStats.CODEC.optionalFieldOf("stats", CorruptionStats.DEFAULT).forGetter(CorruptionVariant::stats),
 		CorruptionAbility.CODEC.listOf().optionalFieldOf("abilities", List.of()).forGetter(CorruptionVariant::abilities),
+		RevivalRules.CODEC.optionalFieldOf("revival", RevivalRules.DEFAULT).forGetter(CorruptionVariant::revival),
 		Identifier.CODEC.optionalFieldOf("texture").forGetter(CorruptionVariant::texture)
 	).apply(instance, CorruptionVariant::new));
 

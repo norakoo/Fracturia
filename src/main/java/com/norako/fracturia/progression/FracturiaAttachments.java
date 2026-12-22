@@ -1,10 +1,12 @@
 package com.norako.fracturia.progression;
 
+import com.mojang.serialization.Codec;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.corruption.CorruptionState;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.network.codec.ByteBufCodecs;
 
 /**
  * Données que Fracturia attache aux joueurs et aux créatures, et sauvegarde avec le monde.
@@ -25,6 +27,14 @@ public final class FracturiaAttachments {
 		builder -> builder
 			.persistent(CorruptionState.CODEC)
 			.syncWith(CorruptionState.STREAM_CODEC, AttachmentSyncPredicate.all())
+	);
+
+	/** Moment (temps de jeu du monde) où une créature tombée près du Sculk se relève corrompue. */
+	public static final AttachmentType<Long> REVIVAL_END = AttachmentRegistry.create(
+		Fracturia.id("revival_end"),
+		builder -> builder
+			.persistent(Codec.LONG)
+			.syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.all())
 	);
 
 	private FracturiaAttachments() {

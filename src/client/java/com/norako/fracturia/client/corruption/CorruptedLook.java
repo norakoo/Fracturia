@@ -1,30 +1,34 @@
 package com.norako.fracturia.client.corruption;
 
 import com.norako.fracturia.corruption.Corruption;
+import com.norako.fracturia.corruption.CorruptionRevival;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Apparence d'une créature corrompue.
+ * Apparence d'une créature corrompue, ou en train de l'être.
  *
  * @param texture remplace la texture normale
  * @param glow    partie qui brille dans le noir, dessinée par-dessus
+ * @param alpha   1 pour une créature corrompue ; pendant la résurrection, monte de 0 à 1
  */
-public record CorruptedLook(Identifier texture, Identifier glow) {
+public record CorruptedLook(Identifier texture, Identifier glow, float alpha) {
 	/** Range l'apparence dans l'état de rendu de la créature. */
 	public static final RenderStateDataKey<CorruptedLook> KEY = RenderStateDataKey.create(() -> "fracturia:corrupted_look");
 
-	/** {@code null} si la créature n'est pas corrompue, ou si sa variante n'a pas de texture. */
-	public static @Nullable CorruptedLook of(LivingEntity entity) {
-		if (!Corruption.isCorrupted(entity)) {
+	/** {@code null} si la créature n'est pas corrompue ni en train de revivre, ou si sa variante n'a pas de texture. */
+	public static @Nullable CorruptedLook of(LivingEntity entity, float partialTicks) {
+		boolean corrupted = Corruption.isCorrupted(entity);
+		if (!corrupted && !CorruptionRevival.isReviving(entity)) {
 			return null;
 		}
+		float alpha = corrupted ? 1.0f : CorruptionRevival.progress(entity, partialTicks);
 		String age = entity.isBaby() ? "_baby" : "";
 		return Corruption.variantOf(entity.level(), entity.getType())
 			.flatMap(variant -> variant.texture())
-			.map(id -> new CorruptedLook(path(id, age), path(id, age + "_glow")))
+			.map(id -> new CorruptedLook(path(id, age), path(id, age + "_glow"), alpha))
 			.orElse(null);
 	}
 

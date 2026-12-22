@@ -34,6 +34,7 @@ public final class Corruption {
 
 	public static void register() {
 		DynamicRegistries.registerSynced(CorruptionVariant.REGISTRY, CorruptionVariant.CODEC);
+		CorruptionRevival.register();
 
 		// Au chargement, les stats sont remises à jour : une modification du JSON touche aussi les mobs déjà corrompus.
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {

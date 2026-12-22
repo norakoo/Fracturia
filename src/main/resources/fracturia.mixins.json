@@ -6,7 +6,8 @@
 		"CorruptedMobMixin",
 		"CorruptedNameMixin",
 		"CorruptedVoiceMixin",
-		"PlayerAdvancementsMixin"
+		"PlayerAdvancementsMixin",
+		"RevivalImmobileMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
