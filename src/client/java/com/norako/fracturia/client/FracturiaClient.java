@@ -3,6 +3,7 @@ package com.norako.fracturia.client;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.dimension.sift.entity.EchoGolemRenderer;
 import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
+import com.norako.fracturia.client.dimension.sift.sky.SiftSky;
 import com.norako.fracturia.client.entity.boss.TestBossRenderer;
 import com.norako.fracturia.client.hud.bossbar.BossBarStyles;
 import com.norako.fracturia.client.hud.bossbar.HdBossBarOverlay;
@@ -30,6 +31,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		FracturiaClientConfig.load();
 		HdBossBarStyles.registerDefaults();
 		SiftVeins.register();
+		SiftSky.register();
 		EntityRendererRegistry.register(FracturiaEntities.TEST_BOSS, TestBossRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.CORRUPTED_WEB, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.ECHO_GOLEM, EchoGolemRenderer::new);

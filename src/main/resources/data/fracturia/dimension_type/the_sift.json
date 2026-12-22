@@ -12,20 +12,20 @@
 			"can_sleep": "never",
 			"destroy_on_use": true
 		},
-		"minecraft:visual/ambient_light_color": "#4a3a5c",
-		"minecraft:visual/fog_color": "#b98fe0",
-		"minecraft:visual/sky_color": "#6fb4e6"
+		"minecraft:visual/sky_fog_end_distance": 96.0,
+		"minecraft:visual/sun_angle": 90.0
 	},
 	"coordinate_scale": 1.0,
+	"default_clock": "fracturia:the_sift",
 	"has_ceiling": false,
 	"has_ender_dragon_fight": false,
-	"has_fixed_time": true,
 	"has_skylight": true,
-	"height": 256,
+	"height": 320,
 	"infiniburn": "#minecraft:infiniburn_overworld",
-	"logical_height": 256,
-	"min_y": 0,
+	"logical_height": 320,
+	"min_y": -64,
 	"monster_spawn_block_light_limit": 0,
 	"monster_spawn_light_level": 7,
-	"skybox": "overworld"
+	"skybox": "overworld",
+	"timelines": "fracturia:sift_tides"
 }

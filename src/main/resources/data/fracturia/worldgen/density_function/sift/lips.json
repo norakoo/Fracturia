@@ -4,9 +4,9 @@
 		"coordinate": {
 			"type": "gradient",
 			"axis": "y",
-			"from_coordinate": 0,
+			"from_coordinate": -64,
 			"to_coordinate": 256,
-			"from_value": 0.0,
+			"from_value": -64.0,
 			"to_value": 256.0
 		},
 		"points": [

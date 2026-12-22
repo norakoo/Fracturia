@@ -11,6 +11,7 @@ import com.norako.fracturia.registry.FracturiaBlocks;
 import com.norako.fracturia.registry.FracturiaCreativeTabs;
 import com.norako.fracturia.registry.FracturiaEffects;
 import com.norako.fracturia.registry.FracturiaEntities;
+import com.norako.fracturia.registry.FracturiaEnvironmentAttributes;
 import com.norako.fracturia.registry.FracturiaFeatures;
 import com.norako.fracturia.registry.FracturiaItems;
 import com.norako.fracturia.registry.FracturiaSounds;
@@ -36,6 +37,7 @@ public final class Fracturia implements ModInitializer {
 		FracturiaItems.register();
 		FracturiaEffects.register();
 		FracturiaEntities.register();
+		FracturiaEnvironmentAttributes.register();
 		FracturiaFeatures.register();
 		FracturiaCreativeTabs.register();
 		FracturiaAttachments.register();

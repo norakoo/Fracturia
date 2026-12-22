@@ -8,10 +8,10 @@
 				"type": "vertical_gradient",
 				"random_name": "fracturia:somnolith",
 				"true_at_and_below": {
-					"absolute": 34
+					"absolute": -8
 				},
 				"false_at_and_above": {
-					"absolute": 46
+					"absolute": 10
 				}
 			},
 			"then_run": {
