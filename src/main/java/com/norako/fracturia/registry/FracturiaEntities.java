@@ -4,12 +4,14 @@ import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.entity.boss.test.TestBoss;
 import com.norako.fracturia.entity.projectile.CorruptedWeb;
 import com.norako.fracturia.entity.sift.EchoGolem;
+import com.norako.fracturia.entity.sift.SiftWarden;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
@@ -35,6 +37,13 @@ public final class FracturiaEntities {
 		EntityType.Builder.<EchoGolem>of(EchoGolem::new, MobCategory.MISC).noLootTable().noSave().fireImmune().sized(1.6f, 3.0f).clientTrackingRange(8)
 	);
 
+	/** Warden du rituel du Sift, avec la taille et les réglages de celui de base. */
+	public static final EntityType<SiftWarden> SIFT_WARDEN = register(
+		"sift_warden",
+		EntityType.Builder.of(SiftWarden::new, MobCategory.MONSTER).noLootTable().noSave().fireImmune().notInPeaceful().sized(0.9f, 2.9f)
+			.passengerAttachments(3.15f).attach(EntityAttachment.WARDEN_CHEST, 0.0f, 1.6f, 0.0f).clientTrackingRange(16)
+	);
+
 	private FracturiaEntities() {
 	}
 
@@ -45,5 +54,6 @@ public final class FracturiaEntities {
 
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(TEST_BOSS, TestBoss.createAttributes());
+		FabricDefaultAttributeRegistry.register(SIFT_WARDEN, SiftWarden.createAttributes());
 	}
 }

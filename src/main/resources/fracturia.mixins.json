@@ -17,7 +17,8 @@
 		"corruption.CorruptedVoiceMixin",
 		"corruption.CorruptedWitchMixin",
 		"corruption.IncurableCorruptionMixin",
-		"corruption.RevivalImmobileMixin"
+		"corruption.RevivalImmobileMixin",
+		"sift.SiftWardenSonicBoomMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

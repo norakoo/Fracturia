@@ -27,23 +27,26 @@ public final class FracturiaBlocks {
 			.sound(SoundType.SCULK)
 			.strength(55.0F, 1200.0F)
 			.pushReaction(PushReaction.IMMOVEABLE)
-			.noLootTable());
+			.noLootTable(),
+		new Item.Properties());
 
-	/** Se pose seulement sur une ardoise sonore allumée. */
+	/** Se pose seulement sur une ardoise sonore allumée. Son objet ne brûle pas : il y a du feu près de l'autel. */
 	public static final Block SOUL_NOTE_BLOCK = register("soul_note_block", SoulNoteBlock::new,
 		BlockBehaviour.Properties.of()
 			.mapColor(MapColor.WOOD)
 			.sound(SoundType.WOOD)
 			.strength(0.8F)
-			.pushReaction(PushReaction.IMMOVEABLE));
+			.pushReaction(PushReaction.IMMOVEABLE),
+		new Item.Properties().fireResistant());
 
 	private FracturiaBlocks() {
 	}
 
-	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties properties) {
+	private static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory,
+		BlockBehaviour.Properties properties, Item.Properties itemProperties) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Fracturia.id(name));
 		T block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
-		FracturiaItems.register(name, itemProperties -> new BlockItem(block, itemProperties), new Item.Properties().useBlockDescriptionPrefix());
+		FracturiaItems.register(name, finalProperties -> new BlockItem(block, finalProperties), itemProperties.useBlockDescriptionPrefix());
 		return block;
 	}
 
