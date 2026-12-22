@@ -1,0 +1,21 @@
+{
+	"parent": "minecraft:adventure/root",
+	"display": {
+		"icon": {
+			"id": "fracturia:sonorous_deepslate"
+		},
+		"title": {
+			"translate": "advancements.fracturia.a_new_chapter.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.a_new_chapter.description"
+		},
+		"frame": "goal",
+		"hidden": true
+	},
+	"criteria": {
+		"found_altar": {
+			"trigger": "fracturia:sift_altar_found"
+		}
+	}
+}

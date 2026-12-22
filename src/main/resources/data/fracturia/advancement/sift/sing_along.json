@@ -1,0 +1,21 @@
+{
+	"parent": "fracturia:sift/a_new_chapter",
+	"display": {
+		"icon": {
+			"id": "minecraft:note_block"
+		},
+		"title": {
+			"translate": "advancements.fracturia.sing_along.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.sing_along.description"
+		},
+		"frame": "challenge",
+		"hidden": true
+	},
+	"criteria": {
+		"woke_altar": {
+			"trigger": "fracturia:sift_altar_awakened"
+		}
+	}
+}

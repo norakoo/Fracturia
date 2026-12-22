@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"id": "minecraft:paper",
+			"components": {
+				"minecraft:item_model": "fracturia:sift_portal"
+			}
+		},
+		"title": {
+			"translate": "advancements.fracturia.enter_the_sift.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.enter_the_sift.description"
+		},
+		"background": "minecraft:gui/advancements/backgrounds/adventure"
+	},
+	"criteria": {
+		"entered_sift": {
+			"trigger": "minecraft:changed_dimension",
+			"conditions": {
+				"to": "fracturia:the_sift"
+			}
+		}
+	}
+}

@@ -130,6 +130,7 @@ public final class SiftRituals extends SavedData {
 		float yaw = (float) Math.toDegrees(Math.atan2(forward.x, -forward.z));
 		golem.snapTo(pos.x, pos.y, pos.z, yaw, 0.0F);
 		level.addFreshEntity(golem);
+		SiftAltarDiscovery.onAwakened(level, slots.getFirst());
 	}
 
 	/** Fait sortir un Warden du sol, sauf s'il y en a déjà un pour cet autel, si les 8 blocs sont posés ou si le portail est ouvert. */

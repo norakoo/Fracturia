@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * Les ambiances de chaque catégorie, par clé de catégorie. Les visuels sont temporaires : la DA
  * peut remplacer les textures sans toucher au code. Une catégorie ajoutée par un autre mod
- * reçoit l'ambiance de la catégorie Principal.
+ * reçoit l'ambiance de la catégorie Minecraft.
  */
 public final class CategoryThemes {
 	private static final Map<String, BackgroundTheme> THEMES = new HashMap<>();
@@ -25,6 +25,7 @@ public final class CategoryThemes {
 		register("end", 0x05030C, 0x140A24, new ParticleStyle(0xFFB070FF, 0xFF8C6FE0, 34, 0.0f, -5.0f, 2.0f, true, 0.35f));
 		register("nether", 0x1A0505, 0x3A0C08, new ParticleStyle(0xFFFF8A2A, 0xFF8A7A78, 36, 2.0f, -9.0f, 3.0f, false, 0.4f));
 		register("husbandry", 0x0A1A18, 0x16302A, new ParticleStyle(0xFFD8F07A, 0xFFF3D68A, 20, 2.0f, -1.0f, 6.0f, true, 0.35f));
+		register("sift", 0x0C2A40, 0x3A1E4E, new ParticleStyle(0xFF8BE0EC, 0xFFDA8EF2, 34, 3.0f, -3.0f, 4.0f, true, 0.4f));
 		register("fracturia", 0x07040F, 0x1A0D30, new ParticleStyle(0xFFB49CFF, 0xFF6E58B8, 30, 5.0f, -3.0f, 2.0f, true, 0.4f));
 	}
 
@@ -39,7 +40,7 @@ public final class CategoryThemes {
 		), particles, 0x40070611));
 	}
 
-	/** L'ambiance d'une catégorie (ou celle de Principal pour une catégorie inconnue). */
+	/** L'ambiance d'une catégorie (ou celle de Minecraft pour une catégorie inconnue). */
 	public static BackgroundTheme forCategory(String key) {
 		BackgroundTheme theme = THEMES.get(key);
 		return theme != null ? theme : THEMES.get("story");

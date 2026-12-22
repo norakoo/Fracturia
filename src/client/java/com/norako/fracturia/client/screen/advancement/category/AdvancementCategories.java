@@ -16,6 +16,7 @@ import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.advancements.AdvancementTree;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.client.multiplayer.ClientAdvancements;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -24,7 +25,7 @@ import net.minecraft.world.item.Items;
 /**
  * Les catégories du menu, dans l'ordre de la barre latérale.
  *
- * <p>Les six catégories de base sont toujours présentes. Un arbre ajouté par un autre mod ou un
+ * <p>Les sept catégories de base sont toujours présentes. Un arbre ajouté par un autre mod ou un
  * datapack apparaît automatiquement à la suite, avec le nom et l'icône de sa racine, pour qu'aucun
  * avancement ne disparaisse du menu.
  */
@@ -35,14 +36,22 @@ public final class AdvancementCategories {
 	private static final List<AdvancementCategory> BASE = List.of(
 		AdvancementCategory.translated("adventure", Identifier.withDefaultNamespace("adventure/root"), new ItemStack(Items.MAP)),
 		AdvancementCategory.translated("story", Identifier.withDefaultNamespace("story/root"), new ItemStack(Items.GRASS_BLOCK)),
-		AdvancementCategory.translated("end", Identifier.withDefaultNamespace("end/root"), new ItemStack(Items.ENDER_EYE)),
-		AdvancementCategory.translated("nether", Identifier.withDefaultNamespace("nether/root"), new ItemStack(Items.NETHER_BRICKS)),
 		AdvancementCategory.translated("husbandry", Identifier.withDefaultNamespace("husbandry/root"), new ItemStack(Items.HAY_BLOCK)),
+		AdvancementCategory.translated("nether", Identifier.withDefaultNamespace("nether/root"), new ItemStack(Items.NETHER_BRICKS)),
+		AdvancementCategory.translated("end", Identifier.withDefaultNamespace("end/root"), new ItemStack(Items.ENDER_EYE)),
+		AdvancementCategory.translated("sift", Fracturia.id("sift/root"), siftIcon()),
 		// Icône temporaire, en attendant le cristal violet de la DA.
 		AdvancementCategory.translated("fracturia", FRACTURIA_ROOT, new ItemStack(Items.AMETHYST_CLUSTER))
 	);
 
 	private AdvancementCategories() {
+	}
+
+	/** La membrane du portail n'a pas d'objet : un objet quelconque en prend l'apparence. */
+	private static ItemStack siftIcon() {
+		ItemStack icon = new ItemStack(Items.PAPER);
+		icon.set(DataComponents.ITEM_MODEL, Fracturia.id("sift_portal"));
+		return icon;
 	}
 
 	/** Calcule l'état de toutes les catégories à partir des avancements reçus du serveur. */
