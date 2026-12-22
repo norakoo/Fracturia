@@ -1,5 +1,8 @@
 package com.norako.fracturia.network;
 
+import com.norako.fracturia.network.payload.AdvancementCountsPayload;
+import com.norako.fracturia.network.payload.BossBarStylePayload;
+import com.norako.fracturia.network.payload.PlayerProgressPayload;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 
 /**

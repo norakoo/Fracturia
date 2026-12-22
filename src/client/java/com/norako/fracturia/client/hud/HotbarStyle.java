@@ -1,6 +1,6 @@
 package com.norako.fracturia.client.hud;
 
-import com.norako.fracturia.client.inventory.InventorySprites;
+import com.norako.fracturia.client.screen.inventory.InventorySprites;
 import com.norako.fracturia.client.ui.UiAnimation;
 import com.norako.fracturia.client.ui.UiSprites;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

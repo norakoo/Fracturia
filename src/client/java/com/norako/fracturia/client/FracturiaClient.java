@@ -1,16 +1,16 @@
 package com.norako.fracturia.client;
 
-import com.norako.fracturia.client.advancement.progress.ClientAdvancementCounts;
-import com.norako.fracturia.client.bossbar.BossBarStyles;
-import com.norako.fracturia.client.bossbar.HdBossBarOverlay;
-import com.norako.fracturia.client.bossbar.HdBossBarStyles;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
-import com.norako.fracturia.client.hud.AdvancementRift;
-import com.norako.fracturia.client.progress.ClientPlayerProgress;
-import com.norako.fracturia.client.render.TestBossRenderer;
-import com.norako.fracturia.network.AdvancementCountsPayload;
-import com.norako.fracturia.network.BossBarStylePayload;
-import com.norako.fracturia.network.PlayerProgressPayload;
+import com.norako.fracturia.client.entity.boss.TestBossRenderer;
+import com.norako.fracturia.client.hud.bossbar.BossBarStyles;
+import com.norako.fracturia.client.hud.bossbar.HdBossBarOverlay;
+import com.norako.fracturia.client.hud.bossbar.HdBossBarStyles;
+import com.norako.fracturia.client.hud.toast.AdvancementRift;
+import com.norako.fracturia.client.progression.ClientPlayerProgress;
+import com.norako.fracturia.client.screen.advancement.progress.ClientAdvancementCounts;
+import com.norako.fracturia.network.payload.AdvancementCountsPayload;
+import com.norako.fracturia.network.payload.BossBarStylePayload;
+import com.norako.fracturia.network.payload.PlayerProgressPayload;
 import com.norako.fracturia.registry.FracturiaEntities;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;

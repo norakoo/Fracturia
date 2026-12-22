@@ -1,7 +1,11 @@
 package com.norako.fracturia.corruption;
 
 import com.norako.fracturia.Fracturia;
-import com.norako.fracturia.progression.FracturiaAttachments;
+import com.norako.fracturia.corruption.revival.CorruptionRevival;
+import com.norako.fracturia.corruption.variant.CorruptionAbility;
+import com.norako.fracturia.corruption.variant.CorruptionState;
+import com.norako.fracturia.corruption.variant.CorruptionVariant;
+import com.norako.fracturia.registry.FracturiaAttachments;
 import java.util.Optional;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;

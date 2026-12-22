@@ -4,12 +4,12 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.client.ui.theme.UiTheme;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import com.norako.fracturia.client.theme.UiTheme;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.util.Mth;
 

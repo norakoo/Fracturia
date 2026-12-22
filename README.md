@@ -30,12 +30,31 @@ Dans IntelliJ IDEA (2025.3 ou plus récent), ouvrir le dossier comme projet Grad
 ## Organisation du code
 
 ```
-src/main/java/com/norako/fracturia/
-  Fracturia.java            point d'entrée commun
-  lore/                     modèle du canon : Exécuteurs Célestes, dimensions
-  registry/                 enregistrement des objets, blocs, onglets créatifs
-src/client/java/.../client/ code client uniquement (rendu, écrans)
-src/test/java/.../lore/     tests qui vérifient que le code respecte le canon
+src/main/java/com/norako/fracturia/          code commun (serveur + client)
+  Fracturia.java       point d'entrée
+  registry/            enregistrements : objets, entités, onglets créatifs, attachments
+  command/             commandes /fracturia
+  network/             réseau, payload/ = les paquets
+  lore/                canon : Exécuteurs Célestes, dimensions
+  progression/         progression du joueur
+  advancement/         compteurs des avancements
+  entity/boss/         boss et leurs phases
+  corruption/          ability/ capacités, revival/ résurrection, variant/ format des JSON
+  mixin/<catégorie>/   modifications de Minecraft
+
+src/client/java/com/norako/fracturia/client/ code client seulement
+  FracturiaClient.java point d'entrée client
+  config/              réglages du joueur
+  progression/         copie client de la progression
+  entity/              rendu des créatures : boss/, corruption/
+  hud/                 affichage en jeu, bossbar/ barres de boss, toast/ notifications
+  screen/<écran>/      un dossier par écran : title, pause, options, death, container...
+  ui/                  outils communs : widget/, text/, theme/, background/, effect/
+  mixin/<catégorie>/   modifications de Minecraft
+
+src/main/resources/
+  assets/fracturia/textures/entity/corrupted/<mob>/   textures des corrompus
+  data/fracturia/fracturia/corruption/<mob>.json      réglages des corrompus
 ```
 
 ## Règles du projet

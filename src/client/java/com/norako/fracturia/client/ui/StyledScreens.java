@@ -1,7 +1,8 @@
 package com.norako.fracturia.client.ui;
 
-import com.norako.fracturia.client.death.FracturiaDeathScreen;
-import com.norako.fracturia.client.options.OptionsFrame;
+import com.norako.fracturia.client.screen.death.FracturiaDeathScreen;
+import com.norako.fracturia.client.screen.options.OptionsFrame;
+import com.norako.fracturia.client.ui.widget.WidgetStyle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.screens.ConnectScreen;

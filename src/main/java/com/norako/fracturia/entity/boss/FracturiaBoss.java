@@ -1,7 +1,7 @@
 package com.norako.fracturia.entity.boss;
 
 import com.norako.fracturia.lore.CelestialExecutor;
-import com.norako.fracturia.network.BossBarStylePayload;
+import com.norako.fracturia.network.payload.BossBarStylePayload;
 import com.norako.fracturia.progression.FracturiaProgression;
 import java.util.HashSet;
 import java.util.Set;

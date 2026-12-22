@@ -3,14 +3,14 @@
 	"package": "com.norako.fracturia.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"CorruptedArrowMixin",
-		"CorruptedDamageMixin",
-		"CorruptedMobMixin",
-		"CorruptedNameMixin",
-		"CorruptedVoiceMixin",
-		"IncurableCorruptionMixin",
-		"PlayerAdvancementsMixin",
-		"RevivalImmobileMixin"
+		"advancement.PlayerAdvancementsMixin",
+		"corruption.CorruptedArrowMixin",
+		"corruption.CorruptedDamageMixin",
+		"corruption.CorruptedMobMixin",
+		"corruption.CorruptedNameMixin",
+		"corruption.CorruptedVoiceMixin",
+		"corruption.IncurableCorruptionMixin",
+		"corruption.RevivalImmobileMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

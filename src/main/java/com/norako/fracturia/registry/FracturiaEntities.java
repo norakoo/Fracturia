@@ -1,7 +1,7 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
-import com.norako.fracturia.entity.boss.TestBoss;
+import com.norako.fracturia.entity.boss.test.TestBoss;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;

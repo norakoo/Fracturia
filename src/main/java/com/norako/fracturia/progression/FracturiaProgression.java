@@ -1,7 +1,8 @@
 package com.norako.fracturia.progression;
 
 import com.norako.fracturia.lore.CelestialExecutor;
-import com.norako.fracturia.network.PlayerProgressPayload;
+import com.norako.fracturia.network.payload.PlayerProgressPayload;
+import com.norako.fracturia.registry.FracturiaAttachments;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;

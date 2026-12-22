@@ -1,7 +1,7 @@
 package com.norako.fracturia.advancement;
 
-import com.norako.fracturia.network.AdvancementCountsPayload;
-import com.norako.fracturia.network.AdvancementCountsPayload.RootCount;
+import com.norako.fracturia.network.payload.AdvancementCountsPayload;
+import com.norako.fracturia.network.payload.AdvancementCountsPayload.RootCount;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
