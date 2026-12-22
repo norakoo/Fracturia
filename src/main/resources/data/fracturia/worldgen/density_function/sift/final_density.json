@@ -1,0 +1,39 @@
+{
+	"type": "min",
+	"left": {
+		"type": "sub",
+		"left": "fracturia:sift/surface_height",
+		"right": {
+			"type": "gradient",
+			"axis": "y",
+			"from_coordinate": 0,
+			"to_coordinate": 256,
+			"from_value": 0.0,
+			"to_value": 256.0
+		}
+	},
+	"right": {
+		"type": "max",
+		"left": {
+			"type": "sub",
+			"left": "fracturia:sift/chasm_floor",
+			"right": {
+				"type": "gradient",
+				"axis": "y",
+				"from_coordinate": 0,
+				"to_coordinate": 256,
+				"from_value": 0.0,
+				"to_value": 256.0
+			}
+		},
+		"right": {
+			"type": "mul",
+			"left": {
+				"type": "sub",
+				"left": "fracturia:sift/chasm",
+				"right": "fracturia:sift/chasm_width"
+			},
+			"right": 200.0
+		}
+	}
+}

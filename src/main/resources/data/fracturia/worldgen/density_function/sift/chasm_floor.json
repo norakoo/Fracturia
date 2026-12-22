@@ -1,0 +1,30 @@
+{
+	"type": "cache",
+	"input": {
+		"type": "add",
+		"left": {
+			"type": "add",
+			"left": 17.0,
+			"right": {
+				"type": "mul",
+				"left": {
+					"type": "noise",
+					"noise": "fracturia:sift/ground",
+					"xz_scale": 2.0,
+					"y_scale": 0.0
+				},
+				"right": 9.0
+			}
+		},
+		"right": {
+			"type": "mul",
+			"left": {
+				"type": "noise",
+				"noise": "fracturia:sift/flute",
+				"xz_scale": 1.0,
+				"y_scale": 0.0
+			},
+			"right": 2.5
+		}
+	}
+}

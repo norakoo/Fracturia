@@ -18,7 +18,15 @@
 	"effects": {
 		"water_color": "#35d0c6"
 	},
-	"features": [],
+	"features": [
+		[],
+		[],
+		[
+			"fracturia:sift/rare_arches",
+			"fracturia:sift/rare_pillars",
+			"fracturia:sift/floating_rocks"
+		]
+	],
 	"has_precipitation": false,
 	"temperature": 0.8
 }

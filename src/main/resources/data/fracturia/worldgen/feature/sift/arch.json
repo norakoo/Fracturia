@@ -1,0 +1,18 @@
+{
+	"type": "fracturia:sift_arch",
+	"height": {
+		"type": "uniform",
+		"min_inclusive": 18,
+		"max_inclusive": 34
+	},
+	"half_span": {
+		"type": "uniform",
+		"min_inclusive": 10,
+		"max_inclusive": 13
+	},
+	"half_width": {
+		"type": "uniform",
+		"min_inclusive": 2,
+		"max_inclusive": 3
+	}
+}

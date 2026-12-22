@@ -1,0 +1,45 @@
+{
+	"type": "spline",
+	"spline": {
+		"coordinate": {
+			"type": "gradient",
+			"axis": "y",
+			"from_coordinate": 0,
+			"to_coordinate": 256,
+			"from_value": 0.0,
+			"to_value": 256.0
+		},
+		"points": [
+			{
+				"location": 16,
+				"value": 0.05,
+				"derivative": 0.0
+			},
+			{
+				"location": 38,
+				"value": 0.056,
+				"derivative": 0.0
+			},
+			{
+				"location": 42,
+				"value": 0.066,
+				"derivative": 0.0
+			},
+			{
+				"location": 64,
+				"value": 0.069,
+				"derivative": 0.0
+			},
+			{
+				"location": 68,
+				"value": 0.08,
+				"derivative": 0.0
+			},
+			{
+				"location": 140,
+				"value": 0.088,
+				"derivative": 0.0
+			}
+		]
+	}
+}

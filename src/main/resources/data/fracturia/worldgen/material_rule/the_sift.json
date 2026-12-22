@@ -1,0 +1,40 @@
+{
+	"type": "sequence",
+	"sequence": [
+		"minecraft:bedrock_floor",
+		{
+			"type": "condition",
+			"if_true": {
+				"type": "vertical_gradient",
+				"random_name": "fracturia:somnolith",
+				"true_at_and_below": {
+					"absolute": 34
+				},
+				"false_at_and_above": {
+					"absolute": 46
+				}
+			},
+			"then_run": {
+				"type": "block",
+				"result_state": "fracturia:somnolith"
+			}
+		},
+		{
+			"type": "condition",
+			"if_true": "minecraft:on_floor",
+			"then_run": {
+				"type": "condition",
+				"if_true": {
+					"type": "noise_threshold",
+					"noise": "fracturia:sift/bare",
+					"min_threshold": -10.0,
+					"max_threshold": 0.55
+				},
+				"then_run": {
+					"type": "block",
+					"result_state": "fracturia:dreammoss"
+				}
+			}
+		}
+	]
+}

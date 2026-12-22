@@ -1,0 +1,14 @@
+{
+	"type": "fracturia:sift_floating_rock",
+	"altitude": {
+		"type": "uniform",
+		"min_inclusive": 80,
+		"max_inclusive": 112
+	},
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 3,
+		"max_inclusive": 7
+	},
+	"max_ground": 45
+}

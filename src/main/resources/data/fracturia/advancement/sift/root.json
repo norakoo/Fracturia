@@ -3,7 +3,7 @@
 		"icon": {
 			"id": "minecraft:paper",
 			"components": {
-				"minecraft:item_model": "fracturia:sift_portal"
+				"minecraft:item_model": "fracturia:dreammoss"
 			}
 		},
 		"title": {

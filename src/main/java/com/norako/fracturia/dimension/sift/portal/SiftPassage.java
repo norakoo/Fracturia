@@ -4,6 +4,7 @@ import com.norako.fracturia.dimension.sift.block.SiftMembraneBlock;
 import com.norako.fracturia.dimension.sift.ritual.SiftRituals;
 import com.norako.fracturia.registry.FracturiaBlocks;
 import com.norako.fracturia.registry.FracturiaDimensions;
+import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -26,8 +27,6 @@ import org.jspecify.annotations.Nullable;
  * seule la hauteur change.
  */
 public final class SiftPassage {
-	/** Première couche d'air du Sift provisoire : le bas du cadre remplace le sol. */
-	private static final int SIFT_SURFACE = 64;
 	private static final int MAX_SIZE = 32;
 	/** Distance gardée entre l'arrivée et les montants du cadre. */
 	private static final double MARGIN = 0.5;
@@ -54,9 +53,17 @@ public final class SiftPassage {
 		}
 		BlockUtil.FoundRectangle opening = BlockUtil.getLargestRectangleAround(entry, axis, MAX_SIZE, Direction.Axis.Y, MAX_SIZE,
 			pos -> level.getBlockState(pos).is(FracturiaBlocks.SIFT_MEMBRANE));
-		BlockPos corner = opening.minCorner.atY(SIFT_SURFACE);
-		BlockPos end = corner.relative(axis, opening.axis1Size - 1).above(opening.axis2Size - 1);
+		int width = opening.axis1Size;
+		OptionalInt existing = SiftPortalSite.findPortal(sift, opening.minCorner);
+		BlockPos corner = opening.minCorner.atY(existing.orElseGet(() -> SiftPortalSite.chooseFloor(sift, opening.minCorner, width, axis)));
+		BlockPos end = corner.relative(axis, width - 1).above(opening.axis2Size - 1);
+		if (existing.isEmpty()) {
+			SiftPortalSite.prepare(sift, corner, end, axis);
+		}
 		buildPortal(sift, corner, end, axis);
+		if (existing.isEmpty()) {
+			SiftPortalSite.connect(sift, corner, end);
+		}
 		return arrival(sift, entity, corner, end, axis);
 	}
 

@@ -1,0 +1,17 @@
+{
+	"type": "add",
+	"left": {
+		"type": "add",
+		"left": {
+			"type": "cache",
+			"input": {
+				"type": "noise",
+				"noise": "fracturia:sift/plateau",
+				"xz_scale": 1.35,
+				"y_scale": 0.0
+			}
+		},
+		"right": "fracturia:sift/jagged"
+	},
+	"right": "fracturia:sift/lips"
+}

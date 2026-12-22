@@ -1,0 +1,32 @@
+{
+	"attributes": {
+		"minecraft:visual/ambient_particles": {
+			"argument": [
+				{
+					"particle": {
+						"type": "minecraft:sculk_soul",
+						"roll": 0.0
+					},
+					"probability": 0.001
+				}
+			],
+			"modifier": "append"
+		}
+	},
+	"carvers": [],
+	"downfall": 0.4,
+	"effects": {
+		"water_color": "#35d0c6"
+	},
+	"features": [
+		[],
+		[],
+		[
+			"fracturia:sift/pillar_valley_arches",
+			"fracturia:sift/pillar_valley_pillars",
+			"fracturia:sift/pillar_valley_small_pillars"
+		]
+	],
+	"has_precipitation": false,
+	"temperature": 0.8
+}

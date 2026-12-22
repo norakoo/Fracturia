@@ -1,0 +1,80 @@
+{
+	"type": "spline",
+	"spline": {
+		"coordinate": {
+			"type": "gradient",
+			"axis": "y",
+			"from_coordinate": 0,
+			"to_coordinate": 256,
+			"from_value": 0.0,
+			"to_value": 256.0
+		},
+		"points": [
+			{
+				"location": 60,
+				"value": 0,
+				"derivative": 0.0
+			},
+			{
+				"location": 66,
+				"value": 0.0,
+				"derivative": 0.0
+			},
+			{
+				"location": 70,
+				"value": 0.022,
+				"derivative": 0.0
+			},
+			{
+				"location": 74,
+				"value": 0.0,
+				"derivative": 0.0
+			},
+			{
+				"location": 82,
+				"value": 0,
+				"derivative": 0.0
+			},
+			{
+				"location": 88,
+				"value": 0.022,
+				"derivative": 0.0
+			},
+			{
+				"location": 93,
+				"value": 0,
+				"derivative": 0.0
+			},
+			{
+				"location": 104,
+				"value": 0,
+				"derivative": 0.0
+			},
+			{
+				"location": 110,
+				"value": 0.022,
+				"derivative": 0.0
+			},
+			{
+				"location": 115,
+				"value": 0,
+				"derivative": 0.0
+			},
+			{
+				"location": 124,
+				"value": 0,
+				"derivative": 0.0
+			},
+			{
+				"location": 130,
+				"value": 0.022,
+				"derivative": 0.0
+			},
+			{
+				"location": 136,
+				"value": 0,
+				"derivative": 0.0
+			}
+		]
+	}
+}

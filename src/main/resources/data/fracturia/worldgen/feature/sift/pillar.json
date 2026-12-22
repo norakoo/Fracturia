@@ -1,0 +1,18 @@
+{
+	"type": "fracturia:sift_pillar",
+	"height": {
+		"type": "uniform",
+		"min_inclusive": 28,
+		"max_inclusive": 58
+	},
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 4,
+		"max_inclusive": 8
+	},
+	"companions": {
+		"type": "uniform",
+		"min_inclusive": 0,
+		"max_inclusive": 3
+	}
+}
