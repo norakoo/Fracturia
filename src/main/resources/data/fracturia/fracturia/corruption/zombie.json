@@ -1,0 +1,9 @@
+{
+	"entity": "minecraft:zombie",
+	"stats": {
+		"health": 2.0,
+		"damage": 2.0,
+		"speed": 2.0,
+		"armor": 2.0
+	}
+}

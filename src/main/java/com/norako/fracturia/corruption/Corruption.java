@@ -1,0 +1,92 @@
+package com.norako.fracturia.corruption;
+
+import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.progression.FracturiaAttachments;
+import java.util.Optional;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
+import net.minecraft.core.Holder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
+
+/**
+ * Corruption des créatures : un état définitif posé sur une créature existante,
+ * qui garde son équipement, son nom et son comportement.
+ */
+public final class Corruption {
+	private static final Identifier MODIFIER = Fracturia.id("corruption");
+
+	private Corruption() {
+	}
+
+	public static void register() {
+		DynamicRegistries.registerSynced(CorruptionVariant.REGISTRY, CorruptionVariant.CODEC);
+
+		// Au chargement, les stats sont remises à jour : une modification du JSON touche aussi les mobs déjà corrompus.
+		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+			if (entity instanceof Mob mob && isCorrupted(mob)) {
+				applyStats(mob);
+			}
+		});
+		// La corruption est irréversible : elle suit la créature qui se transforme (zombie → noyé).
+		ServerLivingEntityEvents.MOB_CONVERSION.register((previous, converted, params) -> {
+			if (isCorrupted(previous)) {
+				corrupt(converted);
+			}
+		});
+	}
+
+	/** Disponible côté serveur et côté client. */
+	public static boolean isCorrupted(Entity entity) {
+		return entity.hasAttached(FracturiaAttachments.CORRUPTION);
+	}
+
+	/** La variante corrompue prévue pour cette créature, si elle en a une. */
+	public static Optional<CorruptionVariant> variantOf(Level level, EntityType<?> type) {
+		return level.registryAccess().lookupOrThrow(CorruptionVariant.REGISTRY).stream()
+			.filter(variant -> variant.entity() == type)
+			.findFirst();
+	}
+
+	/**
+	 * Corrompt la créature et lui rend toute sa vie (côté serveur).
+	 *
+	 * @return {@code false} si elle est déjà corrompue ou n'a pas de variante corrompue
+	 */
+	public static boolean corrupt(Mob mob) {
+		if (isCorrupted(mob) || variantOf(mob.level(), mob.getType()).isEmpty()) {
+			return false;
+		}
+		mob.setAttached(FracturiaAttachments.CORRUPTION, CorruptionState.CORRUPTED);
+		applyStats(mob);
+		mob.setHealth(mob.getMaxHealth());
+		return true;
+	}
+
+	private static void applyStats(Mob mob) {
+		variantOf(mob.level(), mob.getType()).map(CorruptionVariant::stats).ifPresent(stats -> {
+			multiply(mob, Attributes.MAX_HEALTH, stats.health());
+			multiply(mob, Attributes.ATTACK_DAMAGE, stats.damage());
+			multiply(mob, Attributes.MOVEMENT_SPEED, stats.speedAttribute());
+			multiply(mob, Attributes.ARMOR, stats.armor());
+			// Si la vie maximale a baissé dans le JSON, la vie actuelle ne doit pas la dépasser.
+			mob.setHealth(Math.min(mob.getHealth(), mob.getMaxHealth()));
+		});
+	}
+
+	private static void multiply(Mob mob, Holder<Attribute> attribute, double multiplier) {
+		AttributeInstance instance = mob.getAttribute(attribute);
+		if (instance != null) {
+			instance.addOrReplacePermanentModifier(
+				new AttributeModifier(MODIFIER, multiplier - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+		}
+	}
+}
