@@ -1,0 +1,66 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/dusk_echorite"
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_1"
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_2"
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_2",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_3"
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_3",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_3",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/dusk_echorite_3",
+				"y": 270
+			}
+		]
+	}
+}

@@ -1,0 +1,19 @@
+{
+	"feature": "fracturia:sift/pale_soulwillow_small",
+	"placement": [
+		{
+			"type": "rarity_filter",
+			"chance": 3
+		},
+		{
+			"type": "in_square"
+		},
+		{
+			"type": "heightmap",
+			"heightmap": "WORLD_SURFACE_WG"
+		},
+		{
+			"type": "biome"
+		}
+	]
+}

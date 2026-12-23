@@ -1,0 +1,14 @@
+{
+	"type": "fracturia:sift_mesa",
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 4,
+		"max_inclusive": 8
+	},
+	"height": {
+		"type": "uniform",
+		"min_inclusive": 5,
+		"max_inclusive": 14
+	},
+	"crater": true
+}

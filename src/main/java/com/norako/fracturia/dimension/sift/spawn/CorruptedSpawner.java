@@ -3,7 +3,7 @@ package com.norako.fracturia.dimension.sift.spawn;
 import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.corruption.variant.CorruptionVariant;
 import com.norako.fracturia.dimension.sift.tide.SiftTide;
-import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.registry.FracturiaTags;
 import com.norako.fracturia.registry.FracturiaDimensions;
 import java.util.List;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -96,7 +96,7 @@ public final class CorruptedSpawner {
 	}
 
 	private static boolean isNaturalGround(BlockState state) {
-		return state.is(FracturiaBlocks.DREAMMOSS) || state.is(FracturiaBlocks.ECHORITE);
+		return state.is(FracturiaTags.SIFT_GROUND);
 	}
 
 	private static boolean spawn(ServerLevel level, CorruptionVariant variant, BlockPos pos) {

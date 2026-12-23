@@ -1,0 +1,66 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/palesilt"
+			},
+			{
+				"model": "fracturia:block/sift/palesilt",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/palesilt",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/palesilt",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_1"
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_2"
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_2",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_3"
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_3",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_3",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/palesilt_3",
+				"y": 270
+			}
+		]
+	}
+}

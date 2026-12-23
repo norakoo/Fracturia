@@ -2,6 +2,9 @@
 	"values": [
 		"fracturia:echorite",
 		"fracturia:somnolith",
-		"fracturia:dreammoss"
+		"fracturia:dreammoss",
+		"fracturia:embersoil",
+		"fracturia:palesilt",
+		"fracturia:dusk_echorite"
 	]
 }

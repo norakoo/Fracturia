@@ -234,6 +234,38 @@ public final class FracturiaBlocks {
 		properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, 14, properties),
 		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks());
 
+	/** Les sols chauds des biomes : terre orange, limon pâle, et roche au sommet sombre. */
+	public static final Block EMBERSOIL = register("embersoil", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).sound(SoundType.ROOTED_DIRT).strength(0.6F), new Item.Properties());
+	public static final Block PALESILT = register("palesilt", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.ROOTED_DIRT).strength(0.6F), new Item.Properties());
+	public static final Block DUSK_ECHORITE = register("dusk_echorite", Block::new,
+		stone(MapColor.TERRACOTTA_PURPLE, SoundType.TUFF).strength(1.5F, 6.0F), new Item.Properties());
+
+	public static final Block PALE_SOULWILLOW_LOG = register("pale_soulwillow_log", RotatedPillarBlock::new,
+		soulwillow().mapColor(MapColor.WARPED_STEM), wood());
+	public static final Block PALE_SOULWILLOW_LEAVES = register("pale_soulwillow_leaves",
+		properties -> new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFFD0E7E1),
+			AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties),
+		Blocks.leavesProperties(SoundType.CHERRY_LEAVES).mapColor(MapColor.WOOL).lightLevel(state -> SOULWILLOW_LEAVES_LIGHT),
+		new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block HANGING_PALE_SOULWILLOW_LEAVES = register("hanging_pale_soulwillow_leaves", HangingSoulwillowLeavesBlock::new,
+		BlockBehaviour.Properties.ofFullCopy(HANGING_SOULWILLOW_LEAVES).mapColor(MapColor.WOOL),
+		new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+
+	public static final Block CHORAL_GRASS = registerPlant("choral_grass", properties -> new SiftPlantBlock(14, 14, properties),
+		plant(MapColor.WARPED_NYLIUM).replaceable());
+	public static final Block EMBERGRASS = registerPlant("embergrass", properties -> new SiftPlantBlock(13, 9, properties),
+		plant(MapColor.COLOR_ORANGE).replaceable().offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block SOLFLEAF = registerPlant("solfleaf", properties -> new SiftPlantBlock(14, 14, properties),
+		plant(MapColor.COLOR_YELLOW));
+	public static final Block CHIMEBLOOM = registerPlant("chimebloom", properties -> new SiftPlantBlock(13, 10, properties),
+		plant(MapColor.COLOR_YELLOW).offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block WHISPERLET = registerPlant("whisperlet", properties -> new SiftPlantBlock(14, 5, properties),
+		plant(MapColor.SNOW).offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block SKYBELL = registerPlant("skybell", properties -> new SiftPlantBlock(12, 14, properties),
+		plant(MapColor.COLOR_LIGHT_BLUE).offsetType(BlockBehaviour.OffsetType.XZ));
+
 	/** L'ichor des bassins. Il éclaire doucement. */
 	public static final Block ICHOR = registerWithoutItem("ichor", properties -> new LiquidBlock(FracturiaFluids.ICHOR, properties),
 		BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_CYAN).lightLevel(state -> 7));

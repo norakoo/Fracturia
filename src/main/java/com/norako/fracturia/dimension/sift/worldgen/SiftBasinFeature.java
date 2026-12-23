@@ -3,6 +3,7 @@ package com.norako.fracturia.dimension.sift.worldgen;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.registry.FracturiaTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -99,7 +100,7 @@ public record SiftBasinFeature(IntProvider radius, IntProvider depth) implements
 
 	/** Vrai si un pilier, une arche ou un rocher est posé là. */
 	private static boolean isRock(BlockState state) {
-		return state.is(FracturiaBlocks.ECHORITE) || state.is(FracturiaBlocks.DREAMMOSS);
+		return state.is(FracturiaTags.SIFT_GROUND);
 	}
 
 	/** Creuse une colonne : air au-dessus de la surface, puis ichor, puis un fond de roche. */

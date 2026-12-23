@@ -1,0 +1,60 @@
+{
+	"attributes": {
+		"minecraft:visual/ambient_particles": {
+			"argument": [
+				{
+					"particle": {
+						"type": "minecraft:sculk_soul",
+						"roll": 0.0
+					},
+					"probability": 0.001
+				},
+				{
+					"particle": {
+						"type": "fracturia:sift_mote"
+					},
+					"probability": 0.008
+				}
+			],
+			"modifier": "append"
+		},
+		"minecraft:visual/water_fog_color": "#1f7fae",
+		"minecraft:visual/fog_color": "#ec9474",
+		"minecraft:visual/sky_light_color": "#ffd8b0",
+		"minecraft:visual/ambient_light_color": "#5e382e",
+		"fracturia:visual/chasm_mist_color": "#f05a3492"
+	},
+	"carvers": [],
+	"downfall": 0.4,
+	"effects": {
+		"water_color": "#35d0c6"
+	},
+	"features": [
+		[],
+		[],
+		[
+			"fracturia:sift/canyon_mesas",
+			"fracturia:sift/canyon_spires",
+			"fracturia:sift/canyon_large_basins",
+			"fracturia:sift/canyon_small_basins",
+			"fracturia:sift/lips"
+		],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[
+			"fracturia:sift/solfleaves_dense",
+			"fracturia:sift/chimeblooms",
+			"fracturia:sift/whisperlets",
+			"fracturia:sift/embergrass",
+			"fracturia:sift/embergrass_ledges",
+			"fracturia:sift/skybells",
+			"fracturia:sift/choral_grass"
+		]
+	],
+	"has_precipitation": false,
+	"temperature": 0.8
+}

@@ -5,6 +5,8 @@ import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.worldgen.SiftArchFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftBasinFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftFloatingRockFeature;
+import com.norako.fracturia.dimension.sift.worldgen.SiftLipsFeature;
+import com.norako.fracturia.dimension.sift.worldgen.SiftMesaFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftPillarFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SoulwillowFeature;
 import net.minecraft.core.Registry;
@@ -33,6 +35,8 @@ public final class FracturiaFeatures {
 		register("sift_arch", SiftArchFeature.CODEC);
 		register("sift_floating_rock", SiftFloatingRockFeature.CODEC);
 		register("sift_basin", SiftBasinFeature.CODEC);
+		register("sift_mesa", SiftMesaFeature.CODEC);
+		register("sift_lips", SiftLipsFeature.CODEC);
 		register("soulwillow", SoulwillowFeature.CODEC);
 
 		// ===== ARKONIA =====
