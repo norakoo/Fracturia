@@ -52,6 +52,7 @@
 		"screen.ScreenStyleMixin",
 		"screen.SelectionListFrameMixin",
 		"sift.SiftVoidDarknessMixin",
+		"sift.SiftWardenAnimationsMixin",
 		"theme.ThemeGraphicsMixin",
 		"theme.ThemeScreenScopeMixin",
 		"toast.AdvancementAnnounceMixin",
