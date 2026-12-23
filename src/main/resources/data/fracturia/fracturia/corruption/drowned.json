@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:drowned",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:drowned"
+	"texture": "fracturia:drowned",
+	"sift": { "souls": 2, "weight": 20 }
 }

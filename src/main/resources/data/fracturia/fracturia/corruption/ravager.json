@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:ravager",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:ravager"
+	"texture": "fracturia:ravager",
+	"sift": { "souls": 7, "weight": 3 }
 }

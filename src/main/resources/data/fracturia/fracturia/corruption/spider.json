@@ -2,5 +2,6 @@
 	"entity": "minecraft:spider",
 	"abilities": ["darkness", "hearing", "web_shot"],
 	"texture": "fracturia:spider",
-	"name": "entity.fracturia.corrupted.feminine"
+	"name": "entity.fracturia.corrupted.feminine",
+	"sift": { "souls": 2, "weight": 70 }
 }

@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:skeleton",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:skeleton"
+	"texture": "fracturia:skeleton",
+	"sift": { "souls": 2, "weight": 80 }
 }

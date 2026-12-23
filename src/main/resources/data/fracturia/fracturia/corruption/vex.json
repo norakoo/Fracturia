@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:vex",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:vex"
+	"texture": "fracturia:vex",
+	"sift": { "souls": 1, "weight": 0 }
 }

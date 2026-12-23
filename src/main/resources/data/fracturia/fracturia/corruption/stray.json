@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:stray",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:stray"
+	"texture": "fracturia:stray",
+	"sift": { "souls": 2, "weight": 20 }
 }

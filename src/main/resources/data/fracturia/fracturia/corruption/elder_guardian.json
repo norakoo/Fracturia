@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:elder_guardian",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:elder_guardian"
+	"texture": "fracturia:elder_guardian",
+	"sift": { "souls": 8, "weight": 0 }
 }

@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:pillager",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:pillager"
+	"texture": "fracturia:pillager",
+	"sift": { "souls": 3, "weight": 15 }
 }

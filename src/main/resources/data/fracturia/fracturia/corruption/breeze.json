@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:breeze",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:breeze"
+	"texture": "fracturia:breeze",
+	"sift": { "souls": 5, "weight": 5 }
 }

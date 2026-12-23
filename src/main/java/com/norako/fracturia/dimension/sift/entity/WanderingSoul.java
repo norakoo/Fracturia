@@ -32,6 +32,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Une âme à ramasser en la touchant. Les âmes sauvages errent pendant l'Endurance, puis s'effacent.
+ * Celles d'un mob tué restent cinq minutes, quelle que soit la marée.
  * Celles d'un joueur mort l'attendent, sans limite de temps, là où il est tombé.
  */
 public final class WanderingSoul extends Entity {
@@ -39,6 +40,7 @@ public final class WanderingSoul extends Entity {
 	private static final EntityDataAccessor<Integer> SOULS = SynchedEntityData.defineId(WanderingSoul.class, EntityDataSerializers.INT);
 	private static final EntityDataAccessor<Boolean> FADING = SynchedEntityData.defineId(WanderingSoul.class, EntityDataSerializers.BOOLEAN);
 
+	private static final int RELEASED_LIFETIME = 6000;
 	private static final double FOLLOW_RANGE = 5.0;
 	private static final double FOLLOW_PULL = 0.09;
 	private static final double WANDER_SPEED = 0.035;
@@ -55,6 +57,8 @@ public final class WanderingSoul extends Entity {
 	private @Nullable UUID owner;
 	/** L'endroit où ces âmes attendent leur joueur. */
 	private @Nullable Vec3 home;
+	/** Ticks qui restent aux âmes libérées par un mob, 0 pour les autres. */
+	private int lifetime;
 	private float heading;
 	private int fadeTicks;
 
@@ -68,6 +72,14 @@ public final class WanderingSoul extends Entity {
 	public static WanderingSoul wild(ServerLevel level, Vec3 position) {
 		WanderingSoul soul = new WanderingSoul(FracturiaEntities.SOUL, level);
 		soul.setPos(position);
+		return soul;
+	}
+
+	/** Les âmes que libère un mob en mourant. */
+	public static WanderingSoul released(ServerLevel level, Entity dead, int souls) {
+		WanderingSoul soul = wild(level, dead.position().add(0.0, dead.getBbHeight() * 0.5, 0.0));
+		soul.entityData.set(SOULS, souls);
+		soul.lifetime = RELEASED_LIFETIME;
 		return soul;
 	}
 
@@ -86,7 +98,7 @@ public final class WanderingSoul extends Entity {
 	}
 
 	public boolean isWild() {
-		return owner == null;
+		return owner == null && lifetime == 0;
 	}
 
 	public boolean isFading() {
@@ -119,6 +131,10 @@ public final class WanderingSoul extends Entity {
 			if (++fadeTicks >= FADE_TICKS) {
 				discard();
 			}
+			return;
+		}
+		if (lifetime > 0 && --lifetime == 0) {
+			entityData.set(FADING, true);
 			return;
 		}
 		if (isWild() && tickCount % CHECK_INTERVAL == 0 && !canStay(level)) {
@@ -208,6 +224,7 @@ public final class WanderingSoul extends Entity {
 	@Override
 	protected void addAdditionalSaveData(ValueOutput output) {
 		output.putInt("Souls", souls());
+		output.putInt("Lifetime", lifetime);
 		output.storeNullable("Owner", UUIDUtil.CODEC, owner);
 		output.storeNullable("Home", Vec3.CODEC, home);
 	}
@@ -215,6 +232,7 @@ public final class WanderingSoul extends Entity {
 	@Override
 	protected void readAdditionalSaveData(ValueInput input) {
 		entityData.set(SOULS, Math.max(1, input.getIntOr("Souls", 1)));
+		lifetime = input.getIntOr("Lifetime", 0);
 		owner = input.read("Owner", UUIDUtil.CODEC).orElse(null);
 		home = input.read("Home", Vec3.CODEC).orElse(null);
 	}

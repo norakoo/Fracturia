@@ -6,6 +6,7 @@ import com.norako.fracturia.client.dimension.sift.entity.SoulwillowBoats;
 import com.norako.fracturia.client.dimension.sift.entity.WanderingSoulRenderer;
 import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.dimension.sift.hud.SoulLantern;
+import com.norako.fracturia.client.dimension.sift.hud.TideBanner;
 import com.norako.fracturia.client.dimension.sift.particle.SiftMoteParticle;
 import com.norako.fracturia.client.dimension.sift.sky.SiftSky;
 import com.norako.fracturia.client.entity.boss.TestBossRenderer;
@@ -39,6 +40,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		SiftVeins.register();
 		SiftSky.register();
 		SoulLantern.register();
+		TideBanner.register();
 		EntityRendererRegistry.register(FracturiaEntities.TEST_BOSS, TestBossRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.CORRUPTED_WEB, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.ECHO_GOLEM, EchoGolemRenderer::new);

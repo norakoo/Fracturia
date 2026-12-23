@@ -2,5 +2,6 @@
 	"entity": "minecraft:witch",
 	"abilities": ["darkness", "hearing", "dark_potions"],
 	"texture": "fracturia:witch",
-	"name": "entity.fracturia.corrupted.feminine"
+	"name": "entity.fracturia.corrupted.feminine",
+	"sift": { "souls": 3, "weight": 12 }
 }

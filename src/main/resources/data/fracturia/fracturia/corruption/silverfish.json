@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:silverfish",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:silverfish"
+	"texture": "fracturia:silverfish",
+	"sift": { "souls": 1, "weight": 10 }
 }

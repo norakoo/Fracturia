@@ -25,9 +25,10 @@ import net.minecraft.world.entity.EntityType;
  *                  {@code zombie_baby_glow.png} pour les bébés. Absente : apparence normale.
  * @param name      clé de traduction de son nom, qui reçoit le nom normal. Par défaut « %s Corrompu » ;
  *                  {@code entity.fracturia.corrupted.feminine} donne « %s Corrompue »
+ * @param sift      sa place dans le Sift : fréquence et âmes
  */
 public record CorruptionVariant(EntityType<?> entity, CorruptionStats stats, List<CorruptionAbility> abilities,
-		RevivalRules revival, Optional<Identifier> texture, String name) {
+		RevivalRules revival, Optional<Identifier> texture, String name, SiftPresence sift) {
 	private static final String DEFAULT_NAME = "entity.fracturia.corrupted";
 
 	public static final ResourceKey<Registry<CorruptionVariant>> REGISTRY =
@@ -39,7 +40,8 @@ public record CorruptionVariant(EntityType<?> entity, CorruptionStats stats, Lis
 		CorruptionAbility.CODEC.listOf().optionalFieldOf("abilities", List.of()).forGetter(CorruptionVariant::abilities),
 		RevivalRules.CODEC.optionalFieldOf("revival", RevivalRules.DEFAULT).forGetter(CorruptionVariant::revival),
 		Identifier.CODEC.optionalFieldOf("texture").forGetter(CorruptionVariant::texture),
-		Codec.STRING.optionalFieldOf("name", DEFAULT_NAME).forGetter(CorruptionVariant::name)
+		Codec.STRING.optionalFieldOf("name", DEFAULT_NAME).forGetter(CorruptionVariant::name),
+		SiftPresence.CODEC.optionalFieldOf("sift", SiftPresence.DEFAULT).forGetter(CorruptionVariant::sift)
 	).apply(instance, CorruptionVariant::new));
 
 	public boolean has(CorruptionAbility ability) {

@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:guardian",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:guardian"
+	"texture": "fracturia:guardian",
+	"sift": { "souls": 3, "weight": 0 }
 }

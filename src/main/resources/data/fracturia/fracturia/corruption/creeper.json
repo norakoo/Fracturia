@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:creeper",
 	"abilities": ["darkness", "hearing", "sculk_blast"],
-	"texture": "fracturia:creeper"
+	"texture": "fracturia:creeper",
+	"sift": { "souls": 3, "weight": 70 }
 }

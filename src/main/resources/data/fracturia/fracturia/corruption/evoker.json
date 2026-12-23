@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:evoker",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:evoker"
+	"texture": "fracturia:evoker",
+	"sift": { "souls": 6, "weight": 4 }
 }

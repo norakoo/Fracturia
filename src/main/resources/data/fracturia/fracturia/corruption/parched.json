@@ -1,5 +1,6 @@
 {
 	"entity": "minecraft:parched",
 	"abilities": ["darkness", "hearing"],
-	"texture": "fracturia:parched"
+	"texture": "fracturia:parched",
+	"sift": { "souls": 2, "weight": 20 }
 }
