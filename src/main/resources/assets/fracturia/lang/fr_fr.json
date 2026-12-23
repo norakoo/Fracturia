@@ -249,6 +249,8 @@
 	"block.fracturia.hushfern": "Mousseline",
 	"block.fracturia.rosebit": "Rosette",
 	"block.fracturia.siftlotus": "Lotus du Sift",
+	"block.fracturia.lullvine": "Liane de veille",
+	"block.fracturia.lullbulb": "Veilleuse",
 	"block.fracturia.pale_soulwillow_log": "Bûche de Saulâme pâle",
 	"block.fracturia.pale_soulwillow_wood": "Bois de Saulâme pâle",
 	"block.fracturia.stripped_pale_soulwillow_log": "Bûche de Saulâme pâle écorcée",
@@ -283,5 +285,6 @@
 	"biome.fracturia.echo_den": "The Echo Den",
 	"biome.fracturia.ichor_ponds": "Ichor Ponds",
 	"biome.fracturia.fungal_sporefields": "Fungal Sporefields",
+	"biome.fracturia.lullaby_cave": "Lullaby Cave",
 	"item.fracturia.siftite_shard": "Éclat de Siftite"
 }

@@ -21,6 +21,8 @@ record SiftPortalSite(BlockPos base, Direction front) {
 	private static final int RANGE = 3200;
 	/** Le biome doit s'étendre au moins jusque-là autour de la tête. */
 	private static final int MARGIN = 32;
+	/** Hauteur où lire le biome : plus bas, on tomberait sur celui des grottes. */
+	private static final int SURFACE = 96;
 	/** Le terrain est mesuré sur une grille de 5 points de côté. */
 	private static final int GRID = 12;
 	private static final int GRID_REACH = 2;
@@ -67,7 +69,7 @@ record SiftPortalSite(BlockPos base, Direction front) {
 	private static boolean isInsideMeadow(ServerLevel sift, int x, int z) {
 		for (int dx = -MARGIN; dx <= MARGIN; dx += MARGIN) {
 			for (int dz = -MARGIN; dz <= MARGIN; dz += MARGIN) {
-				if (!sift.uncachedBiomeResolver().getNoiseBiome(QuartPos.fromBlock(x + dx), QuartPos.fromBlock(sift.getSeaLevel()), QuartPos.fromBlock(z + dz))
+				if (!sift.uncachedBiomeResolver().getNoiseBiome(QuartPos.fromBlock(x + dx), QuartPos.fromBlock(SURFACE), QuartPos.fromBlock(z + dz))
 					.is(FracturiaDimensions.SINGERS_MEADOW)) {
 					return false;
 				}

@@ -249,6 +249,8 @@
 	"block.fracturia.hushfern": "Hushfern",
 	"block.fracturia.rosebit": "Rosebit",
 	"block.fracturia.siftlotus": "Siftlotus",
+	"block.fracturia.lullvine": "Lullvine",
+	"block.fracturia.lullbulb": "Lullbulb",
 	"block.fracturia.pale_soulwillow_log": "Pale Soulwillow Log",
 	"block.fracturia.pale_soulwillow_wood": "Pale Soulwillow Wood",
 	"block.fracturia.stripped_pale_soulwillow_log": "Stripped Pale Soulwillow Log",
@@ -283,5 +285,6 @@
 	"biome.fracturia.echo_den": "The Echo Den",
 	"biome.fracturia.ichor_ponds": "Ichor Ponds",
 	"biome.fracturia.fungal_sporefields": "Fungal Sporefields",
+	"biome.fracturia.lullaby_cave": "Lullaby Cave",
 	"item.fracturia.siftite_shard": "Siftite Shard"
 }

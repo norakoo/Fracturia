@@ -33,7 +33,7 @@
 			"type": "mul",
 			"left": {
 				"type": "sub",
-				"left": 0.1,
+				"left": 0.27,
 				"right": "fracturia:sift/hall"
 			},
 			"right": 150.0

@@ -4,6 +4,7 @@ import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.block.DreammossBlock;
 import com.norako.fracturia.dimension.sift.block.GiantPlantBlock;
 import com.norako.fracturia.dimension.sift.block.HangingSoulwillowLeavesBlock;
+import com.norako.fracturia.dimension.sift.block.LullvineBlock;
 import com.norako.fracturia.dimension.sift.block.LuminousPlantBlock;
 import com.norako.fracturia.dimension.sift.block.SiftMembraneBlock;
 import com.norako.fracturia.dimension.sift.block.SiftPlantBlock;
@@ -352,9 +353,9 @@ public final class FracturiaBlocks {
 	public static final Block SIFTLOTUS = registerPlant("siftlotus", properties -> new SiftPlantBlock(14, 6, properties),
 		plant(MapColor.COLOR_PURPLE).lightLevel(state -> 6));
 
-	/** Lullaby Hills : des lianes qui pendent des voûtes, avec une lumière au bout. */
-	public static final Block LULLVINE = registerPlant("lullvine", Block::new, plant(MapColor.TERRACOTTA_RED).noOcclusion());
-	public static final Block LULLBULB = registerPlant("lullbulb", Block::new, plant(MapColor.COLOR_ORANGE).noOcclusion().lightLevel(state -> 15));
+	/** Lullaby Cave : des lianes qui pendent des voûtes, avec une lumière au bout. */
+	public static final Block LULLVINE = registerPlant("lullvine", LullvineBlock::new, plant(MapColor.TERRACOTTA_RED).noOcclusion());
+	public static final Block LULLBULB = registerPlant("lullbulb", LullvineBlock::new, plant(MapColor.COLOR_ORANGE).noOcclusion().lightLevel(state -> 15));
 
 	/** L'ichor des bassins. Il éclaire doucement. */
 	public static final Block ICHOR = registerWithoutItem("ichor", properties -> new LiquidBlock(FracturiaFluids.ICHOR, properties),
@@ -473,7 +474,7 @@ public final class FracturiaBlocks {
 		fire.add(HANGING_PALE_SOULWILLOW_LEAVES, 5, 100);
 		for (Block plant : new Block[]{MURMURSTALK, DREAMBULB, VEILLEAF, EMBERBLOOM, DREAMGRASS, GIANT_MURMURSTALK_STEM, GIANT_MURMURSTALK,
 			GIANT_DREAMBULB_STEM, GIANT_DREAMBULB, CHORAL_GRASS, EMBERGRASS, SOLFLEAF, CHIMEBLOOM, WHISPERLET, SKYBELL,
-			GILDGRASS, HUSHFERN, ROSEBIT, SIFTLOTUS}) {
+			GILDGRASS, HUSHFERN, ROSEBIT, SIFTLOTUS, LULLVINE, LULLBULB}) {
 			fire.add(plant, 60, 100);
 		}
 

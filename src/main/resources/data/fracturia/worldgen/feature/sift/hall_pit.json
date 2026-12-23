@@ -1,0 +1,13 @@
+{
+	"type": "fracturia:sift_hall_pit",
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 3,
+		"max_inclusive": 6
+	},
+	"depth": {
+		"type": "uniform",
+		"min_inclusive": 10,
+		"max_inclusive": 24
+	}
+}

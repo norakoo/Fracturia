@@ -19,11 +19,14 @@
 			"modifier": "append"
 		},
 		"minecraft:visual/water_fog_color": "#1f7fae",
-		"minecraft:visual/fog_color": "#4a3038",
+		"minecraft:visual/fog_color": "#6a2a32",
 		"minecraft:visual/sky_light_color": "#ffd0b0",
 		"minecraft:visual/ambient_light_color": "#7c5450",
-		"fracturia:visual/chasm_mist_color": "#d0585058",
-		"minecraft:visual/block_light_tint": "#ffc79c"
+		"fracturia:visual/chasm_mist_color": "#e0807880",
+		"minecraft:visual/block_light_tint": "#ffc79c",
+		"fracturia:visual/chasm_mist_top": 4.0,
+		"minecraft:visual/fog_start_distance": 40.0,
+		"minecraft:visual/fog_end_distance": 180.0
 	},
 	"carvers": [],
 	"downfall": 0.4,
@@ -35,6 +38,7 @@
 		[],
 		[
 			"fracturia:sift/hall_edges",
+			"fracturia:sift/hall_pits",
 			"fracturia:sift/hall_pools"
 		],
 		[],

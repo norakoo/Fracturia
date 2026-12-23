@@ -32,8 +32,7 @@ import org.joml.Vector4f;
  * de la marée en cours (data/fracturia/timeline/sift_tides.json).
  */
 public final class SiftSky {
-	/** Hauteur où la brume commence, et épaisseur sur laquelle elle devient dense. */
-	private static final float MIST_TOP = 46.0F;
+	/** Épaisseur sur laquelle la brume devient dense. */
 	private static final float MIST_THICKNESS = 46.0F;
 	private static final float INVISIBLE = 0.004F;
 
@@ -73,7 +72,7 @@ public final class SiftSky {
 			probe.getValue(FracturiaEnvironmentAttributes.AURORA_BRIGHTNESS, partialTick),
 			new Vector4f(probe.getValue(FracturiaEnvironmentAttributes.VEIL_COLOR, partialTick)),
 			new Vector4f(probe.getValue(FracturiaEnvironmentAttributes.CHASM_MIST_COLOR, partialTick)),
-			context.level().getBiome(context.camera().blockPosition()).is(Fracturia.id("lullaby_hills"))));
+			probe.getValue(FracturiaEnvironmentAttributes.CHASM_MIST_TOP, partialTick)));
 
 		if (context.level().dimension() == FracturiaDimensions.THE_SIFT) {
 			SkyRenderState sky = state.skyRenderState;
@@ -99,7 +98,7 @@ public final class SiftSky {
 		if (ambience == null || ambience.mist.w < INVISIBLE || !canSeeFar(context)) {
 			return;
 		}
-		draw("Sift mist", context, MIST, ambience.mist, new Vector3f(ambience.hall ? -10.0F : MIST_TOP, MIST_THICKNESS, 0.0F), true);
+		draw("Sift mist", context, MIST, ambience.mist, new Vector3f(ambience.mistTop, MIST_THICKNESS, 0.0F), true);
 	}
 
 	/** Faux dans un liquide, dans la neige poudreuse, ou avec Cécité et Obscurité. */
@@ -123,6 +122,6 @@ public final class SiftSky {
 		}
 	}
 
-	private record Ambience(float aurora, Vector4f veil, Vector4f mist, boolean hall) {
+	private record Ambience(float aurora, Vector4f veil, Vector4f mist, float mistTop) {
 	}
 }

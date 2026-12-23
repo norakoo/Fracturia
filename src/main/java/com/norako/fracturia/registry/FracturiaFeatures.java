@@ -8,6 +8,7 @@ import com.norako.fracturia.dimension.sift.worldgen.SiftBonesFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftCraterFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftFloatingRockFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftHallEdgesFeature;
+import com.norako.fracturia.dimension.sift.worldgen.SiftHallPitFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftHallPoolFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftLipsFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftMesaFeature;
@@ -50,6 +51,7 @@ public final class FracturiaFeatures {
 		register("sift_ponds", SiftPondsFeature.CODEC);
 		register("sift_mushroom", SiftMushroomFeature.CODEC);
 		register("sift_hall_edges", SiftHallEdgesFeature.CODEC);
+		register("sift_hall_pit", SiftHallPitFeature.CODEC);
 		register("sift_hall_pool", SiftHallPoolFeature.CODEC);
 		register("soulwillow", SoulwillowFeature.CODEC);
 

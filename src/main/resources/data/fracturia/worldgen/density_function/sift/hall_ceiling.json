@@ -35,17 +35,17 @@
 				"coordinate": "fracturia:sift/hall",
 				"points": [
 					{
-						"location": 0.1,
+						"location": 0.27,
 						"value": -26,
 						"derivative": 0.0
 					},
 					{
-						"location": 0.2,
+						"location": 0.37,
 						"value": -6,
 						"derivative": 0.0
 					},
 					{
-						"location": 0.30000000000000004,
+						"location": 0.47000000000000003,
 						"value": 0,
 						"derivative": 0.0
 					}

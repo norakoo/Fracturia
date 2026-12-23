@@ -7,7 +7,7 @@
 			"type": "minecraft:multi_noise",
 			"biomes": [
 				{
-					"biome": "fracturia:lullaby_hills",
+					"biome": "fracturia:lullaby_cave",
 					"parameters": {
 						"temperature": [
 							-2.0,

@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
-/** Le sol des salles de Lullaby Hills déborde des corniches et pend en dents. */
+/** Le sol des salles de Lullaby Cave déborde des corniches et pend en dents. */
 public record SiftHallEdgesFeature() implements Feature {
 	public static final MapCodec<SiftHallEdgesFeature> CODEC = MapCodec.unit(new SiftHallEdgesFeature());
 	private static final int CHUNK = 16;

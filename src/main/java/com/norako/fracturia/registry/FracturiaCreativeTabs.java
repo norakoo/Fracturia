@@ -109,6 +109,8 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.HUSHFERN);
 				output.accept(FracturiaBlocks.ROSEBIT);
 				output.accept(FracturiaBlocks.SIFTLOTUS);
+				output.accept(FracturiaBlocks.LULLVINE);
+				output.accept(FracturiaBlocks.LULLBULB);
 				output.accept(FracturiaBlocks.GIANT_MURMURSTALK_STEM);
 				output.accept(FracturiaBlocks.GIANT_MURMURSTALK);
 				output.accept(FracturiaBlocks.GIANT_DREAMBULB_STEM);

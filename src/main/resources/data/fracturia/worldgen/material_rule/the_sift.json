@@ -6,7 +6,7 @@
 			"type": "condition",
 			"if_true": {
 				"type": "biome",
-				"biome_is": "fracturia:lullaby_hills"
+				"biome_is": "fracturia:lullaby_cave"
 			},
 			"then_run": {
 				"type": "sequence",
