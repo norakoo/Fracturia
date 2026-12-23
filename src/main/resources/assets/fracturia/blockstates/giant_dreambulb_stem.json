@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/giant_dreambulb_stem"
+			},
+			{
+				"model": "fracturia:block/sift/giant_dreambulb_stem",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/giant_dreambulb_stem",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/giant_dreambulb_stem",
+				"y": 270
+			}
+		]
+	}
+}

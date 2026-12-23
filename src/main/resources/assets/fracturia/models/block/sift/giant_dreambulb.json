@@ -1,0 +1,79 @@
+{
+	"ambientocclusion": false,
+	"textures": {
+		"plant": "fracturia:block/sift/giant_dreambulb",
+		"particle": "fracturia:block/sift/giant_dreambulb"
+	},
+	"elements": [
+		{
+			"from": [
+				1,
+				1,
+				1
+			],
+			"to": [
+				15,
+				15,
+				15
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#plant"
+				},
+				"south": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#plant"
+				},
+				"east": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#plant"
+				},
+				"west": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#plant"
+				},
+				"up": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#plant"
+				},
+				"down": {
+					"uv": [
+						1,
+						1,
+						15,
+						15
+					],
+					"texture": "#plant"
+				}
+			},
+			"light_emission": 13,
+			"shade_direction_override": "up"
+		}
+	]
+}

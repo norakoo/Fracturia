@@ -1,0 +1,43 @@
+{
+	"feature": "fracturia:sift/giant_murmurstalk",
+	"placement": [
+		{
+			"type": "rarity_filter",
+			"chance": 4
+		},
+		{
+			"type": "in_square"
+		},
+		{
+			"type": "heightmap",
+			"heightmap": "WORLD_SURFACE_WG"
+		},
+		{
+			"type": "biome"
+		},
+		{
+			"type": "block_predicate_filter",
+			"predicate": {
+				"type": "all_of",
+				"predicates": [
+					{
+						"type": "matching_block_tag",
+						"tag": "minecraft:air"
+					},
+					{
+						"type": "matching_blocks",
+						"offset": [
+							0,
+							-1,
+							0
+						],
+						"blocks": [
+							"fracturia:dreammoss",
+							"fracturia:echorite"
+						]
+					}
+				]
+			}
+		}
+	]
+}

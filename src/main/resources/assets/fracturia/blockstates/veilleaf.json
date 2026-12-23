@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/veilleaf"
+			},
+			{
+				"model": "fracturia:block/sift/veilleaf",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/veilleaf",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/veilleaf",
+				"y": 270
+			}
+		]
+	}
+}

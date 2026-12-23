@@ -1,0 +1,27 @@
+{
+	"type": "block_column",
+	"allowed_placement": {
+		"type": "matching_block_tag",
+		"tag": "minecraft:air"
+	},
+	"direction": "up",
+	"prioritize_tip": true,
+	"layers": [
+		{
+			"height": {
+				"type": "uniform",
+				"min_inclusive": 1,
+				"max_inclusive": 3
+			},
+			"provider": {
+				"id": "fracturia:giant_murmurstalk_stem"
+			}
+		},
+		{
+			"height": 1,
+			"provider": {
+				"id": "fracturia:giant_murmurstalk"
+			}
+		}
+	]
+}

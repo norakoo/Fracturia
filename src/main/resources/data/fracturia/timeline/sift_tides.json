@@ -266,6 +266,26 @@
 			],
 			"modifier": "or"
 		},
+		"minecraft:visual/ambient_particles": {
+			"keyframes": [
+				{
+					"ticks": 18300,
+					"value": [
+						{
+							"particle": {
+								"type": "fracturia:sift_mote"
+							},
+							"probability": 0.02
+						}
+					]
+				},
+				{
+					"ticks": 23700,
+					"value": []
+				}
+			],
+			"modifier": "append"
+		},
 		"fracturia:visual/aurora_brightness": {
 			"keyframes": [
 				{

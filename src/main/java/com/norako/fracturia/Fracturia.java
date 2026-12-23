@@ -14,6 +14,7 @@ import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaEnvironmentAttributes;
 import com.norako.fracturia.registry.FracturiaFeatures;
 import com.norako.fracturia.registry.FracturiaItems;
+import com.norako.fracturia.registry.FracturiaParticles;
 import com.norako.fracturia.registry.FracturiaSounds;
 import com.norako.fracturia.registry.FracturiaTriggers;
 import net.fabricmc.api.ModInitializer;
@@ -33,6 +34,7 @@ public final class Fracturia implements ModInitializer {
 		AdvancementCountRules.load();
 		FracturiaNetworking.register();
 		FracturiaSounds.register();
+		FracturiaParticles.register();
 		FracturiaBlocks.register();
 		FracturiaItems.register();
 		FracturiaEffects.register();

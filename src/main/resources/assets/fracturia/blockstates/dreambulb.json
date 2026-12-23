@@ -1,0 +1,36 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/dreambulb_1"
+			},
+			{
+				"model": "fracturia:block/sift/dreambulb_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/dreambulb_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/dreambulb_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/dreambulb_2"
+			},
+			{
+				"model": "fracturia:block/sift/dreambulb_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/dreambulb_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/dreambulb_2",
+				"y": 270
+			}
+		]
+	}
+}

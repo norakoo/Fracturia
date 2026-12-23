@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/giant_murmurstalk"
+			},
+			{
+				"model": "fracturia:block/sift/giant_murmurstalk",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/giant_murmurstalk",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/giant_murmurstalk",
+				"y": 270
+			}
+		]
+	}
+}

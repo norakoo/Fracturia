@@ -2,8 +2,11 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.block.DreammossBlock;
+import com.norako.fracturia.dimension.sift.block.GiantPlantBlock;
 import com.norako.fracturia.dimension.sift.block.HangingSoulwillowLeavesBlock;
+import com.norako.fracturia.dimension.sift.block.LuminousPlantBlock;
 import com.norako.fracturia.dimension.sift.block.SiftMembraneBlock;
+import com.norako.fracturia.dimension.sift.block.SiftPlantBlock;
 import com.norako.fracturia.dimension.sift.block.SonorousDeepslateBlock;
 import com.norako.fracturia.dimension.sift.block.SoulNoteBlock;
 import com.norako.fracturia.dimension.sift.block.SoulwillowLogBlock;
@@ -206,6 +209,26 @@ public final class FracturiaBlocks {
 		(block, properties) -> new HangingSignItem(block, SOULWILLOW_WALL_HANGING_SIGN, properties),
 		new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16).signText());
 
+	// Les plantes : lumière calme, puis lumière pendant l'Endurance.
+	public static final Block MURMURSTALK = register("murmurstalk", LuminousPlantBlock::new,
+		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block DREAMBULB = register("dreambulb", LuminousPlantBlock::new,
+		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block VEILLEAF = register("veilleaf", LuminousPlantBlock::new,
+		plant(MapColor.COLOR_BLUE).lightLevel(LuminousPlantBlock.light(2, 6)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block EMBERBLOOM = register("emberbloom", LuminousPlantBlock::new,
+		plant(MapColor.COLOR_ORANGE).lightLevel(LuminousPlantBlock.light(4, 9)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block DREAMGRASS = register("dreamgrass", SiftPlantBlock::new,
+		plant(MapColor.WARPED_NYLIUM).replaceable().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block GIANT_MURMURSTALK_STEM = register("giant_murmurstalk_stem", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_MURMURSTALK_STEM, properties),
+		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block GIANT_MURMURSTALK = register("giant_murmurstalk", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_MURMURSTALK_STEM, properties),
+		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block GIANT_DREAMBULB_STEM = register("giant_dreambulb_stem", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, properties),
+		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block GIANT_DREAMBULB = register("giant_dreambulb", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, properties),
+		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====
@@ -230,6 +253,10 @@ public final class FracturiaBlocks {
 	/** Une pierre : il faut une pioche pour la récupérer. */
 	private static BlockBehaviour.Properties stone(MapColor color, SoundType sound) {
 		return BlockBehaviour.Properties.of().mapColor(color).sound(sound).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
+	}
+
+	private static BlockBehaviour.Properties plant(MapColor color) {
+		return BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.AZALEA).noCollision().instabreak().ignitedByLava().pushReaction(PushReaction.POPPED);
 	}
 
 	/** Un bois de Saulâme, à la couleur des planches. */

@@ -4,6 +4,7 @@ import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.dimension.sift.entity.EchoGolemRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.SoulwillowBoats;
 import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
+import com.norako.fracturia.client.dimension.sift.particle.SiftMoteParticle;
 import com.norako.fracturia.client.dimension.sift.sky.SiftSky;
 import com.norako.fracturia.client.entity.boss.TestBossRenderer;
 import com.norako.fracturia.client.hud.bossbar.BossBarStyles;
@@ -16,9 +17,11 @@ import com.norako.fracturia.network.payload.AdvancementCountsPayload;
 import com.norako.fracturia.network.payload.BossBarStylePayload;
 import com.norako.fracturia.network.payload.PlayerProgressPayload;
 import com.norako.fracturia.registry.FracturiaEntities;
+import com.norako.fracturia.registry.FracturiaParticles;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.WardenRenderer;
@@ -38,6 +41,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.ECHO_GOLEM, EchoGolemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SIFT_WARDEN, WardenRenderer::new);
 		SoulwillowBoats.register();
+		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 
 		ClientPlayNetworking.registerGlobalReceiver(BossBarStylePayload.TYPE,
 			(payload, context) -> BossBarStyles.put(payload.barId(), payload.style()));

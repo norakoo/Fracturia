@@ -1,0 +1,12 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/dreamgrass_1"
+			},
+			{
+				"model": "fracturia:block/sift/dreamgrass_2"
+			}
+		]
+	}
+}
