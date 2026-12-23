@@ -52,10 +52,15 @@
 			"fracturia:sift/sculk"
 		],
 		[
+			"fracturia:sift/deep_trees",
+			"fracturia:sift/deep_giant_murmurstalks",
+			"fracturia:sift/deep_giant_dreambulbs",
+			"fracturia:sift/deep_ceiling_curtains",
 			"fracturia:sift/deep_veilleaves",
 			"fracturia:sift/deep_emberblooms",
 			"fracturia:sift/deep_murmurstalks",
 			"fracturia:sift/deep_dreambulbs",
+			"fracturia:sift/deep_dreamgrass",
 			"fracturia:sift/deep_sculk_stalks"
 		]
 	],

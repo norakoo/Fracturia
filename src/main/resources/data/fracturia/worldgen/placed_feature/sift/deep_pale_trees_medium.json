@@ -1,0 +1,12 @@
+{
+	"feature": "fracturia:sift/pale_soulwillow_medium",
+	"placement": [
+		{
+			"type": "count_on_every_layer",
+			"count": 1
+		},
+		{
+			"type": "biome"
+		}
+	]
+}

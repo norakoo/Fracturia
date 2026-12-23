@@ -1,0 +1,60 @@
+{
+	"feature": "fracturia:sift/dreamgrass",
+	"placement": [
+		{
+			"type": "count_on_every_layer",
+			"count": 5
+		},
+		{
+			"type": "biome"
+		},
+		{
+			"type": "count",
+			"count": 60
+		},
+		{
+			"type": "offset",
+			"x": {
+				"type": "trapezoid",
+				"min": -7,
+				"max": 7,
+				"plateau": 0
+			},
+			"y": {
+				"type": "trapezoid",
+				"min": -1,
+				"max": 1,
+				"plateau": 0
+			},
+			"z": {
+				"type": "trapezoid",
+				"min": -7,
+				"max": 7,
+				"plateau": 0
+			}
+		},
+		{
+			"type": "block_predicate_filter",
+			"predicate": {
+				"type": "all_of",
+				"predicates": [
+					{
+						"type": "matching_block_tag",
+						"tag": "minecraft:air"
+					},
+					{
+						"type": "matching_blocks",
+						"offset": [
+							0,
+							-1,
+							0
+						],
+						"blocks": [
+							"fracturia:dreammoss"
+						]
+					}
+				]
+			}
+		}
+	]
+}

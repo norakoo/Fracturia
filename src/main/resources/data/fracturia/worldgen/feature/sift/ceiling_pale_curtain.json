@@ -1,0 +1,35 @@
+{
+	"type": "block_column",
+	"allowed_placement": {
+		"type": "matching_block_tag",
+		"tag": "minecraft:air"
+	},
+	"direction": "down",
+	"prioritize_tip": true,
+	"layers": [
+		{
+			"height": {
+				"type": "uniform",
+				"min_inclusive": 1,
+				"max_inclusive": 7
+			},
+			"provider": {
+				"id": "fracturia:hanging_pale_soulwillow_leaves",
+				"properties": {
+					"tip": "false",
+					"awake": "false"
+				}
+			}
+		},
+		{
+			"height": 1,
+			"provider": {
+				"id": "fracturia:hanging_pale_soulwillow_leaves",
+				"properties": {
+					"tip": "true",
+					"awake": "false"
+				}
+			}
+		}
+	]
+}

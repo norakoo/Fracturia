@@ -52,11 +52,17 @@
 			"fracturia:sift/sculk"
 		],
 		[
+			"fracturia:sift/deep_pale_trees_medium",
 			"fracturia:sift/deep_pale_trees",
+			"fracturia:sift/deep_ceiling_pale_curtains",
+			"fracturia:sift/deep_ceiling_vines",
 			"fracturia:sift/deep_whisperlets",
 			"fracturia:sift/deep_veilleaves",
 			"fracturia:sift/deep_chimeblooms",
 			"fracturia:sift/deep_emberblooms",
+			"fracturia:sift/deep_solfleaves",
+			"fracturia:sift/deep_skybells",
+			"fracturia:sift/deep_embergrass",
 			"fracturia:sift/deep_choral_grass",
 			"fracturia:sift/deep_sculk_stalks"
 		]

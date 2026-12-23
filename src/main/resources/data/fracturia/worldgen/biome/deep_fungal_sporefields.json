@@ -54,10 +54,11 @@
 		[
 			"fracturia:sift/deep_sporelles_medium",
 			"fracturia:sift/deep_sporelles_small",
-			"fracturia:sift/deep_dry_grass",
-			"fracturia:sift/deep_hushferns",
+			"fracturia:sift/deep_ceiling_curtains",
 			"fracturia:sift/deep_rosebits",
 			"fracturia:sift/deep_siftlotuses",
+			"fracturia:sift/deep_dry_grass",
+			"fracturia:sift/deep_hushferns",
 			"fracturia:sift/deep_sculk_stalks"
 		]
 	],

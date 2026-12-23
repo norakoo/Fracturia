@@ -186,439 +186,987 @@
 			"type": "condition",
 			"if_true": "minecraft:on_floor",
 			"then_run": {
-				"type": "condition",
-				"if_true": {
-					"type": "y_above",
-					"anchor": {
-						"absolute": -30
-					},
-					"surface_depth_multiplier": 1,
-					"add_stone_depth": false
-				},
-				"then_run": {
-					"type": "sequence",
-					"sequence": [
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_choral_glen"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": 0.12,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:dreammoss"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": -0.3
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:palesilt"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -0.18,
-											"max_threshold": 0.05
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:embersoil"
-										}
-									}
-								]
-							}
+				"type": "sequence",
+				"sequence": [
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_choral_glen"
 						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_sifter_canyon"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": 0.26,
-											"max_threshold": 9
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
 										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:dreammoss"
-										}
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
 									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": -0.05
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:embersoil"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -0.05,
-											"max_threshold": 0.12
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:dusk_echorite"
-										}
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.06,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.34
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:palesilt"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.0,
+													"max_threshold": 0.06
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dusk_echorite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
 									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_wild_meadows"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -0.02,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:dreammoss"
-										}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
 									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": -0.28
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:embersoil"
-										}
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.06,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.34
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:palesilt"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.0,
+													"max_threshold": 0.06
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dusk_echorite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
 									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_singers_meadow"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": 0.06,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:dreammoss"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": -0.2
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:palesilt"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -0.2,
-											"max_threshold": -0.02
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:embersoil"
-										}
-									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_humbler_huskland"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/path",
-											"min_threshold": -0.05,
-											"max_threshold": 0.05
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:muted_gravel"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": 0.34,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:ichor_crust"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": 0.16
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:huskdust"
-										}
-									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_echo_den"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/path",
-											"min_threshold": -0.05,
-											"max_threshold": 0.05
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:muted_gravel"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": 0.2,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:ichor_crust"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": 0.05
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:huskdust"
-										}
-									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_ichor_ponds"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": 0.1,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:ichor_crust"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": -0.05
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:huskdust"
-										}
-									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_fungal_sporefields"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": 0.14,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:hushmoss"
-										}
-									},
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -9,
-											"max_threshold": 0.04
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:gildmoss"
-										}
-									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_the_sift"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -0.05,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:dreammoss"
-										}
-									}
-								]
-							}
-						},
-						{
-							"type": "condition",
-							"if_true": {
-								"type": "biome",
-								"biome_is": "fracturia:deep_sift_pillar_valley"
-							},
-							"then_run": {
-								"type": "sequence",
-								"sequence": [
-									{
-										"type": "condition",
-										"if_true": {
-											"type": "noise_threshold",
-											"noise": "fracturia:sift/patch",
-											"min_threshold": -0.05,
-											"max_threshold": 9
-										},
-										"then_run": {
-											"type": "block",
-											"result_state": "fracturia:dreammoss"
-										}
-									}
-								]
-							}
+								}
+							]
 						}
-					]
-				}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_sifter_canyon"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.22,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.04,
+													"max_threshold": 0.08
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dusk_echorite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.22,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.04,
+													"max_threshold": 0.08
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dusk_echorite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_wild_meadows"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.16,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.2,
+													"max_threshold": -0.16
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dusk_echorite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.16,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.2,
+													"max_threshold": -0.16
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dusk_echorite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_singers_meadow"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.0,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.28
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:palesilt"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.0,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.28
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:palesilt"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:embersoil"
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_humbler_huskland"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/path",
+													"min_threshold": -0.04,
+													"max_threshold": 0.04
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:muted_gravel"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.34,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:ichor_crust"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:huskdust"
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/path",
+													"min_threshold": -0.04,
+													"max_threshold": 0.04
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:muted_gravel"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.34,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:ichor_crust"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:huskdust"
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_echo_den"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/path",
+													"min_threshold": -0.04,
+													"max_threshold": 0.04
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:muted_gravel"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.24,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:ichor_crust"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:huskdust"
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/path",
+													"min_threshold": -0.04,
+													"max_threshold": 0.04
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:muted_gravel"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.24,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:ichor_crust"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:huskdust"
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_ichor_ponds"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.18,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:ichor_crust"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.24
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:huskdust"
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.18,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:ichor_crust"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.24
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:huskdust"
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_fungal_sporefields"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.1,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:hushmoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.3
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:mycelite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:gildmoss"
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": 0.1,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:hushmoss"
+												}
+											},
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -9,
+													"max_threshold": -0.3
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:mycelite"
+												}
+											},
+											{
+												"type": "block",
+												"result_state": "fracturia:gildmoss"
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_the_sift"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.28,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.28,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											}
+										]
+									}
+								}
+							]
+						}
+					},
+					{
+						"type": "condition",
+						"if_true": {
+							"type": "biome",
+							"biome_is": "fracturia:deep_sift_pillar_valley"
+						},
+						"then_run": {
+							"type": "sequence",
+							"sequence": [
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "y_above",
+										"anchor": {
+											"absolute": -22
+										},
+										"surface_depth_multiplier": 1,
+										"add_stone_depth": false
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.28,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											}
+										]
+									}
+								},
+								{
+									"type": "condition",
+									"if_true": {
+										"type": "noise_threshold",
+										"noise": "fracturia:sift/patch",
+										"min_threshold": -0.05,
+										"max_threshold": 9
+									},
+									"then_run": {
+										"type": "sequence",
+										"sequence": [
+											{
+												"type": "condition",
+												"if_true": {
+													"type": "noise_threshold",
+													"noise": "fracturia:sift/patch",
+													"min_threshold": -0.28,
+													"max_threshold": 9
+												},
+												"then_run": {
+													"type": "block",
+													"result_state": "fracturia:dreammoss"
+												}
+											}
+										]
+									}
+								}
+							]
+						}
+					}
+				]
 			}
 		},
 		{

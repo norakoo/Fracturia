@@ -1,0 +1,36 @@
+{
+	"feature": "fracturia:sift/giant_dreambulb",
+	"placement": [
+		{
+			"type": "count_on_every_layer",
+			"count": 1
+		},
+		{
+			"type": "biome"
+		},
+		{
+			"type": "block_predicate_filter",
+			"predicate": {
+				"type": "all_of",
+				"predicates": [
+					{
+						"type": "matching_block_tag",
+						"tag": "minecraft:air"
+					},
+					{
+						"type": "matching_blocks",
+						"offset": [
+							0,
+							-1,
+							0
+						],
+						"blocks": [
+							"fracturia:dreammoss",
+							"fracturia:echorite"
+						]
+					}
+				]
+			}
+		}
+	]
+}

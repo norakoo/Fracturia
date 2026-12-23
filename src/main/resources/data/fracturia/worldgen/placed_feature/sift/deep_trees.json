@@ -1,0 +1,12 @@
+{
+	"feature": "fracturia:sift/small_soulwillow",
+	"placement": [
+		{
+			"type": "count_on_every_layer",
+			"count": 2
+		},
+		{
+			"type": "biome"
+		}
+	]
+}

@@ -2,41 +2,8 @@
 	"feature": "fracturia:sift/pale_soulwillow_small",
 	"placement": [
 		{
-			"type": "count",
-			"count": 1
-		},
-		{
-			"type": "in_square"
-		},
-		{
-			"type": "height_range",
-			"height": {
-				"type": "uniform",
-				"min_inclusive": {
-					"absolute": -50
-				},
-				"max_inclusive": {
-					"absolute": 46
-				}
-			}
-		},
-		{
-			"type": "environment_scan",
-			"direction_of_search": "down",
-			"max_steps": 32,
-			"target_condition": {
-				"type": "solid"
-			},
-			"allowed_search_condition": {
-				"type": "matching_block_tag",
-				"tag": "minecraft:air"
-			}
-		},
-		{
-			"type": "offset",
-			"x": 0,
-			"y": 1,
-			"z": 0
+			"type": "count_on_every_layer",
+			"count": 2
 		},
 		{
 			"type": "biome"
