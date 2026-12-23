@@ -1,0 +1,27 @@
+{
+	"type": "block_column",
+	"allowed_placement": {
+		"type": "matching_block_tag",
+		"tag": "minecraft:air"
+	},
+	"direction": "down",
+	"prioritize_tip": true,
+	"layers": [
+		{
+			"height": {
+				"type": "uniform",
+				"min_inclusive": 6,
+				"max_inclusive": 20
+			},
+			"provider": {
+				"id": "fracturia:lullvine"
+			}
+		},
+		{
+			"height": 1,
+			"provider": {
+				"id": "fracturia:lullbulb"
+			}
+		}
+	]
+}

@@ -352,6 +352,10 @@ public final class FracturiaBlocks {
 	public static final Block SIFTLOTUS = registerPlant("siftlotus", properties -> new SiftPlantBlock(14, 6, properties),
 		plant(MapColor.COLOR_PURPLE).lightLevel(state -> 6));
 
+	/** Lullaby Hills : des lianes qui pendent des voûtes, avec une lumière au bout. */
+	public static final Block LULLVINE = registerPlant("lullvine", Block::new, plant(MapColor.TERRACOTTA_RED).noOcclusion());
+	public static final Block LULLBULB = registerPlant("lullbulb", Block::new, plant(MapColor.COLOR_ORANGE).noOcclusion().lightLevel(state -> 15));
+
 	/** L'ichor des bassins. Il éclaire doucement. */
 	public static final Block ICHOR = registerWithoutItem("ichor", properties -> new LiquidBlock(FracturiaFluids.ICHOR, properties),
 		BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_CYAN).lightLevel(state -> 7));

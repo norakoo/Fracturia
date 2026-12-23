@@ -1,0 +1,8 @@
+{
+	"type": "fracturia:sift_hall_pool",
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 3,
+		"max_inclusive": 6
+	}
+}

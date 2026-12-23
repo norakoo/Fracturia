@@ -1,0 +1,146 @@
+{
+	"type": "cache",
+	"input": {
+		"type": "max",
+		"left": {
+			"type": "add",
+			"left": {
+				"type": "spline",
+				"spline": {
+					"coordinate": "fracturia:sift/hall_level",
+					"points": [
+						{
+							"location": -0.46,
+							"value": -50,
+							"derivative": 0.0
+						},
+						{
+							"location": -0.42,
+							"value": -24,
+							"derivative": 0.0
+						},
+						{
+							"location": -0.2,
+							"value": -24,
+							"derivative": 0.0
+						},
+						{
+							"location": -0.17,
+							"value": -5,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.03,
+							"value": -5,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.06,
+							"value": 13,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.25,
+							"value": 13,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.28,
+							"value": 28,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.42,
+							"value": 28,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.45,
+							"value": 64,
+							"derivative": 0.0
+						}
+					]
+				}
+			},
+			"right": {
+				"type": "cache",
+				"input": {
+					"type": "round",
+					"input": {
+						"type": "mul",
+						"left": {
+							"type": "noise",
+							"noise": "fracturia:sift/ground",
+							"xz_scale": 1.5,
+							"y_scale": 0.0
+						},
+						"right": 6.0
+					},
+					"multiple": 2.0
+				}
+			}
+		},
+		"right": {
+			"type": "add",
+			"left": {
+				"type": "spline",
+				"spline": {
+					"coordinate": {
+						"type": "abs",
+						"input": {
+							"type": "cache",
+							"input": {
+								"type": "add",
+								"left": {
+									"type": "noise",
+									"noise": "fracturia:sift/walk",
+									"xz_scale": 1.6,
+									"y_scale": 0.0
+								},
+								"right": {
+									"type": "mul",
+									"left": "fracturia:sift/jagged",
+									"right": 0.25
+								}
+							}
+						}
+					},
+					"points": [
+						{
+							"location": 0.0,
+							"value": 6,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.055,
+							"value": 6,
+							"derivative": 0.0
+						},
+						{
+							"location": 0.062,
+							"value": -70,
+							"derivative": 0.0
+						}
+					]
+				}
+			},
+			"right": {
+				"type": "cache",
+				"input": {
+					"type": "round",
+					"input": {
+						"type": "mul",
+						"left": {
+							"type": "noise",
+							"noise": "fracturia:sift/hall",
+							"xz_scale": 0.8,
+							"y_scale": 0.0
+						},
+						"right": 26.0
+					},
+					"multiple": 2.0
+				}
+			}
+		}
+	}
+}

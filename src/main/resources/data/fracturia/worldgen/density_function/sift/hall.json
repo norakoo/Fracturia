@@ -1,0 +1,35 @@
+{
+	"type": "cache",
+	"input": {
+		"type": "add",
+		"left": {
+			"type": "add",
+			"left": {
+				"type": "noise",
+				"noise": "fracturia:sift/lullaby",
+				"xz_scale": 1.5,
+				"y_scale": 0.0
+			},
+			"right": {
+				"type": "mul",
+				"left": {
+					"type": "noise",
+					"noise": "fracturia:sift/edge",
+					"xz_scale": 1.0,
+					"y_scale": 0.0
+				},
+				"right": 0.05
+			}
+		},
+		"right": {
+			"type": "mul",
+			"left": {
+				"type": "noise",
+				"noise": "fracturia:sift/flute",
+				"xz_scale": 1.0,
+				"y_scale": 0.0
+			},
+			"right": 0.015
+		}
+	}
+}

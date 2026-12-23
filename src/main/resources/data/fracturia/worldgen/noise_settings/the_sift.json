@@ -14,7 +14,7 @@
 		"vegetation": "fracturia:sift/climate",
 		"continents": "fracturia:sift/region",
 		"erosion": "fracturia:sift/elder",
-		"depth": 0.0,
+		"depth": "fracturia:sift/hall_depth",
 		"ridges": 0.0,
 		"chunk_surface_level": 0.0,
 		"final_density": "fracturia:sift/final_density"

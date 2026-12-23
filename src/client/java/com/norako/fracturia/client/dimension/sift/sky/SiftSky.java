@@ -72,7 +72,8 @@ public final class SiftSky {
 		state.setData(AMBIENCE, new Ambience(
 			probe.getValue(FracturiaEnvironmentAttributes.AURORA_BRIGHTNESS, partialTick),
 			new Vector4f(probe.getValue(FracturiaEnvironmentAttributes.VEIL_COLOR, partialTick)),
-			new Vector4f(probe.getValue(FracturiaEnvironmentAttributes.CHASM_MIST_COLOR, partialTick))));
+			new Vector4f(probe.getValue(FracturiaEnvironmentAttributes.CHASM_MIST_COLOR, partialTick)),
+			context.level().getBiome(context.camera().blockPosition()).is(Fracturia.id("lullaby_hills"))));
 
 		if (context.level().dimension() == FracturiaDimensions.THE_SIFT) {
 			SkyRenderState sky = state.skyRenderState;
@@ -98,7 +99,7 @@ public final class SiftSky {
 		if (ambience == null || ambience.mist.w < INVISIBLE || !canSeeFar(context)) {
 			return;
 		}
-		draw("Sift mist", context, MIST, ambience.mist, new Vector3f(MIST_TOP, MIST_THICKNESS, 0.0F), true);
+		draw("Sift mist", context, MIST, ambience.mist, new Vector3f(ambience.hall ? -10.0F : MIST_TOP, MIST_THICKNESS, 0.0F), true);
 	}
 
 	/** Faux dans un liquide, dans la neige poudreuse, ou avec Cécité et Obscurité. */
@@ -122,6 +123,6 @@ public final class SiftSky {
 		}
 	}
 
-	private record Ambience(float aurora, Vector4f veil, Vector4f mist) {
+	private record Ambience(float aurora, Vector4f veil, Vector4f mist, boolean hall) {
 	}
 }

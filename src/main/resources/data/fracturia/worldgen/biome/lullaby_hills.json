@@ -1,0 +1,59 @@
+{
+	"attributes": {
+		"minecraft:visual/ambient_particles": {
+			"argument": [
+				{
+					"particle": {
+						"type": "minecraft:sculk_soul",
+						"roll": 0.0
+					},
+					"probability": 0.001
+				},
+				{
+					"particle": {
+						"type": "fracturia:sift_mote"
+					},
+					"probability": 0.008
+				}
+			],
+			"modifier": "append"
+		},
+		"minecraft:visual/water_fog_color": "#1f7fae",
+		"minecraft:visual/fog_color": "#4a3038",
+		"minecraft:visual/sky_light_color": "#ffd0b0",
+		"minecraft:visual/ambient_light_color": "#7c5450",
+		"fracturia:visual/chasm_mist_color": "#d0585058",
+		"minecraft:visual/block_light_tint": "#ffc79c"
+	},
+	"carvers": [],
+	"downfall": 0.4,
+	"effects": {
+		"water_color": "#35d0c6"
+	},
+	"features": [
+		[],
+		[],
+		[
+			"fracturia:sift/hall_edges",
+			"fracturia:sift/hall_pools"
+		],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[
+			"fracturia:sift/hall_pale_medium",
+			"fracturia:sift/hall_pale_small",
+			"fracturia:sift/lullvines_long",
+			"fracturia:sift/lullvines_short",
+			"fracturia:sift/hall_emberblooms",
+			"fracturia:sift/hall_veilleaves",
+			"fracturia:sift/hall_whisperlets",
+			"fracturia:sift/hall_dreamgrass"
+		]
+	],
+	"has_precipitation": false,
+	"temperature": 0.8
+}
