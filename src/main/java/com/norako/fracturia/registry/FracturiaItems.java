@@ -34,6 +34,10 @@ public final class FracturiaItems {
 	/** Matière tirée du minerai de Siftite. */
 	public static final Item SIFTITE_SHARD = register("siftite_shard", Item::new, new Item.Properties());
 
+	/** La Résonite, le métal courant du Sift : brute dans le minerai, puis fondue en lingot. */
+	public static final Item RAW_RESONITE = register("raw_resonite", Item::new, new Item.Properties());
+	public static final Item RESONITE_INGOT = register("resonite_ingot", Item::new, new Item.Properties());
+
 	public static final Item ICHOR_BUCKET = register("ichor_bucket", properties -> new BucketItem(FracturiaFluids.ICHOR, properties),
 		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 

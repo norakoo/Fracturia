@@ -6,8 +6,8 @@ import net.minecraft.world.level.Level;
  * Les trois marées du Sift, dans l'ordre où elles se suivent. Leurs couleurs sont dans timeline/sift_tides.json.
  */
 public enum SiftTide {
-	FLUX("flux", 300, 1.0F, 5),
-	PROSPERITY("prosperity", 12300, 2.0F, 5),
+	FLUX("flux", 300, 1.0F, 0),
+	PROSPERITY("prosperity", 12300, 2.0F, 0),
 	ENDURANCE("endurance", 18300, 0.5F, 10);
 
 	/** Durée des trois marées réunies. */
@@ -47,7 +47,7 @@ public enum SiftTide {
 		return soulMultiplier;
 	}
 
-	/** Nombre de corrompus autour d'un joueur, au plus. */
+	/** Nombre de corrompus autour d'un joueur, au plus. Zéro : aucun n'apparaît pendant cette marée. */
 	public int maxCorrupted() {
 		return maxCorrupted;
 	}

@@ -20,6 +20,10 @@
 		"fracturia:hushmoss",
 		"fracturia:humbler_bone",
 		"fracturia:sporecap",
-		"fracturia:sporecap_rim"
+		"fracturia:sporecap_rim",
+		"fracturia:echorite_resonite_ore",
+		"fracturia:somnolith_resonite_ore",
+		"fracturia:tidestone_resonite_ore",
+		"fracturia:mycelite_resonite_ore"
 	]
 }

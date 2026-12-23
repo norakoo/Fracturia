@@ -48,6 +48,12 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.SPORECAP);
 				output.accept(FracturiaBlocks.SPORECAP_RIM);
 				output.accept(FracturiaBlocks.SOMNOLITH);
+				output.accept(FracturiaBlocks.ECHORITE_RESONITE_ORE);
+				output.accept(FracturiaBlocks.SOMNOLITH_RESONITE_ORE);
+				output.accept(FracturiaBlocks.TIDESTONE_RESONITE_ORE);
+				output.accept(FracturiaBlocks.MYCELITE_RESONITE_ORE);
+				output.accept(FracturiaItems.RAW_RESONITE);
+				output.accept(FracturiaItems.RESONITE_INGOT);
 				output.accept(FracturiaBlocks.ECHORITE_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.SOMNOLITH_SIFTITE_ORE);
 				output.accept(FracturiaItems.SIFTITE_SHARD);

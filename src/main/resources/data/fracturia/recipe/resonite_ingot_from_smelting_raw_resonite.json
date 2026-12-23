@@ -1,0 +1,10 @@
+{
+	"type": "minecraft:smelting",
+	"cookingtime": 200,
+	"experience": 0.7,
+	"group": "resonite_ingot",
+	"ingredient": "fracturia:raw_resonite",
+	"result": {
+		"id": "fracturia:resonite_ingot"
+	}
+}

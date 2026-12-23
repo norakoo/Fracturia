@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Fait apparaître des créatures corrompues à la surface du Sift, à toute heure, et deux fois plus pendant l'Endurance.
+ * Fait apparaître des créatures corrompues à la surface du Sift, seulement pendant l'Endurance.
  * Elles n'apparaissent que sur le sol naturel : une base construite avec d'autres blocs est à l'abri.
  */
 public final class CorruptedSpawner {
