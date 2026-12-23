@@ -42,9 +42,15 @@
 		[],
 		[],
 		[],
+		[
+			"fracturia:sift/resonite_veins",
+			"fracturia:sift/siftite_veins",
+			"fracturia:sift/siftite_walls"
+		],
 		[],
-		[],
-		[],
+		[
+			"fracturia:sift/sculk"
+		],
 		[
 			"fracturia:sift/solfleaves_dense",
 			"fracturia:sift/chimeblooms",

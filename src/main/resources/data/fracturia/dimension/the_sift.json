@@ -269,6 +269,246 @@
 						"depth": 0.0,
 						"offset": 0.0
 					}
+				},
+				{
+					"biome": "fracturia:deep_choral_glen",
+					"parameters": {
+						"temperature": [
+							-2.0,
+							0.0
+						],
+						"humidity": [
+							-2.0,
+							0.0
+						],
+						"continentalness": [
+							-2.0,
+							0.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_sifter_canyon",
+					"parameters": {
+						"temperature": [
+							-2.0,
+							0.0
+						],
+						"humidity": [
+							0.0,
+							2.0
+						],
+						"continentalness": [
+							-2.0,
+							0.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_wild_meadows",
+					"parameters": {
+						"temperature": [
+							-2.0,
+							0.0
+						],
+						"humidity": [
+							-2.0,
+							0.0
+						],
+						"continentalness": [
+							0.0,
+							2.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_singers_meadow",
+					"parameters": {
+						"temperature": [
+							-2.0,
+							0.0
+						],
+						"humidity": [
+							0.0,
+							2.0
+						],
+						"continentalness": [
+							0.0,
+							2.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_humbler_huskland",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
+						"humidity": [
+							-2.0,
+							0.0
+						],
+						"continentalness": [
+							-2.0,
+							0.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_echo_den",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
+						"humidity": [
+							0.0,
+							2.0
+						],
+						"continentalness": [
+							-2.0,
+							0.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_ichor_ponds",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
+						"humidity": [
+							-2.0,
+							0.0
+						],
+						"continentalness": [
+							0.0,
+							2.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_fungal_sporefields",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
+						"humidity": [
+							0.0,
+							2.0
+						],
+						"continentalness": [
+							0.0,
+							2.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_the_sift",
+					"parameters": {
+						"temperature": [
+							-2.0,
+							2.0
+						],
+						"humidity": [
+							-2.0,
+							2.0
+						],
+						"continentalness": [
+							-2.0,
+							0.0
+						],
+						"erosion": [
+							0.42,
+							2.0
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:deep_sift_pillar_valley",
+					"parameters": {
+						"temperature": [
+							-2.0,
+							2.0
+						],
+						"humidity": [
+							-2.0,
+							2.0
+						],
+						"continentalness": [
+							0.0,
+							2.0
+						],
+						"erosion": [
+							0.42,
+							2.0
+						],
+						"weirdness": 0.0,
+						"depth": 0.5,
+						"offset": 0.0
+					}
 				}
 			]
 		}

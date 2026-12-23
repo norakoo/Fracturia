@@ -34,7 +34,7 @@ public record SiftMushroomFeature(IntProvider height, IntProvider radius) implem
 	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		int radius = this.radius.sample(random);
 		int height = this.height.sample(random);
-		int ground = SiftRock.ground(level, origin.getX(), origin.getZ());
+		int ground = SiftRock.floor(level, origin.getX(), origin.getY(), origin.getZ());
 		int cap = ground + height;
 		if (!level.getFluidState(origin.below()).isEmpty() || !isFree(level, origin, radius, cap)) {
 			return false;
@@ -42,7 +42,7 @@ public record SiftMushroomFeature(IntProvider height, IntProvider radius) implem
 		int stem = radius < 3 ? 1 : radius < 6 ? 2 : 3;
 		for (int dx = -stem / 2; dx < stem - stem / 2; dx++) {
 			for (int dz = -stem / 2; dz < stem - stem / 2; dz++) {
-				for (int y = SiftRock.ground(level, origin.getX() + dx, origin.getZ() + dz) - 1; y < cap; y++) {
+				for (int y = SiftRock.floor(level, origin.getX() + dx, origin.getY(), origin.getZ() + dz) - 1; y < cap; y++) {
 					level.setBlock(new BlockPos(origin.getX() + dx, y, origin.getZ() + dz), FracturiaBlocks.MYCELITE.defaultBlockState(), 2);
 				}
 			}

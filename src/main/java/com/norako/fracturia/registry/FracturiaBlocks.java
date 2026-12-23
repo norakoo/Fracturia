@@ -130,6 +130,16 @@ public final class FracturiaBlocks {
 	public static final Block SOMNOLITH_SIFTITE_ORE = register("somnolith_siftite_ore", FracturiaBlocks::siftiteOre,
 		stone(MapColor.COLOR_PURPLE, SoundType.DEEPSLATE).strength(4.5F, 3.0F).lightLevel(state -> SIFTITE_LIGHT), new Item.Properties());
 
+	/** La Résonite, le métal courant du Sift, dans chaque roche où elle pousse. */
+	public static final Block ECHORITE_RESONITE_ORE = register("echorite_resonite_ore", Block::new,
+		stone(MapColor.CRIMSON_NYLIUM, SoundType.TUFF).strength(3.0F, 3.0F), new Item.Properties());
+	public static final Block SOMNOLITH_RESONITE_ORE = register("somnolith_resonite_ore", Block::new,
+		stone(MapColor.COLOR_PURPLE, SoundType.DEEPSLATE).strength(4.5F, 3.0F), new Item.Properties());
+	public static final Block TIDESTONE_RESONITE_ORE = register("tidestone_resonite_ore", Block::new,
+		stone(MapColor.COLOR_LIGHT_BLUE, SoundType.TUFF).strength(3.0F, 3.0F), new Item.Properties());
+	public static final Block MYCELITE_RESONITE_ORE = register("mycelite_resonite_ore", Block::new,
+		stone(MapColor.WARPED_HYPHAE, SoundType.NETHERRACK).strength(3.0F, 3.0F), new Item.Properties());
+
 	private static final int SOULWILLOW_LEAVES_LIGHT = 4;
 	private static final int SOULWILLOW_LEAF_COLOR = 0xFF8BE0EC;
 	private static final int WOODEN_BUTTON_TICKS = 30;

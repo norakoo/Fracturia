@@ -13,6 +13,8 @@ public final class FracturiaTags {
 
 	/** Les sols naturels du Sift : les plantes y poussent et les corrompus y apparaissent. */
 	public static final TagKey<Block> SIFT_GROUND = block("sift_ground");
+	/** Les roches et les sols que le Sculk recouvre dans les profondeurs du Sift. */
+	public static final TagKey<Block> SCULK_SPREADS_ON = block("sculk_spreads_on");
 
 	private FracturiaTags() {
 	}

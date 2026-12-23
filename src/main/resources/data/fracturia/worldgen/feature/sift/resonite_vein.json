@@ -1,0 +1,35 @@
+{
+	"type": "minecraft:ore",
+	"discard_chance_on_air_exposure": 0.0,
+	"size": 9,
+	"targets": [
+		{
+			"state": "fracturia:echorite_resonite_ore",
+			"target": {
+				"predicate_type": "minecraft:block_match",
+				"block": "fracturia:echorite"
+			}
+		},
+		{
+			"state": "fracturia:somnolith_resonite_ore",
+			"target": {
+				"predicate_type": "minecraft:block_match",
+				"block": "fracturia:somnolith"
+			}
+		},
+		{
+			"state": "fracturia:tidestone_resonite_ore",
+			"target": {
+				"predicate_type": "minecraft:block_match",
+				"block": "fracturia:tidestone"
+			}
+		},
+		{
+			"state": "fracturia:mycelite_resonite_ore",
+			"target": {
+				"predicate_type": "minecraft:block_match",
+				"block": "fracturia:mycelite"
+			}
+		}
+	]
+}

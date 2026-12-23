@@ -1,0 +1,39 @@
+{
+	"feature": "fracturia:sift/siftite_vein",
+	"placement": [
+		{
+			"type": "count",
+			"count": 3
+		},
+		{
+			"type": "in_square"
+		},
+		{
+			"type": "height_range",
+			"height": {
+				"type": "uniform",
+				"min_inclusive": {
+					"absolute": -56
+				},
+				"max_inclusive": {
+					"absolute": -24
+				}
+			}
+		},
+		{
+			"type": "environment_scan",
+			"direction_of_search": "down",
+			"max_steps": 12,
+			"target_condition": {
+				"type": "solid"
+			},
+			"allowed_search_condition": {
+				"type": "matching_block_tag",
+				"tag": "minecraft:air"
+			}
+		},
+		{
+			"type": "biome"
+		}
+	]
+}

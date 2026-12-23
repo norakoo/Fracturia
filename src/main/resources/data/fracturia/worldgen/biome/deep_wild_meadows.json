@@ -1,0 +1,64 @@
+{
+	"attributes": {
+		"minecraft:visual/ambient_particles": {
+			"argument": [
+				{
+					"particle": {
+						"type": "minecraft:sculk_soul",
+						"roll": 0.0
+					},
+					"probability": 0.001
+				},
+				{
+					"particle": {
+						"type": "fracturia:sift_mote"
+					},
+					"probability": 0.008
+				}
+			],
+			"modifier": "append"
+		},
+		"minecraft:visual/water_fog_color": "#1f7fae",
+		"minecraft:visual/fog_color": "#3e312e",
+		"minecraft:visual/sky_light_color": "#ffffff",
+		"minecraft:visual/ambient_light_color": "#7e6a66",
+		"fracturia:visual/chasm_mist_color": "#00000000",
+		"fracturia:visual/chasm_mist_top": -60.0,
+		"minecraft:visual/fog_start_distance": 8.0,
+		"minecraft:visual/fog_end_distance": 110.0,
+		"minecraft:visual/sky_fog_end_distance": 1.0
+	},
+	"carvers": [],
+	"downfall": 0.4,
+	"effects": {
+		"water_color": "#35d0c6"
+	},
+	"features": [
+		[],
+		[],
+		[
+			"fracturia:sift/deep_pools"
+		],
+		[],
+		[],
+		[],
+		[
+			"fracturia:sift/resonite_veins",
+			"fracturia:sift/siftite_veins",
+			"fracturia:sift/siftite_walls"
+		],
+		[],
+		[
+			"fracturia:sift/sculk"
+		],
+		[
+			"fracturia:sift/deep_veilleaves",
+			"fracturia:sift/deep_emberblooms",
+			"fracturia:sift/deep_choral_grass",
+			"fracturia:sift/deep_skybells",
+			"fracturia:sift/deep_sculk_stalks"
+		]
+	],
+	"has_precipitation": false,
+	"temperature": 0.8
+}

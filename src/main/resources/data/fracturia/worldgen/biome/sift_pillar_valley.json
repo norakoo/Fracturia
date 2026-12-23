@@ -38,9 +38,15 @@
 		[],
 		[],
 		[],
+		[
+			"fracturia:sift/resonite_veins",
+			"fracturia:sift/siftite_veins",
+			"fracturia:sift/siftite_walls"
+		],
 		[],
-		[],
-		[],
+		[
+			"fracturia:sift/sculk"
+		],
 		[
 			"fracturia:sift/pillar_valley_giant_soulwillows",
 			"fracturia:sift/pillar_valley_soulwillows",

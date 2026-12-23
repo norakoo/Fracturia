@@ -16,6 +16,9 @@ final class SiftRock {
 	/** Côté des petites colonnes qui donnent leur relief aux parois. */
 	private static final int FACET = 2;
 
+	/** À partir de cette profondeur sous le terrain, on est dans une grotte. */
+	private static final int CAVE_DEPTH = 6;
+
 	private SiftRock() {
 	}
 
@@ -38,6 +41,19 @@ final class SiftRock {
 	/** Première couche d'air au-dessus du terrain, sans compter les autres formes rocheuses. */
 	static int ground(WorldGenLevel level, int x, int z) {
 		return level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+	}
+
+	/** Comme ground, mais sous terre : la première couche d'air au-dessus du sol de la grotte, à la hauteur donnée. */
+	static int floor(WorldGenLevel level, int x, int y, int z) {
+		int ground = ground(level, x, z);
+		if (y > ground - CAVE_DEPTH) {
+			return ground;
+		}
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y, z);
+		while (level.getBlockState(pos.setY(y - 1)).isAir() && y > level.getMinY() + 1) {
+			y--;
+		}
+		return y;
 	}
 
 	/** Vrai si le sol est à peu près plat dans un cercle : une forme posée là ne pendra pas dans le vide. */

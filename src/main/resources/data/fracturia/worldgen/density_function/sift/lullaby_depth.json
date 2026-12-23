@@ -1,0 +1,46 @@
+{
+	"type": "mul",
+	"left": {
+		"type": "spline",
+		"spline": {
+			"coordinate": {
+				"type": "gradient",
+				"axis": "y",
+				"from_coordinate": -64,
+				"to_coordinate": 256,
+				"from_value": -64.0,
+				"to_value": 256.0
+			},
+			"points": [
+				{
+					"location": 48,
+					"value": 1,
+					"derivative": 0.0
+				},
+				{
+					"location": 54,
+					"value": 0,
+					"derivative": 0.0
+				}
+			]
+		}
+	},
+	"right": {
+		"type": "spline",
+		"spline": {
+			"coordinate": "fracturia:sift/hall",
+			"points": [
+				{
+					"location": 0.24000000000000002,
+					"value": 0,
+					"derivative": 0.0
+				},
+				{
+					"location": 0.26,
+					"value": 1,
+					"derivative": 0.0
+				}
+			]
+		}
+	}
+}

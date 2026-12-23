@@ -26,7 +26,8 @@
 		"minecraft:visual/block_light_tint": "#ffc79c",
 		"fracturia:visual/chasm_mist_top": 4.0,
 		"minecraft:visual/fog_start_distance": 40.0,
-		"minecraft:visual/fog_end_distance": 180.0
+		"minecraft:visual/fog_end_distance": 180.0,
+		"minecraft:visual/sky_fog_end_distance": 1.0
 	},
 	"carvers": [],
 	"downfall": 0.4,
@@ -44,9 +45,15 @@
 		[],
 		[],
 		[],
+		[
+			"fracturia:sift/resonite_veins",
+			"fracturia:sift/siftite_veins",
+			"fracturia:sift/siftite_walls"
+		],
 		[],
-		[],
-		[],
+		[
+			"fracturia:sift/sculk"
+		],
 		[
 			"fracturia:sift/hall_pale_medium",
 			"fracturia:sift/hall_pale_small",

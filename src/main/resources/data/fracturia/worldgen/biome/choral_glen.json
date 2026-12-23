@@ -41,9 +41,15 @@
 		[],
 		[],
 		[],
+		[
+			"fracturia:sift/resonite_veins",
+			"fracturia:sift/siftite_veins",
+			"fracturia:sift/siftite_walls"
+		],
 		[],
-		[],
-		[],
+		[
+			"fracturia:sift/sculk"
+		],
 		[
 			"fracturia:sift/glen_pale_giant",
 			"fracturia:sift/glen_pale_medium",

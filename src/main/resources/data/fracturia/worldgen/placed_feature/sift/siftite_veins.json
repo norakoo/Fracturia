@@ -1,0 +1,27 @@
+{
+	"feature": "fracturia:sift/siftite_vein",
+	"placement": [
+		{
+			"type": "count",
+			"count": 3
+		},
+		{
+			"type": "in_square"
+		},
+		{
+			"type": "height_range",
+			"height": {
+				"type": "trapezoid",
+				"min_inclusive": {
+					"absolute": -86
+				},
+				"max_inclusive": {
+					"absolute": -22
+				}
+			}
+		},
+		{
+			"type": "biome"
+		}
+	]
+}
