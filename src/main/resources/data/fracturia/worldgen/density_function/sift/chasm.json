@@ -40,16 +40,68 @@
 		"right": {
 			"type": "spline",
 			"spline": {
-				"coordinate": "fracturia:sift/region",
+				"coordinate": {
+					"type": "add",
+					"left": "fracturia:sift/region",
+					"right": {
+						"type": "mul",
+						"left": "fracturia:sift/jagged",
+						"right": 0.35
+					}
+				},
 				"points": [
 					{
 						"location": -0.02,
-						"value": 0.0,
+						"value": {
+							"coordinate": {
+								"type": "add",
+								"left": "fracturia:sift/climate",
+								"right": {
+									"type": "mul",
+									"left": "fracturia:sift/jagged",
+									"right": 0.35
+								}
+							},
+							"points": [
+								{
+									"location": -0.02,
+									"value": 0.0,
+									"derivative": 0.0
+								},
+								{
+									"location": 0.02,
+									"value": 0.012,
+									"derivative": 0.0
+								}
+							]
+						},
 						"derivative": 0.0
 					},
 					{
-						"location": 0.12,
-						"value": 0.3,
+						"location": 0.02,
+						"value": {
+							"coordinate": {
+								"type": "add",
+								"left": "fracturia:sift/climate",
+								"right": {
+									"type": "mul",
+									"left": "fracturia:sift/jagged",
+									"right": 0.35
+								}
+							},
+							"points": [
+								{
+									"location": -0.02,
+									"value": 0.045,
+									"derivative": 0.0
+								},
+								{
+									"location": 0.02,
+									"value": 0.018,
+									"derivative": 0.0
+								}
+							]
+						},
 						"derivative": 0.0
 					}
 				]

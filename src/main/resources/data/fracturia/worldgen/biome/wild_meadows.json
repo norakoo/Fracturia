@@ -1,0 +1,63 @@
+{
+	"attributes": {
+		"minecraft:visual/ambient_particles": {
+			"argument": [
+				{
+					"particle": {
+						"type": "minecraft:sculk_soul",
+						"roll": 0.0
+					},
+					"probability": 0.001
+				},
+				{
+					"particle": {
+						"type": "fracturia:sift_mote"
+					},
+					"probability": 0.008
+				}
+			],
+			"modifier": "append"
+		},
+		"minecraft:visual/water_fog_color": "#1f7fae",
+		"minecraft:visual/fog_color": "#f0b49a",
+		"minecraft:visual/sky_light_color": "#ffe8c8",
+		"minecraft:visual/ambient_light_color": "#5a443c",
+		"fracturia:visual/chasm_mist_color": "#f06a44a4"
+	},
+	"carvers": [],
+	"downfall": 0.4,
+	"effects": {
+		"water_color": "#35d0c6"
+	},
+	"features": [
+		[],
+		[],
+		[
+			"fracturia:sift/meadows_mesas",
+			"fracturia:sift/meadows_spires",
+			"fracturia:sift/meadows_large_basins",
+			"fracturia:sift/meadows_small_basins",
+			"fracturia:sift/lips"
+		],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[
+			"fracturia:sift/meadows_pale_giant",
+			"fracturia:sift/meadows_pale_medium",
+			"fracturia:sift/meadows_pale_small",
+			"fracturia:sift/solfleaves_dense",
+			"fracturia:sift/chimeblooms",
+			"fracturia:sift/whisperlets",
+			"fracturia:sift/embergrass",
+			"fracturia:sift/skybells_meadow",
+			"fracturia:sift/veilleaves_moss",
+			"fracturia:sift/choral_grass_meadow"
+		]
+	],
+	"has_precipitation": false,
+	"temperature": 0.8
+}

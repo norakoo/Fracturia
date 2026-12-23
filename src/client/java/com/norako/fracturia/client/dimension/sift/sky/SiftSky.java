@@ -33,8 +33,8 @@ import org.joml.Vector4f;
  */
 public final class SiftSky {
 	/** Hauteur où la brume commence, et épaisseur sur laquelle elle devient dense. */
-	private static final float MIST_TOP = -6.0F;
-	private static final float MIST_THICKNESS = 34.0F;
+	private static final float MIST_TOP = 46.0F;
+	private static final float MIST_THICKNESS = 46.0F;
 	private static final float INVISIBLE = 0.004F;
 
 	private static final RenderStateDataKey<Ambience> AMBIENCE = RenderStateDataKey.create(() -> "Fracturia Sift ambience");

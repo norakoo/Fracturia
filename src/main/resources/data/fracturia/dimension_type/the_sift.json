@@ -13,7 +13,11 @@
 			"destroy_on_use": true
 		},
 		"minecraft:visual/sky_fog_end_distance": 96.0,
-		"minecraft:visual/sun_angle": 90.0
+		"minecraft:visual/sun_angle": 90.0,
+		"minecraft:visual/fog_color": "#e3a4ee",
+		"minecraft:visual/sky_light_color": "#fff4ff",
+		"minecraft:visual/ambient_light_color": "#4a3a5c",
+		"fracturia:visual/chasm_mist_color": "#f0a98be0"
 	},
 	"coordinate_scale": 1.0,
 	"default_clock": "fracturia:the_sift",

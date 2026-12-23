@@ -48,29 +48,30 @@
 			"keyframes": [
 				{
 					"ticks": 600,
-					"value": "#e3a4ee"
+					"value": "#00ff9f88"
 				},
 				{
 					"ticks": 11400,
-					"value": "#e3a4ee"
+					"value": "#00ff9f88"
 				},
 				{
 					"ticks": 12600,
-					"value": "#ff9f88"
+					"value": "#a0ff9f88"
 				},
 				{
 					"ticks": 17400,
-					"value": "#ff9f88"
+					"value": "#a0ff9f88"
 				},
 				{
 					"ticks": 18600,
-					"value": "#75439a"
+					"value": "#d875439a"
 				},
 				{
 					"ticks": 23400,
-					"value": "#75439a"
+					"value": "#d875439a"
 				}
-			]
+			],
+			"modifier": "alpha_blend"
 		},
 		"minecraft:visual/sunrise_sunset_color": {
 			"keyframes": [
@@ -104,29 +105,30 @@
 			"keyframes": [
 				{
 					"ticks": 600,
-					"value": "#fff4ff"
+					"value": "#00ffd0b0"
 				},
 				{
 					"ticks": 11400,
-					"value": "#fff4ff"
+					"value": "#00ffd0b0"
 				},
 				{
 					"ticks": 12600,
-					"value": "#ffd0b0"
+					"value": "#a0ffd0b0"
 				},
 				{
 					"ticks": 17400,
-					"value": "#ffd0b0"
+					"value": "#a0ffd0b0"
 				},
 				{
 					"ticks": 18600,
-					"value": "#8f8cff"
+					"value": "#d88f8cff"
 				},
 				{
 					"ticks": 23400,
-					"value": "#8f8cff"
+					"value": "#d88f8cff"
 				}
-			]
+			],
+			"modifier": "alpha_blend"
 		},
 		"minecraft:visual/sky_light_factor": {
 			"keyframes": [
@@ -160,29 +162,30 @@
 			"keyframes": [
 				{
 					"ticks": 600,
-					"value": "#4a3a5c"
+					"value": "#0052364a"
 				},
 				{
 					"ticks": 11400,
-					"value": "#4a3a5c"
+					"value": "#0052364a"
 				},
 				{
 					"ticks": 12600,
-					"value": "#52364a"
+					"value": "#a052364a"
 				},
 				{
 					"ticks": 17400,
-					"value": "#52364a"
+					"value": "#a052364a"
 				},
 				{
 					"ticks": 18600,
-					"value": "#2c2a52"
+					"value": "#d82c2a52"
 				},
 				{
 					"ticks": 23400,
-					"value": "#2c2a52"
+					"value": "#d82c2a52"
 				}
-			]
+			],
+			"modifier": "alpha_blend"
 		},
 		"minecraft:visual/star_brightness": {
 			"keyframes": [
@@ -346,29 +349,30 @@
 			"keyframes": [
 				{
 					"ticks": 600,
-					"value": "#f0a98be0"
+					"value": "#00a05080"
 				},
 				{
 					"ticks": 11400,
-					"value": "#f0a98be0"
+					"value": "#00a05080"
 				},
 				{
 					"ticks": 12600,
-					"value": "#f0c98098"
+					"value": "#80a05080"
 				},
 				{
 					"ticks": 17400,
-					"value": "#f0c98098"
+					"value": "#80a05080"
 				},
 				{
 					"ticks": 18600,
-					"value": "#f0504a9c"
+					"value": "#c0403a8c"
 				},
 				{
 					"ticks": 23400,
-					"value": "#f0504a9c"
+					"value": "#c0403a8c"
 				}
-			]
+			],
+			"modifier": "alpha_blend"
 		}
 	}
 }

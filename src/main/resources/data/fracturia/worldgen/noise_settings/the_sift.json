@@ -11,7 +11,7 @@
 	"spawn_target": [],
 	"noise_router": {
 		"temperature": 0.0,
-		"vegetation": 0.0,
+		"vegetation": "fracturia:sift/climate",
 		"continents": "fracturia:sift/region",
 		"erosion": 0.0,
 		"depth": 0.0,
