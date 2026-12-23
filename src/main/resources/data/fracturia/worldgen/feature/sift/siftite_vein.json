@@ -16,6 +16,20 @@
 				"predicate_type": "minecraft:block_match",
 				"block": "fracturia:somnolith"
 			}
+		},
+		{
+			"state": "fracturia:tidestone_siftite_ore",
+			"target": {
+				"predicate_type": "minecraft:block_match",
+				"block": "fracturia:tidestone"
+			}
+		},
+		{
+			"state": "fracturia:mycelite_siftite_ore",
+			"target": {
+				"predicate_type": "minecraft:block_match",
+				"block": "fracturia:mycelite"
+			}
 		}
 	]
 }

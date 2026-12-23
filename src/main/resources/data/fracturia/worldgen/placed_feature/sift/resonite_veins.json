@@ -3,7 +3,7 @@
 	"placement": [
 		{
 			"type": "count",
-			"count": 12
+			"count": 18
 		},
 		{
 			"type": "in_square"
@@ -13,10 +13,10 @@
 			"height": {
 				"type": "uniform",
 				"min_inclusive": {
-					"absolute": -40
+					"absolute": -58
 				},
 				"max_inclusive": {
-					"absolute": 110
+					"absolute": 100
 				}
 			}
 		},

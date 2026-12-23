@@ -56,6 +56,8 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.RESONITE_INGOT);
 				output.accept(FracturiaBlocks.ECHORITE_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.SOMNOLITH_SIFTITE_ORE);
+				output.accept(FracturiaBlocks.TIDESTONE_SIFTITE_ORE);
+				output.accept(FracturiaBlocks.MYCELITE_SIFTITE_ORE);
 				output.accept(FracturiaItems.SIFTITE_SHARD);
 				output.accept(FracturiaItems.ICHOR_BUCKET);
 				output.accept(FracturiaBlocks.SOULWILLOW_LOG);

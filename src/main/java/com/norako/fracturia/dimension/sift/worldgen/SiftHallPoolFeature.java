@@ -40,7 +40,7 @@ public record SiftHallPoolFeature(IntProvider radius) implements Feature {
 				if (distance > 0.0F || !isHeld(level, floor)) {
 					level.setBlock(floor, FracturiaBlocks.DREAMMOSS.defaultBlockState(), 2);
 				} else {
-					level.setBlock(floor, FracturiaBlocks.ICHOR.defaultBlockState(), 2);
+					SiftRock.pourIchor(level, floor);
 					placed = true;
 				}
 			}

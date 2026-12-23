@@ -3,7 +3,7 @@
 	"placement": [
 		{
 			"type": "count",
-			"count": 3
+			"count": 5
 		},
 		{
 			"type": "in_square"
@@ -16,7 +16,7 @@
 					"absolute": -86
 				},
 				"max_inclusive": {
-					"absolute": -22
+					"absolute": -10
 				}
 			}
 		},

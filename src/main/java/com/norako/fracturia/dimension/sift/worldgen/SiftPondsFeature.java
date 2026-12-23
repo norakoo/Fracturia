@@ -94,7 +94,7 @@ public record SiftPondsFeature(int surface) implements Feature {
 			level.setBlock(pos.setY(y), Blocks.AIR.defaultBlockState(), 2);
 		}
 		for (int n = 1; n <= depth; n++) {
-			level.setBlock(pos.setY(this.surface - n), FracturiaBlocks.ICHOR.defaultBlockState(), 2);
+			SiftRock.pourIchor(level, pos.setY(this.surface - n));
 		}
 		for (int n = depth + 1; n <= MAX_GAP + 2; n++) {
 			level.setBlock(pos.setY(this.surface - n), (n == depth + 1 ? FracturiaBlocks.ICHOR_CRUST : FracturiaBlocks.TIDESTONE).defaultBlockState(), 2);

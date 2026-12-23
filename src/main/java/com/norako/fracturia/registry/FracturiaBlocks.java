@@ -130,6 +130,12 @@ public final class FracturiaBlocks {
 	public static final Block SOMNOLITH_SIFTITE_ORE = register("somnolith_siftite_ore", FracturiaBlocks::siftiteOre,
 		stone(MapColor.COLOR_PURPLE, SoundType.DEEPSLATE).strength(4.5F, 3.0F).lightLevel(state -> SIFTITE_LIGHT), new Item.Properties());
 
+	public static final Block TIDESTONE_SIFTITE_ORE = register("tidestone_siftite_ore", FracturiaBlocks::siftiteOre,
+		stone(MapColor.COLOR_LIGHT_BLUE, SoundType.TUFF).strength(3.0F, 3.0F).lightLevel(state -> SIFTITE_LIGHT), new Item.Properties());
+
+	public static final Block MYCELITE_SIFTITE_ORE = register("mycelite_siftite_ore", FracturiaBlocks::siftiteOre,
+		stone(MapColor.WARPED_HYPHAE, SoundType.NETHERRACK).strength(3.0F, 3.0F).lightLevel(state -> SIFTITE_LIGHT), new Item.Properties());
+
 	/** La Résonite, le métal courant du Sift, dans chaque roche où elle pousse. */
 	public static final Block ECHORITE_RESONITE_ORE = register("echorite_resonite_ore", Block::new,
 		stone(MapColor.CRIMSON_NYLIUM, SoundType.TUFF).strength(3.0F, 3.0F), new Item.Properties());

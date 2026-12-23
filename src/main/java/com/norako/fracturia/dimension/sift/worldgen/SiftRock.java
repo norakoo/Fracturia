@@ -1,6 +1,7 @@
 package com.norako.fracturia.dimension.sift.worldgen;
 
 import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.registry.FracturiaFluids;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -54,6 +55,12 @@ final class SiftRock {
 			y--;
 		}
 		return y;
+	}
+
+	/** Pose une source d'ichor. Elle coulera dès que la zone est chargée si un autre décor a ouvert le bord du bassin. */
+	static void pourIchor(WorldGenLevel level, BlockPos pos) {
+		level.setBlock(pos, FracturiaBlocks.ICHOR.defaultBlockState(), 2);
+		level.scheduleTick(pos.immutable(), FracturiaFluids.ICHOR, 0);
 	}
 
 	/** Vrai si le sol est à peu près plat dans un cercle : une forme posée là ne pendra pas dans le vide. */

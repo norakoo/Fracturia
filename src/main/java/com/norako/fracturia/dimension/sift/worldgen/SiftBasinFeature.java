@@ -134,7 +134,7 @@ public record SiftBasinFeature(IntProvider radius, IntProvider depth, Block rock
 			level.setBlock(pos.setY(y), Blocks.AIR.defaultBlockState(), 2);
 		}
 		for (int y = surface - 1; y >= surface - depth; y--) {
-			level.setBlock(pos.setY(y), FracturiaBlocks.ICHOR.defaultBlockState(), 2);
+			SiftRock.pourIchor(level, pos.setY(y));
 		}
 		seal(level, x, z, surface - depth - 2, surface - depth - 1);
 		if (level.getBlockState(pos.setY(surface - depth - 1)).is(FracturiaBlocks.DREAMMOSS)) {
