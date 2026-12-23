@@ -2,6 +2,7 @@ package com.norako.fracturia.client.dimension.sift.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.norako.fracturia.dimension.sift.entity.WardenDeath;
 import com.norako.fracturia.dimension.sift.entity.WardenEmergence;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
@@ -9,7 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.warden.Warden;
 
 /**
- * L'écran tremble quand un Warden sort du sol à proximité, et surtout pendant son cri.
+ * L'écran tremble quand un Warden sort du sol, crie, frappe le sol ou s'effondre à proximité.
  * Suit l'option d'accessibilité « Effets de distorsion » : à 0 %, rien ne bouge.
  */
 public final class WardenQuake {
@@ -31,12 +32,9 @@ public final class WardenQuake {
 		float strongest = 0.0F;
 		float time = 0.0F;
 		for (Warden warden : minecraft.level.getEntitiesOfClass(Warden.class, viewer.getBoundingBox().inflate(FAR))) {
-			if (!warden.emergeAnimationState.isStarted()) {
-				continue;
-			}
-			float ticks = warden.emergeAnimationState.getTimeInMillis(warden.tickCount + partialTicks) / 50.0F;
+			float ticks = warden.tickCount + partialTicks;
 			float distance = (float) Mth.clamp((FAR - warden.distanceTo(viewer)) / (FAR - NEAR), 0.0, 1.0);
-			float strength = strength(ticks) * distance;
+			float strength = strength(warden, partialTicks) * distance;
 			if (strength > strongest) {
 				strongest = strength;
 				time = ticks;
@@ -50,8 +48,29 @@ public final class WardenQuake {
 		}
 	}
 
-	/** De 0 à 1 : grondement sous terre, coup de chaque main sur le sol, corps qui s'arrache, puis le cri. */
-	private static float strength(float ticks) {
+	/** De 0 à 1. */
+	private static float strength(Warden warden, float partialTicks) {
+		WardenMotion motion = WardenMotion.of(warden, partialTicks);
+		float ticks = motion.seconds() * 20.0F;
+		if (motion.dead()) {
+			return blow(ticks, WardenDeath.FALL, 0.45F);
+		}
+		if (motion.move() != null) {
+			return switch (motion.move()) {
+				case SLAM -> blow(ticks, 19.0F, 0.9F);
+				case SCREAM -> 0.7F * Mth.clamp((ticks - 16.0F) / 3.0F, 0.0F, 1.0F) * Mth.clamp((42.0F - ticks) / 12.0F, 0.0F, 1.0F);
+				case STUN -> blow(ticks, 18.0F, 0.4F);
+				case SURFACE -> Math.max(ticks < 12.0F ? 0.15F : 0.0F, Math.max(blow(ticks, 12.0F, 0.5F), blow(ticks, 23.0F, 0.6F)));
+				default -> 0.0F;
+			};
+		}
+		return warden.emergeAnimationState.isStarted()
+			? emergence(warden.emergeAnimationState.getTimeInMillis(warden.tickCount + partialTicks) / 50.0F)
+			: 0.0F;
+	}
+
+	/** L'apparition : grondement sous terre, coup de chaque main sur le sol, corps qui s'arrache, puis le cri. */
+	private static float emergence(float ticks) {
 		if (ticks < 0.0F || ticks > WardenEmergence.DURATION) {
 			return 0.0F;
 		}

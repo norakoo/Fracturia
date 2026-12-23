@@ -3,6 +3,7 @@ package com.norako.fracturia.registry;
 import com.mojang.serialization.Codec;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.corruption.variant.CorruptionState;
+import com.norako.fracturia.dimension.sift.entity.WardenAction;
 import com.norako.fracturia.dimension.sift.soul.SoulReserve;
 import com.norako.fracturia.progression.PlayerProgress;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -51,6 +52,12 @@ public final class FracturiaAttachments {
 			.persistent(SoulReserve.CODEC)
 			.syncWith(SoulReserve.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
 			.copyOnDeath()
+	);
+
+	/** Le mouvement en cours d'un Warden (non sauvegardé), envoyé aux joueurs qui le voient pour l'animer. */
+	public static final AttachmentType<WardenAction> WARDEN_ACTION = AttachmentRegistry.create(
+		Fracturia.id("warden_action"),
+		builder -> builder.syncWith(WardenAction.STREAM_CODEC, AttachmentSyncPredicate.all())
 	);
 
 	private FracturiaAttachments() {

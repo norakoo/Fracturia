@@ -54,6 +54,7 @@
 		"sift.SiftVoidDarknessMixin",
 		"sift.SiftWardenAnimationsMixin",
 		"sift.WardenQuakeMixin",
+		"sift.WardenRendererMixin",
 		"theme.ThemeGraphicsMixin",
 		"theme.ThemeScreenScopeMixin",
 		"toast.AdvancementAnnounceMixin",

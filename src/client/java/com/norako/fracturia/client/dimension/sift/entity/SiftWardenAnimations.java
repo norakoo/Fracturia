@@ -1,15 +1,9 @@
 package com.norako.fracturia.client.dimension.sift.entity;
 
 import com.norako.fracturia.dimension.sift.entity.WardenEmergence;
-import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraft.client.animation.Keyframe;
-import net.minecraft.client.animation.KeyframeAnimations;
 
-/**
- * Les animations refaites du Warden. Quatre nombres par pose : l'instant en secondes, puis x, y et z
- * (degrés pour turn, pixels pour move, y vers le haut).
- */
+/** L'apparition du Warden. */
 public final class SiftWardenAnimations {
 	/** Apparition : une main, puis l'autre, il se hisse hors du sol, se redresse et pousse son cri. */
 	public static final AnimationDefinition EMERGE = emerge();
@@ -18,8 +12,8 @@ public final class SiftWardenAnimations {
 	}
 
 	private static AnimationDefinition emerge() {
-		AnimationDefinition.Builder emerge = AnimationDefinition.Builder.withLength(WardenEmergence.DURATION / 20.0F);
-		turn(emerge, "body",
+		WardenClip emerge = new WardenClip(WardenEmergence.DURATION / 20.0F);
+		emerge.turn("body",
 			0, 0, 0, 0,  0.75F, 0, 0, 0,  0.9F, 1.1F, 0, 0,  0.95F, 1.5F, -6.4F, -3.4F,
 			1.017F, 2, -11.4F, -5.9F,  1.083F, 2.5F, -13.5F, -6.9F,  1.15F, 3, -14, -7,  1.167F, 3.1F, -13.6F, -6.7F,
 			1.2F, 3.3F, -10.4F, -4.7F,  1.3F, 4, 5.7F, 5.7F,  1.333F, 4.2F, 9.2F, 7.7F,  1.4F, 4.6F, 11, 7.7F,
@@ -46,7 +40,7 @@ public final class SiftWardenAnimations {
 			6.083F, 17.9F, 0.7F, 1.1F,  6.133F, 20.4F, -1.1F, -0.9F,  6.183F, 18.2F, 0.7F, 0.4F,  6.25F, 19.4F, -0.4F, -0.4F,
 			6.3F, 18, 0, 0.1F,  6.517F, 15.8F, 0, 0,  6.75F, 11.8F, 0, 0,  6.967F, 6.8F, 0, 0,
 			7.2F, 0, 0, 0);
-		move(emerge, "body",
+		emerge.move("body",
 			0, 0, -63, 0,  0.75F, 0, -63, 0,  0.817F, 0, -59.4F, -0.1F,  0.867F, 0, -57.1F, -0.1F,
 			0.917F, 0, -55.2F, -0.2F,  0.967F, 0, -53.6F, -0.2F,  1.017F, 0, -52.5F, -0.3F,  1.067F, 0, -51.8F, -0.3F,
 			1.117F, 0, -51.5F, -0.4F,  1.167F, 0, -51.8F, -0.4F,  1.2F, 0, -52.1F, -1,  1.233F, 0, -52.5F, -2.2F,
@@ -72,7 +66,7 @@ public final class SiftWardenAnimations {
 			5.917F, 0, -0.8F, -2.9F,  5.967F, 0, -0.8F, -2.5F,  6.033F, 0, -0.8F, -2.9F,  6.083F, 0, -0.8F, -2.5F,
 			6.133F, 0, -0.8F, -2.8F,  6.183F, 0, -0.8F, -2.5F,  6.25F, 0, -0.8F, -2.7F,  6.75F, 0, -0.5F, -1.6F,
 			7.2F, 0, 0, 0);
-		turn(emerge, "head",
+		emerge.turn("head",
 			0, 45, 0, 0,  0.9F, 45, 0, 0,  1.767F, 36.1F, 0, 0,  2.083F, 30.4F, 0, 0,
 			2.1F, 30, 0, 0,  2.133F, 28.5F, -2, 1.4F,  2.2F, 22.1F, -5.3F, 3.7F,  2.267F, 12.4F, -7.8F, 5.4F,
 			2.417F, -13.6F, -11, 7.5F,  2.467F, -21.4F, -11.5F, 7.8F,  2.533F, -29.6F, -11.9F, 8,  2.583F, -33.2F, -12, 8,
@@ -112,7 +106,7 @@ public final class SiftWardenAnimations {
 			6.25F, -31.6F, 1.5F, 1,  6.267F, -30.9F, 1.8F, 0.1F,  6.317F, -23, -1, -0.6F,  6.367F, -16.2F, 0.3F, 0.3F,
 			6.433F, -6.2F, 0, 0,  6.483F, -1, 0, 0,  6.6F, 4.6F, 0, 0,  6.7F, 7.6F, 0, 0,
 			6.833F, 7.9F, 0, 0,  6.983F, 6.7F, 0, 0,  7.1F, 4, 0, 0,  7.2F, 0, 0, 0);
-		turn(emerge, "right_arm",
+		emerge.turn("right_arm",
 			0, -85, 0, 4,  0.55F, -85, 0, 4,  0.583F, -97, 0, 4,  0.683F, -136.8F, 0, 4,
 			0.717F, -149.2F, 0, 4,  0.767F, -164.5F, 0, 4,  0.8F, -171.6F, 0, 4,  0.833F, -175.5F, 0, 4,
 			0.85F, -176, 0, 4,  1.133F, -174.3F, 0, 6.4F,  1.167F, -173.7F, 0, 6.6F,  1.183F, -172.1F, -0.3F, 5.7F,
@@ -154,7 +148,7 @@ public final class SiftWardenAnimations {
 			6.317F, -19.7F, 0, 69.9F,  6.383F, -17.6F, 0, 59,  6.517F, -14.1F, 0, 34.1F,  6.567F, -12.8F, 0, 27,
 			6.6F, -12, 0, 24,  6.783F, -8.1F, 0, 12.8F,  6.933F, -5.1F, 0, 5.7F,  7.067F, -2.5F, 0, 1.5F,
 			7.2F, 0, 0, 0);
-		turn(emerge, "left_arm",
+		emerge.turn("left_arm",
 			0, -85, 0, -4,  1.3F, -85, 0, -4,  1.333F, -97.4F, 0, -4,  1.45F, -143.7F, 0, -4,
 			1.5F, -160.2F, 0, -4,  1.533F, -168.6F, 0, -4,  1.567F, -174, 0, -4,  1.583F, -175.5F, 0, -4,
 			1.733F, -175.2F, 0, -5.2F,  1.767F, -174.6F, 0, -5.5F,  1.783F, -173.4F, 0.4F, -4,  1.8F, -171, 1.1F, -0.9F,
@@ -193,7 +187,7 @@ public final class SiftWardenAnimations {
 			6.217F, -20.8F, 0, -76,  6.25F, -20.9F, 0, -74.3F,  6.3F, -18.8F, 0, -70.4F,  6.35F, -18.8F, 0, -65,
 			6.517F, -14.1F, 0, -34.1F,  6.567F, -12.8F, 0, -27,  6.6F, -12, 0, -24,  6.783F, -8.1F, 0, -12.8F,
 			6.933F, -5.1F, 0, -5.7F,  7.067F, -2.5F, 0, -1.5F,  7.2F, 0, 0, 0);
-		turn(emerge, "right_leg",
+		emerge.turn("right_leg",
 			0, 0, 0, 0,  3.1F, 0, 0, 0,  3.15F, -10.7F, 0, 0,  3.2F, -20.3F, 0, 0,
 			3.25F, -28.5F, 0, 0,  3.3F, -35.3F, 0, 0,  3.35F, -40.8F, 0, 0,  3.4F, -44.7F, 0, 0,
 			3.45F, -47.2F, 0, 0,  3.5F, -48, 0, 0,  3.6F, -45.4F, 0, 0,  3.733F, -37.4F, 0, 0,
@@ -201,7 +195,7 @@ public final class SiftWardenAnimations {
 			4.467F, -0.2F, 0, 0,  4.517F, -2.3F, 0, 0,  4.567F, -6, 0, 0.2F,  4.667F, -13.5F, 0, 4.6F,
 			4.733F, -15, 0, 6,  5.617F, -14.5F, 0, 6,  6.367F, -12.9F, 0, 6,  6.467F, -10.6F, 0, 5.3F,
 			6.667F, -2.7F, 0, 2.3F,  6.75F, -0.4F, 0, 1.1F,  6.883F, 0, 0, 0,  7.2F, 0, 0, 0);
-		move(emerge, "right_leg",
+		emerge.move("right_leg",
 			0, 0, -63, 0,  0.75F, 0, -63, 0,  0.817F, 0, -59.4F, 0,  0.867F, 0, -57.1F, 0,
 			0.9F, 0, -55.8F, 0,  0.967F, 0.6F, -53.6F, 0,  1.017F, 0.8F, -52.4F, 0,  1.067F, 0.9F, -51.7F, 0,
 			1.117F, 0.9F, -51.4F, 0,  1.167F, 0.8F, -51.7F, 0,  1.2F, 0.6F, -52.1F, -0.5F,  1.233F, 0.1F, -52.5F, -1.7F,
@@ -224,14 +218,14 @@ public final class SiftWardenAnimations {
 			5.65F, 0.2F, -0.4F, 0,  5.717F, -0.2F, -0.4F, 0,  5.783F, 0.2F, -0.4F, 0,  5.833F, -0.2F, -0.4F, 0,
 			5.9F, 0.2F, -0.3F, 0,  5.967F, -0.2F, -0.4F, 0,  6.033F, 0.1F, -0.3F, 0,  6.083F, -0.1F, -0.4F, 0,
 			6.15F, 0.1F, -0.3F, 0,  6.5F, 0, -0.4F, 0,  7.2F, 0, 0, 0);
-		turn(emerge, "left_leg",
+		emerge.turn("left_leg",
 			0, 0, 0, 0,  3.4F, 0, 0, 0,  3.483F, 12.6F, 0, 0,  3.533F, 18.5F, 0, 0,
 			3.583F, 23.2F, 0, 0,  3.667F, 28.3F, 0, 0,  3.75F, 30, 0, 0,  3.783F, 29.2F, 0, 0,
 			3.817F, 27.1F, 0, 0,  3.867F, 22.2F, 0, 0,  4.017F, 4.3F, 0, 0,  4.067F, 0.8F, 0, 0,
 			4.1F, 0, 0, 0,  4.467F, 0.2F, 0, 0,  4.517F, 2.3F, 0, 0,  4.567F, 6, 0, -0.2F,
 			4.667F, 13.5F, 0, -4.6F,  4.733F, 15, 0, -6,  6.367F, 12.9F, 0, -6,  6.517F, 10.6F, 0, -4.7F,
 			6.767F, 3.7F, 0, -0.9F,  6.9F, 0.8F, 0, 0,  7.2F, 0, 0, 0);
-		move(emerge, "left_leg",
+		emerge.move("left_leg",
 			0, 0, -63, 0,  0.75F, 0, -63, 0,  0.817F, 0, -59.4F, 0,  0.867F, 0, -57.1F, 0,
 			0.9F, 0, -55.8F, 0,  0.967F, 0.6F, -53.6F, 0,  1.017F, 0.8F, -52.4F, 0,  1.067F, 0.9F, -51.7F, 0,
 			1.117F, 0.9F, -51.4F, 0,  1.167F, 0.8F, -51.7F, 0,  1.2F, 0.6F, -52.1F, -0.5F,  1.233F, 0.1F, -52.5F, -1.7F,
@@ -254,7 +248,7 @@ public final class SiftWardenAnimations {
 			5.65F, 0.2F, -0.4F, 0,  5.717F, -0.2F, -0.4F, 0,  5.783F, 0.2F, -0.4F, 0,  5.833F, -0.2F, -0.4F, 0,
 			5.9F, 0.2F, -0.3F, 0,  5.967F, -0.2F, -0.4F, 0,  6.033F, 0.1F, -0.3F, 0,  6.083F, -0.1F, -0.4F, 0,
 			6.15F, 0.1F, -0.3F, 0,  6.5F, 0, -0.4F, 0,  7.2F, 0, 0, 0);
-		turn(emerge, "right_ribcage",
+		emerge.turn("right_ribcage",
 			0, 0, 0, 0,  4.4F, 0, 0, 0,  4.467F, 0, -2.5F, 0,  4.55F, 0, -3, 0,
 			4.567F, 0, -1.5F, 0,  4.583F, 0, 2.2F, 0,  4.6F, 0, 7.4F, 0,  4.617F, 0, 14.4F, 0,
 			4.65F, 0, 34.3F, 0,  4.667F, 0, 43.1F, 0,  4.683F, 0, 48.3F, 0,  4.717F, 0, 55, 0,
@@ -279,7 +273,7 @@ public final class SiftWardenAnimations {
 			6.233F, 0, 46.8F, 0,  6.25F, 0, 44.5F, 0,  6.283F, 0, 37.4F, 0,  6.333F, 0, 31.2F, 0,
 			6.383F, 0, 20.7F, 0,  6.45F, 0, 8.9F, 0,  6.5F, 0, 2.5F, 0,  6.533F, 0, 0.3F, 0,
 			7.2F, 0, 0, 0);
-		turn(emerge, "left_ribcage",
+		emerge.turn("left_ribcage",
 			0, 0, 0, 0,  4.4F, 0, 0, 0,  4.467F, 0, 2.5F, 0,  4.55F, 0, 3, 0,
 			4.567F, 0, 1.5F, 0,  4.583F, 0, -2.2F, 0,  4.6F, 0, -7.4F, 0,  4.617F, 0, -14.4F, 0,
 			4.65F, 0, -34.3F, 0,  4.667F, 0, -43.1F, 0,  4.683F, 0, -48.3F, 0,  4.717F, 0, -55, 0,
@@ -305,23 +299,5 @@ public final class SiftWardenAnimations {
 			6.383F, 0, -20.7F, 0,  6.45F, 0, -8.9F, 0,  6.5F, 0, -2.5F, 0,  6.533F, 0, -0.3F, 0,
 			7.2F, 0, 0, 0);
 		return emerge.build();
-	}
-
-	private static void turn(AnimationDefinition.Builder animation, String part, float... poses) {
-		Keyframe[] keys = new Keyframe[poses.length / 4];
-		for (int i = 0; i < keys.length; i++) {
-			keys[i] = new Keyframe(poses[i * 4], KeyframeAnimations.degreeVec(poses[i * 4 + 1], poses[i * 4 + 2], poses[i * 4 + 3]),
-				AnimationChannel.Interpolations.LINEAR);
-		}
-		animation.addAnimation(part, new AnimationChannel(AnimationChannel.Targets.ROTATION, keys));
-	}
-
-	private static void move(AnimationDefinition.Builder animation, String part, float... poses) {
-		Keyframe[] keys = new Keyframe[poses.length / 4];
-		for (int i = 0; i < keys.length; i++) {
-			keys[i] = new Keyframe(poses[i * 4], KeyframeAnimations.posVec(poses[i * 4 + 1], poses[i * 4 + 2], poses[i * 4 + 3]),
-				AnimationChannel.Interpolations.LINEAR);
-		}
-		animation.addAnimation(part, new AnimationChannel(AnimationChannel.Targets.POSITION, keys));
 	}
 }

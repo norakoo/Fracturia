@@ -19,8 +19,10 @@
 		"corruption.IncurableCorruptionMixin",
 		"corruption.RevivalImmobileMixin",
 		"sift.SiftWardenSonicBoomMixin",
+		"sift.WardenCombatMixin",
 		"sift.WardenEmergeDurationMixin",
-		"sift.WardenEmergeRoarMixin"
+		"sift.WardenEmergeRoarMixin",
+		"sift.WardenSonicBoomMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
