@@ -13,8 +13,8 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class GiantPlantBlock extends LuminousPlantBlock {
 	private final Supplier<Block> stem;
 
-	public GiantPlantBlock(Supplier<Block> stem, BlockBehaviour.Properties properties) {
-		super(properties);
+	public GiantPlantBlock(Supplier<Block> stem, int width, BlockBehaviour.Properties properties) {
+		super(width, 16, properties);
 		this.stem = stem;
 	}
 

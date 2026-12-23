@@ -204,5 +204,14 @@
 	"entity.fracturia.soulwillow_boat": "Soulwillow Boat",
 	"item.fracturia.soulwillow_chest_boat": "Soulwillow Boat with Chest",
 	"entity.fracturia.soulwillow_chest_boat": "Soulwillow Boat with Chest",
+	"block.fracturia.murmurstalk": "Murmurstalk",
+	"block.fracturia.dreambulb": "Dreambulb",
+	"block.fracturia.veilleaf": "Veilleaf",
+	"block.fracturia.emberbloom": "Emberbloom",
+	"block.fracturia.dreamgrass": "Dreamgrass",
+	"block.fracturia.giant_murmurstalk_stem": "Giant Murmurstalk Stem",
+	"block.fracturia.giant_murmurstalk": "Giant Murmurstalk",
+	"block.fracturia.giant_dreambulb_stem": "Giant Dreambulb Stem",
+	"block.fracturia.giant_dreambulb": "Giant Dreambulb",
 	"item.fracturia.siftite_shard": "Siftite Shard"
 }

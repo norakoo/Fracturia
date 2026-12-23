@@ -1,0 +1,11 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"group": "pink_dye",
+	"ingredients": [
+		"fracturia:giant_dreambulb"
+	],
+	"result": {
+		"id": "minecraft:pink_dye",
+		"count": 2
+	}
+}

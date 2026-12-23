@@ -1,6 +1,6 @@
 {
 	"model": {
 		"type": "minecraft:model",
-		"model": "fracturia:block/sift/dreamgrass_1"
+		"model": "fracturia:item/sift/dreamgrass"
 	}
 }

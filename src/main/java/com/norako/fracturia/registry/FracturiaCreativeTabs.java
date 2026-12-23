@@ -58,6 +58,15 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.SOULWILLOW_LEAVES);
 				output.accept(FracturiaBlocks.HANGING_SOULWILLOW_LEAVES);
 				output.accept(FracturiaBlocks.SOULWILLOW_SAPLING);
+				output.accept(FracturiaBlocks.MURMURSTALK);
+				output.accept(FracturiaBlocks.DREAMBULB);
+				output.accept(FracturiaBlocks.VEILLEAF);
+				output.accept(FracturiaBlocks.EMBERBLOOM);
+				output.accept(FracturiaBlocks.DREAMGRASS);
+				output.accept(FracturiaBlocks.GIANT_MURMURSTALK_STEM);
+				output.accept(FracturiaBlocks.GIANT_MURMURSTALK);
+				output.accept(FracturiaBlocks.GIANT_DREAMBULB_STEM);
+				output.accept(FracturiaBlocks.GIANT_DREAMBULB);
 
 				// ===== ARKONIA =====
 

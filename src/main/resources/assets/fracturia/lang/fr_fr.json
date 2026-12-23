@@ -204,5 +204,14 @@
 	"entity.fracturia.soulwillow_boat": "Bateau en Saulâme",
 	"item.fracturia.soulwillow_chest_boat": "Bateau de stockage en Saulâme",
 	"entity.fracturia.soulwillow_chest_boat": "Bateau de stockage en Saulâme",
+	"block.fracturia.murmurstalk": "Murmurine",
+	"block.fracturia.dreambulb": "Songelune",
+	"block.fracturia.veilleaf": "Voilame",
+	"block.fracturia.emberbloom": "Braisille",
+	"block.fracturia.dreamgrass": "Herbe du Sift",
+	"block.fracturia.giant_murmurstalk_stem": "Tige de Murmurine géante",
+	"block.fracturia.giant_murmurstalk": "Murmurine géante",
+	"block.fracturia.giant_dreambulb_stem": "Tige de Songelune géante",
+	"block.fracturia.giant_dreambulb": "Songelune géante",
 	"item.fracturia.siftite_shard": "Éclat de Siftite"
 }

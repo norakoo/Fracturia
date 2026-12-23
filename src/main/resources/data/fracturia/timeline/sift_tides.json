@@ -275,7 +275,7 @@
 							"particle": {
 								"type": "fracturia:sift_mote"
 							},
-							"probability": 0.02
+							"probability": 0.014
 						}
 					]
 				},

@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_veilleaf": {
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:veilleaf"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "fracturia:blue_dye_from_veilleaf"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_veilleaf"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"fracturia:blue_dye_from_veilleaf"
+		]
+	}
+}

@@ -210,24 +210,28 @@ public final class FracturiaBlocks {
 		new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_HANGING_SIGNS).stacksTo(16).signText());
 
 	// Les plantes : lumière calme, puis lumière pendant l'Endurance.
-	public static final Block MURMURSTALK = register("murmurstalk", LuminousPlantBlock::new,
-		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block DREAMBULB = register("dreambulb", LuminousPlantBlock::new,
-		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block VEILLEAF = register("veilleaf", LuminousPlantBlock::new,
-		plant(MapColor.COLOR_BLUE).lightLevel(LuminousPlantBlock.light(2, 6)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block EMBERBLOOM = register("emberbloom", LuminousPlantBlock::new,
-		plant(MapColor.COLOR_ORANGE).lightLevel(LuminousPlantBlock.light(4, 9)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block DREAMGRASS = register("dreamgrass", SiftPlantBlock::new,
-		plant(MapColor.WARPED_NYLIUM).replaceable().offsetType(BlockBehaviour.OffsetType.XZ), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block GIANT_MURMURSTALK_STEM = register("giant_murmurstalk_stem", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_MURMURSTALK_STEM, properties),
-		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block GIANT_MURMURSTALK = register("giant_murmurstalk", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_MURMURSTALK_STEM, properties),
-		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block GIANT_DREAMBULB_STEM = register("giant_dreambulb_stem", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, properties),
-		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
-	public static final Block GIANT_DREAMBULB = register("giant_dreambulb", properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, properties),
-		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks(), new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final Block MURMURSTALK = registerPlant("murmurstalk", properties -> new LuminousPlantBlock(12, 14, properties),
+		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block DREAMBULB = registerPlant("dreambulb", properties -> new LuminousPlantBlock(11, 13, properties),
+		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block VEILLEAF = registerPlant("veilleaf", properties -> new LuminousPlantBlock(14, 7, properties),
+		plant(MapColor.COLOR_BLUE).lightLevel(LuminousPlantBlock.light(2, 6)).randomTicks());
+	public static final Block EMBERBLOOM = registerPlant("emberbloom", properties -> new LuminousPlantBlock(11, 9, properties),
+		plant(MapColor.COLOR_ORANGE).lightLevel(LuminousPlantBlock.light(4, 9)).randomTicks().offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block DREAMGRASS = registerPlant("dreamgrass", properties -> new SiftPlantBlock(13, 11, properties),
+		plant(MapColor.WARPED_NYLIUM).replaceable().offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block GIANT_MURMURSTALK_STEM = registerPlant("giant_murmurstalk_stem",
+		properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_MURMURSTALK_STEM, 8, properties),
+		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks());
+	public static final Block GIANT_MURMURSTALK = registerPlant("giant_murmurstalk",
+		properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_MURMURSTALK_STEM, 10, properties),
+		plant(MapColor.DIAMOND).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks());
+	public static final Block GIANT_DREAMBULB_STEM = registerPlant("giant_dreambulb_stem",
+		properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, 6, properties),
+		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(6, 12)).randomTicks());
+	public static final Block GIANT_DREAMBULB = registerPlant("giant_dreambulb",
+		properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, 14, properties),
+		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks());
 
 	// ===== ARKONIA =====
 
@@ -255,8 +259,10 @@ public final class FracturiaBlocks {
 		return BlockBehaviour.Properties.of().mapColor(color).sound(sound).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops();
 	}
 
+	/** Une plante : on la traverse et elle casse d'un coup. */
 	private static BlockBehaviour.Properties plant(MapColor color) {
-		return BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.AZALEA).noCollision().instabreak().ignitedByLava().pushReaction(PushReaction.POPPED);
+		return BlockBehaviour.Properties.of().mapColor(color).sound(SoundType.AZALEA).noCollision().instabreak().ignitedByLava()
+			.pushReaction(PushReaction.POPPED);
 	}
 
 	/** Un bois de Saulâme, à la couleur des planches. */
@@ -303,6 +309,11 @@ public final class FracturiaBlocks {
 		return block;
 	}
 
+	/** Une plante du Sift : son objet se composte. */
+	private static Block registerPlant(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
+		return register(name, factory, properties, new Item.Properties().compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	}
+
 	private static <T extends Block> T registerWithoutItem(String name, Function<BlockBehaviour.Properties, T> factory,
 		BlockBehaviour.Properties properties) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Fracturia.id(name));
@@ -320,6 +331,10 @@ public final class FracturiaBlocks {
 		}
 		fire.add(SOULWILLOW_LEAVES, 30, 60);
 		fire.add(HANGING_SOULWILLOW_LEAVES, 5, 100);
+		for (Block plant : new Block[]{MURMURSTALK, DREAMBULB, VEILLEAF, EMBERBLOOM, DREAMGRASS, GIANT_MURMURSTALK_STEM, GIANT_MURMURSTALK,
+			GIANT_DREAMBULB_STEM, GIANT_DREAMBULB}) {
+			fire.add(plant, 60, 100);
+		}
 
 		BlockEntityTypes.SIGN.addValidBlock(SOULWILLOW_SIGN);
 		BlockEntityTypes.SIGN.addValidBlock(SOULWILLOW_WALL_SIGN);
