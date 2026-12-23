@@ -1,0 +1,66 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/ichor_crust"
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_1"
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_2"
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_2",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_3"
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_3",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_3",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/ichor_crust_3",
+				"y": 270
+			}
+		]
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"type": "fracturia:sift_mushroom",
+	"height": {
+		"type": "uniform",
+		"min_inclusive": 7,
+		"max_inclusive": 15
+	},
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 3,
+		"max_inclusive": 5
+	}
+}

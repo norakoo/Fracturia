@@ -1,0 +1,51 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/humbler_bone"
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_1"
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_2"
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/humbler_bone_2",
+				"y": 270
+			}
+		]
+	}
+}

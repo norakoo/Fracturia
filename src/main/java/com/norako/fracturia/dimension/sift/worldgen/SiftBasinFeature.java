@@ -4,12 +4,15 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.norako.fracturia.registry.FracturiaBlocks;
 import com.norako.fracturia.registry.FracturiaTags;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -18,11 +21,13 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 /**
  * Bassin d'ichor creusé dans un sol à peu près plat : bords irréguliers, plus profond au milieu, parfois un îlot.
  */
-public record SiftBasinFeature(IntProvider radius, IntProvider depth) implements Feature {
+public record SiftBasinFeature(IntProvider radius, IntProvider depth, Block rock, Optional<Block> shore) implements Feature {
 	public static final MapCodec<SiftBasinFeature> CODEC = RecordCodecBuilder.mapCodec(
 		i -> i.group(
 				IntProviders.codec(2, 11).fieldOf("radius").forGetter(SiftBasinFeature::radius),
-				IntProviders.codec(1, 6).fieldOf("depth").forGetter(SiftBasinFeature::depth)
+				IntProviders.codec(1, 6).fieldOf("depth").forGetter(SiftBasinFeature::depth),
+				BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("rock", FracturiaBlocks.ECHORITE).forGetter(SiftBasinFeature::rock),
+				BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("shore").forGetter(SiftBasinFeature::shore)
 			)
 			.apply(i, SiftBasinFeature::new)
 	);
@@ -30,6 +35,8 @@ public record SiftBasinFeature(IntProvider radius, IntProvider depth) implements
 	/** Pas de bassin au fond des gouffres. */
 	private static final int LOWEST_GROUND = 40;
 	private static final float RIM = 1.6F;
+	/** Largeur de la berge. */
+	private static final float SHORE = 4.5F;
 	private static final int ISLAND_MIN_RADIUS = 7;
 	private static final float ISLAND_CHANCE = 0.5F;
 
@@ -82,6 +89,9 @@ public record SiftBasinFeature(IntProvider radius, IntProvider depth) implements
 				float distance = shore[dx + SiftRock.MAX_REACH][dz + SiftRock.MAX_REACH];
 				int x = origin.getX() + dx;
 				int z = origin.getZ() + dz;
+				if (distance > 0.0F && distance < SHORE - 1.5F * random.nextFloat()) {
+					whiten(level, x, z, lowest);
+				}
 				if (distance > RIM) {
 					continue;
 				}
@@ -103,8 +113,16 @@ public record SiftBasinFeature(IntProvider radius, IntProvider depth) implements
 		return state.is(FracturiaTags.SIFT_GROUND);
 	}
 
+	/** Remplace le sol par la berge, si le biome en a une. */
+	private void whiten(WorldGenLevel level, int x, int z, int lowest) {
+		int ground = SiftRock.ground(level, x, z);
+		if (this.shore.isPresent() && Math.abs(ground - lowest) <= 2) {
+			level.setBlock(new BlockPos(x, ground - 1, z), this.shore.get().defaultBlockState(), 2);
+		}
+	}
+
 	/** Creuse une colonne : air au-dessus de la surface, puis ichor, puis un fond de roche. */
-	private static void dig(WorldGenLevel level, int x, int z, int surface, int depth) {
+	private void dig(WorldGenLevel level, int x, int z, int surface, int depth) {
 		int ground = SiftRock.ground(level, x, z);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, ground, z);
 		if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) {
@@ -120,28 +138,28 @@ public record SiftBasinFeature(IntProvider radius, IntProvider depth) implements
 		}
 		seal(level, x, z, surface - depth - 2, surface - depth - 1);
 		if (level.getBlockState(pos.setY(surface - depth - 1)).is(FracturiaBlocks.DREAMMOSS)) {
-			level.setBlock(pos, FracturiaBlocks.ECHORITE.defaultBlockState(), 2);
+			level.setBlock(pos, this.rock.defaultBlockState(), 2);
 		}
 	}
 
 	/** Îlot : le sol dépasse d'un bloc. */
-	private static void raise(WorldGenLevel level, int x, int z, int bottom, int top) {
+	private void raise(WorldGenLevel level, int x, int z, int bottom, int top) {
 		seal(level, x, z, bottom, top);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, top, z);
 		for (int y = SiftRock.ground(level, x, z) - 1; y > top; y--) {
 			level.setBlock(pos.setY(y), Blocks.AIR.defaultBlockState(), 2);
 		}
-		level.setBlock(pos.setY(top), FracturiaBlocks.DREAMMOSS.defaultBlockState(), 2);
-		level.setBlock(pos.setY(top - 1), FracturiaBlocks.ECHORITE.defaultBlockState(), 2);
+		level.setBlock(pos.setY(top), this.shore.orElse(FracturiaBlocks.DREAMMOSS).defaultBlockState(), 2);
+		level.setBlock(pos.setY(top - 1), this.rock.defaultBlockState(), 2);
 	}
 
 	/** Bouche les trous d'une colonne, pour que l'ichor ne s'écoule pas. */
-	private static void seal(WorldGenLevel level, int x, int z, int bottom, int top) {
+	private void seal(WorldGenLevel level, int x, int z, int bottom, int top) {
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, 0, z);
 		for (int y = bottom; y <= top; y++) {
 			BlockState state = level.getBlockState(pos.setY(y));
 			if (!state.isSolidRender() && !state.is(FracturiaBlocks.ICHOR)) {
-				level.setBlock(pos, FracturiaBlocks.ECHORITE.defaultBlockState(), 2);
+				level.setBlock(pos, this.rock.defaultBlockState(), 2);
 			}
 		}
 	}

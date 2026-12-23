@@ -1,0 +1,9 @@
+{
+	"type": "cache",
+	"input": {
+		"type": "noise",
+		"noise": "fracturia:sift/dry",
+		"xz_scale": 1.6,
+		"y_scale": 0.0
+	}
+}

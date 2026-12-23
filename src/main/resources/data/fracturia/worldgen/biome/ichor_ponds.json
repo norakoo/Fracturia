@@ -1,0 +1,53 @@
+{
+	"attributes": {
+		"minecraft:visual/ambient_particles": {
+			"argument": [
+				{
+					"particle": {
+						"type": "minecraft:sculk_soul",
+						"roll": 0.0
+					},
+					"probability": 0.001
+				},
+				{
+					"particle": {
+						"type": "fracturia:sift_mote"
+					},
+					"probability": 0.008
+				}
+			],
+			"modifier": "append"
+		},
+		"minecraft:visual/water_fog_color": "#1f7fae",
+		"minecraft:visual/fog_color": "#d4e8c0",
+		"minecraft:visual/sky_light_color": "#f2ffd4",
+		"minecraft:visual/ambient_light_color": "#48604c",
+		"fracturia:visual/chasm_mist_color": "#f0a0d0b8"
+	},
+	"carvers": [],
+	"downfall": 0.4,
+	"effects": {
+		"water_color": "#35d0c6"
+	},
+	"features": [
+		[],
+		[],
+		[
+			"fracturia:sift/ponds",
+			"fracturia:sift/ponds_pillars",
+			"fracturia:sift/ponds_crust_pillars",
+			"fracturia:sift/ponds_boulders"
+		],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[],
+		[
+			"fracturia:sift/ponds_embergrass"
+		]
+	],
+	"has_precipitation": false,
+	"temperature": 0.8
+}

@@ -16,7 +16,7 @@
 				"value": {
 					"coordinate": {
 						"type": "add",
-						"left": "fracturia:sift/region",
+						"left": "fracturia:sift/dry",
 						"right": {
 							"type": "mul",
 							"left": "fracturia:sift/jagged",
@@ -29,7 +29,7 @@
 							"value": {
 								"coordinate": {
 									"type": "add",
-									"left": "fracturia:sift/climate",
+									"left": "fracturia:sift/region",
 									"right": {
 										"type": "mul",
 										"left": "fracturia:sift/jagged",
@@ -40,36 +40,97 @@
 									{
 										"location": -0.02,
 										"value": {
-											"coordinate": "fracturia:sift/terrace_level",
+											"coordinate": {
+												"type": "add",
+												"left": "fracturia:sift/climate",
+												"right": {
+													"type": "mul",
+													"left": "fracturia:sift/jagged",
+													"right": 0.35
+												}
+											},
 											"points": [
 												{
-													"location": -0.36,
-													"value": 84,
+													"location": -0.02,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.36,
+																"value": 84,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.32,
+																"value": 98,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.1,
+																"value": 98,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.06,
+																"value": 112,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.16,
+																"value": 112,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.2,
+																"value": 128,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												},
 												{
-													"location": -0.32,
-													"value": 98,
-													"derivative": 0.0
-												},
-												{
-													"location": -0.1,
-													"value": 98,
-													"derivative": 0.0
-												},
-												{
-													"location": -0.06,
-													"value": 112,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.16,
-													"value": 112,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.2,
-													"value": 128,
+													"location": 0.02,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.3,
+																"value": 60,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.1,
+																"value": 60,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.07,
+																"value": 82,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.02,
+																"value": 82,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.05,
+																"value": 103,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.2,
+																"value": 103,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.24,
+																"value": 126,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												}
 											]
@@ -79,41 +140,97 @@
 									{
 										"location": 0.02,
 										"value": {
-											"coordinate": "fracturia:sift/terrace_level",
+											"coordinate": {
+												"type": "add",
+												"left": "fracturia:sift/climate",
+												"right": {
+													"type": "mul",
+													"left": "fracturia:sift/jagged",
+													"right": 0.35
+												}
+											},
 											"points": [
 												{
-													"location": -0.3,
-													"value": 60,
-													"derivative": 0.0
-												},
-												{
-													"location": -0.1,
-													"value": 60,
-													"derivative": 0.0
-												},
-												{
-													"location": -0.07,
-													"value": 82,
+													"location": -0.02,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.3,
+																"value": 72,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.26,
+																"value": 78,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.06,
+																"value": 78,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.03,
+																"value": 86,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.12,
+																"value": 86,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.15,
+																"value": 95,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.35,
+																"value": 95,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												},
 												{
 													"location": 0.02,
-													"value": 82,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.05,
-													"value": 103,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.2,
-													"value": 103,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.24,
-													"value": 126,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.38,
+																"value": 68,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.34,
+																"value": 74,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.2,
+																"value": 74,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.23,
+																"value": 92,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.38,
+																"value": 92,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.41,
+																"value": 104,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												}
 											]
@@ -129,7 +246,7 @@
 							"value": {
 								"coordinate": {
 									"type": "add",
-									"left": "fracturia:sift/climate",
+									"left": "fracturia:sift/region",
 									"right": {
 										"type": "mul",
 										"left": "fracturia:sift/jagged",
@@ -140,41 +257,87 @@
 									{
 										"location": -0.02,
 										"value": {
-											"coordinate": "fracturia:sift/terrace_level",
+											"coordinate": {
+												"type": "add",
+												"left": "fracturia:sift/climate",
+												"right": {
+													"type": "mul",
+													"left": "fracturia:sift/jagged",
+													"right": 0.35
+												}
+											},
 											"points": [
 												{
-													"location": -0.3,
-													"value": 72,
+													"location": -0.02,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.4,
+																"value": 64,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.37,
+																"value": 72,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.22,
+																"value": 72,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.25,
+																"value": 84,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.4,
+																"value": 84,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.43,
+																"value": 96,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												},
 												{
-													"location": -0.26,
-													"value": 78,
-													"derivative": 0.0
-												},
-												{
-													"location": -0.06,
-													"value": 78,
-													"derivative": 0.0
-												},
-												{
-													"location": -0.03,
-													"value": 86,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.12,
-													"value": 86,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.15,
-													"value": 95,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.35,
-													"value": 95,
+													"location": 0.02,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.3,
+																"value": 74,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.34,
+																"value": 74,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.37,
+																"value": 84,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.5,
+																"value": 84,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.53,
+																"value": 96,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												}
 											]
@@ -184,36 +347,107 @@
 									{
 										"location": 0.02,
 										"value": {
-											"coordinate": "fracturia:sift/terrace_level",
+											"coordinate": {
+												"type": "add",
+												"left": "fracturia:sift/climate",
+												"right": {
+													"type": "mul",
+													"left": "fracturia:sift/jagged",
+													"right": 0.35
+												}
+											},
 											"points": [
 												{
-													"location": -0.38,
-													"value": 68,
+													"location": -0.02,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.2,
+																"value": 70,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.17,
+																"value": 70,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.19,
+																"value": 79,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.27,
+																"value": 79,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.29,
+																"value": 90,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.42,
+																"value": 90,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.45,
+																"value": 102,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												},
 												{
-													"location": -0.34,
-													"value": 74,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.2,
-													"value": 74,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.23,
-													"value": 92,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.38,
-													"value": 92,
-													"derivative": 0.0
-												},
-												{
-													"location": 0.41,
-													"value": 104,
+													"location": 0.02,
+													"value": {
+														"coordinate": "fracturia:sift/terrace_level",
+														"points": [
+															{
+																"location": -0.34,
+																"value": 62,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.31,
+																"value": 72,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.08,
+																"value": 72,
+																"derivative": 0.0
+															},
+															{
+																"location": -0.05,
+																"value": 84,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.1,
+																"value": 84,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.13,
+																"value": 98,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.28,
+																"value": 98,
+																"derivative": 0.0
+															},
+															{
+																"location": 0.31,
+																"value": 114,
+																"derivative": 0.0
+															}
+														]
+													},
 													"derivative": 0.0
 												}
 											]

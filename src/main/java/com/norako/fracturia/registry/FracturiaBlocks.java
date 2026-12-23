@@ -317,6 +317,41 @@ public final class FracturiaBlocks {
 	public static final Block SKYBELL = registerPlant("skybell", properties -> new SiftPlantBlock(12, 14, properties),
 		plant(MapColor.COLOR_LIGHT_BLUE).offsetType(BlockBehaviour.OffsetType.XZ));
 
+	/** Les 4 biomes pâles et bleus : sable de mue, croûte d'ichor, gravier sourd, roches bleues, mousses. */
+	public static final Block HUSKDUST = register("huskdust", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.SAND).sound(SoundType.SAND).strength(0.5F), new Item.Properties());
+	public static final Block ICHOR_CRUST = register("ichor_crust", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).sound(SoundType.CALCITE).strength(0.6F), new Item.Properties());
+	public static final Block MUTED_GRAVEL = register("muted_gravel", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).sound(SoundType.GRAVEL).strength(0.6F), new Item.Properties());
+	public static final Block TIDESTONE = register("tidestone", Block::new,
+		stone(MapColor.WARPED_STEM, SoundType.TUFF).strength(1.5F, 6.0F), new Item.Properties());
+	public static final Block MYCELITE = register("mycelite", Block::new,
+		stone(MapColor.WARPED_HYPHAE, SoundType.NETHERRACK).strength(1.5F, 6.0F), new Item.Properties());
+	public static final Block GILDMOSS = register("gildmoss", Block::new,
+		stone(MapColor.GOLD, SoundType.NYLIUM).strength(1.0F, 3.0F), new Item.Properties());
+	public static final Block HUSHMOSS = register("hushmoss", Block::new,
+		stone(MapColor.SNOW, SoundType.NYLIUM).strength(1.0F, 3.0F), new Item.Properties());
+	/** Les ossements des Fredonneurs. */
+	public static final Block HUMBLER_BONE = register("humbler_bone", Block::new,
+		stone(MapColor.SAND, SoundType.BONE_BLOCK).strength(2.0F, 6.0F), new Item.Properties());
+	public static final Block SPORECAP = register("sporecap", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.WART_BLOCK).strength(0.4F).lightLevel(state -> 3), new Item.Properties());
+	public static final Block SPORECAP_RIM = register("sporecap_rim", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).sound(SoundType.WART_BLOCK).strength(0.4F).lightLevel(state -> 5), new Item.Properties());
+	public static final Block VERMEIL_LEAVES = register("vermeil_leaves",
+		properties -> new UntintedParticleLeavesBlock(0.01F, ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xFFCC3032),
+			AmbientLeavesBlockSoundPlayer.noAmbientSound(), properties),
+		Blocks.leavesProperties(SoundType.AZALEA_LEAVES).mapColor(MapColor.COLOR_RED), new Item.Properties());
+	public static final Block GILDGRASS = registerPlant("gildgrass", properties -> new SiftPlantBlock(13, 12, properties),
+		plant(MapColor.GOLD).replaceable().offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block HUSHFERN = registerPlant("hushfern", properties -> new SiftPlantBlock(13, 11, properties),
+		plant(MapColor.SNOW).offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block ROSEBIT = registerPlant("rosebit", properties -> new SiftPlantBlock(12, 5, properties),
+		plant(MapColor.COLOR_PINK).lightLevel(state -> 5).offsetType(BlockBehaviour.OffsetType.XZ));
+	public static final Block SIFTLOTUS = registerPlant("siftlotus", properties -> new SiftPlantBlock(14, 6, properties),
+		plant(MapColor.COLOR_PURPLE).lightLevel(state -> 6));
+
 	/** L'ichor des bassins. Il éclaire doucement. */
 	public static final Block ICHOR = registerWithoutItem("ichor", properties -> new LiquidBlock(FracturiaFluids.ICHOR, properties),
 		BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_CYAN).lightLevel(state -> 7));

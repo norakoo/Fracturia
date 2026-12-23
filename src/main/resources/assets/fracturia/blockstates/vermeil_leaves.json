@@ -1,0 +1,36 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/vermeil_leaves"
+			},
+			{
+				"model": "fracturia:block/sift/vermeil_leaves",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/vermeil_leaves",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/vermeil_leaves",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/vermeil_leaves_1"
+			},
+			{
+				"model": "fracturia:block/sift/vermeil_leaves_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/vermeil_leaves_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/vermeil_leaves_1",
+				"y": 270
+			}
+		]
+	}
+}

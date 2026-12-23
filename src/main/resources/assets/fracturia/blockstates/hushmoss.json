@@ -1,0 +1,66 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/hushmoss"
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_1"
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_2"
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_2",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_3"
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_3",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_3",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/hushmoss_3",
+				"y": 270
+			}
+		]
+	}
+}

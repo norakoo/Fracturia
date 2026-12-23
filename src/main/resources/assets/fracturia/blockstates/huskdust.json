@@ -1,0 +1,66 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/huskdust"
+			},
+			{
+				"model": "fracturia:block/sift/huskdust",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/huskdust",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/huskdust",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_1"
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_2"
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_2",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_3"
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_3",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_3",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/huskdust_3",
+				"y": 270
+			}
+		]
+	}
+}

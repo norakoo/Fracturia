@@ -1,0 +1,51 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/mycelite"
+			},
+			{
+				"model": "fracturia:block/sift/mycelite",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/mycelite",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/mycelite",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_1"
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_2"
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/mycelite_2",
+				"y": 270
+			}
+		]
+	}
+}

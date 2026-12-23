@@ -1,0 +1,51 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/tidestone"
+			},
+			{
+				"model": "fracturia:block/sift/tidestone",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/tidestone",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/tidestone",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_1"
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_2"
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/tidestone_2",
+				"y": 270
+			}
+		]
+	}
+}

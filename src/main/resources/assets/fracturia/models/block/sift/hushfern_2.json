@@ -1,0 +1,94 @@
+{
+	"parent": "minecraft:block/block",
+	"ambientocclusion": false,
+	"textures": {
+		"plant": "fracturia:block/sift/hushfern_2",
+		"particle": "fracturia:block/sift/hushfern_2"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				16,
+				8
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#plant"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#plant"
+				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					0,
+					8
+				],
+				"axis": "y",
+				"angle": 40
+			}
+		},
+		{
+			"from": [
+				0,
+				0,
+				8
+			],
+			"to": [
+				16,
+				16,
+				8
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#plant"
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": "#plant"
+				}
+			},
+			"rotation": {
+				"origin": [
+					8,
+					0,
+					8
+				],
+				"axis": "y",
+				"angle": -50
+			}
+		}
+	]
+}

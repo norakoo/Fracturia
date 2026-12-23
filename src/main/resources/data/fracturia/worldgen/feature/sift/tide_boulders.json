@@ -1,0 +1,20 @@
+{
+	"type": "fracturia:sift_outcrop",
+	"rock": "fracturia:tidestone",
+	"width": {
+		"type": "uniform",
+		"min_inclusive": 2,
+		"max_inclusive": 4
+	},
+	"height": {
+		"type": "uniform",
+		"min_inclusive": 1,
+		"max_inclusive": 3
+	},
+	"parts": {
+		"type": "uniform",
+		"min_inclusive": 2,
+		"max_inclusive": 5
+	},
+	"foliage": 0.12
+}

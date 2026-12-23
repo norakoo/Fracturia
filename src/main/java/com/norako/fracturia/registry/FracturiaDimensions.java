@@ -16,6 +16,8 @@ public final class FracturiaDimensions {
 	/** Le biome où se dresse toujours le portail du Sift. */
 	public static final ResourceKey<Biome> SINGERS_MEADOW = ResourceKey.create(Registries.BIOME, Fracturia.id("singers_meadow"));
 
+	public static final ResourceKey<Biome> ICHOR_PONDS = ResourceKey.create(Registries.BIOME, Fracturia.id("ichor_ponds"));
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====

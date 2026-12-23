@@ -1,0 +1,21 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/sporecap_rim"
+			},
+			{
+				"model": "fracturia:block/sift/sporecap_rim",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/sporecap_rim",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/sporecap_rim",
+				"y": 270
+			}
+		]
+	}
+}

@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:block/cube_all",
+	"textures": {
+		"all": "fracturia:block/sift/humbler_bone_2"
+	}
+}

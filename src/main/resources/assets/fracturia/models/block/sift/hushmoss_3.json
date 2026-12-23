@@ -1,0 +1,8 @@
+{
+	"parent": "minecraft:block/cube_bottom_top",
+	"textures": {
+		"bottom": "fracturia:block/sift/mycelite",
+		"side": "fracturia:block/sift/hushmoss_side",
+		"top": "fracturia:block/sift/hushmoss_top_3"
+	}
+}

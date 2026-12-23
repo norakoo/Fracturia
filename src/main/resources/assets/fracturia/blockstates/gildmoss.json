@@ -1,0 +1,66 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/gildmoss"
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_1"
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_2"
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_2",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_3"
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_3",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_3",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/gildmoss_3",
+				"y": 270
+			}
+		]
+	}
+}

@@ -1,6 +1,9 @@
 {
 	"values": [
 		"fracturia:embersoil",
-		"fracturia:palesilt"
+		"fracturia:palesilt",
+		"fracturia:huskdust",
+		"fracturia:ichor_crust",
+		"fracturia:muted_gravel"
 	]
 }

@@ -9,7 +9,10 @@
 				{
 					"biome": "fracturia:choral_glen",
 					"parameters": {
-						"temperature": 0.0,
+						"temperature": [
+							-2.0,
+							0.0
+						],
 						"humidity": [
 							-2.0,
 							0.0
@@ -30,7 +33,10 @@
 				{
 					"biome": "fracturia:sifter_canyon",
 					"parameters": {
-						"temperature": 0.0,
+						"temperature": [
+							-2.0,
+							0.0
+						],
 						"humidity": [
 							0.0,
 							2.0
@@ -51,7 +57,10 @@
 				{
 					"biome": "fracturia:wild_meadows",
 					"parameters": {
-						"temperature": 0.0,
+						"temperature": [
+							-2.0,
+							0.0
+						],
 						"humidity": [
 							-2.0,
 							0.0
@@ -72,7 +81,106 @@
 				{
 					"biome": "fracturia:singers_meadow",
 					"parameters": {
-						"temperature": 0.0,
+						"temperature": [
+							-2.0,
+							0.0
+						],
+						"humidity": [
+							0.0,
+							2.0
+						],
+						"continentalness": [
+							0.0,
+							2.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.0,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:humbler_huskland",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
+						"humidity": [
+							-2.0,
+							0.0
+						],
+						"continentalness": [
+							-2.0,
+							0.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.0,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:echo_den",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
+						"humidity": [
+							0.0,
+							2.0
+						],
+						"continentalness": [
+							-2.0,
+							0.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.0,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:ichor_ponds",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
+						"humidity": [
+							-2.0,
+							0.0
+						],
+						"continentalness": [
+							0.0,
+							2.0
+						],
+						"erosion": [
+							-2.0,
+							0.42
+						],
+						"weirdness": 0.0,
+						"depth": 0.0,
+						"offset": 0.0
+					}
+				},
+				{
+					"biome": "fracturia:fungal_sporefields",
+					"parameters": {
+						"temperature": [
+							0.0,
+							2.0
+						],
 						"humidity": [
 							0.0,
 							2.0
@@ -93,7 +201,10 @@
 				{
 					"biome": "fracturia:the_sift",
 					"parameters": {
-						"temperature": 0.0,
+						"temperature": [
+							-2.0,
+							2.0
+						],
 						"humidity": [
 							-2.0,
 							2.0
@@ -114,7 +225,10 @@
 				{
 					"biome": "fracturia:sift_pillar_valley",
 					"parameters": {
-						"temperature": 0.0,
+						"temperature": [
+							-2.0,
+							2.0
+						],
 						"humidity": [
 							-2.0,
 							2.0

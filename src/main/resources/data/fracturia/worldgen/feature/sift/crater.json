@@ -1,0 +1,8 @@
+{
+	"type": "fracturia:sift_crater",
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 6,
+		"max_inclusive": 12
+	}
+}

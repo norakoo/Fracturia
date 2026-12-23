@@ -1,0 +1,15 @@
+{
+	"type": "fracturia:sift_basin",
+	"radius": {
+		"type": "uniform",
+		"min_inclusive": 8,
+		"max_inclusive": 11
+	},
+	"depth": {
+		"type": "uniform",
+		"min_inclusive": 3,
+		"max_inclusive": 5
+	},
+	"rock": "fracturia:tidestone",
+	"shore": "fracturia:ichor_crust"
+}

@@ -10,7 +10,7 @@
 	"legacy_random_source": false,
 	"spawn_target": [],
 	"noise_router": {
-		"temperature": 0.0,
+		"temperature": "fracturia:sift/dry",
 		"vegetation": "fracturia:sift/climate",
 		"continents": "fracturia:sift/region",
 		"erosion": "fracturia:sift/elder",
