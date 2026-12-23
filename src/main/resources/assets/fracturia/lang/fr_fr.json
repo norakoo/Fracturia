@@ -258,5 +258,11 @@
 	"entity.fracturia.pale_soulwillow_boat": "Bateau en Saulâme pâle",
 	"item.fracturia.pale_soulwillow_chest_boat": "Bateau de stockage en Saulâme pâle",
 	"entity.fracturia.pale_soulwillow_chest_boat": "Bateau de stockage en Saulâme pâle",
+	"biome.fracturia.the_sift": "Le Sift",
+	"biome.fracturia.sift_pillar_valley": "Vallée des Piliers",
+	"biome.fracturia.choral_glen": "Choral Glen",
+	"biome.fracturia.wild_meadows": "Wild Meadows",
+	"biome.fracturia.sifter_canyon": "Sifter Canyon",
+	"biome.fracturia.singers_meadow": "Singer's Meadow",
 	"item.fracturia.siftite_shard": "Éclat de Siftite"
 }

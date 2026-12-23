@@ -13,7 +13,7 @@
 		"temperature": 0.0,
 		"vegetation": "fracturia:sift/climate",
 		"continents": "fracturia:sift/region",
-		"erosion": 0.0,
+		"erosion": "fracturia:sift/elder",
 		"depth": 0.0,
 		"ridges": 0.0,
 		"chunk_surface_level": 0.0,

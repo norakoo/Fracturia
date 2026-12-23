@@ -22,6 +22,64 @@
 		{
 			"type": "condition",
 			"if_true": {
+				"type": "biome",
+				"biome_is": "fracturia:the_sift"
+			},
+			"then_run": {
+				"type": "sequence",
+				"sequence": [
+					{
+						"type": "condition",
+						"if_true": "minecraft:on_floor",
+						"then_run": {
+							"type": "condition",
+							"if_true": {
+								"type": "noise_threshold",
+								"noise": "fracturia:sift/bare",
+								"min_threshold": -10.0,
+								"max_threshold": 0.55
+							},
+							"then_run": {
+								"type": "block",
+								"result_state": "fracturia:dreammoss"
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"type": "condition",
+			"if_true": {
+				"type": "biome",
+				"biome_is": "fracturia:sift_pillar_valley"
+			},
+			"then_run": {
+				"type": "sequence",
+				"sequence": [
+					{
+						"type": "condition",
+						"if_true": "minecraft:on_floor",
+						"then_run": {
+							"type": "condition",
+							"if_true": {
+								"type": "noise_threshold",
+								"noise": "fracturia:sift/bare",
+								"min_threshold": -10.0,
+								"max_threshold": 0.55
+							},
+							"then_run": {
+								"type": "block",
+								"result_state": "fracturia:dreammoss"
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"type": "condition",
+			"if_true": {
 				"type": "y_above",
 				"anchor": {
 					"absolute": 50
