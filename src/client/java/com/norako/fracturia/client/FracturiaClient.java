@@ -3,6 +3,7 @@ package com.norako.fracturia.client;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.dimension.sift.entity.EchoGolemRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.SoulwillowBoats;
+import com.norako.fracturia.client.dimension.sift.entity.WanderingSoulRenderer;
 import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.dimension.sift.hud.SoulLantern;
 import com.norako.fracturia.client.dimension.sift.particle.SiftMoteParticle;
@@ -42,6 +43,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.CORRUPTED_WEB, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.ECHO_GOLEM, EchoGolemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SIFT_WARDEN, WardenRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SOUL, WanderingSoulRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 

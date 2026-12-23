@@ -172,6 +172,7 @@
 	"subtitles.fracturia.block.sift.note": "Sift note",
 	"entity.fracturia.echo_golem": "Echo Golem",
 	"entity.fracturia.sift_warden": "Warden",
+	"entity.fracturia.soul": "Soul",
 	"command.fracturia.melody": "Melody, left to right from 1 to 8: %s",
 	"command.fracturia.melody.none": "No ritual started nearby",
 	"command.fracturia.souls": "Souls in the lantern: %s/%s",

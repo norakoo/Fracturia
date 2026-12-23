@@ -172,6 +172,7 @@
 	"subtitles.fracturia.block.sift.note": "Note du Sift",
 	"entity.fracturia.echo_golem": "Echo Golem",
 	"entity.fracturia.sift_warden": "Warden",
+	"entity.fracturia.soul": "Âme",
 	"command.fracturia.melody": "Mélodie, de gauche à droite de 1 à 8 : %s",
 	"command.fracturia.melody.none": "Aucun rituel commencé près d'ici",
 	"command.fracturia.souls": "Âmes dans la lanterne : %s/%s",

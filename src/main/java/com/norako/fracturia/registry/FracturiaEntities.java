@@ -3,6 +3,7 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.EchoGolem;
 import com.norako.fracturia.dimension.sift.entity.SiftWarden;
+import com.norako.fracturia.dimension.sift.entity.WanderingSoul;
 import com.norako.fracturia.entity.boss.test.TestBoss;
 import com.norako.fracturia.entity.projectile.CorruptedWeb;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -55,6 +56,13 @@ public final class FracturiaEntities {
 		"sift_warden",
 		EntityType.Builder.of(SiftWarden::new, MobCategory.MONSTER).noLootTable().noSave().fireImmune().notInPeaceful().sized(0.9f, 2.9f)
 			.passengerAttachments(3.15f).attach(EntityAttachment.WARDEN_CHEST, 0.0f, 1.6f, 0.0f).clientTrackingRange(16)
+	);
+
+	/** Âme à ramasser, sauvage ou laissée par un joueur mort. */
+	public static final EntityType<WanderingSoul> SOUL = register(
+		"soul",
+		EntityType.Builder.<WanderingSoul>of(WanderingSoul::new, MobCategory.MISC).noLootTable().fireImmune().sized(0.5f, 0.8f)
+			.clientTrackingRange(6).updateInterval(2)
 	);
 
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",

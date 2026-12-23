@@ -4,6 +4,7 @@ import com.norako.fracturia.advancement.AdvancementCountRules;
 import com.norako.fracturia.command.FracturiaCommands;
 import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.dimension.sift.ritual.SiftRituals;
+import com.norako.fracturia.dimension.sift.soul.SoulEvents;
 import com.norako.fracturia.network.FracturiaNetworking;
 import com.norako.fracturia.progression.FracturiaProgression;
 import com.norako.fracturia.registry.FracturiaAttachments;
@@ -45,6 +46,7 @@ public final class Fracturia implements ModInitializer {
 		FracturiaAttachments.register();
 		Corruption.register();
 		SiftRituals.register();
+		SoulEvents.register();
 		FracturiaTriggers.register();
 		FracturiaCommands.register();
 		FracturiaProgression.register();
