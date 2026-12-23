@@ -3,6 +3,7 @@ package com.norako.fracturia.registry;
 import com.mojang.serialization.Codec;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.corruption.variant.CorruptionState;
+import com.norako.fracturia.dimension.sift.soul.SoulReserve;
 import com.norako.fracturia.progression.PlayerProgress;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -40,6 +41,17 @@ public final class FracturiaAttachments {
 
 	/** Moment jusqu'auquel une créature ne peut pas appeler les autres (non sauvegardé). */
 	public static final AttachmentType<Long> CALL_COOLDOWN = AttachmentRegistry.create(Fracturia.id("call_cooldown"));
+
+	// ===== THE SIFT =====
+
+	/** Les âmes du joueur. Sauvegardées, et envoyées à lui seul pour sa lanterne. */
+	public static final AttachmentType<SoulReserve> SOULS = AttachmentRegistry.create(
+		Fracturia.id("souls"),
+		builder -> builder
+			.persistent(SoulReserve.CODEC)
+			.syncWith(SoulReserve.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
+			.copyOnDeath()
+	);
 
 	private FracturiaAttachments() {
 	}

@@ -1,5 +1,6 @@
 package com.norako.fracturia.command;
 
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -7,6 +8,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.dimension.sift.ritual.SiftRituals;
+import com.norako.fracturia.dimension.sift.soul.Souls;
 import com.norako.fracturia.lore.CelestialExecutor;
 import com.norako.fracturia.progression.FracturiaProgression;
 import com.norako.fracturia.progression.PlayerProgress;
@@ -40,6 +42,7 @@ import net.minecraft.world.phys.EntityHitResult;
  *   <li>/fracturia visiter &lt;dimension&gt; : marque une dimension comme visitée (test, opérateurs seulement).</li>
  *   <li>/fracturia reinitialiser : remet la progression à zéro (test, opérateurs seulement).</li>
  *   <li>/fracturia corrompre [cibles] : corrompt la créature visée, ou les cibles (test, opérateurs seulement).</li>
+ *   <li>/fracturia ames &lt;nombre&gt; : remplit la lanterne à âmes (test, opérateurs seulement).</li>
  *   <li>/fracturia melodie : affiche la mélodie de l'autel du Sift le plus proche (test, opérateurs seulement).</li>
  * </ul>
  */
@@ -87,6 +90,10 @@ public final class FracturiaCommands {
 				.then(Commands.literal("melodie")
 					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 					.executes(FracturiaCommands::showMelody))
+				.then(Commands.literal("ames")
+					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+					.then(Commands.argument("nombre", IntegerArgumentType.integer(0))
+						.executes(FracturiaCommands::setSouls)))
 				.then(Commands.literal("reinitialiser")
 					.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 					.executes(FracturiaCommands::resetProgress)))
@@ -190,6 +197,13 @@ public final class FracturiaCommands {
 			.map(slot -> String.valueOf(slot + 1))
 			.collect(Collectors.joining(" "));
 		context.getSource().sendSuccess(() -> Component.translatable("command.fracturia.melody", melody), false);
+		return 1;
+	}
+
+	private static int setSouls(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		ServerPlayer player = context.getSource().getPlayerOrException();
+		int souls = Souls.set(player, IntegerArgumentType.getInteger(context, "nombre"));
+		context.getSource().sendSuccess(() -> Component.translatable("command.fracturia.souls", souls, Souls.get(player).capacity()), true);
 		return 1;
 	}
 

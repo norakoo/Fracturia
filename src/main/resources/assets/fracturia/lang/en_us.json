@@ -174,6 +174,7 @@
 	"entity.fracturia.sift_warden": "Warden",
 	"command.fracturia.melody": "Melody, left to right from 1 to 8: %s",
 	"command.fracturia.melody.none": "No ritual started nearby",
+	"command.fracturia.souls": "Souls in the lantern: %s/%s",
 	"block.fracturia.sift_membrane": "Sift Membrane",
 	"block.fracturia.echorite": "Echorite",
 	"block.fracturia.somnolith": "Somnolith",
