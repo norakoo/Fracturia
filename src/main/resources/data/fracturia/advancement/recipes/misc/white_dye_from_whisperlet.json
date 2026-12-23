@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_whisperlet": {
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:whisperlet"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "fracturia:white_dye_from_whisperlet"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_whisperlet"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"fracturia:white_dye_from_whisperlet"
+		]
+	}
+}

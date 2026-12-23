@@ -70,6 +70,11 @@ public final class FracturiaEntities {
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
 		boat((type, level) -> new ChestBoat(type, level, () -> FracturiaItems.SOULWILLOW_CHEST_BOAT)));
 
+	public static final EntityType<Boat> PALE_SOULWILLOW_BOAT = register("pale_soulwillow_boat",
+		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.PALE_SOULWILLOW_BOAT)));
+	public static final EntityType<ChestBoat> PALE_SOULWILLOW_CHEST_BOAT = register("pale_soulwillow_chest_boat",
+		boat((type, level) -> new ChestBoat(type, level, () -> FracturiaItems.PALE_SOULWILLOW_CHEST_BOAT)));
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====

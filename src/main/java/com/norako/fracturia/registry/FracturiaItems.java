@@ -42,6 +42,11 @@ public final class FracturiaItems {
 	public static final Item SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
 		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_CHEST_BOAT, properties), boat());
 
+	public static final Item PALE_SOULWILLOW_BOAT = register("pale_soulwillow_boat",
+		properties -> new BoatItem(FracturiaEntities.PALE_SOULWILLOW_BOAT, properties), boat());
+	public static final Item PALE_SOULWILLOW_CHEST_BOAT = register("pale_soulwillow_chest_boat",
+		properties -> new BoatItem(FracturiaEntities.PALE_SOULWILLOW_CHEST_BOAT, properties), boat());
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====
@@ -76,6 +81,8 @@ public final class FracturiaItems {
 	/** Force le chargement de la classe, donc l'enregistrement des objets, puis apprend aux distributeurs à poser les bateaux. */
 	public static void register() {
 		DispenserBlock.registerBehavior(SOULWILLOW_BOAT, new BoatDispenseItemBehavior(FracturiaEntities.SOULWILLOW_BOAT));
+		DispenserBlock.registerBehavior(PALE_SOULWILLOW_BOAT, new BoatDispenseItemBehavior(FracturiaEntities.PALE_SOULWILLOW_BOAT));
 		DispenserBlock.registerBehavior(SOULWILLOW_CHEST_BOAT, new BoatDispenseItemBehavior(FracturiaEntities.SOULWILLOW_CHEST_BOAT));
+		DispenserBlock.registerBehavior(PALE_SOULWILLOW_CHEST_BOAT, new BoatDispenseItemBehavior(FracturiaEntities.PALE_SOULWILLOW_CHEST_BOAT));
 	}
 }

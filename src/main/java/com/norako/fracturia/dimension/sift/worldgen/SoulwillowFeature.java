@@ -2,8 +2,10 @@ package com.norako.fracturia.dimension.sift.worldgen;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.norako.fracturia.dimension.sift.block.HangingSoulwillowLeavesBlock;
 import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.registry.FracturiaTags;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -18,6 +20,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,8 +30,14 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 /**
  * Saulâme : un tronc à racines, des plateaux de feuilles carrés et des rideaux qui pendent de leurs bords.
  */
-public record SoulwillowFeature(Size size) implements Feature {
-	public static final MapCodec<SoulwillowFeature> CODEC = Size.CODEC.fieldOf("size").xmap(SoulwillowFeature::new, SoulwillowFeature::size);
+public record SoulwillowFeature(Size size, boolean pale) implements Feature {
+	public static final MapCodec<SoulwillowFeature> CODEC = RecordCodecBuilder.mapCodec(
+		i -> i.group(
+				Size.CODEC.fieldOf("size").forGetter(SoulwillowFeature::size),
+				Codec.BOOL.optionalFieldOf("pale", false).forGetter(SoulwillowFeature::pale)
+			)
+			.apply(i, SoulwillowFeature::new)
+	);
 
 	public enum Size implements StringRepresentable {
 		SMALL("small"),
@@ -56,14 +65,18 @@ public record SoulwillowFeature(Size size) implements Feature {
 	@Override
 	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		BlockState soil = level.getBlockState(origin.below());
-		if (!soil.is(FracturiaBlocks.DREAMMOSS) && !soil.is(FracturiaBlocks.ECHORITE) && !soil.is(BlockTags.SUPPORTS_VEGETATION)) {
+		if (!soil.is(FracturiaTags.SIFT_GROUND) && !soil.is(BlockTags.SUPPORTS_VEGETATION)) {
 			return false;
 		}
-		Shape shape = new Shape(random);
-		switch (this.size) {
-			case SMALL -> shape.small();
-			case MEDIUM -> shape.medium();
-			case GIANT -> shape.giant();
+		Shape shape = new Shape(random, this.pale);
+		if (this.pale) {
+			shape.weeping(this.size);
+		} else {
+			switch (this.size) {
+				case SMALL -> shape.small();
+				case MEDIUM -> shape.medium();
+				case GIANT -> shape.giant();
+			}
 		}
 		return shape.build(level, origin);
 	}
@@ -73,6 +86,9 @@ public record SoulwillowFeature(Size size) implements Feature {
 		/** Au-delà, une racine pendrait dans le vide : l'arbre ne pousse pas. */
 		private static final int MAX_ROOT_DROP = 5;
 		private final RandomSource random;
+		private final Block log;
+		private final Block foliage;
+		private final Block curtain;
 		private final Map<BlockPos, Direction.Axis> logs = new LinkedHashMap<>();
 		private final Map<BlockPos, Integer> leaves = new LinkedHashMap<>();
 		/** Haut de chaque rideau, et sa longueur. */
@@ -80,8 +96,11 @@ public record SoulwillowFeature(Size size) implements Feature {
 		/** Pieds du tronc et des racines, à prolonger jusqu'au sol. */
 		private final List<BlockPos> feet = new ArrayList<>();
 
-		private Shape(RandomSource random) {
+		private Shape(RandomSource random, boolean pale) {
 			this.random = random;
+			this.log = pale ? FracturiaBlocks.PALE_SOULWILLOW_LOG : FracturiaBlocks.SOULWILLOW_LOG;
+			this.foliage = pale ? FracturiaBlocks.PALE_SOULWILLOW_LEAVES : FracturiaBlocks.SOULWILLOW_LEAVES;
+			this.curtain = pale ? FracturiaBlocks.HANGING_PALE_SOULWILLOW_LEAVES : FracturiaBlocks.HANGING_SOULWILLOW_LEAVES;
 		}
 
 		private void small() {
@@ -107,6 +126,69 @@ public record SoulwillowFeature(Size size) implements Feature {
 				branch(side, 1, height - this.random.nextIntBetweenInclusive(6, 11), this.random.nextIntBetweenInclusive(4, 6), 3, 5, 2, 1);
 			}
 			canopy(0, height - 2, 0, 6, 7, 0.34F, 2, 2, 1);
+		}
+
+		/** Saulâme pâle : un tronc nu, et un feuillage compact qui retombe tout autour. */
+		private void weeping(Size size) {
+			switch (size) {
+				case SMALL -> {
+					int height = this.random.nextIntBetweenInclusive(5, 7);
+					trunk(0, 0, 1, height);
+					veil(0, height - 1, 0, 2, 2, 3);
+				}
+				case MEDIUM -> {
+					int height = this.random.nextIntBetweenInclusive(11, 16);
+					trunk(0, 0, 2, height);
+					roots(0, 1, 6, 4);
+					Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(this.random);
+					int out = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 1 : 0;
+					int low = height - this.random.nextIntBetweenInclusive(4, 6);
+					for (int n = 1; n <= 3; n++) {
+						this.logs.put(new BlockPos(side.getStepX() * (out + n), low, side.getStepZ() * (out + n)), side.getAxis());
+					}
+					veil(side.getStepX() * (out + 3), low, side.getStepZ() * (out + 3), 2, 2, 4);
+					veil(0, height - 1, 0, 3, 3, 6);
+				}
+				case GIANT -> {
+					int height = this.random.nextIntBetweenInclusive(24, 30);
+					trunk(-1, -1, 3, height);
+					roots(-1, 1, 12, 9);
+					Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(this.random);
+					int low = height - this.random.nextIntBetweenInclusive(8, 11);
+					for (int n = 1; n <= 5; n++) {
+						this.logs.put(new BlockPos(side.getStepX() * (n + 1), low + n / 3, side.getStepZ() * (n + 1)), side.getAxis());
+						this.logs.put(new BlockPos(side.getStepX() * (n + 1), low + n / 3 - 1, side.getStepZ() * (n + 1)), side.getAxis());
+					}
+					veil(side.getStepX() * 6, low + 1, side.getStepZ() * 6, 3, 3, 5);
+					veil(0, height - 1, 0, 4, 4, 8);
+				}
+			}
+		}
+
+		/** Un bloc de feuilles aux coins rognés, dont les bords descendent en mèches de longueurs inégales. */
+		private void veil(int x, int y, int z, int radius, int thickness, int drop) {
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				for (int n = 1; n < radius; n++) {
+					this.logs.putIfAbsent(new BlockPos(x + side.getStepX() * n, y, z + side.getStepZ() * n), side.getAxis());
+				}
+			}
+			for (int dx = -radius; dx <= radius; dx++) {
+				for (int dz = -radius; dz <= radius; dz++) {
+					int far = Math.max(Math.abs(dx), Math.abs(dz));
+					boolean corner = Math.abs(dx) == radius && Math.abs(dz) == radius;
+					if (corner && this.random.nextInt(3) > 0) {
+						continue;
+					}
+					int top = y + thickness - 1 - (far == radius ? this.random.nextIntBetweenInclusive(corner ? 1 : 0, 2) : far == radius - 1 ? this.random.nextInt(2) : 0);
+					int hem = far == radius ? this.random.nextInt(drop / 2 + 1) : 0;
+					for (int layer = y - hem; layer <= top; layer++) {
+						this.leaves.put(new BlockPos(x + dx, layer, z + dz), LeavesBlock.DECAY_DISTANCE);
+					}
+					if (far >= radius - 1 && this.random.nextFloat() < 0.85F) {
+						this.curtains.put(new BlockPos(x + dx, y - hem - 1, z + dz), this.random.nextIntBetweenInclusive(1, drop - hem));
+					}
+				}
+			}
 		}
 
 		private void trunk(int x, int z, int width, int height) {
@@ -223,14 +305,14 @@ public record SoulwillowFeature(Size size) implements Feature {
 			}
 
 			measureLeaves();
-			this.logs.forEach((pos, axis) -> set(level, origin.offset(pos), FracturiaBlocks.SOULWILLOW_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis)));
-			this.leaves.forEach((pos, distance) -> set(level, origin.offset(pos), FracturiaBlocks.SOULWILLOW_LEAVES.defaultBlockState().setValue(LeavesBlock.DISTANCE, distance)));
+			this.logs.forEach((pos, axis) -> set(level, origin.offset(pos), this.log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, axis)));
+			this.leaves.forEach((pos, distance) -> set(level, origin.offset(pos), this.foliage.defaultBlockState().setValue(LeavesBlock.DISTANCE, distance)));
 			this.curtains.forEach((pos, length) -> hang(level, origin.offset(pos), length));
 			return true;
 		}
 
-		private static void hang(WorldGenLevel level, BlockPos top, int length) {
-			if (!level.getBlockState(top.above()).is(FracturiaBlocks.SOULWILLOW_LEAVES)) {
+		private void hang(WorldGenLevel level, BlockPos top, int length) {
+			if (!level.getBlockState(top.above()).is(this.foliage)) {
 				return;
 			}
 			int room = 0;
@@ -238,7 +320,7 @@ public record SoulwillowFeature(Size size) implements Feature {
 				room++;
 			}
 			for (int n = 0; n < room; n++) {
-				set(level, top.below(n), FracturiaBlocks.HANGING_SOULWILLOW_LEAVES.defaultBlockState().setValue(HangingSoulwillowLeavesBlock.TIP, n == room - 1));
+				set(level, top.below(n), this.curtain.defaultBlockState().setValue(HangingSoulwillowLeavesBlock.TIP, n == room - 1));
 			}
 		}
 

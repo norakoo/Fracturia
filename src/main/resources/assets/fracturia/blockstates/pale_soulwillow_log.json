@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"axis=x": {
+			"model": "fracturia:block/sift/pale_soulwillow_log_horizontal",
+			"x": 90,
+			"y": 90
+		},
+		"axis=y": {
+			"model": "fracturia:block/sift/pale_soulwillow_log"
+		},
+		"axis=z": {
+			"model": "fracturia:block/sift/pale_soulwillow_log_horizontal",
+			"x": 90
+		}
+	}
+}

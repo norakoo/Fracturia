@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/door_top_left_open",
+	"textures": {
+		"bottom": "fracturia:block/sift/pale_soulwillow_door_bottom",
+		"top": "fracturia:block/sift/pale_soulwillow_door_top"
+	}
+}

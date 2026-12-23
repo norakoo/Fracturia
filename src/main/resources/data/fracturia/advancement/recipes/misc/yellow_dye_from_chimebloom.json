@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_chimebloom": {
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:chimebloom"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "fracturia:yellow_dye_from_chimebloom"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_chimebloom"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"fracturia:yellow_dye_from_chimebloom"
+		]
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"powered=false": {
+			"model": "fracturia:block/sift/pale_soulwillow_pressure_plate"
+		},
+		"powered=true": {
+			"model": "fracturia:block/sift/pale_soulwillow_pressure_plate_down"
+		}
+	}
+}

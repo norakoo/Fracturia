@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"type=bottom": {
+			"model": "fracturia:block/sift/pale_soulwillow_slab"
+		},
+		"type=double": {
+			"model": "fracturia:block/sift/pale_soulwillow_planks"
+		},
+		"type=top": {
+			"model": "fracturia:block/sift/pale_soulwillow_slab_top"
+		}
+	}
+}

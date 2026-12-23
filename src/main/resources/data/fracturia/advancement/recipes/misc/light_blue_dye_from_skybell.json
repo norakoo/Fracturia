@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_skybell": {
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:skybell"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "fracturia:light_blue_dye_from_skybell"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_skybell"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"fracturia:light_blue_dye_from_skybell"
+		]
+	}
+}

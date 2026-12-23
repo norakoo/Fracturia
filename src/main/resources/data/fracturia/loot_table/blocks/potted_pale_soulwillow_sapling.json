@@ -1,0 +1,30 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "minecraft:flower_pot"
+				}
+			],
+			"rolls": 1
+		},
+		{
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:pale_soulwillow_sapling"
+				}
+			],
+			"rolls": 1
+		}
+	],
+	"random_sequence": "fracturia:blocks/potted_pale_soulwillow_sapling"
+}

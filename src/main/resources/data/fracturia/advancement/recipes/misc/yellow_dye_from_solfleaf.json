@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_solfleaf": {
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:solfleaf"
+					}
+				]
+			},
+			"trigger": "minecraft:inventory_changed"
+		},
+		"has_the_recipe": {
+			"conditions": {
+				"recipes": "fracturia:yellow_dye_from_solfleaf"
+			},
+			"trigger": "minecraft:recipe_unlocked"
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_solfleaf"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"fracturia:yellow_dye_from_solfleaf"
+		]
+	}
+}

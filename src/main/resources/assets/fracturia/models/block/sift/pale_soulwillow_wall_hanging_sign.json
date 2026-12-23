@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/template_wall_hanging_sign",
+	"textures": {
+		"all": "fracturia:block/sift/pale_soulwillow_hanging_sign",
+		"particle": "fracturia:block/sift/stripped_pale_soulwillow_log"
+	}
+}

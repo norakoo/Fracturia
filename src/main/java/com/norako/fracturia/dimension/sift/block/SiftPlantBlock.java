@@ -1,6 +1,6 @@
 package com.norako.fracturia.dimension.sift.block;
 
-import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.registry.FracturiaTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -29,6 +29,6 @@ public class SiftPlantBlock extends VegetationBlock {
 
 	@Override
 	protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-		return state.is(FracturiaBlocks.DREAMMOSS) || state.is(FracturiaBlocks.ECHORITE) || super.mayPlaceOn(state, level, pos);
+		return state.is(FracturiaTags.SIFT_GROUND) || super.mayPlaceOn(state, level, pos);
 	}
 }

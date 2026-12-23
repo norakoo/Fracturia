@@ -1,0 +1,66 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/embersoil"
+			},
+			{
+				"model": "fracturia:block/sift/embersoil",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/embersoil",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/embersoil",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_1"
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_1",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_1",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_1",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_2"
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_2",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_2",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_2",
+				"y": 270
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_3"
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_3",
+				"y": 90
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_3",
+				"y": 180
+			},
+			{
+				"model": "fracturia:block/sift/embersoil_3",
+				"y": 270
+			}
+		]
+	}
+}

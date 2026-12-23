@@ -1,0 +1,7 @@
+{
+	"parent": "minecraft:block/template_sign_rot_0",
+	"textures": {
+		"all": "fracturia:block/sift/pale_soulwillow_sign",
+		"particle": "fracturia:block/sift/pale_soulwillow_planks"
+	}
+}

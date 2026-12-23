@@ -1,0 +1,16 @@
+{
+	"variants": {
+		"awake=false,tip=false": {
+			"model": "fracturia:block/sift/hanging_pale_soulwillow_leaves"
+		},
+		"awake=false,tip=true": {
+			"model": "fracturia:block/sift/hanging_pale_soulwillow_leaves_tip"
+		},
+		"awake=true,tip=false": {
+			"model": "fracturia:block/sift/hanging_pale_soulwillow_leaves_awake"
+		},
+		"awake=true,tip=true": {
+			"model": "fracturia:block/sift/hanging_pale_soulwillow_leaves_tip_awake"
+		}
+	}
+}

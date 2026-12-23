@@ -1,0 +1,16 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "building",
+	"group": "bark",
+	"key": {
+		"#": "fracturia:stripped_pale_soulwillow_log"
+	},
+	"pattern": [
+		"##",
+		"##"
+	],
+	"result": {
+		"count": 3,
+		"id": "fracturia:stripped_pale_soulwillow_wood"
+	}
+}
