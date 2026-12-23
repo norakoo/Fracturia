@@ -1,107 +1,80 @@
 package com.norako.fracturia.dimension.sift.portal;
 
-import com.norako.fracturia.dimension.sift.block.SiftMembraneBlock;
 import com.norako.fracturia.dimension.sift.ritual.SiftRituals;
 import com.norako.fracturia.registry.FracturiaBlocks;
 import com.norako.fracturia.registry.FracturiaDimensions;
-import java.util.OptionalInt;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.BlockUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Relie le portail d'une Ancient City à celui du Sift. Les deux ont les mêmes coordonnées horizontales :
- * seule la hauteur change.
+ * Relie le portail d'une Ancient City à une tête de Warden du Sift, toujours dans un Singer's Meadow.
  */
 public final class SiftPassage {
-	private static final int MAX_SIZE = 32;
-	/** Distance gardée entre l'arrivée et les montants du cadre. */
-	private static final double MARGIN = 0.5;
-
 	private SiftPassage() {
 	}
 
 	/** L'arrivée d'une entité qui a traversé la membrane, ou rien si elle ne peut pas passer. */
 	public static @Nullable TeleportTransition destination(ServerLevel level, Entity entity, BlockPos entry) {
-		BlockState membrane = level.getBlockState(entry);
-		if (!membrane.is(FracturiaBlocks.SIFT_MEMBRANE)) {
-			return null;
-		}
-		Direction.Axis axis = membrane.getValue(SiftMembraneBlock.AXIS);
-		return level.dimension() == FracturiaDimensions.THE_SIFT
-			? toAncientCity(level, entity, entry, axis)
-			: toSift(level, entity, entry, axis);
-	}
-
-	private static @Nullable TeleportTransition toSift(ServerLevel level, Entity entity, BlockPos entry, Direction.Axis axis) {
+		ServerLevel overworld = level.getServer().getLevel(Level.OVERWORLD);
 		ServerLevel sift = level.getServer().getLevel(FracturiaDimensions.THE_SIFT);
-		if (sift == null) {
+		if (overworld == null || sift == null || !isMembrane(level, entry)) {
 			return null;
 		}
-		BlockUtil.FoundRectangle opening = BlockUtil.getLargestRectangleAround(entry, axis, MAX_SIZE, Direction.Axis.Y, MAX_SIZE,
-			pos -> level.getBlockState(pos).is(FracturiaBlocks.SIFT_MEMBRANE));
-		int width = opening.axis1Size;
-		OptionalInt existing = SiftPortalSite.findPortal(sift, opening.minCorner);
-		BlockPos corner = opening.minCorner.atY(existing.orElseGet(() -> SiftPortalSite.chooseFloor(sift, opening.minCorner, width, axis)));
-		BlockPos end = corner.relative(axis, width - 1).above(opening.axis2Size - 1);
-		if (existing.isEmpty()) {
-			SiftPortalSite.prepare(sift, corner, end, axis);
+		if (level == sift) {
+			return toAncientCity(overworld, entity, entry);
 		}
-		buildPortal(sift, corner, end, axis);
-		if (existing.isEmpty()) {
-			SiftPortalSite.connect(sift, corner, end);
-		}
-		return arrival(sift, entity, corner, end, axis);
+		return level == overworld ? toSift(overworld, sift, entry) : null;
 	}
 
-	/** Retrouve la cité dont le portail est au même endroit. Si elle n'existe plus, le joueur revient à son point d'apparition. */
-	private static @Nullable TeleportTransition toAncientCity(ServerLevel sift, Entity entity, BlockPos entry, Direction.Axis axis) {
-		ServerLevel overworld = sift.getServer().getLevel(Level.OVERWORLD);
-		BoundingBox frame = overworld == null ? null : SiftRituals.openFrameAt(overworld, entry).orElse(null);
-		if (frame != null) {
-			BlockPos corner = new BlockPos(frame.minX(), frame.minY() + 1, frame.minZ()).relative(axis, 1);
-			BlockPos end = new BlockPos(frame.maxX(), frame.maxY() - 1, frame.maxZ()).relative(axis, -1);
-			return arrival(overworld, entity, corner, end, axis);
+	/** Au premier passage, choisit l'endroit et y dresse la tête. Elle est aussi refaite si le Sift a été effacé. */
+	private static @Nullable TeleportTransition toSift(ServerLevel overworld, ServerLevel sift, BlockPos entry) {
+		SiftLinks links = SiftLinks.get(overworld);
+		Optional<SiftLinks.Route> known = links.fromCity(entry);
+		if (known.isPresent() && isMembrane(sift, known.get().sift().first())) {
+			return arrival(sift, known.get().sift());
+		}
+		known.ifPresent(links::remove);
+		SiftGate city = SiftRituals.openGateAt(overworld, entry).orElse(null);
+		SiftPortalSite site = SiftPortalSite.find(sift, entry, links.siftGates());
+		if (city == null || site == null) {
+			return null;
+		}
+		SiftGate gate = SiftWardenHead.build(sift, site.base(), site.front());
+		links.add(new SiftLinks.Route(city, gate));
+		return arrival(sift, gate);
+	}
+
+	/** Retrouve la cité d'où vient le portail. Si elle n'existe plus, le joueur revient à son point d'apparition. */
+	private static @Nullable TeleportTransition toAncientCity(ServerLevel overworld, Entity entity, BlockPos entry) {
+		Optional<SiftGate> city = SiftLinks.get(overworld).fromSift(entry).map(SiftLinks.Route::city)
+			.filter(gate -> isMembrane(overworld, gate.first()))
+			// Les premiers portails du Sift étaient à la verticale de leur cité.
+			.or(() -> SiftRituals.openGateAt(overworld, entry));
+		if (city.isPresent()) {
+			return arrival(overworld, city.get());
 		}
 		return entity instanceof ServerPlayer player ? TeleportTransition.createDefault(player, TeleportTransition.DO_NOTHING) : null;
 	}
 
-	/** Dans la membrane, à la même hauteur que le bas de l'ouverture. L'entité garde son regard et son élan. */
-	private static TeleportTransition arrival(ServerLevel level, Entity entity, BlockPos corner, BlockPos end, Direction.Axis axis) {
-		boolean alongX = axis == Direction.Axis.X;
-		double x = alongX ? Mth.clamp(entity.getX(), corner.getX() + MARGIN, end.getX() + 1.0 - MARGIN) : corner.getX() + 0.5;
-		double z = alongX ? corner.getZ() + 0.5 : Mth.clamp(entity.getZ(), corner.getZ() + MARGIN, end.getZ() + 1.0 - MARGIN);
-		Vec3 position = new Vec3(x, corner.getY(), z);
-		return new TeleportTransition(level, position, entity.getDeltaMovement(), entity.getYRot(), entity.getXRot(), arrived -> {
+	private static boolean isMembrane(ServerLevel level, BlockPos pos) {
+		return level.getBlockState(pos).is(FracturiaBlocks.SIFT_MEMBRANE);
+	}
+
+	/** Au milieu de la membrane, le regard tourné vers la sortie. */
+	private static TeleportTransition arrival(ServerLevel level, SiftGate gate) {
+		Vec3 position = gate.middle();
+		return new TeleportTransition(level, position, Vec3.ZERO, gate.front().toYRot(), 0.0F, arrived -> {
 			arrived.placePortalTicket(BlockPos.containing(position));
 			level.playSound(null, position.x, position.y, position.z, SoundEvents.SCULK_CATALYST_BLOOM, SoundSource.PLAYERS, 1.0F, 0.6F);
 		});
-	}
-
-	/** Dresse le portail du Sift, ou le répare s'il existe déjà. */
-	private static void buildPortal(ServerLevel sift, BlockPos corner, BlockPos end, Direction.Axis axis) {
-		for (BlockPos pos : BlockPos.betweenClosed(corner.relative(axis, -1).below(), end.relative(axis, 1).above())) {
-			boolean inside = pos.getY() >= corner.getY() && pos.getY() <= end.getY()
-				&& pos.get(axis) >= corner.get(axis) && pos.get(axis) <= end.get(axis);
-			BlockState state = inside
-				? FracturiaBlocks.SIFT_MEMBRANE.stateAt(sift, pos, axis)
-				: Blocks.REINFORCED_DEEPSLATE.defaultBlockState();
-			if (sift.getBlockState(pos) != state) {
-				sift.setBlockAndUpdate(pos, state);
-			}
-		}
 	}
 }

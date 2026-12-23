@@ -1,146 +1,113 @@
 package com.norako.fracturia.dimension.sift.portal;
 
-import com.norako.fracturia.registry.FracturiaBlocks;
+import com.norako.fracturia.registry.FracturiaDimensions;
 import java.util.Arrays;
-import java.util.OptionalInt;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
+import org.jspecify.annotations.Nullable;
 
 /**
- * Trouve la place du portail dans le relief du Sift, puis lui aménage une esplanade de roche.
+ * Trouve la place du portail du Sift : un endroit plat, bien à l'intérieur du Singer's Meadow le plus proche.
+ *
+ * @param base  première couche d'air, au milieu de la façade de la tête
+ * @param front le côté que la tête regarde
  */
-final class SiftPortalSite {
-	/** Le portail ne descend jamais au fond d'un gouffre : l'esplanade avance alors dans le vide. */
-	private static final int LOWEST_FLOOR = 58;
-	/** Taille de l'esplanade de chaque côté de la membrane, et au bout du cadre. */
-	private static final int DEPTH = 9;
-	private static final int SIDE = 6;
-	private static final int HEADROOM = 3;
-	/** Part du bord de l'esplanade qui est couverte de mousse. */
-	private static final float MOSSY_EDGE = 0.35F;
-	/** Pont naturel qui relie l'esplanade à la terre ferme quand elle est au-dessus du vide. */
-	private static final int BRIDGE_REACH = 80;
-	private static final int BRIDGE_DIRECTIONS = 24;
-	private static final int BRIDGE_HALF_WIDTH = 2;
-	/** Écart de hauteur accepté entre le pont et le sol où il arrive. */
-	private static final int BRIDGE_STEP = 3;
+record SiftPortalSite(BlockPos base, Direction front) {
+	private static final int STEP = 32;
+	private static final int RANGE = 3200;
+	/** Le biome doit s'étendre au moins jusque-là autour de la tête. */
+	private static final int MARGIN = 32;
+	/** Le terrain est mesuré sur une grille de 5 points de côté. */
+	private static final int GRID = 12;
+	private static final int GRID_REACH = 2;
+	/** Écart de hauteur sous la tête : le premier endroit aussi plat est gardé. */
+	private static final int FLAT = 4;
+	/** Au-delà de ce nombre d'endroits mesurés, on garde le plus plat. */
+	private static final int MAX_MEASURED = 64;
+	/** Distance jusqu'à laquelle la vue doit être dégagée devant la tête. */
+	private static final int VIEW = 40;
+	/** Écart gardé entre les têtes de deux Ancient Cities. */
+	private static final double GATE_SPACING = 128.0;
 
-	private SiftPortalSite() {
-	}
-
-	/** Hauteur du bas de la membrane si le portail existe déjà. */
-	static OptionalInt findPortal(ServerLevel sift, BlockPos corner) {
-		BlockPos.MutableBlockPos pos = corner.mutable();
-		for (int y = sift.getMinY(); y <= sift.getMaxY(); y++) {
-			if (sift.getBlockState(pos.setY(y)).is(FracturiaBlocks.SIFT_MEMBRANE)) {
-				return OptionalInt.of(y);
+	/** L'endroit choisi autour d'une colonne, ou rien s'il n'y a aucun Singer's Meadow assez grand à portée. */
+	static @Nullable SiftPortalSite find(ServerLevel sift, BlockPos around, List<SiftGate> taken) {
+		SiftPortalSite best = null;
+		int bestSlope = Integer.MAX_VALUE;
+		int measured = 0;
+		for (int ring = 0; ring <= RANGE / STEP; ring++) {
+			for (int dx = -ring; dx <= ring; dx++) {
+				// Le bord du carré seulement : l'intérieur a déjà été vu.
+				int stride = Math.abs(dx) == ring ? 1 : ring * 2;
+				for (int dz = -ring; dz <= ring; dz += stride) {
+					int x = around.getX() + dx * STEP;
+					int z = around.getZ() + dz * STEP;
+					if (!isInsideMeadow(sift, x, z) || isTaken(taken, x, z)) {
+						continue;
+					}
+					int[] heights = heights(sift, x, z);
+					int slope = heights[heights.length - 1] - heights[0];
+					if (slope < bestSlope) {
+						bestSlope = slope;
+						int floor = heights[heights.length / 2];
+						best = new SiftPortalSite(new BlockPos(x, floor, z), openSide(sift, x, z, floor));
+					}
+					if (slope <= FLAT || ++measured >= MAX_MEASURED) {
+						return best;
+					}
+				}
 			}
 		}
-		return OptionalInt.empty();
+		return best;
 	}
 
-	/** Hauteur médiane du terrain autour du futur portail. */
-	static int chooseFloor(ServerLevel sift, BlockPos corner, int width, Direction.Axis axis) {
-		Direction.Axis across = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-		int[] heights = new int[9];
+	private static boolean isInsideMeadow(ServerLevel sift, int x, int z) {
+		for (int dx = -MARGIN; dx <= MARGIN; dx += MARGIN) {
+			for (int dz = -MARGIN; dz <= MARGIN; dz += MARGIN) {
+				if (!sift.uncachedBiomeResolver().getNoiseBiome(QuartPos.fromBlock(x + dx), QuartPos.fromBlock(sift.getSeaLevel()), QuartPos.fromBlock(z + dz))
+					.is(FracturiaDimensions.SINGERS_MEADOW)) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private static boolean isTaken(List<SiftGate> taken, int x, int z) {
+		return taken.stream().anyMatch(gate -> gate.middle().subtract(x, gate.middle().y, z).horizontalDistance() < GATE_SPACING);
+	}
+
+	/** Les hauteurs du terrain sous la tête et son parvis, de la plus basse à la plus haute. */
+	private static int[] heights(ServerLevel sift, int x, int z) {
+		int side = GRID_REACH * 2 + 1;
+		int[] heights = new int[side * side];
 		for (int n = 0; n < heights.length; n++) {
-			BlockPos pos = corner.relative(axis, (n % 3) * (width - 1) / 2).relative(across, (n / 3 - 1) * DEPTH);
-			heights[n] = terrainHeight(sift, pos.getX(), pos.getZ());
+			heights[n] = terrainHeight(sift, x + (n % side - GRID_REACH) * GRID, z + (n / side - GRID_REACH) * GRID);
 		}
 		Arrays.sort(heights);
-		return Math.max(heights[heights.length / 2], LOWEST_FLOOR);
+		return heights;
+	}
+
+	/** Le côté où le terrain reste le plus proche de la hauteur du parvis. */
+	private static Direction openSide(ServerLevel sift, int x, int z, int floor) {
+		Direction open = Direction.SOUTH;
+		int smallest = Integer.MAX_VALUE;
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			int gap = Math.abs(terrainHeight(sift, x + side.getStepX() * VIEW, z + side.getStepZ() * VIEW) - floor);
+			if (gap < smallest) {
+				smallest = gap;
+				open = side;
+			}
+		}
+		return open;
 	}
 
 	/** Première couche d'air du terrain naturel, sans créer le chunk. */
 	private static int terrainHeight(ServerLevel sift, int x, int z) {
 		return sift.getChunkSource().getGenerator()
 			.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, sift, sift.getChunkSource().randomState());
-	}
-
-	/** Dégage l'espace autour du portail et pose un sol de roche, plus épais au centre qu'au bord. */
-	static void prepare(ServerLevel sift, BlockPos corner, BlockPos end, Direction.Axis axis) {
-		Direction.Axis across = axis == Direction.Axis.X ? Direction.Axis.Z : Direction.Axis.X;
-		int width = end.get(axis) - corner.get(axis) + 1;
-		float halfWidth = width / 2.0F + SIDE;
-		for (int along = -SIDE; along < width + SIDE; along++) {
-			for (int depth = -DEPTH; depth <= DEPTH; depth++) {
-				float edge = 1.0F - Mth.square((along + 0.5F - width / 2.0F) / halfWidth) - Mth.square(depth / (DEPTH + 0.5F))
-					+ (sift.getRandom().nextFloat() - 0.5F) * 0.12F;
-				if (edge <= 0.0F) {
-					continue;
-				}
-				BlockPos floor = corner.relative(axis, along).relative(across, depth).below();
-				for (int y = end.getY() + HEADROOM; y > floor.getY(); y--) {
-					sift.setBlock(floor.atY(y), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-				}
-				sift.setBlock(floor, (edge < MOSSY_EDGE ? FracturiaBlocks.DREAMMOSS : FracturiaBlocks.ECHORITE).defaultBlockState(), Block.UPDATE_CLIENTS);
-				int thickness = 2 + Math.round(edge * DEPTH);
-				for (int n = 1; n <= thickness; n++) {
-					BlockPos below = floor.below(n);
-					if (!sift.getBlockState(below).isSolidRender() || sift.getBlockState(below).is(FracturiaBlocks.DREAMMOSS)) {
-						sift.setBlock(below, FracturiaBlocks.ECHORITE.defaultBlockState(), Block.UPDATE_CLIENTS);
-					}
-				}
-			}
-		}
-	}
-
-	/** Trace un pont de roche vers le sol le plus proche à la même hauteur. Rien à faire si l'esplanade touche déjà la terre. */
-	static void connect(ServerLevel sift, BlockPos corner, BlockPos end) {
-		int floor = corner.getY();
-		int centerX = (corner.getX() + end.getX()) / 2;
-		int centerZ = (corner.getZ() + end.getZ()) / 2;
-		int start = (Math.max(end.getX() - corner.getX(), end.getZ() - corner.getZ()) + 1) / 2 + SIDE + 1;
-		for (int distance = start; distance <= BRIDGE_REACH; distance += 2) {
-			for (int n = 0; n < BRIDGE_DIRECTIONS; n++) {
-				float angle = n * Mth.TWO_PI / BRIDGE_DIRECTIONS;
-				int height = terrainHeight(sift, centerX + Math.round(Mth.cos(angle) * distance), centerZ + Math.round(Mth.sin(angle) * distance));
-				if (Math.abs(height - floor) <= BRIDGE_STEP) {
-					if (distance > start) {
-						buildBridge(sift, centerX, centerZ, angle, distance, floor, height);
-					}
-					return;
-				}
-			}
-		}
-	}
-
-	private static void buildBridge(ServerLevel sift, int centerX, int centerZ, float angle, int length, int floor, int landing) {
-		float cos = Mth.cos(angle);
-		float sin = Mth.sin(angle);
-		int reach = length + BRIDGE_HALF_WIDTH;
-		for (int dx = -reach; dx <= reach; dx++) {
-			for (int dz = -reach; dz <= reach; dz++) {
-				float along = dx * cos + dz * sin;
-				float across = Math.abs(dz * cos - dx * sin);
-				if (along < DEPTH || along > length || across > BRIDGE_HALF_WIDTH + 0.5F) {
-					continue;
-				}
-				int top = Math.round(Mth.lerp(Mth.clamp((along - DEPTH) / (length - DEPTH), 0.0F, 1.0F), floor, landing)) - 1;
-				BlockPos surface = new BlockPos(centerX + dx, top, centerZ + dz);
-				if (isPortal(sift, surface.above())) {
-					continue;
-				}
-				for (int y = 1; y <= HEADROOM + 1; y++) {
-					if (!isPortal(sift, surface.above(y))) {
-						sift.setBlock(surface.above(y), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-					}
-				}
-				boolean mossy = across > BRIDGE_HALF_WIDTH - 0.5F;
-				sift.setBlock(surface, (mossy ? FracturiaBlocks.DREAMMOSS : FracturiaBlocks.ECHORITE).defaultBlockState(), Block.UPDATE_CLIENTS);
-				for (int n = 1; n <= (mossy ? 1 : 3); n++) {
-					sift.setBlock(surface.below(n), FracturiaBlocks.ECHORITE.defaultBlockState(), Block.UPDATE_CLIENTS);
-				}
-			}
-		}
-	}
-
-	private static boolean isPortal(ServerLevel sift, BlockPos pos) {
-		return sift.getBlockState(pos).is(FracturiaBlocks.SIFT_MEMBRANE) || sift.getBlockState(pos).is(Blocks.REINFORCED_DEEPSLATE);
 	}
 }

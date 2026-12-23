@@ -4,14 +4,17 @@ import com.norako.fracturia.Fracturia;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 
 /**
- * Dimensions de Fracturia. Leur contenu est décrit dans data/fracturia/dimension.
+ * Dimensions de Fracturia et biomes dont le code a besoin. Leur contenu est décrit dans data/fracturia.
  */
 public final class FracturiaDimensions {
 	// ===== THE SIFT =====
 
 	public static final ResourceKey<Level> THE_SIFT = ResourceKey.create(Registries.DIMENSION, Fracturia.id("the_sift"));
+	/** Le biome où se dresse toujours le portail du Sift. */
+	public static final ResourceKey<Biome> SINGERS_MEADOW = ResourceKey.create(Registries.BIOME, Fracturia.id("singers_meadow"));
 
 	// ===== ARKONIA =====
 

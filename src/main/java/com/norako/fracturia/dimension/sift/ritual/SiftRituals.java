@@ -5,6 +5,7 @@ import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.block.SonorousDeepslateBlock;
 import com.norako.fracturia.dimension.sift.entity.EchoGolem;
 import com.norako.fracturia.dimension.sift.entity.SiftWarden;
+import com.norako.fracturia.dimension.sift.portal.SiftGate;
 import com.norako.fracturia.registry.FracturiaBlocks;
 import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaSounds;
@@ -14,6 +15,7 @@ import java.util.Optional;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -299,17 +301,24 @@ public final class SiftRituals extends SavedData {
 		return SiftAltar.find(level, center).flatMap(slots -> get(level).ritualAt(slots.getFirst())).map(SiftRitual::melody);
 	}
 
-	/** Le cadre du portail déjà ouvert qui passe par cette colonne, quelle que soit sa hauteur. */
-	public static Optional<BoundingBox> openFrameAt(ServerLevel level, BlockPos column) {
-		return get(level).rituals.stream()
-			.filter(ritual -> ritual.isSolved() && center(ritual).atY(column.getY()).closerThan(column, PORTAL_RANGE))
-			.flatMap(ritual -> {
-				// Personne n'est encore là-bas : il faut charger la cité pour y chercher le cadre.
-				ChunkPos.rangeClosed(ChunkPos.containing(center(ritual)), 2).forEach(chunk -> level.getChunk(chunk.x(), chunk.z()));
-				return SiftAltar.frame(level, ritual.slots()).stream();
-			})
-			.filter(frame -> frame.isInside(column.atY(frame.minY())))
-			.findFirst();
+	/** L'ouverture du portail déjà ouvert qui passe par cette colonne, quelle que soit sa hauteur. On en sort face à l'autel. */
+	public static Optional<SiftGate> openGateAt(ServerLevel level, BlockPos column) {
+		for (SiftRitual ritual : get(level).rituals) {
+			if (!ritual.isSolved() || !center(ritual).atY(column.getY()).closerThan(column, PORTAL_RANGE)) {
+				continue;
+			}
+			// Personne n'est peut-être encore là-bas : il faut charger la cité pour y chercher le cadre.
+			ChunkPos.rangeClosed(ChunkPos.containing(center(ritual)), 2).forEach(chunk -> level.getChunk(chunk.x(), chunk.z()));
+			BoundingBox frame = SiftAltar.frame(level, ritual.slots()).orElse(null);
+			if (frame != null && frame.isInside(column.atY(frame.minY()))) {
+				Direction front = Direction.getApproximateNearest(forward(ritual.slots()).reverse());
+				Direction along = front.getAxis() == Direction.Axis.X ? Direction.SOUTH : Direction.EAST;
+				return Optional.of(new SiftGate(
+					new BlockPos(frame.minX(), frame.minY() + 1, frame.minZ()).relative(along),
+					new BlockPos(frame.maxX(), frame.minY() + 1, frame.maxZ()).relative(along, -1), front));
+			}
+		}
+		return Optional.empty();
 	}
 
 	private static void playNote(ServerLevel level, BlockPos slot, int index) {
