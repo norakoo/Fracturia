@@ -3,6 +3,7 @@ package com.norako.fracturia.registry;
 import com.mojang.serialization.MapCodec;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.worldgen.SiftArchFeature;
+import com.norako.fracturia.dimension.sift.worldgen.SiftBasinFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftFloatingRockFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SiftPillarFeature;
 import com.norako.fracturia.dimension.sift.worldgen.SoulwillowFeature;
@@ -31,6 +32,7 @@ public final class FracturiaFeatures {
 		register("sift_pillar", SiftPillarFeature.CODEC);
 		register("sift_arch", SiftArchFeature.CODEC);
 		register("sift_floating_rock", SiftFloatingRockFeature.CODEC);
+		register("sift_basin", SiftBasinFeature.CODEC);
 		register("soulwillow", SoulwillowFeature.CODEC);
 
 		// ===== ARKONIA =====

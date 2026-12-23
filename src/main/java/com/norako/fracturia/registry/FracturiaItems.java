@@ -8,7 +8,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BoatItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -31,6 +33,9 @@ public final class FracturiaItems {
 
 	/** Matière tirée du minerai de Siftite. */
 	public static final Item SIFTITE_SHARD = register("siftite_shard", Item::new, new Item.Properties());
+
+	public static final Item ICHOR_BUCKET = register("ichor_bucket", properties -> new BucketItem(FracturiaFluids.ICHOR, properties),
+		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 
 	public static final Item SOULWILLOW_BOAT = register("soulwillow_boat",
 		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_BOAT, properties), boat());

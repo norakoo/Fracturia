@@ -42,6 +42,7 @@ import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.ShelfBlock;
@@ -232,6 +233,10 @@ public final class FracturiaBlocks {
 	public static final Block GIANT_DREAMBULB = registerPlant("giant_dreambulb",
 		properties -> new GiantPlantBlock(() -> FracturiaBlocks.GIANT_DREAMBULB_STEM, 14, properties),
 		plant(MapColor.COLOR_PINK).lightLevel(LuminousPlantBlock.light(9, 15)).randomTicks());
+
+	/** L'ichor des bassins. Il éclaire doucement. */
+	public static final Block ICHOR = registerWithoutItem("ichor", properties -> new LiquidBlock(FracturiaFluids.ICHOR, properties),
+		BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).mapColor(MapColor.COLOR_CYAN).lightLevel(state -> 7));
 
 	// ===== ARKONIA =====
 

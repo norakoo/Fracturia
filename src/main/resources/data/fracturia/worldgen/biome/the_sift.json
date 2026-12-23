@@ -17,7 +17,8 @@
 				}
 			],
 			"modifier": "append"
-		}
+		},
+		"minecraft:visual/water_fog_color": "#1f7fae"
 	},
 	"carvers": [],
 	"downfall": 0.4,
@@ -30,7 +31,9 @@
 		[
 			"fracturia:sift/rare_arches",
 			"fracturia:sift/rare_pillars",
-			"fracturia:sift/floating_rocks"
+			"fracturia:sift/floating_rocks",
+			"fracturia:sift/small_ichor_basins",
+			"fracturia:sift/large_ichor_basins"
 		],
 		[],
 		[],

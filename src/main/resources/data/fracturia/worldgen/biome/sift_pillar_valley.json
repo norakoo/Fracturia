@@ -17,7 +17,8 @@
 				}
 			],
 			"modifier": "append"
-		}
+		},
+		"minecraft:visual/water_fog_color": "#1f7fae"
 	},
 	"carvers": [],
 	"downfall": 0.4,
@@ -30,7 +31,9 @@
 		[
 			"fracturia:sift/pillar_valley_arches",
 			"fracturia:sift/pillar_valley_pillars",
-			"fracturia:sift/pillar_valley_small_pillars"
+			"fracturia:sift/pillar_valley_small_pillars",
+			"fracturia:sift/small_ichor_basins",
+			"fracturia:sift/large_ichor_basins"
 		],
 		[],
 		[],
