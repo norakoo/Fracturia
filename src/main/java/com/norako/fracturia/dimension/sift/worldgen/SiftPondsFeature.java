@@ -107,6 +107,12 @@ public record SiftPondsFeature(int surface) implements Feature {
 		int top = shore ? this.surface : Math.min(Math.max(ground, this.surface), this.surface + 1);
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, 0, z);
 		if (ground - this.surface > 2) {
+			// Une falaise : elle reste entière, on bouche seulement les trous sous la surface.
+			for (int y = this.surface - 1; shore && y >= this.surface - MAX_GAP - 2; y--) {
+				if (!level.getBlockState(pos.setY(y)).isSolidRender()) {
+					level.setBlock(pos, FracturiaBlocks.TIDESTONE.defaultBlockState(), 2);
+				}
+			}
 			return;
 		}
 		for (int y = ground; y >= top; y--) {

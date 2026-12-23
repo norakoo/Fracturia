@@ -31,7 +31,7 @@ public record SiftBasinFeature(IntProvider radius, IntProvider depth, Block rock
 			)
 			.apply(i, SiftBasinFeature::new)
 	);
-	private static final int MAX_SLOPE = 6;
+	static final int MAX_SLOPE = 6;
 	/** Pas de bassin au fond des gouffres. */
 	private static final int LOWEST_GROUND = 40;
 	private static final float RIM = 1.6F;

@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:block",
+	"pools": [
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:survives_explosion"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:humbler_bone"
+				}
+			]
+		}
+	],
+	"random_sequence": "fracturia:blocks/humbler_bone"
+}

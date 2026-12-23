@@ -36,6 +36,17 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.DUSK_ECHORITE);
 				output.accept(FracturiaBlocks.EMBERSOIL);
 				output.accept(FracturiaBlocks.PALESILT);
+				output.accept(FracturiaBlocks.HUSKDUST);
+				output.accept(FracturiaBlocks.ICHOR_CRUST);
+				output.accept(FracturiaBlocks.MUTED_GRAVEL);
+				output.accept(FracturiaBlocks.TIDESTONE);
+				output.accept(FracturiaBlocks.HUMBLER_BONE);
+				output.accept(FracturiaBlocks.VERMEIL_LEAVES);
+				output.accept(FracturiaBlocks.MYCELITE);
+				output.accept(FracturiaBlocks.GILDMOSS);
+				output.accept(FracturiaBlocks.HUSHMOSS);
+				output.accept(FracturiaBlocks.SPORECAP);
+				output.accept(FracturiaBlocks.SPORECAP_RIM);
 				output.accept(FracturiaBlocks.SOMNOLITH);
 				output.accept(FracturiaBlocks.ECHORITE_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.SOMNOLITH_SIFTITE_ORE);
@@ -94,6 +105,10 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.CHIMEBLOOM);
 				output.accept(FracturiaBlocks.WHISPERLET);
 				output.accept(FracturiaBlocks.SKYBELL);
+				output.accept(FracturiaBlocks.GILDGRASS);
+				output.accept(FracturiaBlocks.HUSHFERN);
+				output.accept(FracturiaBlocks.ROSEBIT);
+				output.accept(FracturiaBlocks.SIFTLOTUS);
 				output.accept(FracturiaBlocks.GIANT_MURMURSTALK_STEM);
 				output.accept(FracturiaBlocks.GIANT_MURMURSTALK);
 				output.accept(FracturiaBlocks.GIANT_DREAMBULB_STEM);
