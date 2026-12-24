@@ -5,6 +5,8 @@ public enum SeedlingAction {
 	NONE(0, false),
 	/** Assis, tant que personne ne le dérange. */
 	SIT(0, false),
+	/** Un petit bond pour avancer. Tant qu'il se promène, ils s'enchaînent sans pause. */
+	HOP(10, false),
 	BITE(26, true),
 	/** Sa morsure a été bloquée par un bouclier. */
 	STUN(40, true),

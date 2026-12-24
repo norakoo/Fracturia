@@ -14,7 +14,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * La gueule du Seedling : il avale les projectiles qui arrivent de face, puis doit digérer avant de recommencer.
+ * La gueule du Seedling : il avale une partie des projectiles qui arrivent de face, puis doit digérer avant de recommencer.
  * Les tridents ne sont pas perdus, il les garde jusqu'à sa mort.
  */
 final class SeedlingMouth {
@@ -27,6 +27,9 @@ final class SeedlingMouth {
 	private static final double MIN_SPEED = 0.2;
 	/** Écart accepté entre sa trajectoire et l'avant du Seedling : environ 70 degrés de chaque côté. */
 	private static final double FRONT = 0.35;
+
+	/** Chances sur cent qu'il gobe un projectile. Les autres le touchent normalement. */
+	private static final int APPETITE = 50;
 
 	private final Seedling seedling;
 	private final List<ItemStack> tridents = new ArrayList<>();
@@ -45,7 +48,12 @@ final class SeedlingMouth {
 	boolean canSwallow(Projectile projectile) {
 		SeedlingAction action = seedling.action();
 		return digestion == 0 && seedling.isAlive() && action != SeedlingAction.STUN && action != SeedlingAction.BITE
-			&& !(projectile instanceof FishingHook) && isInFront(projectile);
+			&& !(projectile instanceof FishingHook) && isInFront(projectile) && isTempting(projectile);
+	}
+
+	/** Le hasard vient des identifiants : la réponse reste la même pour un projectile donné, de loin comme à l'impact. */
+	private boolean isTempting(Projectile projectile) {
+		return Math.floorMod(projectile.getUUID().hashCode() ^ seedling.getUUID().hashCode(), 100) < APPETITE;
 	}
 
 	/** Vrai si un projectile qu'il peut avaler va le toucher dans un instant. */

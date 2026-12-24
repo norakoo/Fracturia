@@ -3,12 +3,12 @@ package com.norako.fracturia.dimension.sift.entity.seedling;
 import java.util.EnumSet;
 import net.minecraft.world.entity.ai.goal.Goal;
 
-/** De temps en temps, il s'assoit et ne fait plus rien. */
+/** Au hasard, quand il ne va nulle part, il s'assoit au lieu de rester debout. */
 final class SeedlingRestGoal extends Goal {
 	/** Une chance sur tant, à chaque essai (dix par seconde). */
-	private static final int RARITY = 300;
-	private static final int MIN_TICKS = 160;
-	private static final int MAX_TICKS = 400;
+	private static final int RARITY = 80;
+	private static final int MIN_TICKS = 120;
+	private static final int MAX_TICKS = 300;
 
 	private final Seedling seedling;
 	private long end;
@@ -20,7 +20,7 @@ final class SeedlingRestGoal extends Goal {
 
 	@Override
 	public boolean canUse() {
-		return seedling.getTarget() == null && seedling.onGround() && !seedling.isInWater() && seedling.action() == SeedlingAction.NONE
+		return seedling.getTarget() == null && seedling.getNavigation().isDone() && seedling.onGround() && !seedling.isInWater() && seedling.action() == SeedlingAction.NONE
 			&& seedling.getRandom().nextInt(RARITY) == 0;
 	}
 

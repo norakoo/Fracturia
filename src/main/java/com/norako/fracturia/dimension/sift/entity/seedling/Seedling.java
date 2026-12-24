@@ -10,6 +10,7 @@ import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.registry.FracturiaTags;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -50,6 +51,8 @@ import net.minecraft.world.phys.Vec3;
  */
 public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 	private static final EntityDataAccessor<Integer> ACTION = SynchedEntityData.defineId(Seedling.class, EntityDataSerializers.INT);
+	/** Compte les bonds, pour que l'animation reparte pile avec chacun. */
+	private static final EntityDataAccessor<Integer> HOPS = SynchedEntityData.defineId(Seedling.class, EntityDataSerializers.INT);
 
 	/** Moment où la gueule se referme pendant la morsure. */
 	private static final int BITE_HIT = 11;
@@ -57,16 +60,29 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 	private static final double STROLL_SPEED = 0.8;
 	private static final float CHASE_RANGE = 24.0F;
 
-	/** Pas plus de deux groupes au même endroit. */
-	private static final int MAX_NEARBY = 8;
-	private static final double CROWD_RANGE = 32.0;
+	/** Élan vers le haut d'un bond, et de quoi monter un bloc. */
+	private static final double HOP_POWER = 0.22;
+	private static final double CLIMB_POWER = 0.44;
+	/** Il rebondit sur ses pattes avant de quitter le sol. */
+	private static final int HOP_START = 3;
+
+	/** Combien vivent au même endroit, et une chance sur combien qu'un nouveau groupe arrive à chaque essai du jeu. */
+	private static final int MAX_NEARBY = 3;
+	private static final int GROUP_RARITY = 400;
+	/** Les mêmes réglages dans ses biomes préférés. */
+	private static final int MAX_NEARBY_AT_HOME = 6;
+	private static final int GROUP_RARITY_AT_HOME = 130;
+	/** Taille de cet endroit : large, mais peu épais, pour que ceux des grottes ne comptent pas pour la surface. */
+	private static final double CROWD_RANGE = 64.0;
+	private static final double CROWD_HEIGHT = 24.0;
+	private static final double GROUP_RANGE = 12.0;
 
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation IDLE_AGGRESSIVE = RawAnimation.begin().thenLoop("idle_aggressive");
 	private static final RawAnimation SIT = RawAnimation.begin().thenLoop("sit");
-	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
 	private static final RawAnimation RUN = RawAnimation.begin().thenLoop("run");
 	private static final RawAnimation STUN = RawAnimation.begin().thenLoop("stun");
+	private static final RawAnimation HOP = RawAnimation.begin().thenPlayAndHold("hop");
 	private static final RawAnimation BITE = RawAnimation.begin().thenPlayAndHold("bite");
 	private static final RawAnimation OPEN_MOUTH = RawAnimation.begin().thenPlayAndHold("open_mouth");
 	private static final RawAnimation SWALLOW = RawAnimation.begin().thenPlayAndHold("swallow");
@@ -77,10 +93,15 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private final SeedlingMouth mouth = new SeedlingMouth(this);
 	private int actionTicks;
+	private Vec3 landing = Vec3.ZERO;
+	private boolean climbing;
+	/** Côté client : le dernier bond animé. */
+	private int shownHop;
 
 	public Seedling(EntityType<? extends Seedling> type, Level level) {
 		super(type, level);
 		xpReward = 3;
+		moveControl = new SeedlingMoveControl(this);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -100,8 +121,18 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 			return true;
 		}
 		BlockState ground = level.getBlockState(pos.below());
-		return (ground.is(FracturiaTags.SIFT_GROUND) || ground.is(FracturiaTags.SCULK_SPREADS_ON))
-			&& level.getEntitiesOfClass(Seedling.class, new AABB(pos).inflate(CROWD_RANGE)).size() < MAX_NEARBY;
+		return (ground.is(FracturiaTags.SIFT_GROUND) || ground.is(FracturiaTags.SCULK_SPREADS_ON)) && hasRoom(level, pos, random);
+	}
+
+	/** Un nouveau groupe arrive rarement, mais une fois le premier là, les autres le rejoignent sans attendre. */
+	private static boolean hasRoom(ServerLevelAccessor level, BlockPos pos, RandomSource random) {
+		boolean home = level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES);
+		List<Seedling> neighbours = level.getEntitiesOfClass(Seedling.class, new AABB(pos).inflate(CROWD_RANGE, CROWD_HEIGHT, CROWD_RANGE));
+		if (neighbours.size() >= (home ? MAX_NEARBY_AT_HOME : MAX_NEARBY)) {
+			return false;
+		}
+		return neighbours.stream().anyMatch(seedling -> seedling.blockPosition().closerThan(pos, GROUP_RANGE))
+			|| random.nextInt(home ? GROUP_RARITY_AT_HOME : GROUP_RARITY) == 0;
 	}
 
 	/** Les monstres fuient la lumière, or le Sift est toujours éclairé : lui s'y plaît partout. */
@@ -126,6 +157,7 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 	protected void defineSynchedData(SynchedEntityData.Builder entityData) {
 		super.defineSynchedData(entityData);
 		entityData.define(ACTION, SeedlingAction.NONE.ordinal());
+		entityData.define(HOPS, 0);
 	}
 
 	@Override
@@ -149,6 +181,15 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 		begin(SeedlingAction.BITE);
 	}
 
+	/** Bondit vers un point tout proche. */
+	void hop(Vec3 landing, boolean climbing) {
+		this.landing = landing;
+		this.climbing = climbing;
+		face(landing.subtract(position()));
+		begin(SeedlingAction.HOP);
+		entityData.set(HOPS, entityData.get(HOPS) + 1);
+	}
+
 	@Override
 	public void aiStep() {
 		if (level() instanceof ServerLevel level && isAlive()) {
@@ -168,6 +209,7 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 				}
 			}
 			case SWALLOW -> chew();
+			case HOP -> glide();
 			case NONE, SIT -> {
 				if (mouth.seesProjectile(level)) {
 					begin(SeedlingAction.OPEN_MOUTH);
@@ -176,9 +218,29 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 			default -> {
 			}
 		}
-		if (action.ticks() > 0 && action == action() && actionTicks >= action.ticks()) {
+		if (action.ticks() > 0 && action == action() && actionTicks >= action.ticks() && !isMidHop()) {
 			begin(SeedlingAction.NONE);
 		}
+	}
+
+	private boolean isMidHop() {
+		return action() == SeedlingAction.HOP && !onGround() && !isInWater();
+	}
+
+	/** Avance d'un pas égal jusqu'au point visé, même s'il a d'abord buté contre un bloc à monter. */
+	private void glide() {
+		if (hurtTime > 0) {
+			return;
+		}
+		double rise = getDeltaMovement().y;
+		if (actionTicks == HOP_START) {
+			rise = climbing ? CLIMB_POWER : HOP_POWER;
+			playSound(SoundEvents.RABBIT_JUMP, 0.3F, getVoicePitch());
+		}
+		Vec3 way = landing.subtract(position()).multiply(1.0, 0.0, 1.0);
+		Vec3 step = way.scale(1.0 / Math.max(1, SeedlingAction.HOP.ticks() + 1 - actionTicks));
+		setDeltaMovement(step.x, rise, step.z);
+		needsSync = true;
 	}
 
 	/** La cible a pu s'écarter depuis le début de la morsure. */
@@ -309,8 +371,12 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 		SeedlingAction action = seedling.action();
 		test.controller().setTransitionTicks(action.isPlanted() && action != SeedlingAction.STUN ? SNAPPY : SMOOTH);
 		test.setControllerSpeed(1.0F);
+		if (action == SeedlingAction.HOP) {
+			seedling.restartHop(test.controller());
+		}
 		return test.setAndContinue(switch (action) {
 			case SIT -> SIT;
+			case HOP -> HOP;
 			case BITE -> BITE;
 			case STUN -> STUN;
 			case OPEN_MOUTH -> OPEN_MOUTH;
@@ -319,14 +385,23 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 		});
 	}
 
-	/** Les pattes vont plus ou moins vite selon la vitesse réelle. */
-	private RawAnimation gait(AnimationTest<Seedling> test) {
-		if (!test.isMoving()) {
-			return isAggressive() ? IDLE_AGGRESSIVE : IDLE;
+	/** Un bond en suit un autre : l'animation reprend au début, sans fondu puisqu'elle finit comme elle commence. */
+	private void restartHop(AnimationController<Seedling> controller) {
+		int hop = entityData.get(HOPS);
+		if (hop != shownHop && HOP.equals(controller.getCurrentRawAnimation())) {
+			controller.reset();
+			controller.setTransitionTicks(0);
 		}
-		float speed = walkAnimation.speed();
-		test.setControllerSpeed(Mth.clamp(speed * (isAggressive() ? 3.0F : 6.0F), 0.8F, 2.0F));
-		return isAggressive() ? RUN : WALK;
+		shownHop = hop;
+	}
+
+	/** En chasse, les pattes vont plus ou moins vite selon la vitesse réelle. Sinon il se déplace par bonds, ou nage. */
+	private RawAnimation gait(AnimationTest<Seedling> test) {
+		if (test.isMoving() && (isAggressive() || isInWater())) {
+			test.setControllerSpeed(Mth.clamp(walkAnimation.speed() * 3.0F, 0.8F, 2.0F));
+			return RUN;
+		}
+		return isAggressive() ? IDLE_AGGRESSIVE : IDLE;
 	}
 
 	@Override

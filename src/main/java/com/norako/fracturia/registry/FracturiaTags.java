@@ -3,10 +3,11 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Étiquettes de blocs de Fracturia, rangées par dimension.
+ * Étiquettes de blocs et de biomes de Fracturia, rangées par dimension.
  */
 public final class FracturiaTags {
 	// ===== THE SIFT =====
@@ -15,11 +16,17 @@ public final class FracturiaTags {
 	public static final TagKey<Block> SIFT_GROUND = block("sift_ground");
 	/** Les roches et les sols que le Sculk recouvre dans les profondeurs du Sift. */
 	public static final TagKey<Block> SCULK_SPREADS_ON = block("sculk_spreads_on");
+	/** Les biomes où les Seedlings sont les plus nombreux. */
+	public static final TagKey<Biome> SEEDLING_HOMES = biome("seedling_homes");
 
 	private FracturiaTags() {
 	}
 
 	private static TagKey<Block> block(String name) {
 		return TagKey.create(Registries.BLOCK, Fracturia.id(name));
+	}
+
+	private static TagKey<Biome> biome(String name) {
+		return TagKey.create(Registries.BIOME, Fracturia.id(name));
 	}
 }
