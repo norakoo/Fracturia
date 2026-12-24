@@ -28,8 +28,8 @@ public final class HdBossBarStyles {
 	public static void registerDefaults() {
 		Identifier testBoss = Fracturia.id("test_boss");
 		register(testBoss, HdBossBarStyle.builder(testBoss, 2167, 298, 164, 2003).build());
-		register(WardenBossBar.STYLE, HdBossBarStyle.builder(WardenBossBar.STYLE, 2200, 420, 176, 2024)
-			.title(WardenBossBar.NAME, 1800, 200, 190)
+		register(WardenBossBar.STYLE, HdBossBarStyle.builder(WardenBossBar.STYLE, 206, 23, 12, 194)
+			.title(WardenBossBar.NAME, 112, 13, 112)
 			.back()
 			.nameColor(0x9FF4EE)
 			// Vie perdue : la même sève, éteinte.
