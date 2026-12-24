@@ -22,11 +22,6 @@ public final class WardenDeath {
 	}
 
 	public static void tick(ServerLevel level, Warden warden, int elapsed) {
-		if (elapsed == FALL) {
-			warden.playSound(SoundEvents.MACE_SMASH_GROUND, 2.0F, 0.5F);
-		} else if (elapsed == SINK) {
-			warden.playSound(SoundEvents.WARDEN_DIG, 2.0F, 0.6F);
-		}
 		int since = elapsed - FALL - 3;
 		if (since >= 0 && since % SOUL_INTERVAL == 0 && since / SOUL_INTERVAL < SOULS) {
 			double x = warden.getX() + Mth.nextDouble(warden.getRandom(), -0.8, 0.8);

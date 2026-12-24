@@ -34,7 +34,6 @@ public final class WardenCombat {
 	private static final int SWEEP_FIRST = 10;
 	private static final int SWEEP_SECOND = 20;
 	private static final int SLAM_HIT = 19;
-	private static final int SCREAM_SOUND = 12;
 	private static final int SCREAM_HIT = 16;
 	private static final int SONIC_SHOT = 34;
 	private static final int SURFACE_BURST = 12;
@@ -148,7 +147,6 @@ public final class WardenCombat {
 		nextStun = level.getGameTime() + WardenMove.STUN.ticks() + STUN_COOLDOWN;
 		warden.getBrain().stopAll(level, warden);
 		begin(WardenMove.STUN, null);
-		warden.playSound(SoundEvents.WARDEN_HURT, 5.0F, 0.5F);
 		Vec3 chest = warden.position().add(front().scale(0.6)).add(0.0, 1.6, 0.0);
 		level.sendParticles(ParticleTypes.SCULK_SOUL, chest.x, chest.y, chest.z, 12, 0.2, 0.2, 0.2, 0.06);
 	}
@@ -174,7 +172,6 @@ public final class WardenCombat {
 				nextBurrow = now + BURROW_COOLDOWN;
 				warden.getBrain().stopAll(level, warden);
 				begin(WardenMove.BURROW, target);
-				warden.playSound(SoundEvents.WARDEN_DIG, 5.0F, 1.0F);
 			}
 		}
 	}
@@ -226,9 +223,7 @@ public final class WardenCombat {
 			}
 			case SCREAM -> {
 				aim(elapsed, SCREAM_HIT);
-				if (elapsed == SCREAM_SOUND) {
-					warden.playSound(SoundEvents.WARDEN_ROAR, 3.0F, 1.0F);
-				} else if (elapsed == SCREAM_HIT) {
+				if (elapsed == SCREAM_HIT) {
 					scream(level);
 				}
 			}
@@ -253,7 +248,6 @@ public final class WardenCombat {
 		}
 		if (since == 0) {
 			impact = warden.position().add(front().scale(SLAM_DISTANCE));
-			warden.playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 3.0F, 0.6F);
 		}
 		if (impact == null) {
 			return;
@@ -294,12 +288,9 @@ public final class WardenCombat {
 			}
 		}
 		begin(WardenMove.SURFACE, target);
-		warden.playSound(SoundEvents.WARDEN_DIG, 5.0F, 0.7F);
 	}
 
 	private void burst(ServerLevel level) {
-		warden.playSound(SoundEvents.WARDEN_ANGRY, 5.0F, 0.8F);
-		warden.playSound(SoundEvents.MACE_SMASH_GROUND, 2.0F, 0.6F);
 		ring(level, warden.position(), 1.2);
 		for (LivingEntity enemy : enemies(level, BURST_RANGE)) {
 			land(level, enemy, BURST_DAMAGE, 0.6, 0.5);

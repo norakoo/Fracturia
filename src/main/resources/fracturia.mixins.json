@@ -22,7 +22,9 @@
 		"sift.WardenCombatMixin",
 		"sift.WardenEmergeDurationMixin",
 		"sift.WardenEmergeRoarMixin",
-		"sift.WardenSonicBoomMixin"
+		"sift.WardenSniffingMixin",
+		"sift.WardenSonicBoomMixin",
+		"sift.WardenSoundsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
