@@ -1,0 +1,59 @@
+package com.norako.fracturia.client.dimension.sift.effect;
+
+import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.client.dimension.sift.entity.WardenMotion;
+import com.norako.fracturia.dimension.sift.entity.WardenMove;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.monster.warden.Warden;
+
+/** Pendant le cri d'un Warden proche, du Sculk pulse sur les bords de l'écran. */
+public final class ScreamOverlay {
+	private static final Identifier TEXTURE = Fracturia.id("textures/gui/sift/warden_scream.png");
+	private static final int WIDTH = 160;
+	private static final int HEIGHT = 90;
+	/** Portée du cri. */
+	private static final double RANGE = 12.0;
+	private static final float START = 14.0F;
+	private static final float END = 46.0F;
+
+	private ScreamOverlay() {
+	}
+
+	public static void register() {
+		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Fracturia.id("warden_scream"),
+			(graphics, deltaTracker) -> extract(graphics, deltaTracker.getGameTimeDeltaPartialTick(false)));
+	}
+
+	private static void extract(GuiGraphicsExtractor graphics, float partialTick) {
+		Minecraft minecraft = Minecraft.getInstance();
+		if (minecraft.level == null || minecraft.player == null) {
+			return;
+		}
+		float strength = 0.0F;
+		for (Warden warden : minecraft.level.getEntitiesOfClass(Warden.class, minecraft.player.getBoundingBox().inflate(RANGE))) {
+			WardenMotion motion = WardenMotion.of(warden, partialTick);
+			if (motion.move() == WardenMove.SCREAM && warden.closerThan(minecraft.player, RANGE)) {
+				strength = Math.max(strength, strength(motion.seconds() * 20.0F));
+			}
+		}
+		if (strength <= 0.0F) {
+			return;
+		}
+		// L'image déborde un peu et se resserre à chaque pulsation.
+		int margin = Math.round((1.0F - strength) * 0.12F * graphics.guiWidth());
+		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, -margin, -margin, 0.0F, 0.0F, graphics.guiWidth() + 2 * margin, graphics.guiHeight() + 2 * margin,
+			WIDTH, HEIGHT, WIDTH, HEIGHT, ARGB.white(strength));
+	}
+
+	private static float strength(float ticks) {
+		float envelope = Mth.clamp((ticks - START) / 3.0F, 0.0F, 1.0F) * Mth.clamp((END - ticks) / 12.0F, 0.0F, 1.0F);
+		return envelope * (0.72F + 0.28F * Mth.sin(ticks * Mth.TWO_PI / 5.0F));
+	}
+}

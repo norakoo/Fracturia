@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
  */
 public record WardenMotion(@Nullable WardenMove move, boolean dead, float seconds) {
 	public static final RenderStateDataKey<WardenMotion> KEY = RenderStateDataKey.create(() -> "fracturia:warden_motion");
-	static final WardenMotion NONE = new WardenMotion(null, false, 0.0F);
+	public static final WardenMotion NONE = new WardenMotion(null, false, 0.0F);
 
 	/** Battements du cœur, en secondes, pendant la charge de l'onde sonique puis pendant la mort. */
 	private static final float[] CHARGE_BEATS = {0.3F, 0.72F, 1.05F, 1.29F, 1.46F, 1.6F};
@@ -42,7 +42,7 @@ public record WardenMotion(@Nullable WardenMove move, boolean dead, float second
 		}
 	}
 
-	static WardenMotion of(Warden warden, float partialTicks) {
+	public static WardenMotion of(Warden warden, float partialTicks) {
 		if (warden.deathTime > 0) {
 			return new WardenMotion(null, true, (warden.deathTime + partialTicks) / 20.0F);
 		}

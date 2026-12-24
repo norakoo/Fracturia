@@ -1,6 +1,7 @@
 package com.norako.fracturia.client;
 
 import com.norako.fracturia.client.config.FracturiaClientConfig;
+import com.norako.fracturia.client.dimension.sift.effect.ScreamOverlay;
 import com.norako.fracturia.client.dimension.sift.entity.EchoGolemRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.SoulwillowBoats;
 import com.norako.fracturia.client.dimension.sift.entity.WanderingSoulRenderer;
@@ -39,6 +40,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		FracturiaClientConfig.load();
 		HdBossBarStyles.registerDefaults();
 		SiftVeins.register();
+		ScreamOverlay.register();
 		SiftSky.register();
 		SoulLantern.register();
 		TideBanner.register();
