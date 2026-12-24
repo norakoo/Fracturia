@@ -13,7 +13,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.behavior.warden.SonicBoom;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
@@ -55,6 +57,16 @@ public final class WardenCombat {
 	private static final double WAVE_LIFT = 0.65;
 	private static final double SCREAM_RANGE = 12.0;
 	private static final double SCREAM_PUSH = 0.9;
+	/** Le rayon sonique avance avec sa spirale lumineuse et blesse quand il atteint sa cible. */
+	private static final double BEAM_SPEED = 4.0;
+	private static final int BEAM_TICKS = 14;
+	private static final double BEAM_RANGE = 15.0;
+	private static final double BEAM_HEIGHT = 20.0;
+	/** Il se prolonge derrière la cible. */
+	private static final double BEAM_OVERSHOOT = 7.0;
+	private static final float BEAM_DAMAGE = 10.0F;
+	private static final double BEAM_PUSH = 2.5;
+	private static final double BEAM_LIFT = 0.5;
 	private static final double BURST_RANGE = 2.5;
 	private static final float BURST_DAMAGE = 0.5F;
 
@@ -83,6 +95,7 @@ public final class WardenCombat {
 	private long nextStun;
 	private @Nullable LivingEntity prey;
 	private @Nullable Vec3 impact;
+	private @Nullable LivingEntity beamTarget;
 
 	public WardenCombat(Warden warden) {
 		this.warden = warden;
@@ -96,6 +109,9 @@ public final class WardenCombat {
 			}
 			return;
 		}
+		if (warden.hasPose(Pose.SNIFFING) || warden.hasPose(Pose.ROARING)) {
+			standStill();
+		}
 		if (action == null) {
 			hunt(level);
 			return;
@@ -107,10 +123,14 @@ public final class WardenCombat {
 			return;
 		}
 		if (move.isPlanted()) {
-			warden.getNavigation().stop();
-			warden.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+			standStill();
 		}
 		perform(level, move, elapsed);
+	}
+
+	private void standStill() {
+		warden.getNavigation().stop();
+		warden.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
 	}
 
 	/** Sa cible est à portée de bras : choisit un coup. Les dégâts viendront à l'impact. */
@@ -231,6 +251,10 @@ public final class WardenCombat {
 				prey = warden.getTarget();
 				nextSonic = level.getGameTime() + SONIC_COOLDOWN;
 				aim(elapsed, SONIC_SHOT);
+				if (elapsed >= SONIC_SHOT - 2 * COMMIT && elapsed < SONIC_SHOT + BEAM_TICKS && prey != null) {
+					lookAlongBeam(prey);
+				}
+				sonicBeam(level, elapsed - SONIC_SHOT);
 			}
 			case SURFACE -> {
 				if (elapsed == SURFACE_BURST) {
@@ -261,6 +285,51 @@ public final class WardenCombat {
 				land(level, enemy, since == 0 ? 1.0F : WAVE_DAMAGE, 0.4, WAVE_LIFT);
 			}
 		}
+	}
+
+	/** Remplace le tir du jeu, qui blessait d'un coup, avant que le rayon n'arrive. */
+	private void sonicBeam(ServerLevel level, int since) {
+		if (since < 0) {
+			beamTarget = null;
+			return;
+		}
+		if (since == 0) {
+			struck.clear();
+			beamTarget = prey != null && warden.canTargetEntity(prey) && warden.closerThan(prey, BEAM_RANGE, BEAM_HEIGHT) ? prey : null;
+			if (beamTarget != null) {
+				warden.playSound(SoundEvents.WARDEN_SONIC_BOOM, 3.0F, 1.0F);
+			}
+		}
+		if (beamTarget == null) {
+			return;
+		}
+		Vec3 chest = chest();
+		Vec3 path = beamTarget.getEyePosition().subtract(chest);
+		Vec3 direction = path.normalize();
+		double front = 1.0 + since * BEAM_SPEED;
+		double previous = since == 0 ? 0.0 : front - BEAM_SPEED;
+		for (double distance = previous + 1.0; distance <= Math.min(front, path.length() + BEAM_OVERSHOOT); distance++) {
+			Vec3 point = chest.add(direction.scale(distance));
+			level.sendParticles(ParticleTypes.SONIC_BOOM, point.x, point.y, point.z, 1, 0.0, 0.0, 0.0, 0.0);
+		}
+		if (front >= path.length() && struck.add(beamTarget) && warden.canTargetEntity(beamTarget)
+			&& beamTarget.hurtServer(level, level.damageSources().sonicBoom(warden), BEAM_DAMAGE)) {
+			double resistance = resistance(beamTarget);
+			beamTarget.push(direction.x * BEAM_PUSH * resistance, direction.y * BEAM_LIFT * resistance, direction.z * BEAM_PUSH * resistance);
+			beamTarget.syncVelocity = true;
+		}
+	}
+
+	/** La spirale suit son regard : dans le jeu, il fixe les pieds de sa cible alors que le rayon vise ses yeux. */
+	private void lookAlongBeam(LivingEntity target) {
+		Vec3 path = target.getEyePosition().subtract(chest());
+		float yaw = (float) (Mth.atan2(path.z, path.x) * Mth.RAD_TO_DEG) - 90.0F;
+		warden.setYHeadRot(Mth.rotateIfNecessary(yaw, warden.yBodyRot, 45.0F));
+		warden.setXRot((float) (-Mth.atan2(path.y, path.horizontalDistance()) * Mth.RAD_TO_DEG));
+	}
+
+	private Vec3 chest() {
+		return warden.position().add(warden.getAttachments().get(EntityAttachment.WARDEN_CHEST, 0, warden.getYRot()));
 	}
 
 	private void scream(ServerLevel level) {

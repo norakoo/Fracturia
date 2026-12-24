@@ -5,6 +5,7 @@ import com.norako.fracturia.dimension.sift.entity.warden.WardenMove;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.renderer.entity.state.WardenRenderState;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.warden.Warden;
 import org.jspecify.annotations.Nullable;
 
@@ -28,6 +29,7 @@ public record WardenMotion(@Nullable WardenMove move, boolean dead, float second
 		state.setData(KEY, motion);
 		// Le jeu lance encore sa propre animation d'onde sonique : la nôtre la remplace.
 		state.sonicBoomAnimationState.stop();
+		stopFinished(state);
 		if (motion.dead) {
 			state.roarAnimationState.stop();
 			state.sniffAnimationState.stop();
@@ -39,6 +41,19 @@ public record WardenMotion(@Nullable WardenMove move, boolean dead, float second
 			state.heartAnimation = pulse(DEATH_BEATS, motion.seconds);
 		} else if (motion.move == WardenMove.SONIC_BOOM) {
 			state.heartAnimation = Math.max(state.heartAnimation, pulse(CHARGE_BEATS, motion.seconds));
+		}
+	}
+
+	/** Le jeu n'arrête jamais ces animations : interrompues, elles se mélangeaient aux suivantes. */
+	private static void stopFinished(WardenRenderState state) {
+		if (!state.hasPose(Pose.EMERGING)) {
+			state.emergeAnimationState.stop();
+		}
+		if (!state.hasPose(Pose.SNIFFING)) {
+			state.sniffAnimationState.stop();
+		}
+		if (!state.hasPose(Pose.ROARING)) {
+			state.roarAnimationState.stop();
 		}
 	}
 

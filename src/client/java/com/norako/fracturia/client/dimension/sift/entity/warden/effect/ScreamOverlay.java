@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.warden.Warden;
 
 /** Quand un Warden proche crie, au combat ou en sortant du sol, du Sculk pulse sur les bords de l'écran. */
@@ -23,6 +24,9 @@ public final class ScreamOverlay {
 	private static final double RANGE = 12.0;
 	private static final float START = 14.0F;
 	private static final float END = 46.0F;
+	/** Le cri qu'il pousse en repérant une cible. */
+	private static final float ROAR_START = 28.0F;
+	private static final float ROAR_END = 66.0F;
 
 	private ScreamOverlay() {
 	}
@@ -56,6 +60,9 @@ public final class ScreamOverlay {
 		WardenMotion motion = WardenMotion.of(warden, partialTick);
 		if (motion.move() == WardenMove.SCREAM) {
 			return pulse(motion.seconds() * 20.0F, START, END);
+		}
+		if (motion == WardenMotion.NONE && warden.hasPose(Pose.ROARING)) {
+			return pulse(warden.roarAnimationState.getTimeInMillis(warden.tickCount + partialTick) / 50.0F, ROAR_START, ROAR_END);
 		}
 		if (motion == WardenMotion.NONE && warden.emergeAnimationState.isStarted()) {
 			return pulse(warden.emergeAnimationState.getTimeInMillis(warden.tickCount + partialTick) / 50.0F, WardenEmergence.ROAR_START, WardenEmergence.ROAR_END);

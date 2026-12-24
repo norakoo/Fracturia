@@ -1,5 +1,6 @@
 package com.norako.fracturia.mixin.sift;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.norako.fracturia.dimension.sift.entity.warden.WardenAction;
 import com.norako.fracturia.dimension.sift.entity.warden.WardenMove;
 import net.minecraft.server.level.ServerLevel;
@@ -25,5 +26,13 @@ abstract class WardenSonicBoomMixin {
 	@Inject(method = "start(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/monster/warden/Warden;J)V", at = @At("TAIL"))
 	private void fracturia$charge(ServerLevel level, Warden warden, long time, CallbackInfo info) {
 		WardenAction.begin(warden, WardenMove.SONIC_BOOM);
+	}
+
+	/** Fait croire que le tir est déjà parti : WardenCombat s'en charge, au rythme du rayon. */
+	@ModifyExpressionValue(method = "tick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/monster/warden/Warden;J)V",
+		at = @At(value = "INVOKE", ordinal = 1,
+			target = "Lnet/minecraft/world/entity/ai/Brain;hasMemoryValue(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;)Z"))
+	private boolean fracturia$noVanillaShot(boolean shot) {
+		return true;
 	}
 }
