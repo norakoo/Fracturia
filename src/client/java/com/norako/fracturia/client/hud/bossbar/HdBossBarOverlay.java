@@ -66,7 +66,7 @@ public final class HdBossBarOverlay {
 			BossBarAnimation animation = ANIMATIONS.get(event.getId());
 			if (animation != null) {
 				HdBossBarRenderer.extract(graphics, font, centerX, top, animation);
-				top += HdBossBarRenderer.height(animation.style(), font) + HD_GAP;
+				top += HdBossBarRenderer.height(animation, font) + HD_GAP;
 			} else {
 				int barY = top + VANILLA_NAME_OFFSET;
 				overlay.fracturia$extractVanillaBar(graphics, centerX - VANILLA_BAR_HALF_WIDTH, barY, event);
@@ -80,7 +80,7 @@ public final class HdBossBarOverlay {
 		for (BossBarAnimation animation : ANIMATIONS.values()) {
 			if (animation.isRemoving() && top + VANILLA_NAME_OFFSET < limit) {
 				HdBossBarRenderer.extract(graphics, font, centerX, top, animation);
-				top += HdBossBarRenderer.height(animation.style(), font) + HD_GAP;
+				top += HdBossBarRenderer.height(animation, font) + HD_GAP;
 			}
 		}
 

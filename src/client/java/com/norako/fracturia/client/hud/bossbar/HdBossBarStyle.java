@@ -2,17 +2,21 @@ package com.norako.fracturia.client.hud.bossbar;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Apparence d'une barre de boss haute définition : ses textures et sa géométrie.
  *
- * <p>Une barre HD se compose de trois calques, tous à la même taille (en pixels de texture) :
+ * <p>Une barre HD se compose de calques, tous à la même taille (en pixels de texture) :
  * <ol>
+ *   <li>{@code back} (facultatif) : le fond du canal, dessiné sous le remplissage ;</li>
  *   <li>{@code fill} : le remplissage (la vie), transparent partout sauf dans le canal de la barre ;</li>
  *   <li>{@code frame} : le cadre et les ornements, avec le canal transparent, dessiné par-dessus le remplissage ;</li>
  *   <li>{@code glow} (facultatif) : l'éclat du cristal central, dessiné par-dessus avec une pulsation.</li>
  * </ol>
  *
+ * @param title        nom dessiné à la main, ou {@code null} pour un texte normal
+ * @param back         texture du fond du canal, ou {@code null}
  * @param frame        texture du cadre (barre vide)
  * @param fill         texture du remplissage
  * @param glow         texture de l'éclat qui pulse, ou {@code null}
@@ -26,9 +30,11 @@ import net.minecraft.util.ARGB;
  * @param pulsePeriod  durée d'une pulsation du cristal, en secondes
  */
 public record HdBossBarStyle(
+	@Nullable HdBossBarTitle title,
+	@Nullable Identifier back,
 	Identifier frame,
 	Identifier fill,
-	Identifier glow,
+	@Nullable Identifier glow,
 	int textureWidth,
 	int textureHeight,
 	int fillLeft,
@@ -64,6 +70,8 @@ public record HdBossBarStyle(
 		private final int textureHeight;
 		private final int fillLeft;
 		private final int fillRight;
+		private @Nullable HdBossBarTitle title;
+		private boolean back;
 		private boolean glow = true;
 		private int displayWidth = 182;
 		private int trailColor = ARGB.color(170, 255, 255, 255);
@@ -76,6 +84,18 @@ public record HdBossBarStyle(
 			this.textureHeight = textureHeight;
 			this.fillLeft = fillLeft;
 			this.fillRight = fillRight;
+		}
+
+		/** Nom dessiné à la main ({@code title.png}), affiché tant que le boss s'appelle {@code text}. */
+		public Builder title(String text, int textureWidth, int textureHeight, int displayWidth) {
+			this.title = new HdBossBarTitle(texture("title"), text, textureWidth, textureHeight, displayWidth);
+			return this;
+		}
+
+		/** Ajoute un fond sous la vie ({@code back.png}). */
+		public Builder back() {
+			this.back = true;
+			return this;
 		}
 
 		public Builder noGlow() {
@@ -105,6 +125,7 @@ public record HdBossBarStyle(
 
 		public HdBossBarStyle build() {
 			return new HdBossBarStyle(
+				title, back ? texture("back") : null,
 				texture("frame"), texture("fill"), glow ? texture("glow") : null,
 				textureWidth, textureHeight, fillLeft, fillRight,
 				displayWidth, trailColor, nameColor, pulsePeriod

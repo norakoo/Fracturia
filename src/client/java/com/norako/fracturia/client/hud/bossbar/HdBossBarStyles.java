@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.hud.bossbar;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.dimension.sift.entity.WardenBossBar;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.resources.Identifier;
@@ -27,5 +28,14 @@ public final class HdBossBarStyles {
 	public static void registerDefaults() {
 		Identifier testBoss = Fracturia.id("test_boss");
 		register(testBoss, HdBossBarStyle.builder(testBoss, 2167, 298, 164, 2003).build());
+		register(WardenBossBar.STYLE, HdBossBarStyle.builder(WardenBossBar.STYLE, 2200, 420, 176, 2024)
+			.title(WardenBossBar.NAME, 1800, 200, 190)
+			.back()
+			.nameColor(0x9FF4EE)
+			// Vie perdue : la même sève, éteinte.
+			.trailColor(0xD0586C74)
+			// Le rythme de son cœur au repos.
+			.pulsePeriod(2.0f)
+			.build());
 	}
 }

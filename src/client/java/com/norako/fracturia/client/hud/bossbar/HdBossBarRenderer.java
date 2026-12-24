@@ -8,7 +8,7 @@ import net.minecraft.util.ARGB;
 import org.joml.Matrix3x2fStack;
 
 /**
- * Dessine une barre de boss HD : nom, remplissage, dégâts différés, cadre et éclat du cristal.
+ * Dessine une barre de boss HD : nom, fond, remplissage, dégâts différés, cadre et éclat du cristal.
  *
  * <p>Les textures sont dessinées à leur résolution d'origine dans un repère réduit à l'échelle
  * de l'interface : la barre garde ses proportions et sa finesse à toutes les échelles d'interface.
@@ -21,8 +21,8 @@ public final class HdBossBarRenderer {
 	}
 
 	/** Hauteur totale occupée par une barre (nom compris), en pixels d'interface. */
-	public static int height(HdBossBarStyle style, Font font) {
-		return font.lineHeight + NAME_GAP + Math.round(style.displayedHeight());
+	public static int height(BossBarAnimation animation, Font font) {
+		return nameHeight(animation, font) + Math.round(animation.style().displayedHeight());
 	}
 
 	/**
@@ -35,12 +35,16 @@ public final class HdBossBarRenderer {
 			return;
 		}
 
-		int nameColor = ARGB.color(Math.max(4, Math.round(alpha * 255)), style.nameColor());
-		graphics.centeredText(font, animation.name(), centerX, top, nameColor);
+		if (hasTitle(animation)) {
+			extractTitle(graphics, style.title(), centerX, top, alpha);
+		} else {
+			int nameColor = ARGB.color(Math.max(4, Math.round(alpha * 255)), style.nameColor());
+			graphics.centeredText(font, animation.name(), centerX, top, nameColor);
+		}
 
 		float scale = style.scale();
 		float left = centerX - style.displayedWidth() / 2.0f;
-		float barTop = top + font.lineHeight + NAME_GAP;
+		float barTop = top + nameHeight(animation, font);
 
 		Matrix3x2fStack pose = graphics.pose();
 		pose.pushMatrix();
@@ -54,6 +58,10 @@ public final class HdBossBarRenderer {
 		int trailX = style.fillLeft() + Math.round(animation.trail() * span);
 		int white = ARGB.white(alpha);
 
+		// 0. Fond du canal.
+		if (style.back() != null) {
+			graphics.blit(RenderPipelines.GUI_TEXTURED, style.back(), 0, 0, 0.0f, 0.0f, width, height, width, height, white);
+		}
 		// 1. Remplissage : la vie restante, coupée à droite.
 		if (shownX > 0) {
 			blit(graphics, style.fill(), 0, shownX, style, white);
@@ -70,6 +78,27 @@ public final class HdBossBarRenderer {
 			graphics.blit(RenderPipelines.GUI_TEXTURED, style.glow(), 0, 0, 0.0f, 0.0f, width, height, width, height, glow);
 		}
 
+		pose.popMatrix();
+	}
+
+	/** Le nom dessiné à la main ne sert que si le boss porte bien ce nom. */
+	private static boolean hasTitle(BossBarAnimation animation) {
+		HdBossBarTitle title = animation.style().title();
+		return title != null && title.text().equals(animation.name().getString());
+	}
+
+	private static int nameHeight(BossBarAnimation animation, Font font) {
+		return hasTitle(animation) ? animation.style().title().displayedHeight() : font.lineHeight + NAME_GAP;
+	}
+
+	private static void extractTitle(GuiGraphicsExtractor graphics, HdBossBarTitle title, int centerX, int top, float alpha) {
+		int width = title.textureWidth();
+		int height = title.textureHeight();
+		Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
+		pose.translate(centerX - title.displayWidth() / 2.0f, top);
+		pose.scale(title.scale(), title.scale());
+		graphics.blit(RenderPipelines.GUI_TEXTURED, title.texture(), 0, 0, 0.0f, 0.0f, width, height, width, height, ARGB.white(alpha));
 		pose.popMatrix();
 	}
 
