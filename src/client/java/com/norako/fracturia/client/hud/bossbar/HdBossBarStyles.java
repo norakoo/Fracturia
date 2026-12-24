@@ -1,7 +1,7 @@
 package com.norako.fracturia.client.hud.bossbar;
 
 import com.norako.fracturia.Fracturia;
-import com.norako.fracturia.dimension.sift.entity.WardenBossBar;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenBossBar;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.resources.Identifier;

@@ -1,17 +1,17 @@
 package com.norako.fracturia.client;
 
 import com.norako.fracturia.client.config.FracturiaClientConfig;
-import com.norako.fracturia.client.dimension.sift.effect.ScreamOverlay;
-import com.norako.fracturia.client.dimension.sift.entity.EchoGolemRenderer;
-import com.norako.fracturia.client.dimension.sift.entity.SoulwillowBoats;
-import com.norako.fracturia.client.dimension.sift.entity.WanderingSoulRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.boat.SoulwillowBoats;
+import com.norako.fracturia.client.dimension.sift.entity.echo_golem.EchoGolemRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.soul.WanderingSoulRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.warden.effect.ScreamOverlay;
 import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.dimension.sift.hud.SoulLantern;
 import com.norako.fracturia.client.dimension.sift.hud.TideBanner;
 import com.norako.fracturia.client.dimension.sift.ichor.IchorRenderer;
 import com.norako.fracturia.client.dimension.sift.particle.SiftMoteParticle;
 import com.norako.fracturia.client.dimension.sift.sky.SiftSky;
-import com.norako.fracturia.client.entity.boss.TestBossRenderer;
+import com.norako.fracturia.client.entity.boss.test.TestBossRenderer;
 import com.norako.fracturia.client.hud.bossbar.BossBarStyles;
 import com.norako.fracturia.client.hud.bossbar.HdBossBarOverlay;
 import com.norako.fracturia.client.hud.bossbar.HdBossBarStyles;

@@ -40,13 +40,14 @@ src/main/java/com/norako/fracturia/          code commun (serveur + client)
   lore/                canon : Exécuteurs Célestes, dimensions
   progression/         progression du joueur
   advancement/         compteurs des avancements
+  dimension/<nom>/entity/<entité>/   un dossier par entité (exemple : dimension/sift/entity/warden)
   entity/              commun à toutes les dimensions : boss/, projectile/
   corruption/          ability/ capacités, revival/ résurrection, variant/ format des JSON
   mixin/<catégorie>/   modifications de Minecraft
 
 src/client/java/com/norako/fracturia/client/ code client seulement
   FracturiaClient.java point d'entrée client
-  dimension/<nom>/     affichage propre à une dimension : entity/, hud/
+  dimension/<nom>/     affichage propre à une dimension : entity/<entité>/, hud/
   config/              réglages du joueur
   progression/         copie client de la progression
   entity/              rendu commun des créatures : boss/, corruption/
@@ -59,6 +60,7 @@ src/main/resources/
   assets/fracturia/textures/{block,item,entity}/<dimension>/   textures
   assets/fracturia/models/{block,item}/<dimension>/            modèles
   assets/fracturia/{blockstates,items}/                        à plat : Minecraft l'impose
+  assets/fracturia/textures/entity/<dimension>/<entité>/       textures des entités
   assets/fracturia/textures/entity/corrupted/<mob>/            textures des corrompus
   data/fracturia/advancement/<dimension>/                      succès
   data/fracturia/fracturia/corruption/<mob>.json               réglages des corrompus

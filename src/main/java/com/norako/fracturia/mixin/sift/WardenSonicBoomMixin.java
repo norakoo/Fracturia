@@ -1,7 +1,7 @@
 package com.norako.fracturia.mixin.sift;
 
-import com.norako.fracturia.dimension.sift.entity.WardenAction;
-import com.norako.fracturia.dimension.sift.entity.WardenMove;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenAction;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenMove;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.warden.SonicBoom;
 import net.minecraft.world.entity.monster.warden.Warden;

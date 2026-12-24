@@ -1,7 +1,7 @@
 package com.norako.fracturia.dimension.sift.soul;
 
 import com.norako.fracturia.corruption.Corruption;
-import com.norako.fracturia.dimension.sift.entity.WanderingSoul;
+import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.tide.SiftTide;
 import com.norako.fracturia.registry.FracturiaDimensions;
 import com.norako.fracturia.registry.FracturiaEntities;

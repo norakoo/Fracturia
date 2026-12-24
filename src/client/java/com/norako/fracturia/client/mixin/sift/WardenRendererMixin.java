@@ -1,8 +1,8 @@
 package com.norako.fracturia.client.mixin.sift;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.norako.fracturia.client.dimension.sift.effect.WardenEffects;
-import com.norako.fracturia.client.dimension.sift.entity.WardenMotion;
+import com.norako.fracturia.client.dimension.sift.entity.warden.WardenMotion;
+import com.norako.fracturia.client.dimension.sift.entity.warden.effect.WardenEffects;
 import net.minecraft.client.model.monster.warden.WardenModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

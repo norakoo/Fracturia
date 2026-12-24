@@ -1,7 +1,7 @@
 package com.norako.fracturia.mixin.sift;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.norako.fracturia.dimension.sift.entity.WardenEmergence;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenEmergence;
 import net.minecraft.world.entity.monster.warden.WardenAi;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

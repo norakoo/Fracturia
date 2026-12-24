@@ -1,6 +1,6 @@
 package com.norako.fracturia.mixin.sift;
 
-import com.norako.fracturia.dimension.sift.entity.WardenBossBar;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenBossBar;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;

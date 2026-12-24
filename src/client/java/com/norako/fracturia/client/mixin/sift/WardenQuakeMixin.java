@@ -1,7 +1,7 @@
 package com.norako.fracturia.client.mixin.sift;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.norako.fracturia.client.dimension.sift.entity.WardenQuake;
+import com.norako.fracturia.client.dimension.sift.entity.warden.WardenQuake;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import org.spongepowered.asm.mixin.Mixin;

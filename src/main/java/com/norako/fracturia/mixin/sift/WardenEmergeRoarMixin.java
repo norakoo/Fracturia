@@ -1,6 +1,6 @@
 package com.norako.fracturia.mixin.sift;
 
-import com.norako.fracturia.dimension.sift.entity.WardenEmergence;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenEmergence;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Pose;

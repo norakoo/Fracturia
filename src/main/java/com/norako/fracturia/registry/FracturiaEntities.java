@@ -1,9 +1,9 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
-import com.norako.fracturia.dimension.sift.entity.EchoGolem;
-import com.norako.fracturia.dimension.sift.entity.SiftWarden;
-import com.norako.fracturia.dimension.sift.entity.WanderingSoul;
+import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
+import com.norako.fracturia.dimension.sift.entity.warden.SiftWarden;
 import com.norako.fracturia.entity.boss.test.TestBoss;
 import com.norako.fracturia.entity.projectile.CorruptedWeb;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;

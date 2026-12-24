@@ -3,7 +3,7 @@ package com.norako.fracturia.registry;
 import com.mojang.serialization.Codec;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.corruption.variant.CorruptionState;
-import com.norako.fracturia.dimension.sift.entity.WardenAction;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenAction;
 import com.norako.fracturia.dimension.sift.soul.SoulReserve;
 import com.norako.fracturia.progression.PlayerProgress;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;

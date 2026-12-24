@@ -2,7 +2,7 @@ package com.norako.fracturia.dimension.sift.ritual;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.norako.fracturia.dimension.sift.entity.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;

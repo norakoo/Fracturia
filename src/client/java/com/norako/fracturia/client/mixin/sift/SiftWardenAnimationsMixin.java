@@ -1,10 +1,10 @@
 package com.norako.fracturia.client.mixin.sift;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.norako.fracturia.client.dimension.sift.entity.SiftWardenAnimations;
-import com.norako.fracturia.client.dimension.sift.entity.WardenAnimator;
-import com.norako.fracturia.client.dimension.sift.entity.WardenAttackAnimations;
-import com.norako.fracturia.client.dimension.sift.entity.WardenLifeAnimations;
+import com.norako.fracturia.client.dimension.sift.entity.warden.SiftWardenAnimations;
+import com.norako.fracturia.client.dimension.sift.entity.warden.WardenAnimator;
+import com.norako.fracturia.client.dimension.sift.entity.warden.WardenAttackAnimations;
+import com.norako.fracturia.client.dimension.sift.entity.warden.WardenLifeAnimations;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.monster.warden.WardenModel;

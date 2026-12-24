@@ -2,9 +2,9 @@ package com.norako.fracturia.mixin.sift;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import com.norako.fracturia.dimension.sift.entity.WardenAction;
-import com.norako.fracturia.dimension.sift.entity.WardenMove;
-import com.norako.fracturia.dimension.sift.entity.WardenSounds;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenAction;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenMove;
+import com.norako.fracturia.dimension.sift.entity.warden.WardenSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
