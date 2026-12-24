@@ -1,0 +1,206 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.seedling",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3,
+				"visible_bounds_offset": [0, 1, 0]
+			},
+			"bones": [
+				{
+					"name": "body",
+					"pivot": [0, 4, 0],
+					"cubes": [
+						{
+							"origin": [-5, 4, -5],
+							"size": [10, 4, 10],
+							"uv": [0, 14]
+						},
+						{
+							"origin": [-2.2, 8, -3.9],
+							"size": [0.8, 1, 0.8],
+							"uv": [50, 0]
+						},
+						{
+							"origin": [1.4, 8, -3.9],
+							"size": [0.8, 1, 0.8],
+							"uv": [50, 0]
+						}
+					]
+				},
+				{
+					"name": "head",
+					"parent": "body",
+					"pivot": [0, 8, 5],
+					"cubes": [
+						{
+							"origin": [-5, 8, -5],
+							"size": [10, 4, 10],
+							"uv": [0, 0]
+						},
+						{
+							"origin": [-3.8, 6.7, -3.9],
+							"size": [0.8, 1.3, 0.8],
+							"uv": [50, 0]
+						},
+						{
+							"origin": [3, 6.7, -3.9],
+							"size": [0.8, 1.3, 0.8],
+							"uv": [50, 0]
+						},
+						{
+							"origin": [-3.9, 7.1, -1],
+							"size": [0.8, 0.9, 0.8],
+							"uv": [50, 0]
+						},
+						{
+							"origin": [3.1, 7.1, -1],
+							"size": [0.8, 0.9, 0.8],
+							"uv": [50, 0]
+						}
+					]
+				},
+				{
+					"name": "right_big_leaf",
+					"parent": "head",
+					"pivot": [-5, 12, 4.9],
+					"cubes": [
+						{
+							"origin": [-8, 12, 4.9],
+							"size": [3, 3, 0],
+							"uv": {
+								"north": {
+									"uv": [40, 0],
+									"uv_size": [3, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "left_big_leaf",
+					"parent": "head",
+					"pivot": [5, 12, 4.9],
+					"cubes": [
+						{
+							"origin": [5, 12, 4.9],
+							"size": [3, 3, 0],
+							"uv": {
+								"north": {
+									"uv": [43, 0],
+									"uv_size": [-3, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "right_small_leaf",
+					"parent": "head",
+					"pivot": [-5, 12, 3],
+					"cubes": [
+						{
+							"origin": [-7, 12, 3],
+							"size": [2, 2, 0],
+							"uv": {
+								"north": {
+									"uv": [40, 4],
+									"uv_size": [2, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "left_small_leaf",
+					"parent": "head",
+					"pivot": [5, 12, 3],
+					"cubes": [
+						{
+							"origin": [5, 12, 3],
+							"size": [2, 2, 0],
+							"uv": {
+								"north": {
+									"uv": [42, 4],
+									"uv_size": [-2, 2]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "right_front_leg",
+					"pivot": [-1.5, 4, -2.5],
+					"cubes": [
+						{
+							"origin": [-3, 0, -4],
+							"size": [3, 5, 3],
+							"uv": [0, 28]
+						}
+					]
+				},
+				{
+					"name": "left_front_leg",
+					"pivot": [1.5, 4, -2.5],
+					"cubes": [
+						{
+							"origin": [0, 0, -4],
+							"size": [3, 5, 3],
+							"uv": [0, 28]
+						}
+					]
+				},
+				{
+					"name": "right_hind_leg",
+					"pivot": [-1.5, 4, 2.5],
+					"cubes": [
+						{
+							"origin": [-3, 0, 1],
+							"size": [3, 5, 3],
+							"uv": [12, 28]
+						}
+					]
+				},
+				{
+					"name": "left_hind_leg",
+					"pivot": [1.5, 4, 2.5],
+					"cubes": [
+						{
+							"origin": [0, 0, 1],
+							"size": [3, 5, 3],
+							"uv": [12, 28]
+						}
+					]
+				},
+				{
+					"name": "right_eyelid",
+					"parent": "head",
+					"pivot": [-3.5, 9.5, -4.4],
+					"cubes": [
+						{
+							"origin": [-4.9, 9, -4.9],
+							"size": [3.05, 1, 1],
+							"uv": [49, 9]
+						}
+					]
+				},
+				{
+					"name": "left_eyelid",
+					"parent": "head",
+					"pivot": [3.5, 9.5, -4.4],
+					"cubes": [
+						{
+							"origin": [1.85, 9, -4.9],
+							"size": [3.05, 1, 1],
+							"uv": [49, 9]
+						}
+					]
+				}
+			]
+		}
+	]
+}

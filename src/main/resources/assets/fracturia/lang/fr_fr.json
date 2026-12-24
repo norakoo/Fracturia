@@ -173,6 +173,7 @@
 	"entity.fracturia.echo_golem": "Echo Golem",
 	"entity.fracturia.sift_warden": "Warden",
 	"entity.fracturia.soul": "Âme",
+	"entity.fracturia.seedling": "Seedling",
 	"block.fracturia.ichor": "Ichor",
 	"item.fracturia.ichor_bucket": "Seau d'ichor",
 	"death.attack.fracturia.ichor": "L'ichor a dissous l'âme de %1$s",
@@ -304,5 +305,6 @@
 	"biome.fracturia.deep_sift_pillar_valley": "Vallée des Piliers profonde",
 	"item.fracturia.raw_resonite": "Résonite brute",
 	"item.fracturia.resonite_ingot": "Lingot de Résonite",
-	"item.fracturia.siftite_shard": "Éclat de Siftite"
+	"item.fracturia.siftite_shard": "Éclat de Siftite",
+	"item.fracturia.seedling_spawn_egg": "Œuf d'apparition de Seedling"
 }

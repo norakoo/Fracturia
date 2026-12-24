@@ -60,6 +60,7 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.MYCELITE_SIFTITE_ORE);
 				output.accept(FracturiaItems.SIFTITE_SHARD);
 				output.accept(FracturiaItems.ICHOR_BUCKET);
+				output.accept(FracturiaItems.SEEDLING_SPAWN_EGG);
 				output.accept(FracturiaBlocks.SOULWILLOW_LOG);
 				output.accept(FracturiaBlocks.SOULWILLOW_WOOD);
 				output.accept(FracturiaBlocks.STRIPPED_SOULWILLOW_LOG);

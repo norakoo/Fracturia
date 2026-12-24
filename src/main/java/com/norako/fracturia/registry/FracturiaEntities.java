@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.seedling.Seedling;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.entity.warden.SiftWarden;
 import com.norako.fracturia.entity.boss.test.TestBoss;
@@ -15,9 +16,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Registre des entités de Fracturia, rangées par dimension.
@@ -65,6 +69,12 @@ public final class FracturiaEntities {
 			.clientTrackingRange(6).updateInterval(2)
 	);
 
+	/** Le plus faible des Sifteurs. */
+	public static final EntityType<Seedling> SEEDLING = register(
+		"seedling",
+		EntityType.Builder.of(Seedling::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.75f, 0.8f).eyeHeight(0.55f).clientTrackingRange(8)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -109,5 +119,7 @@ public final class FracturiaEntities {
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(TEST_BOSS, TestBoss.createAttributes());
 		FabricDefaultAttributeRegistry.register(SIFT_WARDEN, SiftWarden.createAttributes());
+		FabricDefaultAttributeRegistry.register(SEEDLING, Seedling.createAttributes());
+		SpawnPlacements.register(SEEDLING, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Seedling::checkSpawnRules);
 	}
 }

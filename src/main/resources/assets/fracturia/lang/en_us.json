@@ -173,6 +173,7 @@
 	"entity.fracturia.echo_golem": "Echo Golem",
 	"entity.fracturia.sift_warden": "Warden",
 	"entity.fracturia.soul": "Soul",
+	"entity.fracturia.seedling": "Seedling",
 	"block.fracturia.ichor": "Ichor",
 	"item.fracturia.ichor_bucket": "Ichor Bucket",
 	"death.attack.fracturia.ichor": "%1$s's soul dissolved in ichor",
@@ -304,5 +305,6 @@
 	"biome.fracturia.deep_sift_pillar_valley": "Deep Pillar Valley",
 	"item.fracturia.raw_resonite": "Raw Resonite",
 	"item.fracturia.resonite_ingot": "Resonite Ingot",
-	"item.fracturia.siftite_shard": "Siftite Shard"
+	"item.fracturia.siftite_shard": "Siftite Shard",
+	"item.fracturia.seedling_spawn_egg": "Seedling Spawn Egg"
 }

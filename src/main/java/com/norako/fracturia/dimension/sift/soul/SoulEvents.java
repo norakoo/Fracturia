@@ -1,6 +1,7 @@
 package com.norako.fracturia.dimension.sift.soul;
 
 import com.norako.fracturia.corruption.Corruption;
+import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.tide.SiftTide;
 import com.norako.fracturia.registry.FracturiaDimensions;
@@ -102,6 +103,9 @@ public final class SoulEvents {
 	}
 
 	private static int soulsOf(ServerLevel level, Mob mob) {
+		if (mob instanceof SiftCreature creature) {
+			return creature.souls();
+		}
 		if (!Corruption.isCorrupted(mob)) {
 			return 0;
 		}
