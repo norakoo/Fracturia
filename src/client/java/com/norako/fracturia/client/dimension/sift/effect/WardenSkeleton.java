@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.norako.fracturia.client.dimension.sift.entity.WardenAttackAnimations;
 import com.norako.fracturia.client.dimension.sift.entity.WardenLifeAnimations;
 import com.norako.fracturia.dimension.sift.entity.WardenMove;
-import java.util.EnumMap;
+import java.util.IdentityHashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationDefinition;
@@ -25,6 +25,8 @@ final class WardenSkeleton {
 		LEFT_WRIST("left_arm", 0.0F, 15.0F, -4.0F),
 		LEFT_CLAW("left_arm", 0.0F, 31.0F, -4.0F),
 		MOUTH("head", 0.0F, -5.0F, -6.0F),
+		/** Trois blocs devant la gueule. */
+		AHEAD("head", 0.0F, -5.0F, -54.0F),
 		HEART("body", 0.0F, -3.0F, -5.0F);
 
 		private final String part;
@@ -40,29 +42,32 @@ final class WardenSkeleton {
 		}
 	}
 
-	private static final Map<WardenMove, AnimationDefinition> ANIMATIONS = new EnumMap<>(Map.of(
-		WardenMove.STRIKE_RIGHT, WardenAttackAnimations.STRIKE_RIGHT,
-		WardenMove.STRIKE_LEFT, WardenAttackAnimations.STRIKE_LEFT,
-		WardenMove.SWEEP, WardenAttackAnimations.SWEEP,
-		WardenMove.SLAM, WardenAttackAnimations.SLAM,
-		WardenMove.SCREAM, WardenAttackAnimations.SCREAM,
-		WardenMove.SONIC_BOOM, WardenAttackAnimations.SONIC_BOOM,
-		WardenMove.STUN, WardenAttackAnimations.STUN,
-		WardenMove.BURROW, WardenLifeAnimations.DIG,
-		WardenMove.SURFACE, WardenLifeAnimations.SURFACE
-	));
-	private static final Map<WardenMove, KeyframeAnimation> BAKED = new EnumMap<>(WardenMove.class);
+	private static final Map<AnimationDefinition, KeyframeAnimation> BAKED = new IdentityHashMap<>();
 	private static ModelPart root;
 
 	private WardenSkeleton() {
 	}
 
-	static Vector3f find(WardenMove move, float seconds, Spot spot) {
+	static AnimationDefinition animation(WardenMove move) {
+		return switch (move) {
+			case STRIKE_RIGHT -> WardenAttackAnimations.STRIKE_RIGHT;
+			case STRIKE_LEFT -> WardenAttackAnimations.STRIKE_LEFT;
+			case SWEEP -> WardenAttackAnimations.SWEEP;
+			case SLAM -> WardenAttackAnimations.SLAM;
+			case SCREAM -> WardenAttackAnimations.SCREAM;
+			case SONIC_BOOM -> WardenAttackAnimations.SONIC_BOOM;
+			case STUN -> WardenAttackAnimations.STUN;
+			case BURROW -> WardenLifeAnimations.DIG;
+			case SURFACE -> WardenLifeAnimations.SURFACE;
+		};
+	}
+
+	static Vector3f find(AnimationDefinition animation, float seconds, Spot spot) {
 		if (root == null) {
 			root = Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.WARDEN);
 		}
 		root.getAllParts().forEach(ModelPart::resetPose);
-		BAKED.computeIfAbsent(move, key -> ANIMATIONS.get(key).bake(root)).apply((long) (seconds * 1000.0F), 1.0F);
+		BAKED.computeIfAbsent(animation, key -> key.bake(root)).apply((long) (seconds * 1000.0F), 1.0F);
 
 		PoseStack pose = new PoseStack();
 		// Même repère que LivingEntityRenderer.

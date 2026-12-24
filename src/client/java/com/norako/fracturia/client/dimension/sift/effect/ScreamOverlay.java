@@ -2,6 +2,7 @@ package com.norako.fracturia.client.dimension.sift.effect;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.client.dimension.sift.entity.WardenMotion;
+import com.norako.fracturia.dimension.sift.entity.WardenEmergence;
 import com.norako.fracturia.dimension.sift.entity.WardenMove;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -13,7 +14,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.monster.warden.Warden;
 
-/** Pendant le cri d'un Warden proche, du Sculk pulse sur les bords de l'écran. */
+/** Quand un Warden proche crie, au combat ou en sortant du sol, du Sculk pulse sur les bords de l'écran. */
 public final class ScreamOverlay {
 	private static final Identifier TEXTURE = Fracturia.id("textures/gui/sift/warden_scream.png");
 	private static final int WIDTH = 160;
@@ -38,9 +39,8 @@ public final class ScreamOverlay {
 		}
 		float strength = 0.0F;
 		for (Warden warden : minecraft.level.getEntitiesOfClass(Warden.class, minecraft.player.getBoundingBox().inflate(RANGE))) {
-			WardenMotion motion = WardenMotion.of(warden, partialTick);
-			if (motion.move() == WardenMove.SCREAM && warden.closerThan(minecraft.player, RANGE)) {
-				strength = Math.max(strength, strength(motion.seconds() * 20.0F));
+			if (warden.closerThan(minecraft.player, RANGE)) {
+				strength = Math.max(strength, strength(warden, partialTick));
 			}
 		}
 		if (strength <= 0.0F) {
@@ -52,8 +52,19 @@ public final class ScreamOverlay {
 			WIDTH, HEIGHT, WIDTH, HEIGHT, ARGB.white(strength));
 	}
 
-	private static float strength(float ticks) {
-		float envelope = Mth.clamp((ticks - START) / 3.0F, 0.0F, 1.0F) * Mth.clamp((END - ticks) / 12.0F, 0.0F, 1.0F);
+	private static float strength(Warden warden, float partialTick) {
+		WardenMotion motion = WardenMotion.of(warden, partialTick);
+		if (motion.move() == WardenMove.SCREAM) {
+			return pulse(motion.seconds() * 20.0F, START, END);
+		}
+		if (motion == WardenMotion.NONE && warden.emergeAnimationState.isStarted()) {
+			return pulse(warden.emergeAnimationState.getTimeInMillis(warden.tickCount + partialTick) / 50.0F, WardenEmergence.ROAR_START, WardenEmergence.ROAR_END);
+		}
+		return 0.0F;
+	}
+
+	private static float pulse(float ticks, float start, float end) {
+		float envelope = Mth.clamp((ticks - start) / 3.0F, 0.0F, 1.0F) * Mth.clamp((end - ticks) / 12.0F, 0.0F, 1.0F);
 		return envelope * (0.72F + 0.28F * Mth.sin(ticks * Mth.TWO_PI / 5.0F));
 	}
 }

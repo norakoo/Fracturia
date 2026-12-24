@@ -4,12 +4,19 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.client.dimension.sift.effect.WardenSkeleton.Spot;
+import com.norako.fracturia.client.dimension.sift.entity.SiftWardenAnimations;
+import com.norako.fracturia.client.dimension.sift.entity.WardenAttackAnimations;
+import com.norako.fracturia.client.dimension.sift.entity.WardenLifeAnimations;
 import com.norako.fracturia.client.dimension.sift.entity.WardenMotion;
+import com.norako.fracturia.dimension.sift.entity.WardenAction;
+import com.norako.fracturia.dimension.sift.entity.WardenDeath;
+import com.norako.fracturia.dimension.sift.entity.WardenEmergence;
 import com.norako.fracturia.dimension.sift.entity.WardenMove;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.WardenRenderState;
@@ -18,13 +25,15 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Les effets visuels des attaques du Warden. Tout se déduit du temps écoulé depuis le début du mouvement :
+ * Les effets visuels du Warden : attaques, apparition, reniflement et mort. Tout se déduit du temps écoulé depuis le début du mouvement :
  * rien n'est envoyé par le serveur. Les instants sont en ticks, ceux des animations.
  */
 public final class WardenEffects {
@@ -33,6 +42,7 @@ public final class WardenEffects {
 	private static final RenderType CLAW = glowing("griffe");
 	private static final RenderType RING = glowing("anneau");
 	private static final RenderType SHARDS = glowing("eclats");
+	private static final RenderType SCENT = glowing("odeur");
 	private static final RenderType RIBBON = glowing("ruban");
 	private static final RenderType HALO = glowing("halo");
 	private static final Identifier[] SLAM_CRACK = frames("fissure_onde");
@@ -51,6 +61,18 @@ public final class WardenEffects {
 	private static final int SONIC_SHOT = 34;
 	private static final int DIVE = 50;
 	private static final int SURFACE_BURST = 12;
+	private static final int ROAR_START = 30;
+	private static final int ROAR_END = 60;
+	/** Où son corps s'écrase quand il meurt, devant ses pieds. */
+	private static final double FALL_DISTANCE = 1.2;
+	private static final int LAST_BEAT = 35;
+	private static final int[] DEATH_BEATS = {1, 8, 14, 20, 24, 28, 30, 33};
+	/** Ses mains frappent le sol, puis il s'arrache à la terre. */
+	private static final int FIRST_HAND = 26;
+	private static final int SECOND_HAND = 38;
+	private static final int UPROOTED = 64;
+	/** À gauche, à droite, puis en l'air. */
+	private static final int[] SNIFFS = {11, 37, 60};
 
 	private static final Map<WardenMove, ClawTrail[]> TRAILS = new EnumMap<>(WardenMove.class);
 
@@ -70,22 +92,47 @@ public final class WardenEffects {
 		ShakenGround ground = null;
 		if (warden.level() instanceof ClientLevel level) {
 			Vec3 feet = new Vec3(state.x, state.y, state.z);
+			Vec3 front = Vec3.directionFromRotation(0.0F, state.bodyRot);
 			if (motion.move() == WardenMove.SLAM && ticks >= SLAM_HIT) {
-				Vec3 impact = feet.add(Vec3.directionFromRotation(0.0F, state.bodyRot).scale(SLAM_DISTANCE));
-				ground = ShakenGround.scan(level, impact, feet, 6);
+				ground = ShakenGround.scan(level, feet.add(front.scale(SLAM_DISTANCE)), feet, 6);
 			} else if (motion.move() == WardenMove.SURFACE || motion.move() == WardenMove.BURROW && ticks >= 14.0F) {
 				ground = ShakenGround.scan(level, feet, feet, 4);
+			} else if (motion.dead() && ticks >= WardenDeath.FALL) {
+				ground = ShakenGround.scan(level, feet.add(front.scale(FALL_DISTANCE)), feet, 5);
+			} else if (state.emergeAnimationState.isStarted()) {
+				ground = ShakenGround.scan(level, feet, feet, 6);
 			}
 		}
 		state.setData(GROUND, ground);
 	}
 
+	/** Vrai si ses effets débordent de lui en ce moment. */
+	public static boolean isActive(Warden warden) {
+		return WardenAction.of(warden) != null || warden.isDeadOrDying()
+			|| warden.hasPose(Pose.EMERGING) || warden.hasPose(Pose.SNIFFING) || warden.hasPose(Pose.ROARING);
+	}
+
 	public static void submit(WardenRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera) {
 		WardenMotion motion = state.getDataOrDefault(WardenMotion.KEY, WardenMotion.NONE);
-		if (motion.move() == null) {
-			return;
+		if (motion.dead()) {
+			scene(state, pose, collector, camera, WardenLifeAnimations.DEATH, motion.seconds()).death();
+		} else if (motion.move() != null) {
+			scene(state, pose, collector, camera, WardenSkeleton.animation(motion.move()), motion.seconds()).attack(motion.move());
+		} else if (state.emergeAnimationState.isStarted()) {
+			scene(state, pose, collector, camera, SiftWardenAnimations.EMERGE, seconds(state.emergeAnimationState, state)).emergence();
+		} else if (state.sniffAnimationState.isStarted()) {
+			scene(state, pose, collector, camera, WardenLifeAnimations.SNIFF, seconds(state.sniffAnimationState, state)).sniff();
+		} else if (state.roarAnimationState.isStarted()) {
+			scene(state, pose, collector, camera, WardenAttackAnimations.ROAR, seconds(state.roarAnimationState, state)).scream(ROAR_START, ROAR_END);
 		}
-		new Scene(state, pose, collector, camera, motion.move(), motion.seconds(), state.getData(GROUND)).draw();
+	}
+
+	private static Scene scene(WardenRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera, AnimationDefinition animation, float seconds) {
+		return new Scene(state, pose, collector, camera, animation, seconds, seconds * 20.0F, state.getData(GROUND));
+	}
+
+	private static float seconds(AnimationState animation, WardenRenderState state) {
+		return animation.getTimeInMillis(state.ageInTicks) / 1000.0F;
 	}
 
 	private static Identifier texture(String name) {
@@ -106,32 +153,33 @@ public final class WardenEffects {
 
 	/** Les effets d'un Warden pour une image. */
 	private record Scene(WardenRenderState state, PoseStack pose, SubmitNodeCollector collector, CameraRenderState camera,
-		WardenMove move, float seconds, @Nullable ShakenGround ground) {
+		AnimationDefinition animation, float seconds, float ticks, @Nullable ShakenGround ground) {
 
-		void draw() {
-			float ticks = seconds * 20.0F;
+		void attack(WardenMove move) {
 			switch (move) {
 				case STRIKE_RIGHT, STRIKE_LEFT -> {
-					trails();
+					trails(move);
 					Spot claw = move == WardenMove.STRIKE_RIGHT ? Spot.RIGHT_CLAW : Spot.LEFT_CLAW;
 					shards(ticks - STRIKE_HIT, at(STRIKE_HIT, claw), 8, 0.16F, 0.16F);
 				}
 				case SWEEP -> {
-					trails();
-					shards(ticks - SWEEP_FIRST, at(SWEEP_FIRST, Spot.RIGHT_CLAW).setComponent(1, 0.1F), 14, 0.2F, 0.26F);
-					shards(ticks - SWEEP_SECOND, at(SWEEP_SECOND, Spot.LEFT_CLAW).setComponent(1, 0.1F), 14, 0.2F, 0.26F);
+					trails(move);
+					shards(ticks - SWEEP_FIRST, onGround(at(SWEEP_FIRST, Spot.RIGHT_CLAW)), 14, 0.2F, 0.26F);
+					shards(ticks - SWEEP_SECOND, onGround(at(SWEEP_SECOND, Spot.LEFT_CLAW)), 14, 0.2F, 0.26F);
 				}
-				case SLAM -> slam(ticks - SLAM_HIT);
-				case SCREAM -> scream(ticks);
-				case SONIC_BOOM -> sonicBoom(ticks);
-				case STUN -> stun(ticks);
-				case BURROW -> burrow(ticks);
-				case SURFACE -> surface(ticks);
+				case SLAM -> {
+					trails(move);
+					slam(ticks - SLAM_HIT);
+				}
+				case SCREAM -> scream(SCREAM_START, SCREAM_END);
+				case SONIC_BOOM -> sonicBoom();
+				case STUN -> stun();
+				case BURROW -> burrow();
+				case SURFACE -> surface();
 			}
 		}
 
 		private void slam(float since) {
-			trails();
 			if (ground == null || since < 0.0F) {
 				return;
 			}
@@ -142,9 +190,9 @@ public final class WardenEffects {
 			shards(since, new Vector3f(0.0F, 0.1F, (float) -SLAM_DISTANCE), 34, 0.3F, 0.42F);
 		}
 
-		private void scream(float ticks) {
+		void scream(int first, int last) {
 			Vector3f mouth = at(ticks, Spot.MOUTH);
-			for (int start = SCREAM_START; start < SCREAM_END; start += 3) {
+			for (int start = first; start < last; start += 3) {
 				float age = (ticks - start) / 12.0F;
 				if (age <= 0.0F || age >= 1.0F) {
 					continue;
@@ -155,7 +203,7 @@ public final class WardenEffects {
 			}
 		}
 
-		private void sonicBoom(float ticks) {
+		private void sonicBoom() {
 			Vector3f heart = at(ticks, Spot.HEART);
 			if (ticks < SONIC_SHOT) {
 				float charge = Mth.clamp(ticks / SONIC_SHOT, 0.0F, 1.0F);
@@ -216,7 +264,7 @@ public final class WardenEffects {
 			}
 		}
 
-		private void stun(float ticks) {
+		private void stun() {
 			float alpha = Mth.clamp(ticks / 4.0F, 0.0F, 1.0F) * fade(ticks, 96.0F, 108.0F);
 			if (alpha <= 0.0F) {
 				return;
@@ -238,7 +286,7 @@ public final class WardenEffects {
 			}
 		}
 
-		private void burrow(float ticks) {
+		private void burrow() {
 			if (ground == null) {
 				return;
 			}
@@ -250,7 +298,7 @@ public final class WardenEffects {
 			shards(since, new Vector3f(0.0F, 0.1F, 0.0F), 22, 0.16F, 0.42F);
 		}
 
-		private void surface(float ticks) {
+		private void surface() {
 			float since = ticks - SURFACE_BURST;
 			if (ground != null) {
 				ShakenGround.Wave wave = new ShakenGround.Wave(since, 0.6F, 0.6F, 3.6F, 1.1F);
@@ -259,7 +307,103 @@ public final class WardenEffects {
 				ground.jump(pose, collector, wave);
 			}
 			shards(since, new Vector3f(0.0F, 0.1F, 0.0F), 40, 0.22F, 0.62F);
-			for (int i = 0; i < 22; i++) {
+			geyser(since, 22);
+		}
+
+		/** Son cœur s'emballe et éclate, il s'écroule, puis toutes ses âmes s'envolent pendant que le sol le reprend. */
+		void death() {
+			Vector3f heart = at(ticks, Spot.HEART);
+			if (ticks < LAST_BEAT) {
+				float beat = 0.0F;
+				for (int start : DEATH_BEATS) {
+					if (ticks >= start) {
+						beat = 1.0F - Math.min(1.0F, (ticks - start) / 6.0F);
+					}
+				}
+				halo(heart, 0.9F + 1.4F * ticks / LAST_BEAT + 1.1F * beat, 0.5F + 0.5F * beat);
+			}
+			float burst = (ticks - LAST_BEAT) / 9.0F;
+			if (burst > 0.0F && burst < 1.0F) {
+				halo(heart, 2.4F + 3.0F * burst, 1.0F - burst);
+				facing(heart, 0.0F, RING, brush -> brush.square(0.5F + 6.0F * burst, 0.0F, 1.0F, 1.0F - burst));
+			}
+			shards(ticks - LAST_BEAT, at(LAST_BEAT, Spot.HEART), 36, 0.2F, 0.34F);
+
+			float since = ticks - WardenDeath.FALL;
+			if (ground != null && since >= 0.0F) {
+				ShakenGround.Wave wave = new ShakenGround.Wave(since, 1.0F, 0.6F, 4.6F, 0.6F);
+				// La fissure s'ouvre à la chute, puis se referme sur lui.
+				int frame = Math.min((int) (since / 1.5F), (int) ((WardenDeath.DURATION - ticks) / 7.0F));
+				ground.crack(pose, collector, BURROW_CRACK[Mth.clamp(frame, 0, 3)], BURROW_CRACK_SIZE, state.bodyRot, fade(ticks, 96.0F, 104.0F), wave);
+				ground.jump(pose, collector, wave);
+			}
+			shards(since, new Vector3f(0.0F, 0.1F, (float) -FALL_DISTANCE), 24, 0.26F, 0.36F);
+			for (int i = 0; i < 46; i++) {
+				float age = (since - 2.0F - 24.0F * random(i, 4)) / (18.0F + 8.0F * random(i, 5));
+				if (age <= 0.0F || age >= 1.0F) {
+					continue;
+				}
+				// Elles partent de tout son corps et montent en tournant.
+				float along = -2.4F + 2.6F * random(i, 1);
+				float angle = Mth.TWO_PI * random(i, 0) + age * 3.0F;
+				float spread = 0.5F + 0.7F * age;
+				soul(new Vector3f(spread * Mth.cos(angle), 0.3F + 4.8F * age * age + 0.8F * age, along * (1.0F - age) - age + spread * Mth.sin(angle)), i, ticks,
+					0.5F + 0.25F * random(i, 2), Math.min(1.0F, (1.0F - age) * 2.0F));
+			}
+		}
+
+		/** Le sol se fend à chaque main qui sort, éclate quand il s'arrache, puis le cri. */
+		void emergence() {
+			if (ground != null) {
+				float since = ticks - UPROOTED;
+				ShakenGround.Wave wave = since >= 0.0F
+					? new ShakenGround.Wave(since, 1.0F, 0.6F, 6.0F, 0.8F)
+					: new ShakenGround.Wave(ticks - (ticks < SECOND_HAND ? FIRST_HAND : SECOND_HAND), 0.6F, 0.6F, 2.6F, 0.35F);
+				int frame = ticks < FIRST_HAND ? 0 : ticks < SECOND_HAND ? 1 : ticks < UPROOTED ? 2 : 3;
+				float alpha = Mth.clamp(ticks / 12.0F, 0.0F, 1.0F) * fade(ticks, 126.0F, 143.0F);
+				ground.crack(pose, collector, SLAM_CRACK[frame], SLAM_CRACK_SIZE, state.bodyRot, alpha, wave);
+				ground.jump(pose, collector, wave);
+			}
+			shards(ticks - FIRST_HAND, onGround(at(FIRST_HAND, Spot.RIGHT_CLAW)), 14, 0.16F, 0.36F);
+			shards(ticks - SECOND_HAND, onGround(at(SECOND_HAND, Spot.LEFT_CLAW)), 14, 0.16F, 0.36F);
+			shards(ticks - UPROOTED, new Vector3f(0.0F, 0.1F, 0.0F), 44, 0.26F, 0.6F);
+			geyser(ticks - UPROOTED, 30);
+			scream(WardenEmergence.ROAR_START, WardenEmergence.ROAR_END - 8);
+		}
+
+		/** À chaque reniflement, des odeurs filent vers son museau et une onde part au sol. */
+		void sniff() {
+			for (int n = 0; n < SNIFFS.length; n++) {
+				float since = ticks - SNIFFS[n];
+				if (since <= 0.0F || since >= 24.0F) {
+					continue;
+				}
+				Vector3f mouth = at(ticks, Spot.MOUTH);
+				Vector3f ahead = at(SNIFFS[n] + 4.0F, Spot.AHEAD);
+				for (int i = 0; i < 16; i++) {
+					int seed = i + 16 * n;
+					float age = (since - 9.0F * random(seed, 0)) / 12.0F;
+					if (age <= 0.0F || age >= 1.0F) {
+						continue;
+					}
+					Vector3f from = new Vector3f(ahead).add(2.4F * (random(seed, 1) - 0.5F), 2.0F * (random(seed, 2) - 0.5F), 2.4F * (random(seed, 3) - 0.5F));
+					Vector3f spot = from.lerp(mouth, age * age);
+					float sway = 0.25F * (1.0F - age) * Mth.sin(ticks * 0.6F + seed);
+					float u = (seed % 4) / 4.0F;
+					facing(spot.add(0.0F, sway, 0.0F), 0.0F, SCENT, brush -> brush.square(0.42F, u, u + 0.25F, Math.min(1.0F, Math.min(age * 5.0F, (1.0F - age) * 6.0F))));
+				}
+				float echo = since / 24.0F;
+				frame(() -> {
+					pose.translate(0.0F, 0.06F, 0.0F);
+					pose.rotateDegrees(Axis.XP, -90.0F);
+					collector.submitCustomGeometry(pose, RING, (last, buffer) -> new EffectBrush(last, buffer).square(1.0F + 11.0F * echo, 0.0F, 1.0F, 0.8F * (1.0F - echo)));
+				});
+			}
+		}
+
+		/** Une gerbe d'âmes. */
+		private void geyser(float since, int count) {
+			for (int i = 0; i < count; i++) {
 				float age = (since - 5.0F * random(i, 4)) / (14.0F + 8.0F * random(i, 5));
 				if (age <= 0.0F || age >= 1.0F) {
 					continue;
@@ -271,7 +415,11 @@ public final class WardenEffects {
 			}
 		}
 
-		private void trails() {
+		private static Vector3f onGround(Vector3f spot) {
+			return spot.setComponent(1, 0.1F);
+		}
+
+		private void trails(WardenMove move) {
 			ClawTrail[] trails = TRAILS.computeIfAbsent(move, Scene::createTrails);
 			frame(() -> collector.submitCustomGeometry(pose, CLAW, (last, buffer) -> {
 				EffectBrush brush = new EffectBrush(last, buffer);
@@ -322,7 +470,7 @@ public final class WardenEffects {
 		}
 
 		private Vector3f at(float ticks, Spot spot) {
-			return WardenSkeleton.find(move, ticks / 20.0F, spot);
+			return WardenSkeleton.find(animation, ticks / 20.0F, spot);
 		}
 
 		/** Face à la caméra. */

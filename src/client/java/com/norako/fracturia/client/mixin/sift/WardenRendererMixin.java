@@ -3,7 +3,6 @@ package com.norako.fracturia.client.mixin.sift;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.norako.fracturia.client.dimension.sift.effect.WardenEffects;
 import com.norako.fracturia.client.dimension.sift.entity.WardenMotion;
-import com.norako.fracturia.dimension.sift.entity.WardenAction;
 import net.minecraft.client.model.monster.warden.WardenModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -19,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Transmet au modèle le mouvement en cours du Warden, et dessine les effets de ses attaques. */
+/** Transmet au modèle le mouvement en cours du Warden, et dessine ses effets. */
 @Mixin(WardenRenderer.class)
 abstract class WardenRendererMixin extends MobRenderer<Warden, WardenRenderState, WardenModel> {
 	/** Les effets débordent du Warden : ils restent visibles même s'il sort de l'écran. */
@@ -46,6 +45,6 @@ abstract class WardenRendererMixin extends MobRenderer<Warden, WardenRenderState
 	@Override
 	protected AABB getBoundingBoxForCulling(Warden warden, float partialTicks) {
 		AABB box = super.getBoundingBoxForCulling(warden, partialTicks);
-		return WardenAction.of(warden) == null ? box : box.inflate(FRACTURIA$EFFECT_RANGE);
+		return WardenEffects.isActive(warden) ? box.inflate(FRACTURIA$EFFECT_RANGE) : box;
 	}
 }

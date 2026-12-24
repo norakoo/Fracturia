@@ -2,6 +2,7 @@ package com.norako.fracturia.client.dimension.sift.effect;
 
 import com.norako.fracturia.client.dimension.sift.effect.WardenSkeleton.Spot;
 import com.norako.fracturia.dimension.sift.entity.WardenMove;
+import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
@@ -20,14 +21,15 @@ final class ClawTrail {
 
 	/** Le coup part au tick {@code from} et finit au tick {@code to}. */
 	ClawTrail(WardenMove move, boolean right, int from, int to) {
+		AnimationDefinition animation = WardenSkeleton.animation(move);
 		int count = (int) (move.seconds() * SAMPLES_PER_SECOND) + 1;
 		wrist = new Vector3f[count];
 		claw = new Vector3f[count];
 		strength = new float[count];
 		for (int i = 0; i < count; i++) {
 			float seconds = (float) i / SAMPLES_PER_SECOND;
-			wrist[i] = WardenSkeleton.find(move, seconds, right ? Spot.RIGHT_WRIST : Spot.LEFT_WRIST);
-			claw[i] = WardenSkeleton.find(move, seconds, right ? Spot.RIGHT_CLAW : Spot.LEFT_CLAW);
+			wrist[i] = WardenSkeleton.find(animation, seconds, right ? Spot.RIGHT_WRIST : Spot.LEFT_WRIST);
+			claw[i] = WardenSkeleton.find(animation, seconds, right ? Spot.RIGHT_CLAW : Spot.LEFT_CLAW);
 		}
 		for (int i = 0; i < count; i++) {
 			int before = Math.max(0, i - 3);
