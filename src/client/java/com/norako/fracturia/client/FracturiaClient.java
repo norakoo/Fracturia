@@ -3,6 +3,9 @@ package com.norako.fracturia.client;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.dimension.sift.entity.boat.SoulwillowBoats;
 import com.norako.fracturia.client.dimension.sift.entity.echo_golem.EchoGolemRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.pollinator.PollinatorRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedGlobeRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedShardRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.seedling.SeedlingRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.soul.WanderingSoulRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.warden.effect.ScreamOverlay;
@@ -52,6 +55,9 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.SIFT_WARDEN, WardenRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SOUL, WanderingSoulRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SEEDLING, SeedlingRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.POLLINATOR, PollinatorRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SEED_GLOBE, SeedGlobeRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SEED_SHARD, SeedShardRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 

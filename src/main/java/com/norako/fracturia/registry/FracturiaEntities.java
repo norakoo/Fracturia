@@ -2,6 +2,9 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
+import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
+import com.norako.fracturia.dimension.sift.entity.pollinator.SeedShard;
 import com.norako.fracturia.dimension.sift.entity.seedling.Seedling;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.entity.warden.SiftWarden;
@@ -75,6 +78,21 @@ public final class FracturiaEntities {
 		EntityType.Builder.of(Seedling::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.75f, 0.8f).eyeHeight(0.55f).clientTrackingRange(8)
 	);
 
+	/** L'évolution du Seedling, qui crache des globes de graines. */
+	public static final EntityType<Pollinator> POLLINATOR = register(
+		"pollinator",
+		EntityType.Builder.of(Pollinator::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.8f, 1.45f).eyeHeight(1.2f).clientTrackingRange(8)
+	);
+	public static final EntityType<SeedGlobe> SEED_GLOBE = register(
+		"seed_globe",
+		EntityType.Builder.<SeedGlobe>of(SeedGlobe::new, MobCategory.MISC).noLootTable().sized(0.5f, 0.5f).clientTrackingRange(6).updateInterval(5)
+	);
+	/** Les éclats d'un globe, qui ne vivent qu'un instant. */
+	public static final EntityType<SeedShard> SEED_SHARD = register(
+		"seed_shard",
+		EntityType.Builder.<SeedShard>of(SeedShard::new, MobCategory.MISC).noLootTable().noSave().sized(0.15f, 0.15f).clientTrackingRange(4).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -121,5 +139,7 @@ public final class FracturiaEntities {
 		FabricDefaultAttributeRegistry.register(SIFT_WARDEN, SiftWarden.createAttributes());
 		FabricDefaultAttributeRegistry.register(SEEDLING, Seedling.createAttributes());
 		SpawnPlacements.register(SEEDLING, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Seedling::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(POLLINATOR, Pollinator.createAttributes());
+		SpawnPlacements.register(POLLINATOR, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Pollinator::checkSpawnRules);
 	}
 }

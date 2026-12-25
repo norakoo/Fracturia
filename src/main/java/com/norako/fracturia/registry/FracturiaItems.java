@@ -43,6 +43,7 @@ public final class FracturiaItems {
 		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 
 	public static final Item SEEDLING_SPAWN_EGG = register("seedling_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.SEEDLING));
+	public static final Item POLLINATOR_SPAWN_EGG = register("pollinator_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.POLLINATOR));
 
 	public static final Item SOULWILLOW_BOAT = register("soulwillow_boat",
 		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_BOAT, properties), boat());

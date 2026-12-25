@@ -1,5 +1,6 @@
 package com.norako.fracturia.dimension.sift.entity.seedling;
 
+import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
@@ -48,7 +49,7 @@ final class SeedlingMouth {
 	boolean canSwallow(Projectile projectile) {
 		SeedlingAction action = seedling.action();
 		return digestion == 0 && seedling.isAlive() && action != SeedlingAction.STUN && action != SeedlingAction.BITE
-			&& !(projectile instanceof FishingHook) && isInFront(projectile) && isTempting(projectile);
+			&& !(projectile instanceof FishingHook) && !(projectile.getOwner() instanceof SiftCreature) && isInFront(projectile) && isTempting(projectile);
 	}
 
 	/** Le hasard vient des identifiants : la réponse reste la même pour un projectile donné, de loin comme à l'impact. */
