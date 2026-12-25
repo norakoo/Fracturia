@@ -7,6 +7,8 @@ import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedShard;
 import com.norako.fracturia.dimension.sift.entity.seedling.Seedling;
+import com.norako.fracturia.dimension.sift.entity.sentinel.Sentinel;
+import com.norako.fracturia.dimension.sift.entity.sentinel.SentinelDart;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.entity.warden.SiftWarden;
 import com.norako.fracturia.entity.boss.test.TestBoss;
@@ -100,6 +102,16 @@ public final class FracturiaEntities {
 		EntityType.Builder.of(Nester::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.9f, 2.2f).eyeHeight(1.9f).clientTrackingRange(8)
 	);
 
+	/** Le tireur de la famille, dont les feuilles s'envolent vers sa cible. */
+	public static final EntityType<Sentinel> SENTINEL = register(
+		"sentinel",
+		EntityType.Builder.of(Sentinel::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.9f, 1.65f).eyeHeight(1.4f).clientTrackingRange(8)
+	);
+	public static final EntityType<SentinelDart> SENTINEL_DART = register(
+		"sentinel_dart",
+		EntityType.Builder.<SentinelDart>of(SentinelDart::new, MobCategory.MISC).noLootTable().noSave().sized(0.25f, 0.25f).clientTrackingRange(6).updateInterval(5)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -150,5 +162,7 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(POLLINATOR, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Pollinator::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(NESTER, Nester.createAttributes());
 		SpawnPlacements.register(NESTER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Nester::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(SENTINEL, Sentinel.createAttributes());
+		SpawnPlacements.register(SENTINEL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sentinel::checkSpawnRules);
 	}
 }

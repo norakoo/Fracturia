@@ -176,6 +176,8 @@
 	"entity.fracturia.seedling": "Seedling",
 	"entity.fracturia.pollinator": "Pollinator",
 	"entity.fracturia.nester": "Nester",
+	"entity.fracturia.sentinel": "Sentinel",
+	"entity.fracturia.sentinel_dart": "Sentinel Dart",
 	"entity.fracturia.seed_globe": "Seed Globe",
 	"entity.fracturia.seed_shard": "Seed Shard",
 	"block.fracturia.ichor": "Ichor",
@@ -312,5 +314,6 @@
 	"item.fracturia.siftite_shard": "Siftite Shard",
 	"item.fracturia.seedling_spawn_egg": "Seedling Spawn Egg",
 	"item.fracturia.pollinator_spawn_egg": "Pollinator Spawn Egg",
-	"item.fracturia.nester_spawn_egg": "Nester Spawn Egg"
+	"item.fracturia.nester_spawn_egg": "Nester Spawn Egg",
+	"item.fracturia.sentinel_spawn_egg": "Sentinel Spawn Egg"
 }
