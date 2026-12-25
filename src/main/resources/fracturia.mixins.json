@@ -20,6 +20,7 @@
 		"corruption.RevivalImmobileMixin",
 		"sift.SiftWardenSonicBoomMixin",
 		"sift.SifteurCapMixin",
+		"sift.SiftersDamageMixin",
 		"sift.WardenBossBarMixin",
 		"sift.WardenCombatMixin",
 		"sift.WardenEmergeDurationMixin",

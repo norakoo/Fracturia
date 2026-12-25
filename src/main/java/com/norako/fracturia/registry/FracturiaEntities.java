@@ -9,6 +9,7 @@ import com.norako.fracturia.dimension.sift.entity.pollinator.SeedShard;
 import com.norako.fracturia.dimension.sift.entity.seedling.Seedling;
 import com.norako.fracturia.dimension.sift.entity.sentinel.Sentinel;
 import com.norako.fracturia.dimension.sift.entity.sentinel.SentinelDart;
+import com.norako.fracturia.dimension.sift.entity.sprout.Sprout;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.entity.warden.SiftWarden;
 import com.norako.fracturia.entity.boss.test.TestBoss;
@@ -111,6 +112,11 @@ public final class FracturiaEntities {
 		"sentinel_dart",
 		EntityType.Builder.<SentinelDart>of(SentinelDart::new, MobCategory.MISC).noLootTable().noSave().sized(0.25f, 0.25f).clientTrackingRange(6).updateInterval(5)
 	);
+	/** Le soutien de la famille, qui flotte près des autres et les renforce. */
+	public static final EntityType<Sprout> SPROUT = register(
+		"sprout",
+		EntityType.Builder.of(Sprout::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.95f, 3.3f).eyeHeight(2.9f).clientTrackingRange(8)
+	);
 
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
@@ -164,5 +170,7 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(NESTER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Nester::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(SENTINEL, Sentinel.createAttributes());
 		SpawnPlacements.register(SENTINEL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sentinel::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(SPROUT, Sprout.createAttributes());
+		SpawnPlacements.register(SPROUT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sprout::checkSpawnRules);
 	}
 }

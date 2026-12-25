@@ -178,6 +178,7 @@
 	"entity.fracturia.nester": "Nester",
 	"entity.fracturia.sentinel": "Sentinel",
 	"entity.fracturia.sentinel_dart": "Dart de Sentinel",
+	"entity.fracturia.sprout": "Sprout",
 	"entity.fracturia.seed_globe": "Globe de graines",
 	"entity.fracturia.seed_shard": "Éclat de graine",
 	"block.fracturia.ichor": "Ichor",
@@ -315,5 +316,6 @@
 	"item.fracturia.seedling_spawn_egg": "Œuf d'apparition de Seedling",
 	"item.fracturia.pollinator_spawn_egg": "Œuf d'apparition de Pollinator",
 	"item.fracturia.nester_spawn_egg": "Œuf d'apparition de Nester",
-	"item.fracturia.sentinel_spawn_egg": "Œuf d'apparition de Sentinel"
+	"item.fracturia.sentinel_spawn_egg": "Œuf d'apparition de Sentinel",
+	"item.fracturia.sprout_spawn_egg": "Œuf d'apparition de Sprout"
 }

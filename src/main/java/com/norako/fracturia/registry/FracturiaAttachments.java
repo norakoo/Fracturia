@@ -60,6 +60,20 @@ public final class FracturiaAttachments {
 		builder -> builder.syncWith(WardenAction.STREAM_CODEC, AttachmentSyncPredicate.all())
 	);
 
+	/** Un Sprout aide cette créature en ce moment (non sauvegardé). Envoyé aux joueurs, pour qu'elle clignote. */
+	public static final AttachmentType<Boolean> LIFE_LINKED = AttachmentRegistry.create(
+		Fracturia.id("life_linked"),
+		builder -> builder.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+	);
+
+	/** La mort d'un Sprout a enragé cette créature. Sauvegardé, et envoyé aux joueurs qui la voient. */
+	public static final AttachmentType<Boolean> ENRAGED = AttachmentRegistry.create(
+		Fracturia.id("enraged"),
+		builder -> builder
+			.persistent(Codec.BOOL)
+			.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
+	);
+
 	private FracturiaAttachments() {
 	}
 
