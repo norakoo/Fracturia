@@ -9,7 +9,7 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
-import com.norako.fracturia.dimension.sift.entity.SifteurSpawning;
+import com.norako.fracturia.dimension.sift.entity.SiftersSpawning;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -115,7 +115,7 @@ public final class Nester extends Monster implements GeoEntity, SiftCreature {
 	/** Il apparaît de jour comme de nuit, mais seulement sur le sol naturel du Sift : une base est à l'abri. */
 	public static boolean checkSpawnRules(EntityType<Nester> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
 		return checkMobSpawnRules(type, level, reason, pos, random)
-			&& (reason != EntitySpawnReason.NATURAL || SifteurSpawning.canSettle(Nester.class, level, pos, MAX_NEARBY, MAX_NEARBY_AT_HOME, MAX_IN_CAVES));
+			&& (reason != EntitySpawnReason.NATURAL || SiftersSpawning.canSettle(Nester.class, level, pos, MAX_NEARBY, MAX_NEARBY_AT_HOME, MAX_IN_CAVES));
 	}
 
 	/** Les monstres fuient la lumière, or le Sift est toujours éclairé : lui s'y plaît partout. */

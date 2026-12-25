@@ -12,7 +12,7 @@ import net.minecraft.world.phys.AABB;
  * Où les Sifteurs apparaissent d'eux-mêmes. Le jeu limite le nombre de monstres autour d'un joueur, grottes comprises :
  * sans règle à part, elles prendraient presque toutes les places et la surface semblerait vide.
  */
-public final class SifteurSpawning {
+public final class SiftersSpawning {
 	/** Au-delà de cette profondeur sous la surface, on est dans une grotte. */
 	private static final int CAVE_DEPTH = 8;
 	/** Distance à laquelle on compte les voisins. Dans les grottes, ils sont bien plus dispersés. */
@@ -24,7 +24,7 @@ public final class SifteurSpawning {
 	/** Un Sifteur sur ce nombre échappe à la limite de monstres du jeu : elle passe ainsi de 70 à environ 105. */
 	private static final int EXTRA_EVERY = 3;
 
-	private SifteurSpawning() {
+	private SiftersSpawning() {
 	}
 
 	/**
