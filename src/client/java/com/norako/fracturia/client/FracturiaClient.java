@@ -3,6 +3,7 @@ package com.norako.fracturia.client;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.dimension.sift.entity.boat.SoulwillowBoats;
 import com.norako.fracturia.client.dimension.sift.entity.echo_golem.EchoGolemRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.nester.NesterRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.PollinatorRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedGlobeRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedShardRenderer;
@@ -58,6 +59,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.POLLINATOR, PollinatorRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SEED_GLOBE, SeedGlobeRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SEED_SHARD, SeedShardRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.NESTER, NesterRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 

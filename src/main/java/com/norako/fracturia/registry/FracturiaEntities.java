@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.nester.Nester;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedShard;
@@ -93,6 +94,12 @@ public final class FracturiaEntities {
 		EntityType.Builder.<SeedShard>of(SeedShard::new, MobCategory.MISC).noLootTable().noSave().sized(0.15f, 0.15f).clientTrackingRange(4).updateInterval(20)
 	);
 
+	/** Le chasseur de la famille, qui galope, s'élance et mord. */
+	public static final EntityType<Nester> NESTER = register(
+		"nester",
+		EntityType.Builder.of(Nester::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.9f, 2.2f).eyeHeight(1.9f).clientTrackingRange(8)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -141,5 +148,7 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(SEEDLING, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Seedling::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(POLLINATOR, Pollinator.createAttributes());
 		SpawnPlacements.register(POLLINATOR, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Pollinator::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(NESTER, Nester.createAttributes());
+		SpawnPlacements.register(NESTER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Nester::checkSpawnRules);
 	}
 }

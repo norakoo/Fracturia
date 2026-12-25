@@ -175,6 +175,7 @@
 	"entity.fracturia.soul": "Âme",
 	"entity.fracturia.seedling": "Seedling",
 	"entity.fracturia.pollinator": "Pollinator",
+	"entity.fracturia.nester": "Nester",
 	"entity.fracturia.seed_globe": "Globe de graines",
 	"entity.fracturia.seed_shard": "Éclat de graine",
 	"block.fracturia.ichor": "Ichor",
@@ -310,5 +311,6 @@
 	"item.fracturia.resonite_ingot": "Lingot de Résonite",
 	"item.fracturia.siftite_shard": "Éclat de Siftite",
 	"item.fracturia.seedling_spawn_egg": "Œuf d'apparition de Seedling",
-	"item.fracturia.pollinator_spawn_egg": "Œuf d'apparition de Pollinator"
+	"item.fracturia.pollinator_spawn_egg": "Œuf d'apparition de Pollinator",
+	"item.fracturia.nester_spawn_egg": "Œuf d'apparition de Nester"
 }

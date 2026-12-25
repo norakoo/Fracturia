@@ -62,6 +62,7 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.ICHOR_BUCKET);
 				output.accept(FracturiaItems.SEEDLING_SPAWN_EGG);
 				output.accept(FracturiaItems.POLLINATOR_SPAWN_EGG);
+				output.accept(FracturiaItems.NESTER_SPAWN_EGG);
 				output.accept(FracturiaBlocks.SOULWILLOW_LOG);
 				output.accept(FracturiaBlocks.SOULWILLOW_WOOD);
 				output.accept(FracturiaBlocks.STRIPPED_SOULWILLOW_LOG);
