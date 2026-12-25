@@ -182,12 +182,17 @@
 	"entity.fracturia.harmonizer": "Harmonizer",
 	"entity.fracturia.humbler_mite": "Humbler Mite",
 	"entity.fracturia.spore_cloud": "Spore Cloud",
+	"entity.fracturia.humbler_grub": "Humbler Grub",
+	"entity.fracturia.acid_spit": "Acid Spit",
+	"entity.fracturia.acid_puddle": "Acid Puddle",
 	"entity.fracturia.seed_globe": "Seed Globe",
 	"entity.fracturia.seed_shard": "Seed Shard",
 	"block.fracturia.ichor": "Ichor",
 	"item.fracturia.ichor_bucket": "Ichor Bucket",
 	"death.attack.fracturia.ichor": "%1$s's soul dissolved in ichor",
 	"death.attack.fracturia.ichor.player": "%1$s's soul dissolved in ichor whilst fighting %2$s",
+	"death.attack.fracturia.acid": "%1$s was dissolved by acid",
+	"death.attack.fracturia.acid.player": "%1$s was dissolved by the acid of %2$s",
 	"tide.fracturia.flux": "The Flux",
 	"tide.fracturia.flux.souls": "Normal souls",
 	"tide.fracturia.prosperity": "The Prosperity",
@@ -322,5 +327,6 @@
 	"item.fracturia.sentinel_spawn_egg": "Sentinel Spawn Egg",
 	"item.fracturia.sprout_spawn_egg": "Sprout Spawn Egg",
 	"item.fracturia.harmonizer_spawn_egg": "Harmonizer Spawn Egg",
-	"item.fracturia.humbler_mite_spawn_egg": "Humbler Mite Spawn Egg"
+	"item.fracturia.humbler_mite_spawn_egg": "Humbler Mite Spawn Egg",
+	"item.fracturia.humbler_grub_spawn_egg": "Humbler Grub Spawn Egg"
 }

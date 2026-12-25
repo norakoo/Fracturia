@@ -3,7 +3,7 @@ package com.norako.fracturia.client.dimension.sift.entity.harmonizer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.norako.fracturia.Fracturia;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Des formes unies faites de rectangles, pour les effets de l'Harmonizer et du nuage du Humbler Mite. La lumière s'ajoute à ce qui est derrière elle ;
+ * Des formes unies faites de rectangles, pour les effets de l'Harmonizer et des Fredonneurs. La lumière s'ajoute à ce qui est derrière elle ;
  * les formes pleines le cachent.
  */
 public final class LightShapes {
@@ -146,7 +146,7 @@ public final class LightShapes {
 		return new Vector3f(Mth.cos(turn) * radius, 0.0F, Mth.sin(turn) * radius).add(center);
 	}
 
-	public void submit(PoseStack poseStack, SubmitNodeCollector collector) {
+	public void submit(PoseStack poseStack, OrderedSubmitNodeCollector collector) {
 		if (!solid.isEmpty()) {
 			collector.submitCustomGeometry(poseStack, SOLID, (pose, buffer) -> draw(solid, pose, buffer, false));
 		}

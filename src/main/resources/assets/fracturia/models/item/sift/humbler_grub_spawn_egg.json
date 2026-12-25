@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "fracturia:item/sift/humbler_grub_spawn_egg"
+	}
+}

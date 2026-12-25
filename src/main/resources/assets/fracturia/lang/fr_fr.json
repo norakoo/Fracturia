@@ -182,12 +182,17 @@
 	"entity.fracturia.harmonizer": "Harmonizer",
 	"entity.fracturia.humbler_mite": "Humbler Mite",
 	"entity.fracturia.spore_cloud": "Nuage de spores",
+	"entity.fracturia.humbler_grub": "Humbler Grub",
+	"entity.fracturia.acid_spit": "Crachat d'acide",
+	"entity.fracturia.acid_puddle": "Flaque d'acide",
 	"entity.fracturia.seed_globe": "Globe de graines",
 	"entity.fracturia.seed_shard": "Éclat de graine",
 	"block.fracturia.ichor": "Ichor",
 	"item.fracturia.ichor_bucket": "Seau d'ichor",
 	"death.attack.fracturia.ichor": "L'ichor a dissous l'âme de %1$s",
 	"death.attack.fracturia.ichor.player": "L'ichor a dissous l'âme de %1$s pendant son combat contre %2$s",
+	"death.attack.fracturia.acid": "%1$s a été dissous par l'acide",
+	"death.attack.fracturia.acid.player": "%1$s a été dissous par l'acide de %2$s",
 	"tide.fracturia.flux": "Le Flux",
 	"tide.fracturia.flux.souls": "Âmes normales",
 	"tide.fracturia.prosperity": "La Prospérité",
@@ -322,5 +327,6 @@
 	"item.fracturia.sentinel_spawn_egg": "Œuf d'apparition de Sentinel",
 	"item.fracturia.sprout_spawn_egg": "Œuf d'apparition de Sprout",
 	"item.fracturia.harmonizer_spawn_egg": "Œuf d'apparition d'Harmonizer",
-	"item.fracturia.humbler_mite_spawn_egg": "Œuf d'apparition de Humbler Mite"
+	"item.fracturia.humbler_mite_spawn_egg": "Œuf d'apparition de Humbler Mite",
+	"item.fracturia.humbler_grub_spawn_egg": "Œuf d'apparition de Humbler Grub"
 }

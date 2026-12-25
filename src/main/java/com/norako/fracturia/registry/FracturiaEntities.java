@@ -3,6 +3,9 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
 import com.norako.fracturia.dimension.sift.entity.harmonizer.Harmonizer;
+import com.norako.fracturia.dimension.sift.entity.humbler_grub.AcidPuddle;
+import com.norako.fracturia.dimension.sift.entity.humbler_grub.AcidSpit;
+import com.norako.fracturia.dimension.sift.entity.humbler_grub.HumblerGrub;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.HumblerMite;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.SporeCloud;
 import com.norako.fracturia.dimension.sift.entity.nester.Nester;
@@ -136,6 +139,20 @@ public final class FracturiaEntities {
 		EntityType.Builder.<SporeCloud>of(SporeCloud::new, MobCategory.MISC).noLootTable().fireImmune().sized(SporeCloud.RADIUS * 2.0f, 1.5f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Le plus lent des Fredonneurs, qui crache de l'acide de loin. */
+	public static final EntityType<HumblerGrub> HUMBLER_GRUB = register(
+		"humbler_grub",
+		EntityType.Builder.of(HumblerGrub::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.85f, 1.4f).eyeHeight(1.0f).clientTrackingRange(8)
+	);
+	public static final EntityType<AcidSpit> ACID_SPIT = register(
+		"acid_spit",
+		EntityType.Builder.<AcidSpit>of(AcidSpit::new, MobCategory.MISC).noLootTable().sized(0.35f, 0.35f).clientTrackingRange(6).updateInterval(2)
+	);
+	public static final EntityType<AcidPuddle> ACID_PUDDLE = register(
+		"acid_puddle",
+		EntityType.Builder.<AcidPuddle>of(AcidPuddle::new, MobCategory.MISC).noLootTable().fireImmune().sized(AcidPuddle.RADIUS * 2.0f, 0.5f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -193,5 +210,7 @@ public final class FracturiaEntities {
 		FabricDefaultAttributeRegistry.register(HARMONIZER, Harmonizer.createAttributes());
 		FabricDefaultAttributeRegistry.register(HUMBLER_MITE, HumblerMite.createAttributes());
 		SpawnPlacements.register(HUMBLER_MITE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerMite::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(HUMBLER_GRUB, HumblerGrub.createAttributes());
+		SpawnPlacements.register(HUMBLER_GRUB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerGrub::checkSpawnRules);
 	}
 }

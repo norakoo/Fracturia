@@ -65,6 +65,15 @@
 							"max_inclusive": 3
 						},
 						"weight": 80
+					},
+					{
+						"type": "fracturia:humbler_grub",
+						"count": {
+							"type": "minecraft:uniform",
+							"min_inclusive": 1,
+							"max_inclusive": 2
+						},
+						"weight": 50
 					}
 				]
 			}

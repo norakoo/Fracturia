@@ -4,6 +4,9 @@ import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.dimension.sift.entity.boat.SoulwillowBoats;
 import com.norako.fracturia.client.dimension.sift.entity.echo_golem.EchoGolemRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.harmonizer.HarmonizerRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.AcidPuddleRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.AcidSpitRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.HumblerGrubRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_mite.HumblerMiteRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_mite.SporeCloudRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.nester.NesterRenderer;
@@ -72,6 +75,9 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.HARMONIZER, HarmonizerRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.HUMBLER_MITE, HumblerMiteRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SPORE_CLOUD, SporeCloudRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.HUMBLER_GRUB, HumblerGrubRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.ACID_SPIT, AcidSpitRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.ACID_PUDDLE, AcidPuddleRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 
