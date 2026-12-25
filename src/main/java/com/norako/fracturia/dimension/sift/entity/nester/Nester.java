@@ -9,7 +9,7 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
-import com.norako.fracturia.registry.FracturiaTags;
+import com.norako.fracturia.dimension.sift.entity.SifteurSpawning;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -57,11 +57,10 @@ public final class Nester extends Monster implements GeoEntity, SiftCreature {
 	private static final int LUNGE_HIT = 15;
 	private static final double BITE_REACH = 2.8;
 
-	/** Moment où il quitte le sol, et de quoi retomber juste devant sa cible. */
+	/** Moment où il quitte le sol, sa vitesse maximale en vol, et où il s'arrête devant sa proie. */
 	private static final int LUNGE_LEAP = 7;
 	private static final double LEAP_HEIGHT = 0.3;
-	private static final double LEAP_FLIGHT = 6.0;
-	private static final double LEAP_MAX = 0.75;
+	private static final double LEAP_MAX = 2.0;
 	private static final double LEAP_STOP = 1.2;
 
 	private static final float DODGE_CHANCE = 0.3F;
@@ -69,10 +68,10 @@ public final class Nester extends Monster implements GeoEntity, SiftCreature {
 	private static final double DODGE_LENGTH = 1.4;
 	private static final double DODGE_SPEED = 0.64;
 
-	/** Combien vivent au même endroit, au plus, et dans ses biomes préférés. */
+	/** Combien vivent au même endroit, au plus : en surface, dans ses biomes préférés et dans les grottes. */
 	private static final int MAX_NEARBY = 3;
 	private static final int MAX_NEARBY_AT_HOME = 4;
-	private static final double CROWD_RANGE = 32.0;
+	private static final int MAX_IN_CAVES = 1;
 
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation IDLE_AGGRESSIVE = RawAnimation.begin().thenLoop("idle_aggressive");
@@ -95,6 +94,8 @@ public final class Nester extends Monster implements GeoEntity, SiftCreature {
 
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private int actionTicks;
+	/** Celui que son bond a verrouillé. */
+	private LivingEntity prey;
 
 	public Nester(EntityType<? extends Nester> type, Level level) {
 		super(type, level);
@@ -113,19 +114,8 @@ public final class Nester extends Monster implements GeoEntity, SiftCreature {
 
 	/** Il apparaît de jour comme de nuit, mais seulement sur le sol naturel du Sift : une base est à l'abri. */
 	public static boolean checkSpawnRules(EntityType<Nester> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
-		if (!checkMobSpawnRules(type, level, reason, pos, random)) {
-			return false;
-		}
-		if (reason != EntitySpawnReason.NATURAL) {
-			return true;
-		}
-		BlockState ground = level.getBlockState(pos.below());
-		return (ground.is(FracturiaTags.SIFT_GROUND) || ground.is(FracturiaTags.SCULK_SPREADS_ON)) && hasRoom(level, pos);
-	}
-
-	private static boolean hasRoom(ServerLevelAccessor level, BlockPos pos) {
-		int max = level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES) ? MAX_NEARBY_AT_HOME : MAX_NEARBY;
-		return level.getEntitiesOfClass(Nester.class, new AABB(pos).inflate(CROWD_RANGE)).size() < max;
+		return checkMobSpawnRules(type, level, reason, pos, random)
+			&& (reason != EntitySpawnReason.NATURAL || SifteurSpawning.canSettle(Nester.class, level, pos, MAX_NEARBY, MAX_NEARBY_AT_HOME, MAX_IN_CAVES));
 	}
 
 	/** Les monstres fuient la lumière, or le Sift est toujours éclairé : lui s'y plaît partout. */
@@ -183,6 +173,7 @@ public final class Nester extends Monster implements GeoEntity, SiftCreature {
 
 	void lunge(LivingEntity target) {
 		turnTo(target.position(), 180.0F);
+		prey = target;
 		begin(NesterAction.LUNGE);
 	}
 
@@ -219,26 +210,34 @@ public final class Nester extends Monster implements GeoEntity, SiftCreature {
 		}
 	}
 
+	/** Comme l'onde sonique du Warden, son bond suit sa proie jusqu'au bout : seul un bouclier l'arrête. */
 	private void tickLunge(ServerLevel level) {
-		LivingEntity target = getTarget();
-		if (actionTicks < LUNGE_LEAP && target != null) {
-			turnTo(target.position(), 20.0F);
-		} else if (actionTicks == LUNGE_LEAP) {
-			leap(target);
+		if (prey == null || !prey.isAlive() || prey.level() != level || !canAttack(prey)) {
+			prey = null;
+			return;
+		}
+		turnTo(prey.position(), 180.0F);
+		if (actionTicks == LUNGE_LEAP) {
+			playSound(SoundEvents.FOX_AGGRO, 1.5F, 0.6F);
+		}
+		if (actionTicks >= LUNGE_LEAP && actionTicks < LUNGE_HIT) {
+			chaseInFlight();
 		} else if (actionTicks == LUNGE_HIT) {
-			snap(level, target);
+			playSound(SoundEvents.FOX_BITE, 1.5F, getVoicePitch());
+			doHurtTarget(level, prey);
+			prey = null;
 		}
 	}
 
-	/** Bondit vers l'endroit où se trouve la cible. En s'écartant à temps, elle l'évite. */
-	private void leap(LivingEntity target) {
-		double distance = target == null ? LEAP_STOP : target.position().subtract(position()).horizontalDistance();
-		double speed = Mth.clamp((distance - LEAP_STOP) / LEAP_FLIGHT, 0.0, LEAP_MAX);
-		setDeltaMovement(Vec3.directionFromRotation(0.0F, yBodyRot).scale(speed).add(0.0, LEAP_HEIGHT, 0.0));
-		playSound(SoundEvents.FOX_AGGRO, 1.5F, 0.6F);
+	/** Corrige sa vitesse à chaque instant pour arriver sur sa proie quand sa gueule se referme. */
+	private void chaseInFlight() {
+		Vec3 way = prey.position().subtract(position()).horizontal();
+		double speed = Mth.clamp((way.length() - LEAP_STOP) / (LUNGE_HIT - actionTicks), 0.0, LEAP_MAX);
+		double rise = actionTicks == LUNGE_LEAP ? LEAP_HEIGHT : getDeltaMovement().y;
+		setDeltaMovement(way.normalize().scale(speed).add(0.0, rise, 0.0));
 	}
 
-	/** La gueule se referme. La cible a pu s'écarter depuis le début du coup. */
+	/** La morsure de près, elle, s'évite en s'écartant à temps. */
 	private void snap(ServerLevel level, LivingEntity target) {
 		playSound(SoundEvents.FOX_BITE, 1.5F, getVoicePitch());
 		if (target == null || !target.isAlive() || !hasLineOfSight(target)) {

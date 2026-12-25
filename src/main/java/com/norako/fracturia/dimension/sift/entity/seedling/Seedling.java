@@ -9,7 +9,7 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
-import com.norako.fracturia.registry.FracturiaTags;
+import com.norako.fracturia.dimension.sift.entity.SifteurSpawning;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -41,7 +41,6 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -65,10 +64,10 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 	/** Il rebondit sur ses pattes avant de quitter le sol. */
 	private static final int HOP_START = 3;
 
-	/** Combien vivent au même endroit, au plus, et dans ses biomes préférés. */
+	/** Combien vivent au même endroit, au plus : en surface, dans ses biomes préférés et dans les grottes. */
 	private static final int MAX_NEARBY = 8;
 	private static final int MAX_NEARBY_AT_HOME = 12;
-	private static final double CROWD_RANGE = 32.0;
+	private static final int MAX_IN_CAVES = 2;
 
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation IDLE_AGGRESSIVE = RawAnimation.begin().thenLoop("idle_aggressive");
@@ -107,19 +106,8 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 
 	/** Il apparaît de jour comme de nuit, mais seulement sur le sol naturel du Sift : une base est à l'abri. */
 	public static boolean checkSpawnRules(EntityType<Seedling> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
-		if (!checkMobSpawnRules(type, level, reason, pos, random)) {
-			return false;
-		}
-		if (reason != EntitySpawnReason.NATURAL) {
-			return true;
-		}
-		BlockState ground = level.getBlockState(pos.below());
-		return (ground.is(FracturiaTags.SIFT_GROUND) || ground.is(FracturiaTags.SCULK_SPREADS_ON)) && hasRoom(level, pos);
-	}
-
-	private static boolean hasRoom(ServerLevelAccessor level, BlockPos pos) {
-		int max = level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES) ? MAX_NEARBY_AT_HOME : MAX_NEARBY;
-		return level.getEntitiesOfClass(Seedling.class, new AABB(pos).inflate(CROWD_RANGE)).size() < max;
+		return checkMobSpawnRules(type, level, reason, pos, random)
+			&& (reason != EntitySpawnReason.NATURAL || SifteurSpawning.canSettle(Seedling.class, level, pos, MAX_NEARBY, MAX_NEARBY_AT_HOME, MAX_IN_CAVES));
 	}
 
 	/** Les monstres fuient la lumière, or le Sift est toujours éclairé : lui s'y plaît partout. */

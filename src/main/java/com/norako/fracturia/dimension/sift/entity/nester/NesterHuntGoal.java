@@ -13,8 +13,8 @@ final class NesterHuntGoal extends Goal {
 	private static final double PROWL_SPEED = 1.0;
 
 	/** À cette distance, il commence à claquer des dents. */
-	private static final double CHOMP_DISTANCE = 8.0;
-	private static final double LUNGE_MAX = 4.5;
+	private static final double CHOMP_DISTANCE = 10.0;
+	private static final double LUNGE_MAX = 6.5;
 	private static final double LUNGE_MIN = 2.5;
 	/** Il ne bondit pas sur une cible perchée plus haut, ou plus bas, que ça. */
 	private static final double LUNGE_HEIGHT = 1.5;

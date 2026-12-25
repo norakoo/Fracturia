@@ -19,6 +19,7 @@
 		"corruption.IncurableCorruptionMixin",
 		"corruption.RevivalImmobileMixin",
 		"sift.SiftWardenSonicBoomMixin",
+		"sift.SifteurCapMixin",
 		"sift.WardenBossBarMixin",
 		"sift.WardenCombatMixin",
 		"sift.WardenEmergeDurationMixin",

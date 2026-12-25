@@ -9,8 +9,8 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
+import com.norako.fracturia.dimension.sift.entity.SifteurSpawning;
 import com.norako.fracturia.registry.FracturiaEntities;
-import com.norako.fracturia.registry.FracturiaTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -38,7 +38,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -64,10 +63,10 @@ public final class Pollinator extends Monster implements GeoEntity, SiftCreature
 	private static final double MIN_FLIGHT = 8.0;
 	private static final double MAX_FLIGHT = 26.0;
 
-	/** Combien vivent au même endroit, au plus, et dans ses biomes préférés. */
+	/** Combien vivent au même endroit, au plus : en surface, dans ses biomes préférés et dans les grottes. */
 	private static final int MAX_NEARBY = 4;
 	private static final int MAX_NEARBY_AT_HOME = 6;
-	private static final double CROWD_RANGE = 32.0;
+	private static final int MAX_IN_CAVES = 1;
 
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation IDLE_AGGRESSIVE = RawAnimation.begin().thenLoop("idle_aggressive");
@@ -102,19 +101,8 @@ public final class Pollinator extends Monster implements GeoEntity, SiftCreature
 
 	/** Il apparaît de jour comme de nuit, mais seulement sur le sol naturel du Sift : une base est à l'abri. */
 	public static boolean checkSpawnRules(EntityType<Pollinator> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
-		if (!checkMobSpawnRules(type, level, reason, pos, random)) {
-			return false;
-		}
-		if (reason != EntitySpawnReason.NATURAL) {
-			return true;
-		}
-		BlockState ground = level.getBlockState(pos.below());
-		return (ground.is(FracturiaTags.SIFT_GROUND) || ground.is(FracturiaTags.SCULK_SPREADS_ON)) && hasRoom(level, pos);
-	}
-
-	private static boolean hasRoom(ServerLevelAccessor level, BlockPos pos) {
-		int max = level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES) ? MAX_NEARBY_AT_HOME : MAX_NEARBY;
-		return level.getEntitiesOfClass(Pollinator.class, new AABB(pos).inflate(CROWD_RANGE)).size() < max;
+		return checkMobSpawnRules(type, level, reason, pos, random)
+			&& (reason != EntitySpawnReason.NATURAL || SifteurSpawning.canSettle(Pollinator.class, level, pos, MAX_NEARBY, MAX_NEARBY_AT_HOME, MAX_IN_CAVES));
 	}
 
 	/** Les monstres fuient la lumière, or le Sift est toujours éclairé : lui s'y plaît partout. */
