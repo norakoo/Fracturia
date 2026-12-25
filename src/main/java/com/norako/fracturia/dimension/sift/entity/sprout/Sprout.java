@@ -12,7 +12,6 @@ import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.dimension.sift.entity.SiftersBoost;
 import com.norako.fracturia.dimension.sift.entity.SiftersSpawning;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
-import com.norako.fracturia.registry.FracturiaTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -270,7 +269,7 @@ public final class Sprout extends Monster implements GeoEntity, SiftCreature {
 
 	/** Il n'aide pas les autres Sprouts, ni ceux qu'un autre Sprout aide déjà. */
 	private boolean isPossibleAlly(Mob mob) {
-		return mob.isAlive() && mob.is(FracturiaTags.SIFTERS) && !(mob instanceof Sprout) && !SiftersBoost.isLinked(mob) && distanceTo(mob) <= ALLY_RANGE;
+		return mob.isAlive() && mob instanceof SiftCreature && !(mob instanceof Sprout) && !SiftersBoost.isLinked(mob) && distanceTo(mob) <= ALLY_RANGE;
 	}
 
 	private static boolean needsHelp(Mob mob) {
@@ -430,7 +429,7 @@ public final class Sprout extends Monster implements GeoEntity, SiftCreature {
 		begin(SproutAction.NONE);
 		playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 1.5F, 0.7F);
 		level.sendParticles(RAGE_DUST, getX(), getY(0.75), getZ(), 60, 1.0, 1.0, 1.0, 0.0);
-		for (Mob sifter : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(RAGE_RANGE), mob -> mob != this && mob.isAlive() && mob.is(FracturiaTags.SIFTERS) && distanceTo(mob) <= RAGE_RANGE)) {
+		for (Mob sifter : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(RAGE_RANGE), mob -> mob != this && mob.isAlive() && mob instanceof SiftCreature && distanceTo(mob) <= RAGE_RANGE)) {
 			SiftersBoost.enrage(sifter);
 			level.sendParticles(RAGE_DUST, sifter.getX(), sifter.getY(0.5), sifter.getZ(), 20, 0.4, 0.4, 0.4, 0.0);
 		}
