@@ -177,6 +177,40 @@
 					]
 				},
 				{
+					"name": "right_iris",
+					"parent": "head",
+					"pivot": [-3.5, 9.5, -5.06],
+					"cubes": [
+						{
+							"origin": [-4, 9, -5.06],
+							"size": [1, 1, 0],
+							"uv": {
+								"north": {
+									"uv": [62, 62],
+									"uv_size": [1, 1]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "left_iris",
+					"parent": "head",
+					"pivot": [3.5, 9.5, -5.06],
+					"cubes": [
+						{
+							"origin": [3, 9, -5.06],
+							"size": [1, 1, 0],
+							"uv": {
+								"north": {
+									"uv": [62, 62],
+									"uv_size": [1, 1]
+								}
+							}
+						}
+					]
+				},
+				{
 					"name": "right_eyelid",
 					"parent": "head",
 					"pivot": [-3.5, 9.5, -4.4],
