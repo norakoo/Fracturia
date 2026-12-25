@@ -35,20 +35,29 @@ public final class SiftersSpawning {
 	 * @param maxCave combien vivent dans les grottes du même endroit, au plus
 	 */
 	public static boolean canSettle(Class<? extends Mob> species, ServerLevelAccessor level, BlockPos pos, int max, int maxHome, int maxCave) {
+		return canSettle(species, level, pos, level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES) ? maxHome : max, maxCave);
+	}
+
+	/**
+	 * La même chose pour une espèce qui choisit elle-même ses biomes.
+	 *
+	 * @param max combien vivent au même endroit en surface, au plus ; 0 si elle n'y vit pas
+	 */
+	public static boolean canSettle(Class<? extends Mob> species, ServerLevelAccessor level, BlockPos pos, int max, int maxCave) {
 		BlockState ground = level.getBlockState(pos.below());
 		if (!ground.is(FracturiaTags.SIFT_GROUND) && !ground.is(FracturiaTags.SCULK_SPREADS_ON)) {
 			return false;
 		}
 		boolean cave = isCave(level, pos);
-		int room = cave ? maxCave : level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES) ? maxHome : max;
+		int room = cave ? maxCave : max;
 		double range = cave ? CAVE_RANGE : SURFACE_RANGE;
 		AABB around = new AABB(pos).inflate(range, WHOLE_HEIGHT, range);
 		return level.getEntitiesOfClass(species, around, mob -> isCave(level, mob.blockPosition()) == cave).size() < room;
 	}
 
-	/** Vrai pour les Sifteurs qui vivent en plus de la limite du jeu. */
+	/** Vrai pour ceux qui vivent en plus de la limite du jeu. Les Fredonneurs en font tous partie : ils ne prennent la place d'aucun Sifter. */
 	public static boolean isExtra(Mob mob) {
-		return mob instanceof SiftCreature && mob.getId() % EXTRA_EVERY == 0;
+		return mob instanceof Humbler || mob instanceof SiftCreature && mob.getId() % EXTRA_EVERY == 0;
 	}
 
 	private static boolean isCave(ServerLevelAccessor level, BlockPos pos) {

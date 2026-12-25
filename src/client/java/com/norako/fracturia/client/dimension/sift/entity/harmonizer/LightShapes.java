@@ -17,10 +17,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Des formes unies faites de rectangles, pour les effets de l'Harmonizer. La lumière s'ajoute à ce qui est derrière elle ;
+ * Des formes unies faites de rectangles, pour les effets de l'Harmonizer et du nuage du Humbler Mite. La lumière s'ajoute à ce qui est derrière elle ;
  * les formes pleines le cachent.
  */
-final class LightShapes {
+public final class LightShapes {
 	/** N'importe quel point tout blanc de sa silhouette. */
 	private static final RenderType SOLID = RenderTypes.entityTranslucentEmissive(Fracturia.id("textures/entity/sift/harmonizer/harmonizer_flash.png"));
 	private static final float U = 24.0F / 128.0F;
@@ -38,7 +38,7 @@ final class LightShapes {
 	private final List<Quad> solid = new ArrayList<>();
 
 	/** Un bloc quelconque : son centre, et ses trois demi-côtés. */
-	void box(boolean lit, Vector3f center, Vector3f x, Vector3f y, Vector3f z, int color, float alpha) {
+	public void box(boolean lit, Vector3f center, Vector3f x, Vector3f y, Vector3f z, int color, float alpha) {
 		if (alpha <= 0.01F) {
 			return;
 		}
@@ -61,15 +61,15 @@ final class LightShapes {
 	}
 
 	/** Un cube tourné n'importe comment. */
-	void cube(boolean lit, Vector3f center, float size, float spin, int color, float alpha) {
-		if (size > 0.08F) {
+	public void cube(boolean lit, Vector3f center, float size, float spin, int color, float alpha) {
+		if (size > 0.0F) {
 			Matrix3f turn = new Matrix3f().rotateXYZ(spin, spin * 1.7F, spin * 0.6F).scale(size / 2.0F);
 			box(lit, center, turn.getColumn(0, new Vector3f()), turn.getColumn(1, new Vector3f()), turn.getColumn(2, new Vector3f()), color, alpha);
 		}
 	}
 
 	/** Une baguette carrée d'un point à l'autre. */
-	void rod(boolean lit, Vector3f from, Vector3f to, float width, int color, float alpha) {
+	public void rod(boolean lit, Vector3f from, Vector3f to, float width, int color, float alpha) {
 		Vector3f along = new Vector3f(to).sub(from).mul(0.5F);
 		if (along.lengthSquared() < 1.0E-6F) {
 			return;
@@ -87,7 +87,7 @@ final class LightShapes {
 	 * @param height    hauteur des blocs, vers le haut du plan
 	 * @param jagged    de 0, tous pareils, à 1, très irréguliers
 	 */
-	void ring(Vector3f center, Vector3f across, Vector3f over, float radius, float height, float thickness, int count, float jagged, int color, float alpha) {
+	public void ring(Vector3f center, Vector3f across, Vector3f over, float radius, float height, float thickness, int count, float jagged, int color, float alpha) {
 		Vector3f up = new Vector3f(across).cross(over);
 		float half = Mth.PI * radius / count * 1.02F;
 		for (int i = 0; i < count; i++) {
@@ -101,7 +101,7 @@ final class LightShapes {
 	}
 
 	/** Une boule de lumière, plus forte au centre. */
-	void ball(Vector3f center, float radius, int color, float alpha) {
+	public void ball(Vector3f center, float radius, int color, float alpha) {
 		if (radius < 0.2F) {
 			return;
 		}
@@ -110,7 +110,7 @@ final class LightShapes {
 		}
 	}
 
-	void shell(Vector3f center, float radius, int color, float alpha) {
+	public void shell(Vector3f center, float radius, int color, float alpha) {
 		if (alpha <= 0.01F || radius < 0.2F) {
 			return;
 		}
@@ -130,7 +130,7 @@ final class LightShapes {
 	}
 
 	/** Un disque sombre posé à plat : un trou dans le sol. */
-	void hole(Vector3f center, float radius, int color, float alpha) {
+	public void hole(Vector3f center, float radius, int color, float alpha) {
 		if (radius < 0.2F || alpha <= 0.01F) {
 			return;
 		}
@@ -146,7 +146,7 @@ final class LightShapes {
 		return new Vector3f(Mth.cos(turn) * radius, 0.0F, Mth.sin(turn) * radius).add(center);
 	}
 
-	void submit(PoseStack poseStack, SubmitNodeCollector collector) {
+	public void submit(PoseStack poseStack, SubmitNodeCollector collector) {
 		if (!solid.isEmpty()) {
 			collector.submitCustomGeometry(poseStack, SOLID, (pose, buffer) -> draw(solid, pose, buffer, false));
 		}

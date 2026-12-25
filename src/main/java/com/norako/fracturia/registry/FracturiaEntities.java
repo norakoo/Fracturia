@@ -3,6 +3,8 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
 import com.norako.fracturia.dimension.sift.entity.harmonizer.Harmonizer;
+import com.norako.fracturia.dimension.sift.entity.humbler_mite.HumblerMite;
+import com.norako.fracturia.dimension.sift.entity.humbler_mite.SporeCloud;
 import com.norako.fracturia.dimension.sift.entity.nester.Nester;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
@@ -124,6 +126,16 @@ public final class FracturiaEntities {
 		EntityType.Builder.of(Harmonizer::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(1.8f, 5.8f).eyeHeight(5.1f).clientTrackingRange(10)
 	);
 
+	/** Le kamikaze des Fredonneurs, qui explose en laissant un nuage de spores. */
+	public static final EntityType<HumblerMite> HUMBLER_MITE = register(
+		"humbler_mite",
+		EntityType.Builder.of(HumblerMite::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.85f, 0.9f).eyeHeight(0.4f).clientTrackingRange(8)
+	);
+	public static final EntityType<SporeCloud> SPORE_CLOUD = register(
+		"spore_cloud",
+		EntityType.Builder.<SporeCloud>of(SporeCloud::new, MobCategory.MISC).noLootTable().fireImmune().sized(SporeCloud.RADIUS * 2.0f, 1.5f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -179,5 +191,7 @@ public final class FracturiaEntities {
 		FabricDefaultAttributeRegistry.register(SPROUT, Sprout.createAttributes());
 		SpawnPlacements.register(SPROUT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sprout::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(HARMONIZER, Harmonizer.createAttributes());
+		FabricDefaultAttributeRegistry.register(HUMBLER_MITE, HumblerMite.createAttributes());
+		SpawnPlacements.register(HUMBLER_MITE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerMite::checkSpawnRules);
 	}
 }

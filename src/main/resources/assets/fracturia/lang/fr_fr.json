@@ -180,6 +180,8 @@
 	"entity.fracturia.sentinel_dart": "Dart de Sentinel",
 	"entity.fracturia.sprout": "Sprout",
 	"entity.fracturia.harmonizer": "Harmonizer",
+	"entity.fracturia.humbler_mite": "Humbler Mite",
+	"entity.fracturia.spore_cloud": "Nuage de spores",
 	"entity.fracturia.seed_globe": "Globe de graines",
 	"entity.fracturia.seed_shard": "Éclat de graine",
 	"block.fracturia.ichor": "Ichor",
@@ -319,5 +321,6 @@
 	"item.fracturia.nester_spawn_egg": "Œuf d'apparition de Nester",
 	"item.fracturia.sentinel_spawn_egg": "Œuf d'apparition de Sentinel",
 	"item.fracturia.sprout_spawn_egg": "Œuf d'apparition de Sprout",
-	"item.fracturia.harmonizer_spawn_egg": "Œuf d'apparition d'Harmonizer"
+	"item.fracturia.harmonizer_spawn_egg": "Œuf d'apparition d'Harmonizer",
+	"item.fracturia.humbler_mite_spawn_egg": "Œuf d'apparition de Humbler Mite"
 }

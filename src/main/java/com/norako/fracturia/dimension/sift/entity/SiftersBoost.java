@@ -32,6 +32,11 @@ public final class SiftersBoost {
 	private SiftersBoost() {
 	}
 
+	/** Vrai pour les Sifters, et pas pour les autres familles du Sift : elles ne profitent d'aucun renfort. */
+	public static boolean isSifter(Entity entity) {
+		return entity instanceof SiftCreature && !(entity instanceof Humbler);
+	}
+
 	public static boolean isLinked(Entity sifter) {
 		return sifter.hasAttached(FracturiaAttachments.LIFE_LINKED);
 	}

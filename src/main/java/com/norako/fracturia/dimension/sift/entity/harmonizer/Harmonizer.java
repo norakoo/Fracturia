@@ -464,7 +464,7 @@ public final class Harmonizer extends Monster implements GeoEntity, SiftCreature
 	private void burst(ServerLevel level) {
 		playSound(SoundEvents.GENERIC_EXPLODE.value(), 3.0F, 0.7F);
 		playSound(SoundEvents.EVOKER_PREPARE_ATTACK, 3.0F, 0.6F);
-		for (Mob sifter : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(RAGE_RANGE), mob -> mob != this && mob.isAlive() && mob instanceof SiftCreature && distanceTo(mob) <= RAGE_RANGE)) {
+		for (Mob sifter : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(RAGE_RANGE), mob -> mob != this && mob.isAlive() && SiftersBoost.isSifter(mob) && distanceTo(mob) <= RAGE_RANGE)) {
 			SiftersBoost.enrage(sifter);
 			level.sendParticles(RAGE_DUST, sifter.getX(), sifter.getY(0.5), sifter.getZ(), 20, 0.4, 0.4, 0.4, 0.0);
 		}

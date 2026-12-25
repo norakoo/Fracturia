@@ -1,6 +1,5 @@
 package com.norako.fracturia.dimension.sift.entity.harmonizer;
 
-import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.dimension.sift.entity.SiftersBoost;
 import net.minecraft.world.entity.Mob;
 
@@ -53,7 +52,7 @@ final class HarmonizerLinks {
 	}
 
 	private boolean isCandidate(Mob mob) {
-		return mob.isAlive() && mob instanceof SiftCreature && !(mob instanceof Harmonizer) && !SiftersBoost.isLinked(mob) && harmonizer.distanceTo(mob) <= RANGE;
+		return mob.isAlive() && SiftersBoost.isSifter(mob) && !(mob instanceof Harmonizer) && !SiftersBoost.isLinked(mob) && harmonizer.distanceTo(mob) <= RANGE;
 	}
 
 	/** Il choisit ceux qu'il va lier. */

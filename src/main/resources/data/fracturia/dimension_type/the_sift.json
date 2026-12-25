@@ -56,6 +56,15 @@
 						"type": "fracturia:sprout",
 						"count": 1,
 						"weight": 35
+					},
+					{
+						"type": "fracturia:humbler_mite",
+						"count": {
+							"type": "minecraft:uniform",
+							"min_inclusive": 2,
+							"max_inclusive": 3
+						},
+						"weight": 80
 					}
 				]
 			}
