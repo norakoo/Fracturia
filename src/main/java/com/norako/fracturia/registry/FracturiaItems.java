@@ -47,6 +47,7 @@ public final class FracturiaItems {
 	public static final Item NESTER_SPAWN_EGG = register("nester_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.NESTER));
 	public static final Item SENTINEL_SPAWN_EGG = register("sentinel_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.SENTINEL));
 	public static final Item SPROUT_SPAWN_EGG = register("sprout_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.SPROUT));
+	public static final Item HARMONIZER_SPAWN_EGG = register("harmonizer_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HARMONIZER));
 
 	public static final Item SOULWILLOW_BOAT = register("soulwillow_boat",
 		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_BOAT, properties), boat());

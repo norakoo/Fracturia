@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.hud.bossbar;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.dimension.sift.entity.harmonizer.HarmonizerBossBar;
 import com.norako.fracturia.dimension.sift.entity.warden.WardenBossBar;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,6 +37,12 @@ public final class HdBossBarStyles {
 			.trailColor(0xD0586C74)
 			// Le rythme de son cœur au repos.
 			.pulsePeriod(2.0f)
+			.build());
+		register(HarmonizerBossBar.STYLE, HdBossBarStyle.builder(HarmonizerBossBar.STYLE, 206, 28, 12, 194)
+			.title(HarmonizerBossBar.NAME, 132, 13, 132)
+			.back()
+			.nameColor(0xE59CFF)
+			.trailColor(0xD07A5C8C)
 			.build());
 	}
 }

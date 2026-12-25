@@ -14,8 +14,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-/** Dessine le faisceau du Sprout : un cœur clair et deux brins couleur d'ichor qui s'enroulent autour. */
-final class LifeBeamRenderer {
+/** Dessine un faisceau de vie : un cœur clair et deux brins couleur d'ichor qui s'enroulent autour. */
+public final class LifeBeamRenderer {
 	/** N'importe quel point de la tête, tout blanc, dans la silhouette du Sprout. */
 	private static final RenderType RENDER_TYPE = RenderTypes.entityTranslucentEmissive(Fracturia.id("textures/entity/sift/sprout/sprout_flash.png"));
 	private static final float U = 24.0F / 128.0F;
@@ -35,7 +35,7 @@ final class LifeBeamRenderer {
 	private LifeBeamRenderer() {
 	}
 
-	static void submit(LifeBeam.Shape beam, PoseStack poseStack, SubmitNodeCollector collector) {
+	public static void submit(LifeBeam.Shape beam, PoseStack poseStack, SubmitNodeCollector collector) {
 		collector.submitCustomGeometry(poseStack, RENDER_TYPE, (pose, buffer) -> draw(beam, pose, buffer));
 	}
 
@@ -53,10 +53,10 @@ final class LifeBeamRenderer {
 			float from = Mth.lerp((float) step / steps, beam.tail(), beam.head()) * length;
 			float to = Mth.lerp((step + 1.0F) / steps, beam.tail(), beam.head()) * length;
 			float color = from / COLOR_LENGTH - beam.time() / COLOR_TICKS;
-			rod(pose, buffer, path.center(from), path.center(to), side, up, CORE, ARGB.srgbLerp(0.6F, IchorColors.at(color), -1));
+			rod(pose, buffer, path.center(from), path.center(to), side, up, CORE * beam.width(), ARGB.srgbLerp(0.6F, IchorColors.at(color), -1));
 			for (int strand = 0; strand < 2; strand++) {
 				float half = strand / 2.0F;
-				rod(pose, buffer, path.strand(from, half), path.strand(to, half), side, up, STRAND, IchorColors.at(color + half));
+				rod(pose, buffer, path.strand(from, half), path.strand(to, half), side, up, STRAND * beam.width(), IchorColors.at(color + half));
 			}
 		}
 	}
@@ -79,7 +79,7 @@ final class LifeBeamRenderer {
 		buffer.addVertex(pose, point.x, point.y, point.z).setColor(color).setUv(U, V).setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightCoordsUtil.FULL_BRIGHT).setNormal(pose, 0.0F, 1.0F, 0.0F);
 	}
 
-	/** Le trajet du faisceau, à une distance donnée du Sprout. */
+	/** Le trajet du faisceau, à une distance donnée de son départ. */
 	private record Path(LifeBeam.Shape beam, Vec3 front, Vec3 side, Vec3 up, float length) {
 		Vec3 center(float distance) {
 			return beam.start().add(front.scale(distance));
@@ -88,7 +88,7 @@ final class LifeBeamRenderer {
 		/** Les brins se referment sur le cœur aux deux bouts. */
 		Vec3 strand(float distance, float shift) {
 			float angle = (distance * TURNS_PER_BLOCK - beam.time() / SPIN_TICKS + shift) * Mth.TWO_PI;
-			float radius = RADIUS * Math.min(1.0F, 2.0F * Math.min(distance, length - distance) + 0.1F);
+			float radius = RADIUS * beam.width() * Math.min(1.0F, 2.0F * Math.min(distance, length - distance) + 0.1F);
 			return center(distance).add(side.scale(Mth.cos(angle) * radius)).add(up.scale(Mth.sin(angle) * radius));
 		}
 	}

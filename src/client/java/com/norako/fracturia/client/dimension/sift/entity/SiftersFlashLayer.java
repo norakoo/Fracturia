@@ -9,6 +9,7 @@ import com.geckolib.renderer.base.RenderPassInfo;
 import com.geckolib.renderer.layer.builtin.TextureLayerGeoLayer;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.SiftersBoost;
+import com.norako.fracturia.registry.FracturiaAttachments;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -18,7 +19,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 
 /**
- * Fait clignoter un Sifter : en jaune quand un Sprout l'aide, en violet quand il est enragé.
+ * Fait clignoter un Sifter : en jaune quand un lien de vie l'aide, en violet quand il est enragé.
+ * Ceux qu'un Harmonizer invoque arrivent tout violets, puis retrouvent leurs couleurs.
  * Sa silhouette blanche (la texture « _flash ») est colorée puis posée par-dessus lui.
  */
 public class SiftersFlashLayer<T extends Entity & GeoAnimatable, R extends GeoRenderState> extends TextureLayerGeoLayer<T, Void, R> {
@@ -31,6 +33,9 @@ public class SiftersFlashLayer<T extends Entity & GeoAnimatable, R extends GeoRe
 	private static final float PERIOD = 8.0F;
 	private static final float MIN_ALPHA = 0.14F;
 	private static final float MAX_ALPHA = 0.6F;
+	/** Un Sifter invoqué reste violet ce temps-là, en ticks. */
+	private static final float ARRIVAL = 24.0F;
+	private static final float ARRIVAL_ALPHA = 0.9F;
 
 	/** @param name nom du Sifter, qui est aussi celui de son dossier de textures */
 	public SiftersFlashLayer(GeoRenderer<T, Void, R> renderer, String name) {
@@ -39,10 +44,20 @@ public class SiftersFlashLayer<T extends Entity & GeoAnimatable, R extends GeoRe
 
 	/** Couleur et opacité du moment, ou NONE. */
 	protected int flash(T sifter, float partialTick) {
+		float arrival = arrival(sifter, partialTick);
+		if (arrival < 1.0F) {
+			return ARGB.color(ARRIVAL_ALPHA * (1.0F - arrival), ENRAGED);
+		}
 		if (SiftersBoost.isLinked(sifter)) {
 			return pulse(LINKED, sifter.tickCount + partialTick);
 		}
 		return SiftersBoost.isEnraged(sifter) ? pulse(ENRAGED, sifter.tickCount + partialTick) : NONE;
+	}
+
+	/** De 0, l'instant où il sort du sol, à 1. */
+	private static float arrival(Entity sifter, float partialTick) {
+		Long since = sifter.getAttached(FracturiaAttachments.SUMMONED_AT);
+		return since == null ? 1.0F : Mth.clamp((sifter.level().getGameTime() - since + partialTick) / ARRIVAL, 0.0F, 1.0F);
 	}
 
 	private static int pulse(int color, float time) {

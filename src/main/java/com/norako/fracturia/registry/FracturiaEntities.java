@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.harmonizer.Harmonizer;
 import com.norako.fracturia.dimension.sift.entity.nester.Nester;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
@@ -117,6 +118,11 @@ public final class FracturiaEntities {
 		"sprout",
 		EntityType.Builder.of(Sprout::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.95f, 3.3f).eyeHeight(2.9f).clientTrackingRange(8)
 	);
+	/** Le mini-boss de la famille. */
+	public static final EntityType<Harmonizer> HARMONIZER = register(
+		"harmonizer",
+		EntityType.Builder.of(Harmonizer::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(1.8f, 5.8f).eyeHeight(5.1f).clientTrackingRange(10)
+	);
 
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
@@ -172,5 +178,6 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(SENTINEL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sentinel::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(SPROUT, Sprout.createAttributes());
 		SpawnPlacements.register(SPROUT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Sprout::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(HARMONIZER, Harmonizer.createAttributes());
 	}
 }

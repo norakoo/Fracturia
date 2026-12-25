@@ -74,6 +74,14 @@ public final class FracturiaAttachments {
 			.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
 	);
 
+	/** Quand un Harmonizer a invoqué cette créature. Sauvegardé, et envoyé aux joueurs, pour qu'elle arrive en violet. */
+	public static final AttachmentType<Long> SUMMONED_AT = AttachmentRegistry.create(
+		Fracturia.id("summoned_at"),
+		builder -> builder
+			.persistent(Codec.LONG)
+			.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
+	);
+
 	private FracturiaAttachments() {
 	}
 
