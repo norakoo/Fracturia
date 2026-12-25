@@ -10,7 +10,6 @@ import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.registry.FracturiaTags;
-import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -66,16 +65,10 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 	/** Il rebondit sur ses pattes avant de quitter le sol. */
 	private static final int HOP_START = 3;
 
-	/** Combien vivent au même endroit, et une chance sur combien qu'un nouveau groupe arrive à chaque essai du jeu. */
-	private static final int MAX_NEARBY = 3;
-	private static final int GROUP_RARITY = 400;
-	/** Les mêmes réglages dans ses biomes préférés. */
-	private static final int MAX_NEARBY_AT_HOME = 6;
-	private static final int GROUP_RARITY_AT_HOME = 130;
-	/** Taille de cet endroit : large, mais peu épais, pour que ceux des grottes ne comptent pas pour la surface. */
-	private static final double CROWD_RANGE = 64.0;
-	private static final double CROWD_HEIGHT = 24.0;
-	private static final double GROUP_RANGE = 12.0;
+	/** Combien vivent au même endroit, au plus, et dans ses biomes préférés. */
+	private static final int MAX_NEARBY = 8;
+	private static final int MAX_NEARBY_AT_HOME = 12;
+	private static final double CROWD_RANGE = 32.0;
 
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation IDLE_AGGRESSIVE = RawAnimation.begin().thenLoop("idle_aggressive");
@@ -121,18 +114,12 @@ public final class Seedling extends Monster implements GeoEntity, SiftCreature {
 			return true;
 		}
 		BlockState ground = level.getBlockState(pos.below());
-		return (ground.is(FracturiaTags.SIFT_GROUND) || ground.is(FracturiaTags.SCULK_SPREADS_ON)) && hasRoom(level, pos, random);
+		return (ground.is(FracturiaTags.SIFT_GROUND) || ground.is(FracturiaTags.SCULK_SPREADS_ON)) && hasRoom(level, pos);
 	}
 
-	/** Un nouveau groupe arrive rarement, mais une fois le premier là, les autres le rejoignent sans attendre. */
-	private static boolean hasRoom(ServerLevelAccessor level, BlockPos pos, RandomSource random) {
-		boolean home = level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES);
-		List<Seedling> neighbours = level.getEntitiesOfClass(Seedling.class, new AABB(pos).inflate(CROWD_RANGE, CROWD_HEIGHT, CROWD_RANGE));
-		if (neighbours.size() >= (home ? MAX_NEARBY_AT_HOME : MAX_NEARBY)) {
-			return false;
-		}
-		return neighbours.stream().anyMatch(seedling -> seedling.blockPosition().closerThan(pos, GROUP_RANGE))
-			|| random.nextInt(home ? GROUP_RARITY_AT_HOME : GROUP_RARITY) == 0;
+	private static boolean hasRoom(ServerLevelAccessor level, BlockPos pos) {
+		int max = level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES) ? MAX_NEARBY_AT_HOME : MAX_NEARBY;
+		return level.getEntitiesOfClass(Seedling.class, new AABB(pos).inflate(CROWD_RANGE)).size() < max;
 	}
 
 	/** Les monstres fuient la lumière, or le Sift est toujours éclairé : lui s'y plaît partout. */
