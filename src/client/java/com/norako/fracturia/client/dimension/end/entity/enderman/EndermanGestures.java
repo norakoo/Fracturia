@@ -118,13 +118,25 @@ final class EndermanGestures {
 			.eyes(wave(t, GAZE_TIME, 1, 0) > 0 ? 1 : -1, blink(t, 1.2, 4.4), 1).breath(breath);
 	}
 
+	/** Garde son bloc pendant un mouvement fait pour des mains vides. {@code claw} : le bras qui frappe (1 droit, -1 gauche, 0 aucun), l'autre tient seul. */
+	static void keepBlock(EndermanPose pose, int claw) {
+		hold(pose, 3.5 * claw, claw == 0 ? 2.2 : 3.5, claw == 0 ? -15.2 : -13, 0, claw);
+	}
+
 	/** Tient le bloc devant son buste, une main de chaque côté. */
 	private static void hold(EndermanPose pose, double x, double y, double z, double roll) {
+		hold(pose, x, y, z, roll, 0);
+	}
+
+	private static void hold(EndermanPose pose, double x, double y, double z, double roll, int claw) {
 		pose.set(EndermanPart.BLOCK, 0, 0, roll, x, y - 3, z + 17);
 		double[] torso = pose.get(EndermanPart.TORSO);
 		Matrix3d turn = EndermanPose.rotation(torso);
 		Matrix3d tilt = new Matrix3d().rotateZ(Math.toRadians(roll));
 		for (int side = -1; side <= 1; side += 2) {
+			if (side == -claw) {
+				continue;
+			}
 			Vector3d hand = tilt.transform(new Vector3d(side * 5, 1.5, -0.5)).add(x, y, z);
 			pose.reach(side > 0, turn.transform(hand).add(torso[EndermanPose.X], torso[EndermanPose.Y] - 28, torso[EndermanPose.Z]), 1);
 		}

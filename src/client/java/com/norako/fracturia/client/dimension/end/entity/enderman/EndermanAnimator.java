@@ -92,7 +92,13 @@ public final class EndermanAnimator {
 		boolean known = now - lastSeen < 0.3;
 		follow(enderman, now);
 
+		if (enderman.isDeadOrDying()) {
+			// Le bloc tombe au sol, sous forme d'objet, dès qu'il meurt.
+			state.carriedBlock.clear();
+		}
+		boolean carrying = !state.carriedBlock.isEmpty();
 		Shot shot = choose(enderman, state, partialTicks, now);
+		turn(enderman, state, shot);
 		Vec3 at = shot.at != null ? shot.at : new Vec3(state.x, state.y, state.z);
 		boolean jumped = !shot.clip.equals(lastClip) || shot.jump != lastJump;
 		if (jumped || Math.abs(Mth.wrapDegrees(state.yRot - yaw)) > LOOK_JUMP || Math.abs(state.xRot - pitch) > LOOK_JUMP) {
@@ -114,12 +120,14 @@ public final class EndermanAnimator {
 		EndermanPose pose = shot.motion.apply(shot.time);
 		look(pose, state, shot.look);
 		reachBlock(enderman, pose, shot);
+		if (carrying && shot.clip != EndermanMotions.GRAB && shot.clip != EndermanMotions.CARRY && shot.clip != EndermanMotions.GAZE) {
+			EndermanGestures.keepBlock(pose, clawSide(shot));
+		}
 		if (shot.clip == EndermanMotions.CLAW_RIGHT || shot.clip == EndermanMotions.CLAW_LEFT) {
 			pose.keepFeetAboveGround();
 		}
 
 		Matrix4f[] parts = pose.matrices(toWorld(state));
-		boolean carrying = !state.carriedBlock.isEmpty();
 		if (jumped && known && last != null) {
 			jumpedAt = now;
 			jumpSize = (float) Curve.smooth(headOf(at, parts).distanceTo(headOf(last.at, last.parts)) * 16, 1.5, 6);
@@ -234,6 +242,20 @@ public final class EndermanAnimator {
 		return new Shot("arrive", 0, EndermanGestures::arrive, (time - VANISHED) / (ARRIVED - VANISHED) * 0.3, 0, there);
 	}
 
+	/** Le jeu fait pivoter le corps lentement, bien après la tête : ici, il est tourné vers son bloc ou sa cible dès le début du geste. */
+	private static void turn(Enderman enderman, EndermanRenderState state, Shot shot) {
+		EndermanAction action = EndermanAction.of(enderman);
+		if (shot.clip == EndermanMotions.GRAB && action != null && action.block().isPresent()) {
+			Vec3 block = Vec3.atCenterOf(action.block().get());
+			state.bodyRot = (float) (Mth.atan2(block.z - state.z, block.x - state.x) * Mth.RAD_TO_DEG) - 90.0F;
+			state.yRot = 0;
+			state.xRot = 0;
+		} else if (shot.clip == EndermanMotions.RAGE) {
+			state.bodyRot += state.yRot;
+			state.yRot = 0;
+		}
+	}
+
 	/** Les iris glissent d'abord vers ce qu'il regarde ; la tête, elle, y saute d'un coup. */
 	private void look(EndermanPose pose, EndermanRenderState state, float amount) {
 		if (amount <= 0) {
@@ -272,9 +294,13 @@ public final class EndermanAnimator {
 		return ghosts;
 	}
 
+	/** Le bras qui frappe : 1 le droit, -1 le gauche, 0 aucun. */
+	private static int clawSide(Shot shot) {
+		return shot.clip == EndermanMotions.CLAW_RIGHT ? 1 : shot.clip == EndermanMotions.CLAW_LEFT ? -1 : 0;
+	}
+
 	private static float claw(Shot shot) {
-		int side = shot.clip == EndermanMotions.CLAW_RIGHT ? 1 : shot.clip == EndermanMotions.CLAW_LEFT ? -1 : 0;
-		return shot.time < 0.22 ? 0 : side * (float) (1 - Curve.smooth(shot.time, 0.27, 0.46));
+		return shot.time < 0.22 ? 0 : clawSide(shot) * (float) (1 - Curve.smooth(shot.time, 0.27, 0.46));
 	}
 
 	/** Tout ce que ses effets peuvent couvrir, pour qu'ils restent visibles même s'il sort de l'écran. */
