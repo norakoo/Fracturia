@@ -17,7 +17,7 @@ import java.util.UUID;
 /** La barre de boss d'un Humbler Burrower, côté serveur. La nageoire au milieu montre l'état de son épine. */
 public final class HumblerBurrowerBossBar {
 	/** Le client dessine ce nom avec sa propre image ; une étiquette le remplace par un texte normal. */
-	public static final String NAME = "Burrower, the Digger";
+	public static final String NAME = "Humbler Burrower, the Digger";
 	public static final Identifier STYLE = Fracturia.id("humbler_burrower");
 
 	private static final double SHOW_RANGE = 40.0;
