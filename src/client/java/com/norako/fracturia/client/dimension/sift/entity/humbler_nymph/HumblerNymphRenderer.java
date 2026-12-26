@@ -17,6 +17,7 @@ public final class HumblerNymphRenderer<R extends EntityRenderState & GeoRenderS
 
 	public HumblerNymphRenderer(EntityRendererProvider.Context context) {
 		super(context, new DefaultedEntityGeoModel<>(Fracturia.id("sift/humbler_nymph/humbler_nymph")));
+		withRenderLayer(new BladeLayer<>(this));
 		withRenderLayer(new BladeTrailLayer<>(this));
 		shadowRadius = 0.5F;
 	}
