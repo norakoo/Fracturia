@@ -39,10 +39,13 @@ public final class EndermanAnimator {
 	/** Sa tête saute vers ce qu'il regarde dès qu'elle en est à plus de tant de degrés. */
 	private static final float LOOK_JUMP = 14.0F;
 
-	/** Le bloc qu'il ramasse, dans l'animation, est à cette distance devant lui. */
-	private static final double GRAB_DISTANCE = 21.0;
-	private static final double GRAB_FROM = 0.5;
-	private static final double GRAB_UNTIL = 1.6;
+	/** Le bloc qu'il ramasse ou pose, dans l'animation, est à cette distance devant lui. */
+	private static final double BLOCK_DISTANCE = 21.0;
+	/** Quand il se baisse et quand il se relève, en secondes. */
+	private static final double GRAB_BENT = 0.25;
+	private static final double GRAB_RISE = 1.35;
+	private static final double PLACE_BENT = 0.5;
+	private static final double PLACE_RISE = 1.3;
 
 	/**
 	 * Un mouvement à un instant donné.
@@ -119,8 +122,8 @@ public final class EndermanAnimator {
 
 		EndermanPose pose = shot.motion.apply(shot.time);
 		look(pose, state, shot.look);
-		reachBlock(enderman, pose, shot);
-		if (carrying && shot.clip != EndermanMotions.GRAB && shot.clip != EndermanMotions.CARRY && shot.clip != EndermanMotions.GAZE) {
+		reachBlock(enderman, state, pose, shot);
+		if (carrying && !placesBlock(shot)) {
 			EndermanGestures.keepBlock(pose, clawSide(shot));
 		}
 		if (shot.clip == EndermanMotions.CLAW_RIGHT || shot.clip == EndermanMotions.CLAW_LEFT) {
@@ -201,6 +204,7 @@ public final class EndermanAnimator {
 					case CLAW_RIGHT -> Shot.of(EndermanMotions.CLAW_RIGHT, time, 0.3F);
 					case CLAW_LEFT -> Shot.of(EndermanMotions.CLAW_LEFT, time, 0.3F);
 					case GRAB -> Shot.of(EndermanMotions.GRAB, time, 0);
+					case PLACE -> Shot.of(EndermanMotions.PLACE, time, 0);
 				};
 			}
 		}
@@ -242,10 +246,16 @@ public final class EndermanAnimator {
 		return new Shot("arrive", 0, EndermanGestures::arrive, (time - VANISHED) / (ARRIVED - VANISHED) * 0.3, 0, there);
 	}
 
-	/** Le jeu fait pivoter le corps lentement, bien après la tête : ici, il est tourné vers son bloc ou sa cible dès le début du geste. */
+	/** Le jeu fait glisser et pivoter le corps lentement : ici, il est à sa place et tourné vers son bloc ou sa cible dès le début du geste. */
 	private static void turn(Enderman enderman, EndermanRenderState state, Shot shot) {
 		EndermanAction action = EndermanAction.of(enderman);
-		if (shot.clip == EndermanMotions.GRAB && action != null && action.block().isPresent()) {
+		if (shot.clip == EndermanMotions.GRAB && action != null && action.spot().isPresent()) {
+			Vec3 spot = action.spot().get();
+			state.x = spot.x;
+			state.y = spot.y;
+			state.z = spot.z;
+		}
+		if ((shot.clip == EndermanMotions.GRAB || shot.clip == EndermanMotions.PLACE) && action != null && action.block().isPresent()) {
 			Vec3 block = Vec3.atCenterOf(action.block().get());
 			state.bodyRot = (float) (Mth.atan2(block.z - state.z, block.x - state.x) * Mth.RAD_TO_DEG) - 90.0F;
 			state.yRot = 0;
@@ -271,12 +281,22 @@ public final class EndermanAnimator {
 		}
 	}
 
-	/** Penché sur le vrai bloc : le corps avance ou recule, le temps du geste, pour que ses mains le tiennent. */
-	private static void reachBlock(Enderman enderman, EndermanPose pose, Shot shot) {
+	/** Ce mouvement place lui-même le bloc entre ses mains. S'il n'a pas pu le poser, il se relève avec. */
+	private static boolean placesBlock(Shot shot) {
+		return shot.clip == EndermanMotions.GRAB || shot.clip == EndermanMotions.CARRY || shot.clip == EndermanMotions.GAZE
+			|| shot.clip == EndermanMotions.PLACE && shot.time < PLACE_RISE;
+	}
+
+	/** Penché sur le vrai bloc, ou sur sa future place : le corps avance ou recule, le temps du geste, pour que ses mains y soient. */
+	private static void reachBlock(Enderman enderman, EndermanRenderState state, EndermanPose pose, Shot shot) {
 		EndermanAction action = EndermanAction.of(enderman);
-		if (shot.clip == EndermanMotions.GRAB && action != null && action.block().isPresent() && shot.time >= GRAB_FROM && shot.time < GRAB_UNTIL) {
-			double away = Vec3.atCenterOf(action.block().get()).subtract(enderman.position()).horizontalDistance() * 16 / enderman.getScale();
-			pose.get(EndermanPart.ROOT)[EndermanPose.Z] -= away - GRAB_DISTANCE;
+		boolean bent = shot.clip == EndermanMotions.GRAB && shot.time >= GRAB_BENT && shot.time < GRAB_RISE
+			|| shot.clip == EndermanMotions.PLACE && shot.time >= PLACE_BENT && shot.time < PLACE_RISE;
+		if (bent && action != null && action.block().isPresent()) {
+			double away = Vec3.atCenterOf(action.block().get()).subtract(state.x, state.y, state.z).horizontalDistance() * 16 / enderman.getScale();
+			pose.get(EndermanPart.ROOT)[EndermanPose.Z] -= away - BLOCK_DISTANCE;
+			// Déjà droit par rapport au monde : on ne le voit pas pivoter quand le vrai bloc prend sa place.
+			EndermanPlacing.spinBlock(pose, Math.round(state.bodyRot / 90.0F) * 90.0F - state.bodyRot);
 		}
 	}
 

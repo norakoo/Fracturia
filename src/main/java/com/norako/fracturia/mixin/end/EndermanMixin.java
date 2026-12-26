@@ -47,6 +47,7 @@ abstract class EndermanMixin extends Monster {
 
 	@WrapMethod(method = "hurtServer")
 	private boolean fracturia$interrupt(ServerLevel level, DamageSource source, float damage, Operation<Boolean> original) {
+		fracturia$combat.letGo();
 		boolean hurt = original.call(level, source, damage);
 		if (hurt) {
 			fracturia$combat.onHurt(level);

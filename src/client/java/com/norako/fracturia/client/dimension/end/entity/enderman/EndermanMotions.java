@@ -33,11 +33,17 @@ final class EndermanMotions {
 	static final JerkyMotion GUARD = new JerkyMotion(EndermanGestures.GUARD::at, EndermanGestures.GUARD_TIME, true, 0, 0,
 		beats(beat(0, 0, 0.6), beat(0.7, 0.9, 0.6), beat(1.4, 1.5, 0.6)), new Blink[]{blink(1.1, 0.05, 10, 2), blink(1.15, 0.04, -8, 0)});
 
-	/** Il se baisse en un seul saut. */
+	/** Il apparaît en face du bloc, puis se baisse en un seul saut. */
 	static final JerkyMotion GRAB = new JerkyMotion(EndermanGestures.GRAB::at, EndermanGestures.GRAB_TIME, false, 0, 0,
-		beats(beat(0, 0, 0.4), beat(0.5, 1.09, 0.3), beat(1.05, 1.255, 0.6), beat(1.6, 2.12), beat(2.2, 2.5), beat(2.3, 2.38), beat(2.38, 2.75),
-			beat(2.8, EndermanGestures.GRAB_TIME)),
-		new Blink[]{blink(1.86, 0.05, 9, 0)});
+		beats(beat(0, 0, 0.4), beat(0.25, 1.09, 0.3), beat(0.8, 1.255, 0.6), beat(1.35, 2.12), beat(1.95, 2.5), beat(2.05, 2.38), beat(2.13, 2.75),
+			beat(2.55, EndermanGestures.GRAB_TIME)),
+		new Blink[]{blink(1.61, 0.05, 9, 0)});
+
+	/** Il se baisse et se relève en un seul saut, lui aussi. */
+	static final JerkyMotion PLACE = new JerkyMotion(EndermanPlacing.GESTURE::at, EndermanPlacing.TIME, false, 0, 0,
+		beats(beat(0, 0, 0.4), beat(0.5, 1.09, 0.3), beat(0.98, 1.26, 0.2), beat(1.3, 2.12), beat(1.85, 2.5), beat(1.95, 2.38), beat(2.03, 2.75),
+			beat(2.5, EndermanPlacing.TIME)),
+		new Blink[]{blink(1.56, 0.05, -9, 0)});
 
 	static final JerkyMotion RAGE = new JerkyMotion(EndermanGestures.RAGE::at, EndermanGestures.RAGE_TIME, false, 0, 0.8,
 		beats(beat(0, 0), beat(0.42, 0.95), beat(0.95, 1.2), beat(1.12, 1.42), beat(1.26, 1.3), beat(1.34, 1.6), beat(1.5, 1.5), beat(1.56, 1.7),

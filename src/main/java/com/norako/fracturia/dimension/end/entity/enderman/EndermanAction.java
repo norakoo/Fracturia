@@ -7,19 +7,22 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Le mouvement en cours d'un Enderman, connu du serveur et des joueurs qui le voient.
  *
  * @param start temps de jeu du monde au début du mouvement
- * @param block le bloc qu'il ramasse
+ * @param block le bloc qu'il ramasse, ou la place de celui qu'il pose
+ * @param spot  où il se tient pour le ramasser : les joueurs l'y voient tout de suite, sans glisser
  */
-public record EndermanAction(EndermanMove move, long start, Optional<BlockPos> block) {
+public record EndermanAction(EndermanMove move, long start, Optional<BlockPos> block, Optional<Vec3> spot) {
 	public static final StreamCodec<ByteBuf, EndermanAction> STREAM_CODEC = StreamCodec.composite(
 		ByteBufCodecs.idMapper(id -> EndermanMove.values()[id], EndermanMove::ordinal), EndermanAction::move,
 		ByteBufCodecs.VAR_LONG, EndermanAction::start,
 		ByteBufCodecs.optional(BlockPos.STREAM_CODEC), EndermanAction::block,
+		ByteBufCodecs.optional(Vec3.STREAM_CODEC), EndermanAction::spot,
 		EndermanAction::new
 	);
 
@@ -28,7 +31,11 @@ public record EndermanAction(EndermanMove move, long start, Optional<BlockPos> b
 	}
 
 	public static void begin(Enderman enderman, EndermanMove move, @Nullable BlockPos block) {
-		enderman.setAttached(FracturiaAttachments.ENDERMAN_ACTION, new EndermanAction(move, enderman.level().getGameTime(), Optional.ofNullable(block)));
+		begin(enderman, move, block, null);
+	}
+
+	public static void begin(Enderman enderman, EndermanMove move, @Nullable BlockPos block, @Nullable Vec3 spot) {
+		enderman.setAttached(FracturiaAttachments.ENDERMAN_ACTION, new EndermanAction(move, enderman.level().getGameTime(), Optional.ofNullable(block), Optional.ofNullable(spot)));
 	}
 
 	public static void end(Enderman enderman) {

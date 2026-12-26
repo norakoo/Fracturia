@@ -6,8 +6,10 @@ public enum EndermanMove {
 	RAGE(76, 62),
 	CLAW_RIGHT(20, 0),
 	CLAW_LEFT(20, 0),
-	/** Il se baisse, arrache un bloc du sol et le contemple. */
-	GRAB(64, 52);
+	/** Il se téléporte en face d'un bloc, se baisse, l'arrache du sol et le contemple. */
+	GRAB(59, 47),
+	/** Il se baisse, pose son bloc au sol et le regarde. */
+	PLACE(58, 46);
 
 	private final int duration;
 	private final int helpless;
