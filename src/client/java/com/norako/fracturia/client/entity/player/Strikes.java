@@ -56,8 +56,16 @@ record Strikes(Gesture gesture, double aim, OtherHand otherHand, List<Strike> al
 
 	private static final Strike RIGHT_JAB = new Strike(0, 0.09, HandGestures.JAB_TIME);
 	private static final Strike LEFT_JAB = new Strike(HandGestures.JAB_TIME, HandGestures.JAB_TIME + 0.09, 2 * HandGestures.JAB_TIME);
+	/** Il casse un bloc à mains nues : les directs s'enchaînent. */
 	private static final Strikes FISTS = new Strikes(HandGestures.FISTS, LEVEL, OtherHand.BUSY, List.of(RIGHT_JAB, LEFT_JAB));
 	private static final Strikes ONE_FIST = tool(HandGestures.FISTS, RIGHT_JAB);
+
+	private static final Strike STRAIGHT = new Strike(0, 0.24, 0.64);
+	private static final Strike LEFT_STRAIGHT = new Strike(0.64, 0.88, 1.28);
+	private static final Strike HOOK = new Strike(1.28, 1.54, 1.98);
+	/** Un clic : un vrai coup de poing. */
+	private static final Strikes PUNCH = new Strikes(HandGestures.PUNCH, LEVEL, OtherHand.BUSY, List.of(STRAIGHT, LEFT_STRAIGHT, HOOK));
+	private static final Strikes ONE_PUNCH = tool(HandGestures.PUNCH, STRAIGHT, HOOK);
 
 	/** Masse en plein saut : il l'abat à deux mains. */
 	static final Strike SMASH = new Strike(2.62, WeaponGestures.SMASH_TIME, 3.98);
@@ -72,9 +80,10 @@ record Strikes(Gesture gesture, double aim, OtherHand otherHand, List<Strike> al
 	/**
 	 * @param touching  vrai s'il touche quelque chose avec le clic droit : une porte, un coffre...
 	 * @param breaking  vrai s'il casse un bloc
+	 * @param working   vrai s'il frappe sans s'arrêter, comme pour casser un bloc
 	 * @param emptyHand vrai si son autre main est vide
 	 */
-	static Strikes of(ItemStack item, boolean touching, boolean breaking, boolean emptyHand) {
+	static Strikes of(ItemStack item, boolean touching, boolean breaking, boolean working, boolean emptyHand) {
 		if (item.is(ItemTags.AXES)) {
 			return AXE;
 		}
@@ -116,7 +125,10 @@ record Strikes(Gesture gesture, double aim, OtherHand otherHand, List<Strike> al
 		return switch (item.getItem()) {
 			case MaceItem mace -> MACE;
 			case TridentItem trident -> TRIDENT;
-			default -> item.isEmpty() && emptyHand ? FISTS : ONE_FIST;
+			default -> {
+				boolean both = item.isEmpty() && emptyHand;
+				yield working ? both ? FISTS : ONE_FIST : both ? PUNCH : ONE_PUNCH;
+			}
 		};
 	}
 }

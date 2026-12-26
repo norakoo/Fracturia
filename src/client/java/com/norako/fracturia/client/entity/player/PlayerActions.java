@@ -31,6 +31,8 @@ final class PlayerActions {
 	private static final double RECOVERY = 0.12;
 	/** Des coups aussi rapprochés, en ticks, forment un travail continu : chacun va jusqu'au bout. */
 	private static final int STEADY = 7;
+	/** Chez les autres joueurs, autant de coups réguliers à la suite veulent dire qu'ils cassent un bloc. */
+	private static final int WORKING_SWINGS = 3;
 	/** Un tir ou un lancer se voit au moins pendant ces ticks avant le geste suivant. */
 	private static final int RELEASE_TICKS = 5;
 	/** Le jeu ne lance un trident qu'après l'avoir tenu autant de ticks. */
@@ -89,6 +91,7 @@ final class PlayerActions {
 	private boolean going;
 	private LivingEntity.@Nullable SwingDescription lastSwing;
 	private int sinceSwing = 100;
+	private int steadySwings;
 	private int locked;
 	private int usedTicks;
 	private int tridentAway;
@@ -128,6 +131,9 @@ final class PlayerActions {
 		lastSwing = swing;
 		boolean steady = sinceSwing <= STEADY;
 		sinceSwing = struck ? 0 : sinceSwing + 1;
+		if (struck) {
+			steadySwings = steady ? steadySwings + 1 : 0;
+		}
 		locked = Math.max(0, locked - 1);
 		tridentAway = Math.max(0, tridentAway - 1);
 
@@ -320,8 +326,9 @@ final class PlayerActions {
 		boolean self = player == minecraft.player;
 		boolean touching = self && minecraft.options.keyUse.isDown() && !minecraft.options.keyAttack.isDown();
 		boolean breaking = self && minecraft.options.keyAttack.isDown();
+		boolean working = self ? steady && minecraft.gameMode != null && minecraft.gameMode.isDestroying() : steadySwings >= WORKING_SWINGS;
 		InteractionHand other = hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-		Strikes strikes = Strikes.of(item, touching, breaking, player.getItemInHand(other).isEmpty());
+		Strikes strikes = Strikes.of(item, touching, breaking, working, player.getItemInHand(other).isEmpty());
 		boolean same = going && play != null && play.strikes != null && play.gesture == strikes.gesture() && play.hand == hand;
 		if (same && play.strike != null && (steady && strikes.gesture() != HandGestures.PLACE || play.time.now < play.strike.impact() + RECOVERY)) {
 			// Le coup en cours va jusqu'au bout ; le suivant s'enchaînera.
@@ -349,6 +356,7 @@ final class PlayerActions {
 			return 0;
 		}
 		if (!same || strikeIndex < 0 || strikeIndex >= count) {
+			// Pour casser un bloc, il commence toujours par un direct du droit, bien visible.
 			return strikes.gesture() == HandGestures.FISTS ? 0 : player.getRandom().nextInt(count);
 		}
 		int step = strikes.gesture() == HandGestures.FISTS ? 1 : 1 + player.getRandom().nextInt(count - 1);

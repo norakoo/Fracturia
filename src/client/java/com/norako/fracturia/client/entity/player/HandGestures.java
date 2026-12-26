@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.entity.player;
 
 import static com.norako.fracturia.client.entity.player.Curve.key;
+import static com.norako.fracturia.client.entity.player.KeyGesture.v;
 
 import org.joml.Matrix4d;
 import org.joml.Quaterniond;
@@ -47,7 +48,43 @@ final class HandGestures {
 		return pose.foot(true, 2.9, -2.6, 0, 6, 0).foot(false, 2.8, 2.6, 0, 18, 0);
 	}
 
-	/** Poings en garde, un direct de chaque main, l'épaule engagée. */
+	/** Un coup de poing franc, bras au repos avant et après : direct du droit, direct du gauche, crochet du droit. */
+	static final KeyGesture PUNCH = new KeyGesture(1.98)
+		.body(0, v(0, 0.9, 0), v(2, 0, 0), v(6.4, -13.2, -1.5), v(0, 0), v(-2.2, 0, 2.2, 0))
+		.body(0.12, v(0.6, 1, 0.8), v(0, 22, 2), v(4.2, -18.2, -6), v(2, -4), v(-2.6, 0, 3, 0))
+		.body(0.24, v(-0.4, 1.6, -2), v(9, -30, -3), v(5.8, -17, -1.6), v(4, 0), v(-5, 0, 3.4, 0.6))
+		.body(0.31, v(-0.4, 1.7, -2), v(10, -32, -3), v(5.9, -16.8, -1.4), null, v(-5, 0, 3.4, 0.6))
+		.body(0.44, v(0, 1.2, -0.8), v(5, -6, 0), v(6, -15, -2.6), null, v(-3.6, 0.3, 2.6, 0))
+		.body(0.64, v(0, 0.9, 0), v(2, 0, 0), v(6.4, -13.2, -1.5), v(0, 0), v(-2.2, 0, 2.2, 0))
+		.body(0.71, null, null, v(6.2, -17, -0.8))
+		.body(0.76, v(-0.6, 1, 0.8), v(0, -22, -2), null, v(2, 4), v(-2.6, 0, 3, 0))
+		.body(0.83, null, null, v(2.4, -20.4, -11.6))
+		.body(0.88, v(0.4, 1.6, -2), v(9, 30, 3), null, v(4, 0), v(-4.6, 0, 3.4, 0.6))
+		.body(0.9, null, null, v(2.2, -20.4, -11.8))
+		.body(0.95, v(0.4, 1.7, -2), v(10, 32, 3), null, null, v(-4.6, 0, 3.4, 0.6))
+		.body(1.08, v(0, 1.2, -0.8), v(5, 6, 0), v(5, -17, -6), null, v(-3.4, 0.3, 2.6, 0))
+		.body(1.28, v(0, 0.9, 0), v(2, 0, 0), v(6.4, -13.2, -1.5), v(0, 0), v(-2.2, 0, 2.2, 0))
+		.body(1.42, v(0.8, 1.1, 0.8), v(-1, 34, 4), v(3.6, -18.4, -6.4), v(2, -5), v(-2.6, 0, 3, 0))
+		.body(1.54, v(-0.5, 1.8, -1.6), v(9, -26, -5), v(6.4, -17, -1), v(4, 0), v(-4.8, 0, 3.4, 0.6))
+		.body(1.62, v(-0.7, 1.8, -1.6), v(10, -40, -6), v(6.8, -16.6, -0.4), null, v(-4.8, 0, 3.4, 0.6))
+		.body(1.78, v(-0.1, 1.2, -0.6), v(5, -10, -1), v(6.2, -14.6, -2), null, v(-3.4, 0.3, 2.6, 0))
+		.free(0, v(-6.4, -13.2, -1.5))
+		.free(0.12, v(-6.6, -17.6, -0.8))
+		.free(0.24, v(-2.2, -20.4, -11.6))
+		.free(0.31, v(-2, -20.4, -11.9))
+		.free(0.44, v(-5, -17, -6))
+		.free(0.64, v(-6.4, -13.2, -1.5))
+		.free(0.76, v(-4.2, -18.2, -6))
+		.free(0.88, v(-5.8, -17, -1.6))
+		.free(1.08, v(-6, -15, -2.6))
+		.free(1.28, v(-6.4, -13.2, -1.5))
+		.free(1.42, v(-9.8, -18.8, -1))
+		.free(1.49, v(-8, -20.6, -7.4))
+		.free(1.54, v(-3, -20.8, -10.8))
+		.free(1.62, v(1.4, -19.8, -8.6))
+		.free(1.78, v(-4, -16.4, -5.4));
+
+	/** Casser un bloc à mains nues : poings en garde, un direct de chaque main, l'épaule engagée. */
 	static final Gesture FISTS = time -> {
 		double t = time - 2 * JAB_TIME * Math.floor(time / (2 * JAB_TIME));
 		double right = t < JAB_TIME ? JAB.at(t)[0] : 0;
