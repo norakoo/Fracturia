@@ -114,11 +114,6 @@ public final class KnockdownView {
 		return ticks == Knockdown.STANDING ? 0.0F : ease(ticks / 6.0F) * (1.0F - ease((ticks - Knockdown.RISING - 6.0F) / 9.0F));
 	}
 
-	/** De combien son corps est couché, de 0, debout, à 1 : c'est ce que voient les autres joueurs. */
-	public static float lying(float ticks) {
-		return ticks == Knockdown.STANDING ? 0.0F : ease(ticks / Knockdown.LANDING) * (1.0F - ease((ticks - Knockdown.RISING) / (Knockdown.END - Knockdown.RISING)));
-	}
-
 	static float ease(float progress) {
 		return Mth.smoothstep(Mth.clamp(progress, 0.0F, 1.0F));
 	}
