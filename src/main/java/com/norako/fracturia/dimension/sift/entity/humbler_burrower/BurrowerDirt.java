@@ -7,6 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -22,6 +23,8 @@ public final class BurrowerDirt {
 	/** On cherche le sol d'une motte à cette hauteur au-dessus et en dessous de lui. */
 	private static final int SEARCH_UP = 3;
 	private static final int SEARCH_DOWN = 4;
+	/** Une motte tombée d'une paroi disparaît au plus tard après cette chute. */
+	private static final double FALL = 8.0;
 
 	/** Une motte. Elle grossit en sortant de terre et rapetisse en disparaissant. */
 	public static final class Clod {
@@ -102,11 +105,11 @@ public final class BurrowerDirt {
 	}
 
 	/** Le sillon : une motte de chaque côté de la nageoire, qui reste un moment derrière elle. */
-	void furrow(Vec3 at, float yaw) {
+	void furrow(Vec3 at, float yaw, Direction into) {
 		Vec3 side = Vec3.directionFromRotation(0.0F, yaw + 90.0F);
 		for (int way = -1; way <= 1; way += 2) {
 			double out = way * (0.28 + 0.3 * random.nextDouble());
-			lay(at.add(side.scale(out)).add(jitter(0.12)), 0.2F + 0.2F * random.nextFloat(), 22 + random.nextInt(14));
+			lay(at.add(side.scale(out)).add(jitter(0.12)), 0.2F + 0.2F * random.nextFloat(), 22 + random.nextInt(14), into);
 		}
 	}
 
@@ -115,25 +118,31 @@ public final class BurrowerDirt {
 		for (int i = 0; i < count; i++) {
 			float angle = Mth.TWO_PI * (i + random.nextFloat() * 0.7F) / count;
 			double away = radius * (0.75 + 0.45 * random.nextDouble());
-			lay(at.add(Mth.cos(angle) * away, 0.0, Mth.sin(angle) * away), 0.26F + 0.32F * random.nextFloat(), life + random.nextInt(12));
+			lay(at.add(Mth.cos(angle) * away, 0.0, Mth.sin(angle) * away), 0.26F + 0.32F * random.nextFloat(), life + random.nextInt(12), Direction.DOWN);
 		}
 	}
 
-	/** Une motte posée, à moitié enfoncée dans le sol. */
-	private void lay(Vec3 at, float size, int life) {
-		BlockPos ground = ground(at);
+	/** Une motte posée, à moitié enfoncée dans le sol ou dans la paroi. */
+	private void lay(Vec3 at, float size, int life, Direction into) {
+		BlockPos ground = ground(at, into);
 		if (ground != null) {
-			add(new Clod(level.getBlockState(ground), new Vec3(at.x, top(ground) + size * 0.1, at.z), Vec3.ZERO, 0.0, size, life, random));
+			Vec3 on = surface(at, ground, into).subtract(into.getUnitVec3().scale(size * 0.1));
+			add(new Clod(level.getBlockState(ground), on, Vec3.ZERO, 0.0, size, life, random));
 		}
+	}
+
+	void burst(Vec3 at, int count, double spread, double out, double up, float size) {
+		burst(at, count, spread, out, up, size, Direction.DOWN);
 	}
 
 	/**
-	 * Des mottes projetées en l'air, qui retombent.
+	 * Des mottes projetées hors du sol ou d'une paroi, qui retombent.
 	 *
-	 * @param out, up leur vitesse, sur les côtés et vers le haut, en blocs par tick
+	 * @param out, up leur vitesse, sur les côtés et vers l'extérieur, en blocs par tick
+	 * @param into    de quel côté est la terre
 	 */
-	void burst(Vec3 at, int count, double spread, double out, double up, float size) {
-		BlockPos ground = ground(at);
+	void burst(Vec3 at, int count, double spread, double out, double up, float size, Direction into) {
+		BlockPos ground = ground(at, into);
 		if (ground == null) {
 			return;
 		}
@@ -142,9 +151,11 @@ public final class BurrowerDirt {
 			float angle = random.nextFloat() * Mth.TWO_PI;
 			double away = Math.sqrt(random.nextDouble());
 			double speed = out * (0.25 + 0.75 * random.nextDouble());
-			Vec3 from = new Vec3(at.x + Mth.cos(angle) * spread * away, top(ground), at.z + Mth.sin(angle) * spread * away);
-			Vec3 velocity = new Vec3(Mth.cos(angle) * speed, up * (0.35 + 0.75 * random.nextDouble()), Mth.sin(angle) * speed);
-			add(new Clod(block, from, velocity, from.y, size * (0.5F + 0.9F * random.nextFloat()), 26 + random.nextInt(18), random));
+			Vec3 side = around(angle, into);
+			Vec3 from = surface(at.add(side.scale(spread * away)), ground, into);
+			Vec3 velocity = side.scale(speed).subtract(into.getUnitVec3().scale(up * (0.35 + 0.75 * random.nextDouble())));
+			double floor = into == Direction.DOWN ? from.y : height(from.subtract(into.getUnitVec3()), from.y - FALL);
+			add(new Clod(block, from, velocity, floor, size * (0.5F + 0.9F * random.nextFloat()), 26 + random.nextInt(18), random));
 		}
 	}
 
@@ -158,9 +169,24 @@ public final class BurrowerDirt {
 		return new Vec3((random.nextDouble() - 0.5) * 2.0 * size, 0.0, (random.nextDouble() - 0.5) * 2.0 * size);
 	}
 
-	/** Le premier bloc plein sous une place libre, près de cette hauteur. */
-	private BlockPos ground(Vec3 at) {
-		BlockPos pos = BlockPos.containing(at.x, at.y + 0.1, at.z).above(SEARCH_UP);
+	/** Une direction le long de la surface du sol ou de la paroi. */
+	private static Vec3 around(float angle, Direction into) {
+		return switch (into.getAxis()) {
+			case X -> new Vec3(0.0, Mth.cos(angle), Mth.sin(angle));
+			case Y -> new Vec3(Mth.cos(angle), 0.0, Mth.sin(angle));
+			case Z -> new Vec3(Mth.cos(angle), Mth.sin(angle), 0.0);
+		};
+	}
+
+	/** Hauteur du sol à cet endroit, ou otherwise s'il n'y en a pas tout près. */
+	double height(Vec3 at, double otherwise) {
+		BlockPos ground = ground(at, Direction.DOWN);
+		return ground == null ? otherwise : surface(at, ground, Direction.DOWN).y;
+	}
+
+	/** Le premier bloc plein derrière une place libre, en allant dans cette direction. */
+	private BlockPos ground(Vec3 at, Direction into) {
+		BlockPos pos = BlockPos.containing(at.x, at.y + 0.1, at.z).relative(into, -SEARCH_UP);
 		boolean open = false;
 		for (int i = 0; i <= SEARCH_UP + SEARCH_DOWN; i++) {
 			boolean solid = !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
@@ -168,12 +194,16 @@ public final class BurrowerDirt {
 				return pos;
 			}
 			open = !solid;
-			pos = pos.below();
+			pos = pos.relative(into);
 		}
 		return null;
 	}
 
-	private double top(BlockPos ground) {
-		return ground.getY() + level.getBlockState(ground).getCollisionShape(level, ground).max(Direction.Axis.Y);
+	/** Ce point, ramené sur la face du bloc. */
+	private Vec3 surface(Vec3 at, BlockPos ground, Direction into) {
+		VoxelShape shape = level.getBlockState(ground).getCollisionShape(level, ground);
+		Direction.Axis axis = into.getAxis();
+		boolean far = into.getAxisDirection() == Direction.AxisDirection.NEGATIVE;
+		return at.with(axis, ground.get(axis) + (far ? shape.max(axis) : shape.min(axis)));
 	}
 }

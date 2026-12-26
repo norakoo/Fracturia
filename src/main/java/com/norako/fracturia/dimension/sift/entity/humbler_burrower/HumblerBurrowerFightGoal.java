@@ -22,8 +22,9 @@ final class HumblerBurrowerFightGoal extends Goal {
 	private static final float CIRCLE_TURN = 14.0F;
 	private static final int CIRCLE_TICKS = 55;
 	private static final int CIRCLE_AGAIN_TICKS = 32;
-	/** Un mur l'arrête : il repart dans l'autre sens, mais pas plus souvent que cela. */
+	/** Une grande paroi ou le vide l'arrête : il repart dans l'autre sens, mais pas plus souvent que cela. */
 	private static final int REVERSE_COOLDOWN = 12;
+	private static final double OTHER_FLOOR = 2.0;
 	private static final double CHASE_SPEED = 0.5;
 	private static final double CHASE_DISTANCE = 11.0;
 
@@ -116,10 +117,17 @@ final class HumblerBurrowerFightGoal extends Goal {
 			circle(CIRCLE_TICKS);
 		}
 		burrower.sneak(hunt == Hunt.STALK);
+		if (burrower.isClimbing()) {
+			// Il finit d'abord de longer la paroi
+			huntUntil++;
+			return;
+		}
 		Vec3 way = target.position().subtract(burrower.position()).multiply(1.0, 0.0, 1.0);
+		// Sa cible est plus haut ou plus bas : il franchit la paroi qui les sépare
+		boolean elsewhere = Math.abs(target.getY() - burrower.getY()) > OTHER_FLOOR;
 		switch (hunt) {
-			case CIRCLE -> tickCircle(way, now);
-			case CHARGE -> tickCharge(way, now);
+			case CIRCLE -> tickCircle(way, now, elsewhere);
+			case CHARGE -> tickCharge(way, now, elsewhere);
 			case STALK -> tickStalk(way, now);
 		}
 	}
@@ -129,10 +137,12 @@ final class HumblerBurrowerFightGoal extends Goal {
 		huntUntil = burrower.tickCount + ticks;
 	}
 
-	private void tickCircle(Vec3 way, int now) {
+	private void tickCircle(Vec3 way, int now, boolean elsewhere) {
 		double distance = way.length();
 		if (distance > CHASE_DISTANCE) {
-			burrower.swim(way, CHASE_SPEED, CIRCLE_TURN);
+			if (!burrower.swim(way, CHASE_SPEED, CIRCLE_TURN, true)) {
+				emerge(now);
+			}
 			return;
 		}
 		if (now >= huntUntil) {
@@ -141,35 +151,35 @@ final class HumblerBurrowerFightGoal extends Goal {
 			huntUntil = now + (hunt == Hunt.CHARGE ? CHARGE_TICKS : STALK_TICKS);
 			return;
 		}
-		if (burrower.horizontalCollision && now >= nextReverse) {
-			spin = -spin;
-			nextReverse = now + REVERSE_COOLDOWN;
-		}
 		Vec3 toward = way.normalize();
 		Vec3 around = new Vec3(-toward.z, 0.0, toward.x).scale(spin);
 		double pull = Mth.clamp((distance - CIRCLE_RADIUS) / 2.0, -1.0, 1.0);
-		burrower.swim(around.add(toward.scale(pull)), CIRCLE_SPEED, CIRCLE_TURN);
+		if (!burrower.swim(around.add(toward.scale(pull)), CIRCLE_SPEED, CIRCLE_TURN, elsewhere) && now >= nextReverse) {
+			spin = -spin;
+			nextReverse = now + REVERSE_COOLDOWN;
+		}
 	}
 
-	private void tickCharge(Vec3 way, int now) {
+	private void tickCharge(Vec3 way, int now, boolean elsewhere) {
 		if (now - chargeStart < AIM_TICKS) {
-			burrower.swim(way, AIM_SPEED, 30.0F);
+			burrower.swim(way, AIM_SPEED, 30.0F, elsewhere);
 			return;
 		}
 		Vec3 ahead = Vec3.directionFromRotation(0.0F, burrower.yBodyRot);
 		boolean past = way.dot(ahead) < 0.0 && way.length() > CHARGE_OVERSHOOT;
-		if (past || now >= huntUntil || burrower.horizontalCollision) {
+		if (past || now >= huntUntil || !burrower.swim(ahead, CHARGE_SPEED, 0.0F, elsewhere)) {
 			circle(CIRCLE_AGAIN_TICKS);
-		} else {
-			burrower.swim(ahead, CHARGE_SPEED, 0.0F);
 		}
 	}
 
 	private void tickStalk(Vec3 way, int now) {
-		if (way.length() > STALK_REACH && now < huntUntil) {
-			burrower.swim(way, Math.min(STALK_SPEED, way.length()), 40.0F);
+		if (way.length() > STALK_REACH && now < huntUntil && burrower.swim(way, Math.min(STALK_SPEED, way.length()), 40.0F, true)) {
 			return;
 		}
+		emerge(now);
+	}
+
+	private void emerge(int now) {
 		burrower.setDeltaMovement(0.0, burrower.getDeltaMovement().y, 0.0);
 		burrower.begin(HumblerBurrowerAction.EMERGE);
 		surfaceUntil = now + SURFACE_TICKS;

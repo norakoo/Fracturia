@@ -14,6 +14,7 @@ import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.HumblerMite;
 import com.norako.fracturia.dimension.sift.knockdown.Knockdown;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -67,20 +68,22 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 	/** Vrai quand seule sa nageoire dépasse du sol. */
 	private static final EntityDataAccessor<Boolean> BURIED = SynchedEntityData.defineId(HumblerBurrower.class, EntityDataSerializers.BOOLEAN);
 
+	/** S'il monte ou descend dans une paroi, sous terre. */
+	private static final EntityDataAccessor<Integer> CLIMBING = SynchedEntityData.defineId(HumblerBurrower.class, EntityDataSerializers.INT);
+
 	private static final EntityDimensions FIN = EntityDimensions.scalable(1.1F, 1.3F).withEyeHeight(0.9F);
 
 	private static final double SIGHT_RANGE = 32.0;
 	private static final double STROLL_SPEED = 0.7;
 	/** Un joueur à moins de cette distance l'empêche de disparaître tout seul. */
 	private static final double DESPAWN_DISTANCE = 96.0;
-	/** Sous terre, il franchit les marches de cette hauteur. */
-	private static final float BURIED_STEP = 3.1F;
 	/** Sans personne à chasser, il ressort de terre au bout de ce temps. */
 	private static final int LONELY_TICKS = 60;
 
 	private static final float MAX_SPINE = 30.0F;
 	/** Temps pendant lequel un nouveau coup sur l'épine ne compte pas, comme pour toute créature. */
 	private static final int SPINE_COOLDOWN = 10;
+	private static final double TORN_OUT = 0.45;
 	private static final float HELPLESS_DAMAGE = 1.5F;
 
 	private static final float FIN_DAMAGE = 6.0F;
@@ -142,6 +145,8 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private final HumblerBurrowerBossBar bossBar = new HumblerBurrowerBossBar(this);
+	private final BurrowerClimb climb = new BurrowerClimb(this);
+	private final BurrowerTilt tilt = new BurrowerTilt();
 	private final BurrowerDirt dirt;
 	private int actionTicks;
 	private float spine = MAX_SPINE;
@@ -182,6 +187,7 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 		super.defineSynchedData(entityData);
 		entityData.define(ACTION, HumblerBurrowerAction.NONE.ordinal());
 		entityData.define(BURIED, false);
+		entityData.define(CLIMBING, BurrowerClimb.Way.NONE.ordinal());
 	}
 
 	/** Il arrive toujours en sortant de terre. */
@@ -298,9 +304,17 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 		return isBuried() ? FIN : super.getDefaultDimensions(pose);
 	}
 
-	@Override
-	public float maxUpStep() {
-		return isBuried() ? BURIED_STEP : super.maxUpStep();
+	/** S'il est dans une paroi, et dans quel sens il la longe. */
+	public BurrowerClimb.Way climbing() {
+		return BurrowerClimb.Way.values()[entityData.get(CLIMBING)];
+	}
+
+	public boolean isClimbing() {
+		return climbing() != BurrowerClimb.Way.NONE;
+	}
+
+	void climb(BurrowerClimb.Way way) {
+		entityData.set(CLIMBING, way.ordinal());
 	}
 
 	private void tickDig() {
@@ -327,20 +341,34 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 		if (actionTicks % 7 == 0) {
 			rumble(0.5F);
 		}
+		if (isClimbing()) {
+			face(climb.forward().toYRot());
+			climb.tick();
+		}
 		if (!sneaking) {
 			cutWithFin(level);
 		}
 		lonelyTicks = getTarget() == null ? lonelyTicks + 1 : 0;
-		if (lonelyTicks > LONELY_TICKS) {
+		if (lonelyTicks > LONELY_TICKS && !isClimbing()) {
 			begin(HumblerBurrowerAction.EMERGE);
 		}
 	}
 
-	/** Il avance droit devant lui, en tournant d'au plus maxTurn degrés vers cette direction. */
-	void swim(Vec3 way, double speed, float maxTurn) {
+	/**
+	 * Il avance droit devant lui, en tournant d'au plus maxTurn degrés vers cette direction, et s'engage dans les parois.
+	 *
+	 * @param far s'il est prêt à franchir une grande paroi
+	 * @return faux si le chemin est barré par une paroi trop grande, ou par le vide
+	 */
+	boolean swim(Vec3 way, double speed, float maxTurn, boolean far) {
 		turnToward(way.x, way.z, maxTurn);
-		Vec3 ahead = Vec3.directionFromRotation(0.0F, yBodyRot).scale(speed);
-		setDeltaMovement(ahead.x, getDeltaMovement().y, ahead.z);
+		Vec3 ahead = Vec3.directionFromRotation(0.0F, yBodyRot);
+		BurrowerClimb.Path path = climb.look(ahead, speed, far);
+		if (path != BurrowerClimb.Path.CLIMBING) {
+			double advance = path == BurrowerClimb.Path.BLOCKED ? 0.0 : speed;
+			setDeltaMovement(ahead.x * advance, getDeltaMovement().y, ahead.z * advance);
+		}
+		return path != BurrowerClimb.Path.BLOCKED;
 	}
 
 	/** Sa nageoire tranche tout ce qu'elle traverse, sauf les créatures du Sift. */
@@ -486,7 +514,10 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 	private void breakSpine() {
 		spine = 0.0F;
 		getNavigation().stop();
-		setDeltaMovement(Vec3.ZERO);
+		// Dans une paroi, il est arraché vers l'extérieur
+		Vec3 out = climb.forward().getUnitVec3().scale(climbing() == BurrowerClimb.Way.UP ? -TORN_OUT : TORN_OUT);
+		setDeltaMovement(isClimbing() ? out : Vec3.ZERO);
+		climb.stop();
 		entityData.set(BURIED, false);
 		begin(HumblerBurrowerAction.DUG_UP);
 		playSound(SoundEvents.ITEM_BREAK.value(), 2.5F, 0.6F);
@@ -530,6 +561,7 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 	public void die(DamageSource source) {
 		super.die(source);
 		if (!level().isClientSide() && dead) {
+			climb.stop();
 			entityData.set(BURIED, false);
 			begin(HumblerBurrowerAction.DEATH);
 		}
@@ -582,6 +614,10 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 		if (action() != HumblerBurrowerAction.NONE) {
 			actionTicks++;
 		}
+		if (isClimbing()) {
+			setYBodyRot(getYRot());
+		}
+		tilt.tick(this, dirt);
 		dirt.tick();
 		moveDirt();
 	}
@@ -589,6 +625,21 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 	/** Les mottes de terre qu'il remue, et où elles sont. */
 	public List<BurrowerDirt.Clod> clods() {
 		return dirt.clods();
+	}
+
+	/** Son inclinaison, en degrés : 90 quand il monte dans une paroi, -90 quand il y descend. */
+	public float tilt(float partialTick) {
+		return tilt.angle(partialTick);
+	}
+
+	/** De quel côté se trouve la terre où il nage. */
+	private Direction ground() {
+		Direction ahead = Direction.fromYRot(yBodyRot);
+		return switch (climbing()) {
+			case NONE -> Direction.DOWN;
+			case UP -> ahead;
+			case DOWN -> ahead.getOpposite();
+		};
 	}
 
 	private void moveDirt() {
@@ -603,8 +654,13 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 				splash(actionTicks - SPAWN_OUT, ahead);
 			}
 			case BURIED -> {
-				dirt.furrow(position().add(ahead.scale(0.2)), yBodyRot);
-				if (tickCount % 3 == 0) {
+				boolean climbing = isClimbing();
+				Vec3 fin = climbing ? getBoundingBox().getCenter() : position().add(ahead.scale(0.2));
+				dirt.furrow(fin, yBodyRot, ground());
+				if (climbing) {
+					// Une paroi se creuse plus violemment que le sol
+					dirt.burst(fin, 4, 0.5, 0.1, 0.24, 0.22F, ground());
+				} else if (tickCount % 3 == 0) {
 					dirt.burst(position().add(ahead.scale(0.7)), 2, 0.2, 0.06, 0.2, 0.16F);
 				}
 			}
@@ -621,7 +677,7 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 				if (actionTicks >= DIG_PLUNGE && actionTicks < DIG_BURIED) {
 					dirt.burst(position().add(ahead.scale(1.2)), 7, 0.8, 0.16, 0.42, 0.26F);
 				} else if (actionTicks >= DIG_FIN_UP) {
-					dirt.furrow(position(), yBodyRot);
+					dirt.furrow(position(), yBodyRot, Direction.DOWN);
 				}
 			}
 			case DUG_UP -> {
@@ -693,7 +749,10 @@ public final class HumblerBurrower extends Monster implements GeoEntity, Humbler
 	}
 
 	private void turnToward(double x, double z, float maxTurn) {
-		float yaw = Mth.approachDegrees(yBodyRot, (float) (Mth.atan2(z, x) * Mth.RAD_TO_DEG) - 90.0F, maxTurn);
+		face(Mth.approachDegrees(yBodyRot, (float) (Mth.atan2(z, x) * Mth.RAD_TO_DEG) - 90.0F, maxTurn));
+	}
+
+	private void face(float yaw) {
 		setYRot(yaw);
 		setYBodyRot(yaw);
 		setYHeadRot(yaw);

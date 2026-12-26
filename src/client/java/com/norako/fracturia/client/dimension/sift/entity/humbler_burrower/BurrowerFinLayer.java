@@ -76,6 +76,9 @@ final class BurrowerFinLayer<R extends EntityRenderState & GeoRenderState> exten
 	public void addPerBoneRender(RenderPassInfo<R> pass, BiConsumer<GeoBone, PerBoneRender<R>> consumer) {
 		if (pass.willRender()) {
 			for (Fin fin : FINS) {
+				if (HumblerBurrowerRenderer.isHidden(pass.renderState(), fin.bone)) {
+					continue;
+				}
 				pass.model().getBone(fin.bone).ifPresent(bone -> consumer.accept(bone, (posed, unused, collector) -> submit(posed, collector, fin)));
 			}
 		}
