@@ -21,6 +21,7 @@ public final class KnockdownOverlay {
 	}
 
 	public static void register() {
+		KnockdownHud.register();
 		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Fracturia.id("knockdown"),
 			(graphics, deltaTracker) -> extract(graphics, deltaTracker.getGameTimeDeltaPartialTick(false)));
 	}
