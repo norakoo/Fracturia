@@ -8,6 +8,7 @@ import com.norako.fracturia.dimension.sift.entity.humbler_grub.AcidSpit;
 import com.norako.fracturia.dimension.sift.entity.humbler_grub.HumblerGrub;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.HumblerMite;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.SporeCloud;
+import com.norako.fracturia.dimension.sift.entity.humbler_nymph.HumblerNymph;
 import com.norako.fracturia.dimension.sift.entity.nester.Nester;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
@@ -153,6 +154,12 @@ public final class FracturiaEntities {
 		EntityType.Builder.<AcidPuddle>of(AcidPuddle::new, MobCategory.MISC).noLootTable().fireImmune().sized(AcidPuddle.RADIUS * 2.0f, 0.5f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Fredonneur rapide, qui tourne sur lui-même pour trancher avec ses bras-lames. */
+	public static final EntityType<HumblerNymph> HUMBLER_NYMPH = register(
+		"humbler_nymph",
+		EntityType.Builder.of(HumblerNymph::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.8f, 2.3f).eyeHeight(1.6f).clientTrackingRange(8)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -212,5 +219,7 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(HUMBLER_MITE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerMite::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(HUMBLER_GRUB, HumblerGrub.createAttributes());
 		SpawnPlacements.register(HUMBLER_GRUB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerGrub::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(HUMBLER_NYMPH, HumblerNymph.createAttributes());
+		SpawnPlacements.register(HUMBLER_NYMPH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerNymph::checkSpawnRules);
 	}
 }

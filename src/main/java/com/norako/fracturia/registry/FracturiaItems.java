@@ -50,6 +50,7 @@ public final class FracturiaItems {
 	public static final Item HARMONIZER_SPAWN_EGG = register("harmonizer_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HARMONIZER));
 	public static final Item HUMBLER_MITE_SPAWN_EGG = register("humbler_mite_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HUMBLER_MITE));
 	public static final Item HUMBLER_GRUB_SPAWN_EGG = register("humbler_grub_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HUMBLER_GRUB));
+	public static final Item HUMBLER_NYMPH_SPAWN_EGG = register("humbler_nymph_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HUMBLER_NYMPH));
 
 	public static final Item SOULWILLOW_BOAT = register("soulwillow_boat",
 		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_BOAT, properties), boat());
