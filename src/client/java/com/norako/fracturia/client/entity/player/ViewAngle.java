@@ -12,7 +12,7 @@ import org.joml.Vector3d;
  */
 record ViewAngle(Vector3d move, double dip, double cant) {
 	static final ViewAngle PLAIN = new ViewAngle(new Vector3d(), 0, 0);
-	private static final ViewAngle BOW = new ViewAngle(new Vector3d(0.1, -0.08, 0), 17, 30);
+	private static final ViewAngle BOW = new ViewAngle(new Vector3d(0.16, -0.14, 0), 25, 34);
 	private static final ViewAngle WINDING = new ViewAngle(new Vector3d(-0.05, 0.2, -0.1), 0, 0);
 	private static final ViewAngle AIMING = new ViewAngle(new Vector3d(-0.02, -0.12, -0.12), 14, 0);
 	private static final ViewAngle THROWING = new ViewAngle(new Vector3d(0.16, -0.34, -0.3), 0, 0);
