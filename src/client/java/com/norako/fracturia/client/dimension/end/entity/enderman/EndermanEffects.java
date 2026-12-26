@@ -13,9 +13,6 @@ import org.joml.Vector3f;
 
 /** Les lumières de l'Enderman : ses yeux, les silhouettes qu'il laisse derrière lui et la traînée de ses griffes. */
 public final class EndermanEffects {
-	/** Au-delà, en blocs, la lueur des yeux ne se voit plus. */
-	private static final double HALO_RANGE = 40.0;
-
 	private static final int BLACK = 0x07060A;
 	private static final int SHARDS = 7;
 	private static final int[] SHARD_COLORS = {0xCD46FA, 0xEC96FF, 0x8C1EBE, 0x60148C};
@@ -26,9 +23,9 @@ public final class EndermanEffects {
 	private static final double TRAIL_TIME = 0.21;
 
 	/** Ses couleurs : normales, ou celles de l'Enderman corrompu. */
-	private record Palette(int eye, int iris, int halo, int ghost, int ghostEye) {
-		static final Palette NORMAL = new Palette(0xEC96FF, 0x9600CD, 0xD65AFF, 0x9632EB, 0xFFAAFF);
-		static final Palette CORRUPTED = new Palette(0x29DFEB, 0xE6FFFB, 0x29C8EB, 0x1E8CC8, 0x9DFFF5);
+	private record Palette(int eye, int iris, int ghost, int ghostEye) {
+		static final Palette NORMAL = new Palette(0xEC96FF, 0x9600CD, 0x9632EB, 0xFFAAFF);
+		static final Palette CORRUPTED = new Palette(0x29DFEB, 0xE6FFFB, 0x1E8CC8, 0x9DFFF5);
 	}
 
 	private EndermanEffects() {
@@ -53,9 +50,8 @@ public final class EndermanEffects {
 		LightShapes eyes = new LightShapes();
 		// À part, et dessinés après : sur le bord d'un œil, ils passeraient derrière lui.
 		LightShapes irises = new LightShapes();
-		boolean halo = state.distanceToCameraSq < HALO_RANGE * HALO_RANGE;
-		eye(eyes, irises, light, view, EndermanPart.LEFT_EYE, EndermanPart.LEFT_IRIS, palette, halo, !state.isInvisible);
-		eye(eyes, irises, light, view, EndermanPart.RIGHT_EYE, EndermanPart.RIGHT_IRIS, palette, halo, !state.isInvisible);
+		eye(eyes, irises, view, EndermanPart.LEFT_EYE, EndermanPart.LEFT_IRIS, palette, !state.isInvisible);
+		eye(eyes, irises, view, EndermanPart.RIGHT_EYE, EndermanPart.RIGHT_IRIS, palette, !state.isInvisible);
 
 		poseStack.pushPose();
 		poseStack.scale(0.0625F, 0.0625F, 0.0625F);
@@ -65,21 +61,14 @@ public final class EndermanEffects {
 		poseStack.popPose();
 	}
 
-	/** L'œil dessiné sur la texture est caché par une plaque noire : le nôtre cligne, et son iris bouge. */
-	private static void eye(LightShapes eyes, LightShapes irises, LightShapes light, EndermanView view, EndermanPart eye, EndermanPart iris, Palette palette,
-			boolean halo, boolean plate) {
+	/** L'œil dessiné sur la texture est caché par une plaque noire : le nôtre cligne, et son iris bouge. Rien ne brille autour. */
+	private static void eye(LightShapes eyes, LightShapes irises, EndermanView view, EndermanPart eye, EndermanPart iris, Palette palette, boolean plate) {
 		if (plate) {
 			box(eyes, false, view.parts()[EndermanPart.HEAD.ordinal()], eye.pivot[0], -3.5, -7, 1.52, 0.52, 0.02, BLACK, 1);
 		}
 		Matrix4f place = view.parts()[eye.ordinal()];
 		box(eyes, false, place, 0, 0, 0, 1.5, 0.5, 0.04, palette.eye, 1);
 		box(irises, false, view.parts()[iris.ordinal()], 0, 0, 0, 0.5, 0.5, 0.05, palette.iris, 1);
-		if (halo) {
-			double open = Math.min(1, view.pose().get(eye)[EndermanPose.HEIGHT]);
-			for (int layer = 1; layer <= 3; layer++) {
-				box(light, true, place, 0, 0, -0.1, 1.5 + 0.5 * layer, 0.5 + 0.45 * layer, 0.1 * layer, palette.halo, 0.09F * (float) open);
-			}
-		}
 	}
 
 	/** Seuls les morceaux qui ont bougé laissent une trace ; ils se dispersent en s'effaçant. */
