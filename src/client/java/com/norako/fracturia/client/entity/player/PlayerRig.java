@@ -3,11 +3,13 @@ package com.norako.fracturia.client.entity.player;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.world.entity.HumanoidArm;
 import org.joml.Matrix4d;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Ce que le modèle doit montrer pour un joueur à un instant donné.
@@ -16,8 +18,9 @@ import org.joml.Vector3f;
  * @param strength de 0, les animations du jeu, à 1, les nôtres
  * @param gaze     à quel point sa tête suit son regard, de 0 à 1
  * @param leftBusy de 0 à 1 : son bras gauche tire à l'arc, frappe ou se protège, le jeu l'anime encore
+ * @param rightHeld de combien l'objet de sa main droite s'écarte de sa place habituelle, vu du coude ; null si le jeu le tient seul
  */
-public record PlayerRig(Placement[] places, float strength, float gaze, float leftBusy, float rightBusy) {
+public record PlayerRig(Placement[] places, float strength, float gaze, float leftBusy, float rightBusy, @Nullable Matrix4f leftHeld, @Nullable Matrix4f rightHeld) {
 	public static final RenderStateDataKey<PlayerRig> KEY = RenderStateDataKey.create(() -> "fracturia:player_rig");
 
 	/** Le sol, dans le modèle du jeu. */
@@ -51,7 +54,9 @@ public record PlayerRig(Placement[] places, float strength, float gaze, float le
 	/** Le point du modèle qui sert de repère à chaque pièce du jeu, vu depuis son articulation : le cou, pour le buste. */
 	private static final double NECK = -8.0;
 
-	static PlayerRig of(PlayerPose pose, boolean vanillaCrouch, float strength, float gaze, float leftBusy, float rightBusy) {
+	/** @param vanillaCrouch vrai si le jeu a déjà descendu tout le corps */
+	static PlayerRig of(PlayerPose pose, boolean vanillaCrouch, float strength, float gaze, float leftBusy, float rightBusy, @Nullable Matrix4d leftHeld,
+		@Nullable Matrix4d rightHeld) {
 		Matrix4d[] joints = pose.place();
 		double ground = GROUND - (vanillaCrouch ? VANILLA_CROUCH : 0.0F);
 		for (Matrix4d joint : joints) {
@@ -68,11 +73,26 @@ public record PlayerRig(Placement[] places, float strength, float gaze, float le
 		for (int i = 0; i < places.length; i++) {
 			places[i] = Placement.of(joints[i]);
 		}
-		return new PlayerRig(places, strength, gaze, leftBusy, rightBusy);
+		return new PlayerRig(places, strength, gaze, leftBusy, rightBusy, held(leftHeld, strength), held(rightHeld, strength));
 	}
 
 	private static void inside(Matrix4d[] joints, PlayerJoint piece, PlayerJoint holder) {
 		joints[piece.ordinal()] = new Matrix4d(joints[holder.ordinal()]).invert().mul(joints[piece.ordinal()]);
+	}
+
+	/** Le jeu garde ses propres gestes : dans l'eau, sur une monture... */
+	private static @Nullable Matrix4f held(@Nullable Matrix4d shift, float strength) {
+		if (shift == null || strength <= 0.0F) {
+			return null;
+		}
+		Matrix4d part = GestureFrame.blend(null, shift, strength);
+		// Du coude, en pixels, vers la main, en blocs.
+		return part == null ? null : new Matrix4f(part.setTranslation(part.getTranslation(new Vector3d()).div(16)));
+	}
+
+	/** De combien l'objet de cette main s'écarte de sa place habituelle, vu du coude, ou null si le jeu l'anime. */
+	public @Nullable Matrix4f held(HumanoidArm arm) {
+		return arm == HumanoidArm.LEFT ? leftHeld : rightHeld;
 	}
 
 	Placement place(PlayerJoint joint) {

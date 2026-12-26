@@ -1,8 +1,10 @@
 package com.norako.fracturia.client.entity.player;
 
+import org.joml.Matrix3d;
 import org.joml.Matrix4d;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Une pose complète du joueur. Comme dans le modèle du jeu : 16 pixels par bloc, y vers le bas, il regarde vers les z négatifs,
@@ -15,6 +17,12 @@ final class PlayerPose {
 	/** Demi-longueur du pied, et hauteur dont la semelle peut se décoller sans qu'on le voie. */
 	private static final double HALF_FOOT = 2.0;
 	private static final double SOLE_MARGIN = 0.25;
+
+	/** De l'épaule au coude, du coude au creux de la main, et longueurs entre lesquelles un bras reste naturel. */
+	private static final double HALF_ARM = 4.0;
+	static final double FOREARM = 4.8;
+	private static final double SHORTEST_ARM = 2.2;
+	private static final double LONGEST_ARM = 8.75;
 
 	/** Le corps, morceau par morceau : son articulation, puis son premier coin et le coin opposé. */
 	private record Piece(PlayerJoint joint, double x, double y, double z, double toX, double toY, double toZ) {
@@ -71,10 +79,20 @@ final class PlayerPose {
 		return this;
 	}
 
+	/** Vers où est tournée cette articulation, tout le corps compris. */
+	Quaterniond facing(PlayerJoint joint) {
+		return joint.parent == null ? new Quaterniond(get(joint)) : facing(joint.parent).mul(get(joint));
+	}
+
+	/** Tourne cette articulation dans cette direction, quoi que fasse le reste du corps. */
+	PlayerPose face(PlayerJoint joint, Quaterniond direction) {
+		get(joint).set(facing(joint.parent).conjugate().mul(direction));
+		return this;
+	}
+
 	/** La tête garde cette direction, quoi que fasse le corps. */
 	PlayerPose aimHead(double x, double y, double z) {
-		get(PlayerJoint.HEAD).set(new Quaterniond(get(PlayerJoint.HIPS)).mul(get(PlayerJoint.CHEST)).conjugate().mul(rotation(x, y, z)));
-		return this;
+		return face(PlayerJoint.HEAD, rotation(x, y, z));
 	}
 
 	/**
@@ -87,6 +105,65 @@ final class PlayerPose {
 		int side = left ? 1 : -1;
 		turn(left ? PlayerJoint.LEFT_ARM : PlayerJoint.RIGHT_ARM, -forward, side * twist, -side * out);
 		return turn(left ? PlayerJoint.LEFT_FOREARM : PlayerJoint.RIGHT_FOREARM, -bend, 0, 0);
+	}
+
+	/**
+	 * Amène une main à un endroit : l'épaule et le coude trouvent seuls leur angle.
+	 *
+	 * @param elbow vers où pointe le coude : x vers l'extérieur ; null pour le laisser suivre la main sans jamais basculer
+	 * @return là où la main arrive vraiment, si le bras est trop court
+	 */
+	Vector3d reach(boolean left, Vector3d target, @Nullable Vector3d elbow) {
+		int side = left ? 1 : -1;
+		PlayerJoint arm = left ? PlayerJoint.LEFT_ARM : PlayerJoint.RIGHT_ARM;
+		Matrix4d chest = place()[PlayerJoint.CHEST.ordinal()];
+		Vector3d shoulder = chest.transformPosition(new Vector3d(arm.x, arm.y, arm.z));
+		Vector3d way = new Vector3d(target).sub(shoulder);
+		double length = Math.clamp(way.length(), SHORTEST_ARM, LONGEST_ARM);
+		way.normalize();
+		double bend = Math.acos(Math.clamp((length * length - HALF_ARM * HALF_ARM - FOREARM * FOREARM) / (2 * HALF_ARM * FOREARM), -1, 1));
+		Vector3d hand = new Vector3d(0, HALF_ARM + FOREARM * Math.cos(bend), -FOREARM * Math.sin(bend)).normalize();
+		Vector3d wanted = elbow == null ? restingElbow(side, way) : new Vector3d(side * elbow.x, elbow.y, elbow.z);
+		wanted.fma(-wanted.dot(way), way).normalize();
+		Vector3d now = new Vector3d(0, 1, 0).fma(-hand.y, hand);
+		if (now.length() < 1e-6) {
+			now.set(0, 0, 1);
+		}
+		now.normalize();
+		Matrix3d turn = new Matrix3d(way, wanted, new Vector3d(way).cross(wanted)).mul(new Matrix3d(hand, now, new Vector3d(hand).cross(now)).transpose());
+		face(arm, new Quaterniond().setFromNormalized(turn));
+		turn(left ? PlayerJoint.LEFT_FOREARM : PlayerJoint.RIGHT_FOREARM, -Math.toDegrees(bend), 0, 0);
+		return shoulder.fma(length, way);
+	}
+
+	/** Le coude naturel : la plus petite rotation depuis un bras à demi levé, coude vers le bas. */
+	private static Vector3d restingElbow(int side, Vector3d way) {
+		Vector3d usual = new Vector3d(side * 0.8, 0.3, -0.5).normalize();
+		Vector3d elbow = new Vector3d(side * 0.1, 0.85, 0.5);
+		elbow.fma(-elbow.dot(usual), usual).normalize();
+		Vector3d axis = new Vector3d(usual).cross(way);
+		Vector3d once = new Vector3d(axis).cross(elbow);
+		Vector3d twice = new Vector3d(axis).cross(once);
+		return elbow.add(once).fma(1 / (1 + usual.dot(way) + 1e-6), twice);
+	}
+
+	/** Où est un objet fixé dans sa main droite. */
+	GesturePose.Hold held(HeldShape shape) {
+		Matrix4d elbow = place()[PlayerJoint.RIGHT_FOREARM.ordinal()];
+		HeldShape.Grip grip = shape.grip(false);
+		return new GesturePose.Hold(elbow.transformPosition(new Vector3d(grip.point())), elbow.transformDirection(new Vector3d(grip.direction())),
+			elbow.transformDirection(new Vector3d(grip.edge())));
+	}
+
+	/** La même pose, gauche et droite inversées. */
+	PlayerPose mirror() {
+		PlayerPose pose = new PlayerPose();
+		for (PlayerJoint joint : PlayerJoint.ALL) {
+			Quaterniond r = get(joint);
+			pose.get(joint.opposite()).set(r.x, -r.y, -r.z, r.w);
+		}
+		pose.hips.set(-hips.x, hips.y, hips.z);
+		return pose;
 	}
 
 	/** Comme {@link #arm}, pour une jambe qui ne touche pas le sol. */

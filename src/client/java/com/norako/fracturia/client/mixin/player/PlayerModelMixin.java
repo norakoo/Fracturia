@@ -43,6 +43,7 @@ abstract class PlayerModelMixin implements BendingPlayer {
 	@Inject(method = "translateToHand(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V",
 		at = @At("TAIL"))
 	private void fracturia$followForearm(AvatarRenderState state, HumanoidArm arm, PoseStack poseStack, CallbackInfo info) {
-		fracturia$limbs.reachHand(arm, poseStack);
+		PlayerRig rig = state.getData(PlayerRig.KEY);
+		fracturia$limbs.reachHand(arm, poseStack, rig == null ? null : rig.held(arm));
 	}
 }

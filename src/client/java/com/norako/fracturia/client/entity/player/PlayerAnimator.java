@@ -5,13 +5,11 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.CrossbowItem;
-import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4d;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Suit chaque joueur, tick après tick, et passe en douceur d'un mouvement à l'autre. Rien ici ne change sa vitesse ni ce qu'il
@@ -47,32 +45,11 @@ public final class PlayerAnimator {
 	private static final double FLAILING = 2.2;
 	private static final double CRASH = 4.0;
 
+	/** De combien son buste se tourne au plus vers ce qu'il regarde, en degrés. */
+	private static final double FARTHEST_TURN = 60;
+
 	/** Immobile depuis tant de secondes, il regarde autour de lui. */
 	private static final double BORED = 6.0;
-
-	/** Ce qui change en douceur entre deux ticks. */
-	private static final class Smooth {
-		private double before;
-		private double now;
-
-		void next(double value) {
-			before = now;
-			now = value;
-		}
-
-		/** Va vers cette valeur sans dépasser cette vitesse. */
-		void approach(double value, double step) {
-			next(now + Math.clamp(value - now, -step, step));
-		}
-
-		void set(double value) {
-			before = now = value;
-		}
-
-		double at(double partial) {
-			return before + (now - before) * partial;
-		}
-	}
 
 	private int lastTick = Integer.MIN_VALUE;
 	private final Smooth steps = new Smooth();
@@ -89,6 +66,7 @@ public final class PlayerAnimator {
 	private final Smooth rightBusy = new Smooth();
 	private final Smooth stillTime = new Smooth();
 	private final Smooth landingTime = new Smooth();
+	private final PlayerActions actions = new PlayerActions();
 	/** Part de bond, de 0, sur place, à 1, en pleine course : fixée à l'impulsion. */
 	private double leap;
 	private double landingDepth;
@@ -104,6 +82,14 @@ public final class PlayerAnimator {
 		PlayerAnimator animator = ALL.computeIfAbsent(player, key -> new PlayerAnimator());
 		animator.catchUp(player);
 		state.setData(PlayerRig.KEY, animator.rig(player, state, partialTicks));
+	}
+
+	/** Son bouclier vient d'arrêter un coup. */
+	public static void block(Player player) {
+		PlayerAnimator animator = ALL.get(player);
+		if (animator != null) {
+			animator.actions.block();
+		}
 	}
 
 	private void catchUp(Player player) {
@@ -144,10 +130,16 @@ public final class PlayerAnimator {
 		walk(player, dx, dz, speed, grounded);
 		fly(dy, grounded, flying);
 
-		stillTime.next(moving.now < 0.05 && crouching.now == 0 && airborne.now == 0 && !player.isSwinging() && !player.isUsingItem() ? stillTime.now + 0.05 : 0);
+		actions.tick(player, fallen.now);
+		stillTime.next(moving.now < 0.05 && crouching.now == 0 && airborne.now == 0 && actions.idle() && !player.isUsingItem() ? stillTime.now + 0.05 : 0);
 		strength.approach(ours(player) ? 1 : 0, 0.2);
-		leftBusy.approach(busy(player, HumanoidArm.LEFT) ? 1 : 0, busy(player, HumanoidArm.LEFT) ? 0.5 : 0.25);
-		rightBusy.approach(busy(player, HumanoidArm.RIGHT) ? 1 : 0, busy(player, HumanoidArm.RIGHT) ? 0.5 : 0.25);
+		busy(leftBusy, player, HumanoidArm.LEFT);
+		busy(rightBusy, player, HumanoidArm.RIGHT);
+	}
+
+	private void busy(Smooth busy, Player player, HumanoidArm arm) {
+		boolean vanilla = busy(player, arm);
+		busy.approach(vanilla ? 1 : 0, vanilla ? 0.5 : 0.25);
 	}
 
 	/** Les pas suivent la distance vraiment parcourue ; en reculant, ils se font à l'envers. */
@@ -213,40 +205,36 @@ public final class PlayerAnimator {
 			&& !(player.onClimbable() && !player.onGround());
 	}
 
-	/** Ce bras fait un geste : frapper, tirer, parer, manger... */
-	private static boolean busy(Player player, HumanoidArm arm) {
-		LivingEntity.SwingDescription swing = player.getCurrentSwing();
-		if (swing != null && swing.hand().asArm(player.getMainArm()) == arm) {
-			return true;
-		}
-		if (player.isUsingItem()) {
-			ItemStack item = player.getUseItem();
-			boolean both = switch (item.getUseAnimation()) {
-				case BOW, CROSSBOW -> true;
-				default -> false;
-			};
-			return both || player.getUsedItemHand().asArm(player.getMainArm()) == arm;
-		}
-		return holdsLoadedCrossbow(player, InteractionHand.MAIN_HAND) || holdsLoadedCrossbow(player, InteractionHand.OFF_HAND);
-	}
-
-	private static boolean holdsLoadedCrossbow(Player player, InteractionHand hand) {
-		ItemStack item = player.getItemInHand(hand);
-		return item.getItem() instanceof CrossbowItem && CrossbowItem.isCharged(item);
+	/** Ce bras fait un geste que nous laissons au jeu : manger, boire... */
+	private boolean busy(Player player, HumanoidArm arm) {
+		return player.isUsingItem() && !actions.drives(arm) && player.getUsedItemHand().asArm(player.getMainArm()) == arm;
 	}
 
 	private PlayerRig rig(Player player, AvatarRenderState state, float partial) {
 		PlayerPose pose = move(partial, (player.tickCount + (double) partial) / 20);
-		float swing = state.swingAnimation;
-		if (swing > 0.0F && state.currentSwing != null) {
-			// Le buste accompagne le coup, comme dans le jeu.
-			double twist = Math.sin(Math.sqrt(swing) * 2 * Math.PI) * 11.5 * (state.currentSwing.hand().asArm(state.mainArm) == HumanoidArm.LEFT ? -1 : 1);
-			pose.get(PlayerJoint.CHEST).mul(PlayerPose.rotation(0, twist, 0));
-		}
-
 		float hold = (float) strength.at(partial);
 		float gaze = 1.0F;
+		Matrix4d leftHeld = null;
+		Matrix4d rightHeld = null;
 		float ticks = Knockdown.ticks(player, partial);
+		GestureFrame gesture = ticks == Knockdown.STANDING ? actions.frame(player, partial) : null;
+		if (gesture != null) {
+			double weight = Curve.smooth(actions.weight(partial), 0, 1);
+			double pitch = state.xRot;
+			double yaw = Math.clamp(state.yRot, -FARTHEST_TURN, FARTHEST_TURN);
+			pose = gesture.over(pose, weight, still(partial), pitch, yaw);
+			leftHeld = actions.holds(HumanoidArm.LEFT) ? weighted(gesture.left(), weight) : null;
+			rightHeld = actions.holds(HumanoidArm.RIGHT) ? weighted(gesture.right(), weight) : null;
+			if (gesture.through() > 0) {
+				Matrix4d spyglass = actions.lookThrough(player, gesture, pose, weight * gesture.through(), state.xRot, state.yRot);
+				state.heldOnHead.clear();
+				if (gesture.acting() == HumanoidArm.LEFT) {
+					leftHeld = weighted(spyglass, weight);
+				} else {
+					rightHeld = weighted(spyglass, weight);
+				}
+			}
+		}
 		if (ticks != Knockdown.STANDING) {
 			double time = ticks / 20.0;
 			double down = KnockdownMotion.strength(time);
@@ -256,7 +244,16 @@ public final class PlayerAnimator {
 			landing.set(0);
 			fallen.set(0);
 		}
-		return PlayerRig.of(pose, state.isCrouching, hold, gaze, (float) leftBusy.at(partial), (float) rightBusy.at(partial));
+		return PlayerRig.of(pose, state.isCrouching, hold, gaze, (float) leftBusy.at(partial), (float) rightBusy.at(partial), leftHeld, rightHeld);
+	}
+
+	private static Matrix4d weighted(@Nullable Matrix4d shift, double weight) {
+		return shift == null ? new Matrix4d() : GestureFrame.blend(null, shift, weight);
+	}
+
+	/** À quel point ses jambes sont libres de suivre un geste. */
+	private double still(double partial) {
+		return (1 - moving.at(partial)) * (1 - crouching.at(partial)) * (1 - airborne.at(partial)) * (1 - landing.at(partial)) * (1 - hovering.at(partial));
 	}
 
 	private PlayerPose move(float partial, double time) {

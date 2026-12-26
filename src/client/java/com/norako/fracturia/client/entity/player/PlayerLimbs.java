@@ -12,7 +12,9 @@ import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import org.joml.Matrix4f;
 import org.joml.Quaternionf;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Un modèle de joueur dont la taille, les coudes et les genoux plient. Chaque pièce du jeu est coupée en deux moitiés qui se
@@ -212,9 +214,12 @@ public final class PlayerLimbs {
 		limb.bend(PlayerRig.Placement.of(limb.lower).towards(shin, strength));
 	}
 
-	/** À partir de l'épaule, va jusqu'à la main : ce qu'elle tient suit l'avant-bras. */
-	public void reachHand(HumanoidArm arm, PoseStack poseStack) {
+	/** À partir de l'épaule, va jusqu'à la main : ce qu'elle tient suit l'avant-bras. @param held l'écart de l'objet, vu du coude */
+	public void reachHand(HumanoidArm arm, PoseStack poseStack, @Nullable Matrix4f held) {
 		(arm == HumanoidArm.RIGHT ? rightArm : leftArm).lower.translateAndRotate(poseStack);
+		if (held != null) {
+			poseStack.mulPose(held);
+		}
 		poseStack.translate(0.0F, -ELBOW.joint / 16.0F, 0.0F);
 	}
 }

@@ -30,4 +30,19 @@ enum PlayerJoint {
 		this.y = y;
 		this.z = z;
 	}
+
+	/** La même articulation, de l'autre côté du corps. */
+	PlayerJoint opposite() {
+		return switch (this) {
+			case RIGHT_ARM -> LEFT_ARM;
+			case LEFT_ARM -> RIGHT_ARM;
+			case RIGHT_FOREARM -> LEFT_FOREARM;
+			case LEFT_FOREARM -> RIGHT_FOREARM;
+			case RIGHT_LEG -> LEFT_LEG;
+			case LEFT_LEG -> RIGHT_LEG;
+			case RIGHT_SHIN -> LEFT_SHIN;
+			case LEFT_SHIN -> RIGHT_SHIN;
+			default -> this;
+		};
+	}
 }
