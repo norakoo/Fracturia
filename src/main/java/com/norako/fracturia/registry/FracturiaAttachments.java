@@ -90,12 +90,18 @@ public final class FracturiaAttachments {
 			.syncWith(ByteBufCodecs.BOOL, AttachmentSyncPredicate.all())
 	);
 
-	/** Quand un Harmonizer a invoqué cette créature. Sauvegardé, et envoyé aux joueurs, pour qu'elle arrive en violet. */
+	/** Quand un mini-boss a invoqué cette créature. Sauvegardé, et envoyé aux joueurs : les Sifters arrivent ainsi en violet. */
 	public static final AttachmentType<Long> SUMMONED_AT = AttachmentRegistry.create(
 		Fracturia.id("summoned_at"),
 		builder -> builder
 			.persistent(Codec.LONG)
 			.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
+	);
+
+	/** Quand un joueur a été projeté au sol (non sauvegardé). Envoyé à tous, pour le montrer par terre. */
+	public static final AttachmentType<Long> KNOCKED_DOWN_AT = AttachmentRegistry.create(
+		Fracturia.id("knocked_down_at"),
+		builder -> builder.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
 	);
 
 	private FracturiaAttachments() {

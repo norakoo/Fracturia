@@ -69,6 +69,7 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.HUMBLER_MITE_SPAWN_EGG);
 				output.accept(FracturiaItems.HUMBLER_GRUB_SPAWN_EGG);
 				output.accept(FracturiaItems.HUMBLER_NYMPH_SPAWN_EGG);
+				output.accept(FracturiaItems.HUMBLER_BURROWER_SPAWN_EGG);
 				output.accept(FracturiaBlocks.SOULWILLOW_LOG);
 				output.accept(FracturiaBlocks.SOULWILLOW_WOOD);
 				output.accept(FracturiaBlocks.STRIPPED_SOULWILLOW_LOG);

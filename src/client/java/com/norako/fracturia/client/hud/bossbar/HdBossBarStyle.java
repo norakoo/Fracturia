@@ -12,7 +12,8 @@ import org.jspecify.annotations.Nullable;
  *   <li>{@code back} (facultatif) : le fond du canal, dessiné sous le remplissage ;</li>
  *   <li>{@code fill} : le remplissage (la vie), transparent partout sauf dans le canal de la barre ;</li>
  *   <li>{@code frame} : le cadre et les ornements, avec le canal transparent, dessiné par-dessus le remplissage ;</li>
- *   <li>{@code glow} (facultatif) : l'éclat du cristal central, dessiné par-dessus avec une pulsation.</li>
+ *   <li>{@code glow} (facultatif) : l'éclat du cristal central, dessiné par-dessus avec une pulsation ;</li>
+ *   <li>{@code gauge} (facultatif) : une petite jauge en hauteur, qui se vide de haut en bas.</li>
  * </ol>
  *
  * @param title        nom dessiné à la main, ou {@code null} pour un texte normal
@@ -20,6 +21,7 @@ import org.jspecify.annotations.Nullable;
  * @param frame        texture du cadre (barre vide)
  * @param fill         texture du remplissage
  * @param glow         texture de l'éclat qui pulse, ou {@code null}
+ * @param gauge        petite jauge, ou {@code null}
  * @param textureWidth largeur des textures, en pixels
  * @param textureHeight hauteur des textures, en pixels
  * @param fillLeft     abscisse (pixels de texture) où commence le canal de vie
@@ -35,6 +37,7 @@ public record HdBossBarStyle(
 	Identifier frame,
 	Identifier fill,
 	@Nullable Identifier glow,
+	@Nullable Gauge gauge,
 	int textureWidth,
 	int textureHeight,
 	int fillLeft,
@@ -44,6 +47,17 @@ public record HdBossBarStyle(
 	int nameColor,
 	float pulsePeriod
 ) {
+	/**
+	 * Une petite jauge, distincte de la vie.
+	 *
+	 * @param full   texture quand elle est pleine
+	 * @param empty  texture quand elle est vide
+	 * @param top    ordonnée (pixels de texture) où elle commence
+	 * @param bottom ordonnée (pixels de texture) où elle finit
+	 */
+	public record Gauge(Identifier full, Identifier empty, int top, int bottom) {
+	}
+
 	/** Facteur entre pixels de texture et pixels d'interface. */
 	public float scale() {
 		return (float) displayWidth / (fillRight - fillLeft);
@@ -73,6 +87,7 @@ public record HdBossBarStyle(
 		private @Nullable HdBossBarTitle title;
 		private boolean back;
 		private boolean glow = true;
+		private @Nullable Gauge gauge;
 		private int displayWidth = 182;
 		private int trailColor = ARGB.color(170, 255, 255, 255);
 		private int nameColor = 0xFFFFFF;
@@ -95,6 +110,12 @@ public record HdBossBarStyle(
 		/** Ajoute un fond sous la vie ({@code back.png}). */
 		public Builder back() {
 			this.back = true;
+			return this;
+		}
+
+		/** Ajoute une petite jauge ({@code gauge.png}, et {@code gauge_empty.png} quand elle est vide). */
+		public Builder gauge(int top, int bottom) {
+			this.gauge = new Gauge(texture("gauge"), texture("gauge_empty"), top, bottom);
 			return this;
 		}
 
@@ -126,7 +147,7 @@ public record HdBossBarStyle(
 		public HdBossBarStyle build() {
 			return new HdBossBarStyle(
 				title, back ? texture("back") : null,
-				texture("frame"), texture("fill"), glow ? texture("glow") : null,
+				texture("frame"), texture("fill"), glow ? texture("glow") : null, gauge,
 				textureWidth, textureHeight, fillLeft, fillRight,
 				displayWidth, trailColor, nameColor, pulsePeriod
 			);

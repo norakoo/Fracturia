@@ -110,6 +110,7 @@ public final class HdBossBarOverlay {
 			}
 			animation.setName(event.getName());
 			animation.tick(dt, event.getProgress());
+			animation.tickGauge(dt, BossBarStyles.gauge(event.getId()));
 		}
 
 		Iterator<Map.Entry<UUID, BossBarAnimation>> it = ANIMATIONS.entrySet().iterator();

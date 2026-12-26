@@ -2,6 +2,7 @@ package com.norako.fracturia.client.hud.bossbar;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.harmonizer.HarmonizerBossBar;
+import com.norako.fracturia.dimension.sift.entity.humbler_burrower.HumblerBurrowerBossBar;
 import com.norako.fracturia.dimension.sift.entity.warden.WardenBossBar;
 import java.util.HashMap;
 import java.util.Map;
@@ -43,6 +44,14 @@ public final class HdBossBarStyles {
 			.back()
 			.nameColor(0xE59CFF)
 			.trailColor(0xD07A5C8C)
+			.build());
+		// La jauge est sa nageoire, au-dessus de la tête : elle se vide quand on abîme son épine.
+		register(HumblerBurrowerBossBar.STYLE, HdBossBarStyle.builder(HumblerBurrowerBossBar.STYLE, 206, 40, 12, 194)
+			.title(HumblerBurrowerBossBar.NAME, 96, 13, 96)
+			.back()
+			.gauge(0, 17)
+			.nameColor(0xFFCB80)
+			.trailColor(0xD0806058)
 			.build());
 	}
 }

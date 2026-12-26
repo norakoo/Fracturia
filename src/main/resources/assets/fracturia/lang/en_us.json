@@ -184,6 +184,9 @@
 	"entity.fracturia.spore_cloud": "Spore Cloud",
 	"entity.fracturia.humbler_grub": "Humbler Grub",
 	"entity.fracturia.humbler_nymph": "Humbler Nymph",
+	"entity.fracturia.humbler_burrower": "Humbler Burrower",
+	"entity.fracturia.poison_clod": "Poison Clod",
+	"entity.fracturia.poison_cloud": "Poison Cloud",
 	"entity.fracturia.acid_spit": "Acid Spit",
 	"entity.fracturia.acid_puddle": "Acid Puddle",
 	"entity.fracturia.seed_globe": "Seed Globe",
@@ -330,5 +333,6 @@
 	"item.fracturia.harmonizer_spawn_egg": "Harmonizer Spawn Egg",
 	"item.fracturia.humbler_mite_spawn_egg": "Humbler Mite Spawn Egg",
 	"item.fracturia.humbler_grub_spawn_egg": "Humbler Grub Spawn Egg",
-	"item.fracturia.humbler_nymph_spawn_egg": "Humbler Nymph Spawn Egg"
+	"item.fracturia.humbler_nymph_spawn_egg": "Humbler Nymph Spawn Egg",
+	"item.fracturia.humbler_burrower_spawn_egg": "Humbler Burrower Spawn Egg"
 }

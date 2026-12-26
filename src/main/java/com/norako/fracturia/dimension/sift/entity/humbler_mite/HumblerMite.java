@@ -12,6 +12,7 @@ import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.Humbler;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.dimension.sift.entity.SiftersSpawning;
+import com.norako.fracturia.registry.FracturiaAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -114,9 +115,19 @@ public final class HumblerMite extends Monster implements GeoEntity, Humbler {
 		entityData.define(ACTION, HumblerMiteAction.NONE.ordinal());
 	}
 
+	/** Une Mite projetée par un Humbler Burrower ne vaut rien : on ne peut pas récolter des âmes sans fin. */
 	@Override
 	public int souls() {
-		return 3;
+		return isThrown() ? 0 : 3;
+	}
+
+	private boolean isThrown() {
+		return hasAttached(FracturiaAttachments.SUMMONED_AT);
+	}
+
+	@Override
+	public boolean causeFallDamage(double distance, float multiplier, DamageSource source) {
+		return !isThrown() && super.causeFallDamage(distance, multiplier, source);
 	}
 
 	// ---- Actions

@@ -4,6 +4,9 @@ import com.norako.fracturia.client.config.FracturiaClientConfig;
 import com.norako.fracturia.client.dimension.sift.entity.boat.SoulwillowBoats;
 import com.norako.fracturia.client.dimension.sift.entity.echo_golem.EchoGolemRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.harmonizer.HarmonizerRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_burrower.HumblerBurrowerRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_burrower.PoisonClodRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_burrower.PoisonCloudRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.AcidPuddleRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.AcidSpitRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.HumblerGrubRenderer;
@@ -24,6 +27,8 @@ import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.dimension.sift.hud.SoulLantern;
 import com.norako.fracturia.client.dimension.sift.hud.TideBanner;
 import com.norako.fracturia.client.dimension.sift.ichor.IchorRenderer;
+import com.norako.fracturia.client.dimension.sift.knockdown.KnockdownOverlay;
+import com.norako.fracturia.client.dimension.sift.knockdown.KnockdownView;
 import com.norako.fracturia.client.dimension.sift.particle.SiftMoteParticle;
 import com.norako.fracturia.client.dimension.sift.sky.SiftSky;
 import com.norako.fracturia.client.entity.boss.test.TestBossRenderer;
@@ -34,6 +39,7 @@ import com.norako.fracturia.client.hud.toast.AdvancementRift;
 import com.norako.fracturia.client.progression.ClientPlayerProgress;
 import com.norako.fracturia.client.screen.advancement.progress.ClientAdvancementCounts;
 import com.norako.fracturia.network.payload.AdvancementCountsPayload;
+import com.norako.fracturia.network.payload.BossBarGaugePayload;
 import com.norako.fracturia.network.payload.BossBarStylePayload;
 import com.norako.fracturia.network.payload.PlayerProgressPayload;
 import com.norako.fracturia.registry.FracturiaEntities;
@@ -60,6 +66,8 @@ public final class FracturiaClient implements ClientModInitializer {
 		SoulLantern.register();
 		TideBanner.register();
 		IchorRenderer.register();
+		KnockdownView.register();
+		KnockdownOverlay.register();
 		EntityRendererRegistry.register(FracturiaEntities.TEST_BOSS, TestBossRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.CORRUPTED_WEB, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.ECHO_GOLEM, EchoGolemRenderer::new);
@@ -80,11 +88,16 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.ACID_SPIT, AcidSpitRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.ACID_PUDDLE, AcidPuddleRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.HUMBLER_NYMPH, HumblerNymphRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.HUMBLER_BURROWER, HumblerBurrowerRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.POISON_CLOD, PoisonClodRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.POISON_CLOUD, PoisonCloudRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 
 		ClientPlayNetworking.registerGlobalReceiver(BossBarStylePayload.TYPE,
 			(payload, context) -> BossBarStyles.put(payload.barId(), payload.style()));
+		ClientPlayNetworking.registerGlobalReceiver(BossBarGaugePayload.TYPE,
+			(payload, context) -> BossBarStyles.putGauge(payload.barId(), payload.value()));
 		ClientPlayNetworking.registerGlobalReceiver(AdvancementCountsPayload.TYPE,
 			(payload, context) -> ClientAdvancementCounts.update(payload));
 		ClientPlayNetworking.registerGlobalReceiver(PlayerProgressPayload.TYPE,

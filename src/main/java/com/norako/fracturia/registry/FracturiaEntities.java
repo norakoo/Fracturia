@@ -3,6 +3,9 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
 import com.norako.fracturia.dimension.sift.entity.harmonizer.Harmonizer;
+import com.norako.fracturia.dimension.sift.entity.humbler_burrower.HumblerBurrower;
+import com.norako.fracturia.dimension.sift.entity.humbler_burrower.PoisonClod;
+import com.norako.fracturia.dimension.sift.entity.humbler_burrower.PoisonCloud;
 import com.norako.fracturia.dimension.sift.entity.humbler_grub.AcidPuddle;
 import com.norako.fracturia.dimension.sift.entity.humbler_grub.AcidSpit;
 import com.norako.fracturia.dimension.sift.entity.humbler_grub.HumblerGrub;
@@ -160,6 +163,20 @@ public final class FracturiaEntities {
 		EntityType.Builder.of(HumblerNymph::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.8f, 2.3f).eyeHeight(1.6f).clientTrackingRange(8)
 	);
 
+	/** Le mini-boss des Fredonneurs, qui nage sous la terre. Il change de taille quand seule sa nageoire dépasse. */
+	public static final EntityType<HumblerBurrower> HUMBLER_BURROWER = register(
+		"humbler_burrower",
+		EntityType.Builder.of(HumblerBurrower::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(2.2f, 1.9f).eyeHeight(1.2f).clientTrackingRange(10)
+	);
+	public static final EntityType<PoisonClod> POISON_CLOD = register(
+		"poison_clod",
+		EntityType.Builder.<PoisonClod>of(PoisonClod::new, MobCategory.MISC).noLootTable().sized(0.5f, 0.5f).clientTrackingRange(6).updateInterval(2)
+	);
+	public static final EntityType<PoisonCloud> POISON_CLOUD = register(
+		"poison_cloud",
+		EntityType.Builder.<PoisonCloud>of(PoisonCloud::new, MobCategory.MISC).noLootTable().fireImmune().sized(PoisonCloud.RADIUS * 2.0f, 1.4f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -221,5 +238,6 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(HUMBLER_GRUB, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerGrub::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(HUMBLER_NYMPH, HumblerNymph.createAttributes());
 		SpawnPlacements.register(HUMBLER_NYMPH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerNymph::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(HUMBLER_BURROWER, HumblerBurrower.createAttributes());
 	}
 }
