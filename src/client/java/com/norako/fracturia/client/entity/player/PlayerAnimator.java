@@ -3,6 +3,8 @@ package com.norako.fracturia.client.entity.player;
 import com.norako.fracturia.dimension.sift.knockdown.Knockdown;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
@@ -67,6 +69,7 @@ public final class PlayerAnimator {
 	private final Smooth stillTime = new Smooth();
 	private final Smooth landingTime = new Smooth();
 	private final PlayerActions actions = new PlayerActions();
+	private final HandMotion motion = new HandMotion();
 	/** Part de bond, de 0, sur place, à 1, en pleine course : fixée à l'impulsion. */
 	private double leap;
 	private double landingDepth;
@@ -82,6 +85,7 @@ public final class PlayerAnimator {
 		PlayerAnimator animator = ALL.computeIfAbsent(player, key -> new PlayerAnimator());
 		animator.catchUp(player);
 		state.setData(PlayerRig.KEY, animator.rig(player, state, partialTicks));
+		state.setData(FirstPersonHands.KEY, player instanceof LocalPlayer self ? animator.hands(self, partialTicks) : null);
 	}
 
 	/** Son bouclier vient d'arrêter un coup. */
@@ -90,6 +94,17 @@ public final class PlayerAnimator {
 		if (animator != null) {
 			animator.actions.block();
 		}
+	}
+
+	/** Ce qu'il voit de ses propres mains. */
+	private FirstPersonHands hands(LocalPlayer player, float partial) {
+		boolean bobs = Minecraft.getInstance().options.bobView().get();
+		double step = player.avatarState().getBackwardsInterpolatedWalkDistance(partial);
+		double stride = bobs ? player.avatarState().getInterpolatedBob(partial) : 0;
+		double ticks = player.tickCount + (double) partial;
+		return new FirstPersonHands(actions.ownView(player, partial), Curve.smooth(actions.weight(partial), 0, 1), actions.angle(partial), motion,
+			motion.sway(false, partial, step, stride, running.at(partial), ticks / 20), motion.sway(true, partial, step, stride, running.at(partial), ticks / 20), ticks,
+			(float) actions.raised(partial), (float) actions.shock(partial));
 	}
 
 	private void catchUp(Player player) {
@@ -128,6 +143,7 @@ public final class PlayerAnimator {
 		}
 		crouching.approach(player.isCrouching() && !flying ? 1 : 0, 0.25);
 		walk(player, dx, dz, speed, grounded);
+		motion.tick(player, dy, grounded, grounded ? fallen.now : 0);
 		fly(dy, grounded, flying);
 
 		actions.tick(player, fallen.now);

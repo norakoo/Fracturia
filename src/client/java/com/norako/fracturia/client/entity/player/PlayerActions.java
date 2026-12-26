@@ -18,7 +18,6 @@ import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.SpyglassItem;
 import net.minecraft.world.item.TridentItem;
 import org.joml.Matrix4d;
-import org.joml.Quaterniond;
 import org.jspecify.annotations.Nullable;
 
 /** Choisit le geste d'un joueur d'après ce qu'il fait de ses mains, et enchaîne les gestes. Ne change rien au jeu lui-même. */
@@ -92,6 +91,8 @@ final class PlayerActions {
 	private LivingEntity.@Nullable SwingDescription lastSwing;
 	private int sinceSwing = 100;
 	private int steadySwings;
+	/** Ce qu'il tenait au tick d'avant, main principale puis l'autre : le dernier objet lancé ou posé a déjà quitté sa main. */
+	private final ItemStack[] held = {ItemStack.EMPTY, ItemStack.EMPTY};
 	private int locked;
 	private int usedTicks;
 	private int tridentAway;
@@ -158,6 +159,9 @@ final class PlayerActions {
 			hold(player);
 		} else if (wanted != Hold.NONE && locked == 0 && (!going || player.isUsingItem())) {
 			begin(player, wanted);
+		}
+		for (InteractionHand hand : InteractionHand.values()) {
+			held[hand.ordinal()] = player.getItemInHand(hand).copy();
 		}
 		blocked = false;
 		usedTicks = player.isUsingItem() ? player.getTicksUsingItem() : 0;
@@ -314,6 +318,9 @@ final class PlayerActions {
 
 	private void strike(Player player, InteractionHand hand, boolean steady, double fallen) {
 		ItemStack item = player.getItemInHand(hand);
+		if (item.isEmpty()) {
+			item = held[hand.ordinal()];
+		}
 		if (item.getItem() instanceof FishingRodItem) {
 			start(player, hand, new Strikes(ToolGestures.ROD, 0.4, OtherHand.LOOSE, List.of(player.fishing == null ? Strikes.CAST : Strikes.REEL)), true);
 			return;
@@ -470,6 +477,39 @@ final class PlayerActions {
 		}
 		GestureFrame frame = play.frame(player, partial);
 		return previous == null ? frame : previous.frame(player, partial).blend(frame, Curve.smooth(fade.at(partial), 0, 1));
+	}
+
+	/** À la première personne, le jeu garde ses propres gestes pour ce qui se tient devant les yeux. */
+	private static boolean isSeen(Play play) {
+		return play.strike != null || play.gesture == BowGestures.BOW || play.gesture == BowGestures.CROSSBOW || play.gesture == WeaponGestures.TRIDENT_THROW
+			|| play.gesture == ToolGestures.ROD || play.gesture == WeaponGestures.MACE;
+	}
+
+	/** Le geste que voit le joueur lui-même, ou null si le jeu s'en charge. */
+	@Nullable GestureFrame ownView(Player player, double partial) {
+		if (play == null || !isSeen(play)) {
+			return null;
+		}
+		return previous != null && isSeen(previous) ? frame(player, partial) : weight.at(partial) <= 0 ? null : play.frame(player, partial);
+	}
+
+	/** Comment le geste en cours se présente à l'écran. */
+	ViewAngle angle(double partial) {
+		if (play == null) {
+			return ViewAngle.PLAIN;
+		}
+		ViewAngle now = ViewAngle.of(play.gesture, play.time.at(partial));
+		return previous == null ? now : ViewAngle.of(previous.gesture, previous.time.at(partial)).towards(now, Curve.smooth(fade.at(partial), 0, 1));
+	}
+
+	/** De 0 à 1 : à quel point son bouclier est levé, puis à quel point il encaisse. */
+	double raised(double partial) {
+		return hold == Hold.BLOCK ? weight.at(partial) : 1;
+	}
+
+	double shock(double partial) {
+		double time = hold == Hold.BLOCK ? play.time.at(partial) : 0;
+		return Curve.smooth(time, 0.86, 0.93) * (1 - Curve.smooth(time, 0.93, 1.12));
 	}
 
 	/**

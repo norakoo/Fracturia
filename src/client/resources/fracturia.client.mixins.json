@@ -41,6 +41,7 @@
 		"hud.PlayerTabOverlayMixin",
 		"hud.SubtitleOverlayMixin",
 		"player.AvatarRendererMixin",
+		"player.FirstPersonHandsMixin",
 		"player.ItemInHandLayerMixin",
 		"player.ModelPartAccessor",
 		"player.ParrotOnShoulderLayerMixin",

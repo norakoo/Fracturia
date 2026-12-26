@@ -38,6 +38,10 @@ enum HeldShape {
 			this(new Vector3d(x, y, z), new Vector3d(dirX, dirY, dirZ), new Vector3d(edgeX, edgeY, edgeZ));
 		}
 
+		Grip mirror() {
+			return new Grip(-point.x, point.y, point.z, -direction.x, direction.y, direction.z, -edge.x, edge.y, edge.z);
+		}
+
 		/** Les trois axes de l'objet : sa pointe, son tranchant, son plat. */
 		Matrix3d axes() {
 			Vector3d way = new Vector3d(direction).normalize();
