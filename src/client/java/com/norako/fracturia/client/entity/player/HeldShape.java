@@ -2,6 +2,7 @@ package com.norako.fracturia.client.entity.player;
 
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MaceItem;
 import net.minecraft.world.item.ShieldItem;
@@ -21,6 +22,8 @@ enum HeldShape {
 	SPEAR(new Grip(-1, 4, 3.814, 0, 0, -1, 0, -1, 0), new Grip(1, 4, 3.814, 0, 0, -1, 0, -1, 0)),
 	BOW(new Grip(-0.102, 7.324, -0.088, 0.173, -0.0845, -0.9813, -0.0151, 0.996, -0.0885),
 		new Grip(0.102, 7.324, -0.088, -0.173, -0.0845, -0.9813, 0.0151, 0.996, -0.0885)),
+	/** Vers le carreau ; le dessus du fût. */
+	CROSSBOW(new Grip(-2.176, 5.926, -2.1, -0.2588, 0.9659, 0, 0, 0, -1), new Grip(2.176, 5.926, -2.1, 0.2588, 0.9659, 0, 0, 0, -1)),
 	TRIDENT(new Grip(-1.072, 5.072, 2, 0, 0, -1, -0.5, 0.866, 0), new Grip(1.072, 4.928, 2, 0, 0, -1, -0.5, -0.866, 0)),
 	/** Le jeu retourne le trident dès que le joueur s'apprête à le lancer. */
 	TRIDENT_THROWING(new Grip(-1, 5, -6, 0, 0, 1, 0, -1, 0), new Grip(1, 5, -6, 0, 0, 1, 0, 1, 0)),
@@ -66,6 +69,7 @@ enum HeldShape {
 		return switch (item.getItem()) {
 			case MaceItem mace -> MACE;
 			case BowItem bow -> BOW;
+			case CrossbowItem crossbow -> CROSSBOW;
 			case TridentItem trident -> using ? TRIDENT_THROWING : TRIDENT;
 			case ShieldItem shield -> using ? SHIELD_BLOCKING : SHIELD;
 			case SpyglassItem spyglass -> SPYGLASS;

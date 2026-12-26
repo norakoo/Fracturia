@@ -17,8 +17,25 @@ final class BowGestures {
 	static final double AIM_TIME = 2.3;
 	static final double BOLT_TIME = 2.52;
 
-	private static final Vector3d DRAWING_ELBOW = new Vector3d(1, -0.15, 0.5);
+	private static final Vector3d DRAWING_ELBOW = new Vector3d(1, -0.3, 0.35);
+	/** Main de l'arc et haut de l'arc : au début, puis corde bandée. */
+	private static final Vector3d BOW_RAISED = new Vector3d(-1.4, -19, -8);
+	private static final Vector3d BOW_DRAWN = new Vector3d(1.2, -22.4, -11.6);
+	private static final Vector3d TOP_RAISED = new Vector3d(-0.5, -0.86, 0);
+	private static final Vector3d TOP_DRAWN = new Vector3d(-0.1, -1, 0);
+	private static final Vector3d FORWARD = new Vector3d(0, 0, -1);
+	/** De l'arc à la main qui tire, le long de la flèche : corde au repos, puis bandée. */
+	private static final double STRING = 4.6;
+	private static final double DRAW = 5.4;
+
 	private static final Vector3d WINDING_ELBOW = new Vector3d(0.9, 0.5, 0.3);
+	/** Arbalète épaulée : sa poignée, la main dessous, l'autre main plus loin sous le fût. */
+	private static final Vector3d STOCK = new Vector3d(-3, -22, -5.2);
+	private static final Vector3d TRIGGER_HAND = new Vector3d(0, 1.9, 0);
+	private static final Vector3d FRONT_HAND = new Vector3d(1.9, 2.4, -4.4);
+	private static final Vector3d TRIGGER_ELBOW = new Vector3d(1, 0.35, 0.3);
+	private static final Vector3d FRONT_ELBOW = new Vector3d(0.55, 1, 0);
+	private static final Vector3d UP = new Vector3d(0, -1, 0);
 
 	private BowGestures() {
 	}
@@ -28,22 +45,33 @@ final class BowGestures {
 		@Override
 		public GesturePose at(double time) {
 			PlayerPose pose = super.at(time).body();
-			if (time > DRAW_TIME - 0.12 && time < SHOT_TIME) {
-				GesturePose.Hold bow = pose.held(HeldShape.BOW);
-				Vector3d back = new Vector3d(bow.edge()).fma(-bow.edge().dot(bow.direction()), bow.direction()).normalize();
-				double drawn = smooth(time, DRAW_TIME, DRAWN_TIME);
-				pose.reach(true, new Vector3d(bow.point()).fma(-4.6 - 4.6 * drawn, back), DRAWING_ELBOW);
+			GesturePose.Hold resting = pose.held(HeldShape.BOW);
+			double aiming = smooth(time, 0.2, DRAW_TIME) * (1 - smooth(time, SHOT_TIME + 0.16, 2.44));
+			if (aiming == 0) {
+				return new GesturePose(pose);
 			}
-			return new GesturePose(pose);
+			// Il pousse l'arc devant lui d'une main et ramène la corde contre sa joue de l'autre, le coude haut et écarté.
+			double drawn = smooth(time, DRAW_TIME, DRAWN_TIME);
+			double strain = 0.16 * smooth(time, 1.5, DRAWN_TIME) * (1 - smooth(time, SHOT_TIME - 0.02, SHOT_TIME));
+			PlayerPose aimed = pose.copy();
+			Vector3d bow = new Vector3d(BOW_RAISED).lerp(BOW_DRAWN, drawn).add(strain * Math.sin(time * 90), strain * Math.sin(time * 110), 0);
+			bow = aimed.reach(false, bow, null);
+			if (time < SHOT_TIME) {
+				double grabbing = smooth(time, 0.3, DRAW_TIME);
+				Vector3d string = new Vector3d(bow).fma(-STRING - DRAW * drawn, FORWARD).add(strain * Math.sin(time * 100), 0, 0);
+				aimed.reach(true, hand(time).lerp(string, grabbing), DRAWING_ELBOW);
+			}
+			Vector3d top = new Vector3d(TOP_RAISED).lerp(TOP_DRAWN, drawn);
+			return new GesturePose(pose.blend(aimed, aiming), resting.towards(new GesturePose.Hold(bow, top, FORWARD), aiming), null);
 		}
 	}
 		.body(0, v(0.2, 1, 0.2), v(6, 6, 0), v(5.6, -13.4, -3.4), null, v(-2.8, 0, 2.8, 0))
 		.body(0.3, v(0, 1.2, 0), v(9, -4, 0), v(1.4, -15, -4.4), v(10, 0), v(-2.8, 0, 2.8, 0))
 		.body(0.62, v(-0.1, 1.4, -0.2), v(5, -14, 0), v(-2, -19.4, -4.2), v(4, 0), v(-3.4, 0, 3.4, 0))
-		.body(1.72, v(0.2, 1.5, 0.3), v(-1, -46, 2), v(-1.4, -21.8, -1), v(0, 0), v(-3.8, 0, 3.8, 0))
-		.body(1.97, v(0.3, 1.5, 0.4), v(-2, -48, 2), v(-1.4, -21.9, -1), v(0, 0), v(-3.8, 0, 3.8, 0))
-		.body(2.03, v(-0.1, 1.5, -0.2), v(0, -52, 2), v(3.4, -22.6, 2.4), v(0, 0))
-		.body(2.15, v(0, 1.5, 0), v(1, -48, 1), v(5.6, -21, 3.2), null, v(-3.8, 0, 3.8, 0))
+		.body(1.72, v(0.2, 1.5, 0.3), v(-3, -54, 2), v(-1.4, -21.8, -1), v(0, 0), v(-3.8, 0, 3.8, 0))
+		.body(1.97, v(0.3, 1.5, 0.4), v(-4, -56, 2), v(-1.4, -21.9, -1), v(0, 0), v(-3.8, 0, 3.8, 0))
+		.body(2.03, v(-0.1, 1.5, -0.2), v(0, -60, 2), v(6.4, -23.2, 4), v(0, 0))
+		.body(2.15, v(0, 1.5, 0), v(1, -54, 1), v(8, -22, 5), null, v(-3.8, 0, 3.8, 0))
 		.body(2.44, v(0.1, 1.6, 0), v(9, -10, 0), v(3.4, -15.4, -2.4), v(6, 0), v(-3.6, 0.6, 3.2, 0))
 		.body(2.78, v(-0.3, 2.8, -0.6), v(13, -16, -3), v(-1.4, -17.6, -4), v(3, 0), v(-4.8, 0, 3.6, 0))
 		.body(3.18, v(-0.3, 3.3, -0.5), v(11, -38, -5), v(-1.2, -19.6, -2.4), v(0, 0), v(-5, 0, 3.8, 0))
@@ -70,7 +98,18 @@ final class BowGestures {
 		public GesturePose at(double time) {
 			PlayerPose pose = super.at(time).body();
 			pose.reach(true, hand(time), WINDING_ELBOW);
-			return new GesturePose(pose);
+			double aiming = smooth(time, WOUND_TIME + 0.1, 2.05) * (1 - smooth(time, 2.95, 3.4));
+			if (aiming == 0) {
+				return new GesturePose(pose);
+			}
+			// Crosse à l'épaule, une main à la détente et l'autre bras tendu sous le fût.
+			double kick = smooth(time, BOLT_TIME - 0.02, BOLT_TIME + 0.05) * (1 - smooth(time, BOLT_TIME + 0.05, 2.8));
+			PlayerPose aimed = pose.copy();
+			Vector3d stock = new Vector3d(STOCK).add(0, -0.9 * kick, 1.6 * kick);
+			aimed.reach(false, new Vector3d(stock).add(TRIGGER_HAND), TRIGGER_ELBOW);
+			aimed.reach(true, new Vector3d(stock).add(FRONT_HAND), FRONT_ELBOW);
+			Vector3d ahead = new Vector3d(0.04, -0.02 - 0.22 * kick, -1).normalize();
+			return new GesturePose(pose.blend(aimed, aiming), pose.held(HeldShape.CROSSBOW).towards(new GesturePose.Hold(stock, ahead, UP), aiming), null);
 		}
 	}
 		.body(0, v(0.2, 1, 0.1), v(6, 6, 0), v(5.6, -13.6, -3.6), null, v(-2.8, 0, 2.8, 0))
@@ -80,11 +119,11 @@ final class BowGestures {
 		.body(1.42, v(0.1, 2.4, 0.6), v(17, 8, 2), v(-0.8, -12.6, -5.8), v(18, 0), v(-3.4, 0, 2.8, 0))
 		.body(1.52, v(0, 2.6, 0.4), v(18, 6, 1), v(1.2, -13.4, -5), v(12, 0))
 		.body(1.78, v(0.1, 1.5, 0.1), v(9, 4, 0), v(2.4, -15.6, -6.6), v(6, 0), v(-3.4, 0.6, 3, 0))
-		.body(2.1, v(0, 1.6, 0), v(5, 14, -2), v(-1.2, -19.4, -10.2), v(4, 2, 6), v(-4.4, 0, 3.6, 0))
-		.body(2.5, v(-0.1, 1.7, -0.1), v(6, 15, -2), v(-1.2, -19.6, -10.4), v(4, 2, 6), v(-4.4, 0, 3.6, 0))
-		.body(2.57, v(0.4, 1.4, 1), v(-5, 24, 0), v(-1.6, -21.6, -8.4), v(-4, 2, 4))
-		.body(2.76, v(0, 1.7, 0), v(6, 14, -2), v(-1.2, -19.2, -10), v(3, 2, 5), v(-4.4, 0, 3.6, 0))
-		.body(3, v(0, 1.6, 0), v(5, 13, -1), v(-1, -18.6, -10), v(0, -6, 0), v(-4.4, 0, 3.6, 0))
+		.body(2.1, v(0, 1.6, 0), v(7, 36, -2), v(-1.2, -19.4, -10.2), v(4, 2, 6), v(-4.4, 0, 3.6, 0))
+		.body(2.5, v(-0.1, 1.7, -0.1), v(8, 37, -2), v(-1.2, -19.6, -10.4), v(4, 2, 6), v(-4.4, 0, 3.6, 0))
+		.body(2.57, v(0.4, 1.4, 1), v(-3, 44, 0), v(-1.6, -21.6, -8.4), v(-4, 2, 4))
+		.body(2.76, v(0, 1.7, 0), v(8, 36, -2), v(-1.2, -19.2, -10), v(3, 2, 5), v(-4.4, 0, 3.6, 0))
+		.body(3, v(0, 1.6, 0), v(7, 30, -1), v(-1, -18.6, -10), v(0, -6, 0), v(-4.4, 0, 3.6, 0))
 		.body(3.5, v(0.2, 1.1, 0.1), v(6, 8, 0), v(4.6, -14.4, -5), v(0, 0, 0), v(-3, 0.7, 3, 0))
 		.arm(0, 0.011, 0.864, -0.466, 0.192, -4, -2.1)
 		.arm(0.3, -0.095, 0.738, -0.665, 0.066, -46.4, 8.2)

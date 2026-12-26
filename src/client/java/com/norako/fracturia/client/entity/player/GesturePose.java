@@ -2,6 +2,7 @@ package com.norako.fracturia.client.entity.player;
 
 import org.joml.Matrix3d;
 import org.joml.Matrix4d;
+import org.joml.Quaterniond;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
 
@@ -14,6 +15,15 @@ import org.jspecify.annotations.Nullable;
 record GesturePose(PlayerPose body, @Nullable Hold right, @Nullable Hold left) {
 	/** Un objet libre : où sa main le serre, vers où il pointe, vers où regarde son tranchant. */
 	record Hold(Vector3d point, Vector3d direction, Vector3d edge) {
+		Hold towards(Hold to, double amount) {
+			Quaterniond from = turn();
+			Quaterniond turn = from.slerp(to.turn(), amount, new Quaterniond());
+			return new Hold(point.lerp(to.point, amount, new Vector3d()), turn.transform(new Vector3d(1, 0, 0)), turn.transform(new Vector3d(0, 1, 0)));
+		}
+
+		private Quaterniond turn() {
+			return new Quaterniond().setFromNormalized(new HeldShape.Grip(point, direction, edge).axes());
+		}
 	}
 
 	GesturePose(PlayerPose body) {

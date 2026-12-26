@@ -392,7 +392,14 @@ final class PlayerActions {
 		Smooth time = play.time;
 		int ticks = player.getTicksUsingItem();
 		switch (hold) {
-			case BOW -> time.approach(between(BowGestures.DRAW_TIME, BowGestures.DRAWN_TIME, ticks / 20.0), 0.16);
+			case BOW -> {
+				if (time.now < BowGestures.DRAWN_TIME) {
+					time.approach(between(BowGestures.DRAW_TIME, BowGestures.DRAWN_TIME, ticks / 20.0), 0.16);
+				} else {
+					// Corde bandée : il tremble sous l'effort.
+					sway(time, BowGestures.DRAWN_TIME, BowGestures.SHOT_TIME - 0.04, 0.8);
+				}
+			}
 			case WIND -> {
 				double wound = (double) ticks / CrossbowItem.getChargeDuration(player.getUseItem(), player);
 				time.approach(between(BowGestures.WIND_TIME, BowGestures.WOUND_TIME, wound), 0.16);
