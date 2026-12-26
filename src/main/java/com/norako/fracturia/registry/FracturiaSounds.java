@@ -20,6 +20,14 @@ public final class FracturiaSounds {
 
 	// ===== END =====
 
+	/** Les sons de l'Enderman du jeu, un par un : le jeu, lui, en tire un au hasard. */
+	public static final SoundEvent ENDERMAN_SNAP = register("entity.enderman.snap");
+	public static final SoundEvent ENDERMAN_RUSH = register("entity.enderman.rush");
+	public static final SoundEvent ENDERMAN_SCREAM_1 = register("entity.enderman.scream1");
+	public static final SoundEvent ENDERMAN_SCREAM_2 = register("entity.enderman.scream2");
+	public static final SoundEvent ENDERMAN_SCREAM_3 = register("entity.enderman.scream3");
+	public static final SoundEvent ENDERMAN_SCREAM_4 = register("entity.enderman.scream4");
+
 	// ===== THE SIFT =====
 
 	/** Les 8 notes de l'autel du Sift, de gauche à droite. */

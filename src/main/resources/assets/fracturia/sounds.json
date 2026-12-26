@@ -1,4 +1,27 @@
 {
+	"entity.enderman.snap": {
+		"sounds": [ "minecraft:mob/endermen/portal" ]
+	},
+	"entity.enderman.rush": {
+		"subtitle": "subtitles.entity.enderman.teleport",
+		"sounds": [ "minecraft:mob/endermen/portal2" ]
+	},
+	"entity.enderman.scream1": {
+		"subtitle": "subtitles.entity.enderman.scream",
+		"sounds": [ "minecraft:mob/endermen/scream1" ]
+	},
+	"entity.enderman.scream2": {
+		"subtitle": "subtitles.entity.enderman.scream",
+		"sounds": [ "minecraft:mob/endermen/scream2" ]
+	},
+	"entity.enderman.scream3": {
+		"subtitle": "subtitles.entity.enderman.scream",
+		"sounds": [ "minecraft:mob/endermen/scream3" ]
+	},
+	"entity.enderman.scream4": {
+		"subtitle": "subtitles.entity.enderman.scream",
+		"sounds": [ "minecraft:mob/endermen/scream4" ]
+	},
 	"block.sift.note1": {
 		"subtitle": "subtitles.fracturia.block.sift.note",
 		"sounds": [ "fracturia:block/sift/note1" ]

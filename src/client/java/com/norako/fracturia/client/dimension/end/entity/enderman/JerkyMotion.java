@@ -82,6 +82,16 @@ record JerkyMotion(DoubleFunction<EndermanPose> gesture, double duration, boolea
 		return (turn * 64 + beat) * 64 + blinkAt(t) + 1;
 	}
 
+	/** Le battement que désigne un {@link #jump}. */
+	static int beatOf(long jump) {
+		return (int) (jump >> 6 & 63);
+	}
+
+	/** Le clignotement que désigne un {@link #jump} ; -1 : aucun. */
+	static int blinkOf(long jump) {
+		return (int) (jump & 63) - 1;
+	}
+
 	private double shown(double time) {
 		double cycle = cycle(time);
 		double t = time - cycle * duration;

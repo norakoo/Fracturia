@@ -118,6 +118,7 @@ public final class EndermanAnimator {
 		if (!known) {
 			traces.clear();
 		}
+		EndermanSnaps.play(enderman, known ? lastClip : null, lastJump, shot.clip, shot.jump);
 		traces.removeIf(trace -> now - trace.born >= GHOST_TIME);
 
 		EndermanPose pose = shot.motion.apply(shot.time);

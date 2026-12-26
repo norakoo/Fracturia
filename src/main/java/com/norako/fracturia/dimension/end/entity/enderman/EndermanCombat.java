@@ -5,7 +5,6 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -26,11 +25,12 @@ public final class EndermanCombat {
 	private static final int IMPACT = 5;
 	/** Au-delà de cette distance entre les deux corps, le coup est esquivé. */
 	private static final double REACH = 1.4;
-	private static final int SCREAM = 35;
 	/** Il ne refait pas sa crise à chaque fois qu'il change de cible. */
 	private static final int RAGE_COOLDOWN = 400;
 	/** Il est encore baissé, juste avant de se relever avec le bloc. */
 	private static final int TAKEN = 26;
+	/** Il vient de se baisser : le bloc touche le sol. */
+	private static final int TOUCHED = 10;
 	/** Il est encore baissé, et lâche le bloc. */
 	private static final int PLACED = 19;
 	/** Le bloc quitte ses mains un peu après être apparu au sol, pour ne jamais disparaître entre les deux. */
@@ -45,6 +45,7 @@ public final class EndermanCombat {
 	private @Nullable Entity victim;
 	private boolean leftHanded;
 	private long nextRage;
+	private long hurtAt = -100;
 	/** Son bloc est déjà au sol, mais encore dessiné dans ses mains. */
 	private boolean placed;
 
@@ -66,6 +67,7 @@ public final class EndermanCombat {
 			rage(level, target);
 		}
 		lastTarget = target;
+		EndermanSounds.tick(enderman, level.getGameTime() - hurtAt);
 
 		EndermanAction action = EndermanAction.of(enderman);
 		if (action == null) {
@@ -78,14 +80,12 @@ public final class EndermanCombat {
 		}
 		switch (action.move()) {
 			case RAGE -> {
-				if (elapsed == SCREAM) {
-					enderman.playSound(SoundEvents.ENDERMAN_SCREAM, 3.0F, 0.6F);
-				}
 			}
 			case CLAW_RIGHT, CLAW_LEFT -> {
 				if (elapsed == IMPACT && victim != null) {
 					if (canReach(victim)) {
 						strike.hit(level, victim);
+						EndermanSounds.strike(enderman);
 					}
 					victim = null;
 				}
@@ -96,6 +96,9 @@ public final class EndermanCombat {
 				}
 			}
 			case PLACE -> {
+				if (elapsed == TOUCHED && enderman.getCarriedBlock() != null) {
+					EndermanSounds.setDown(enderman, enderman.getCarriedBlock());
+				}
 				if (elapsed == PLACED) {
 					action.block().ifPresent(pos -> putDown(level, pos));
 				}
@@ -136,7 +139,8 @@ public final class EndermanCombat {
 
 	/** Un coup reçu le sort de sa colère ou de sa contemplation. */
 	public void onHurt(ServerLevel level) {
-		nextRage = Math.max(nextRage, level.getGameTime() + 100);
+		hurtAt = level.getGameTime();
+		nextRage = Math.max(nextRage, hurtAt + 100);
 		if (EndermanAction.isHelpless(enderman)) {
 			EndermanAction.end(enderman);
 		}
@@ -226,6 +230,7 @@ public final class EndermanCombat {
 			level.removeBlock(pos, false);
 			level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(enderman, state));
 			enderman.setCarriedBlock(state.getBlock().defaultBlockState());
+			EndermanSounds.tearOut(enderman, state);
 		}
 	}
 
