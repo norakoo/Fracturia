@@ -18,6 +18,8 @@
 		"corruption.CorruptedWitchMixin",
 		"corruption.IncurableCorruptionMixin",
 		"corruption.RevivalImmobileMixin",
+		"end.EndermanMixin",
+		"end.EndermanTakeBlockGoalMixin",
 		"sift.SiftWardenSonicBoomMixin",
 		"sift.SiftersCapMixin",
 		"sift.SiftersDamageMixin",

@@ -3,6 +3,8 @@ package com.norako.fracturia.registry;
 import com.mojang.serialization.Codec;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.corruption.variant.CorruptionState;
+import com.norako.fracturia.dimension.end.entity.enderman.EndermanAction;
+import com.norako.fracturia.dimension.end.entity.enderman.EndermanTeleport;
 import com.norako.fracturia.dimension.sift.entity.warden.WardenAction;
 import com.norako.fracturia.dimension.sift.soul.SoulReserve;
 import com.norako.fracturia.progression.PlayerProgress;
@@ -42,6 +44,20 @@ public final class FracturiaAttachments {
 
 	/** Moment jusqu'auquel une créature ne peut pas appeler les autres (non sauvegardé). */
 	public static final AttachmentType<Long> CALL_COOLDOWN = AttachmentRegistry.create(Fracturia.id("call_cooldown"));
+
+	// ===== THE END =====
+
+	/** Le mouvement en cours d'un Enderman (non sauvegardé), envoyé aux joueurs qui le voient pour l'animer. */
+	public static final AttachmentType<EndermanAction> ENDERMAN_ACTION = AttachmentRegistry.create(
+		Fracturia.id("enderman_action"),
+		builder -> builder.syncWith(EndermanAction.STREAM_CODEC, AttachmentSyncPredicate.all())
+	);
+
+	/** La dernière téléportation d'un Enderman (non sauvegardée), envoyée aux joueurs pour la dessiner. */
+	public static final AttachmentType<EndermanTeleport> ENDERMAN_TELEPORT = AttachmentRegistry.create(
+		Fracturia.id("enderman_teleport"),
+		builder -> builder.syncWith(EndermanTeleport.STREAM_CODEC, AttachmentSyncPredicate.all())
+	);
 
 	// ===== THE SIFT =====
 
