@@ -107,6 +107,7 @@ final class PlayerActions {
 	private int locked;
 	private int usedTicks;
 	private int tridentAway;
+	private boolean tridentReturning;
 	private int strikeIndex = -1;
 	private boolean blocked;
 	/** Sens d'un va-et-vient. */
@@ -148,6 +149,7 @@ final class PlayerActions {
 		}
 		locked = Math.max(0, locked - 1);
 		tridentAway = Math.max(0, tridentAway - 1);
+		watchTrident(player);
 
 		Hold wanted = wanted(player, fallen);
 		if (hold != Hold.NONE && wanted != hold) {
@@ -206,7 +208,7 @@ final class PlayerActions {
 		if (player.fishing != null && rod(player) != null) {
 			return Hold.FISH;
 		}
-		if (tridentAway > 0 && isTridentReturning(player)) {
+		if (tridentReturning) {
 			return Hold.RECALL;
 		}
 		return fallen > SMASH_FALL && player.getMainHandItem().getItem() instanceof MaceItem ? Hold.RAISE : Hold.NONE;
@@ -231,9 +233,21 @@ final class PlayerActions {
 		return null;
 	}
 
-	private static boolean isTridentReturning(Player player) {
-		return !player.level().getEntitiesOfClass(ThrownTrident.class, player.getBoundingBox().inflate(TRIDENT_RANGE),
-			trident -> trident.isNoPhysics() && trident.getOwner() == player).isEmpty();
+	/** Son trident revient-il ? S'il revient, il brille. */
+	private void watchTrident(Player player) {
+		List<ThrownTrident> returning = tridentAway == 0 ? List.of() : player.level().getEntitiesOfClass(ThrownTrident.class,
+			player.getBoundingBox().inflate(TRIDENT_RANGE), trident -> trident.isNoPhysics() && trident.getOwner() == player);
+		boolean before = tridentReturning;
+		tridentReturning = !returning.isEmpty();
+		for (ThrownTrident trident : returning) {
+			if (!before) {
+				RecallSparks.leave(trident);
+			}
+			RecallSparks.fly(trident);
+		}
+		if (before && !tridentReturning && tridentAway > 0) {
+			RecallSparks.caught(player);
+		}
 	}
 
 	private void play(Play next) {

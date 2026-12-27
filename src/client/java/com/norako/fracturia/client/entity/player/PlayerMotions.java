@@ -16,6 +16,9 @@ final class PlayerMotions {
 	static final double CRASH_TIME = 1.45;
 	/** Durée d'un saut normal. */
 	static final double JUMP_TIME = 0.6;
+	/** Pendant un bond, une jambe passe devant l'autre entre ces deux instants. */
+	private static final double CROSS_START = 0.17;
+	private static final double CROSS_END = 0.45;
 
 	/** Part du cycle où un pied reste au sol, et de combien il recule pendant ce temps, de part et d'autre du corps. */
 	private static final double WALK_GROUNDED = 0.5;
@@ -181,9 +184,10 @@ final class PlayerMotions {
 		return JUMP.at(time);
 	}
 
-	/** Un bond pris en pleine course. */
+	/** Un bond pris en avançant : la jambe gauche part devant, puis les deux se croisent en l'air et il retombe sur la droite. */
 	static PlayerPose leap(double time) {
-		return LEAP.at(time);
+		PlayerPose pose = LEAP.at(time);
+		return pose.blend(pose.mirror(), smooth(time, CROSS_START, CROSS_END));
 	}
 
 	/** Une longue chute : il bat des bras et des jambes. */

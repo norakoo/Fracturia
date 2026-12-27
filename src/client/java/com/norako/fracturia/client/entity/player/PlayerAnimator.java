@@ -50,6 +50,8 @@ public final class PlayerAnimator {
 	private static final double SOFT_LANDING = 0.9;
 	private static final double FLAILING = 2.2;
 	private static final double CRASH = 4.0;
+	/** Part de bond d'un saut fait en marchant. */
+	private static final double WALKING_LEAP = 0.75;
 
 	/** De combien son buste se tourne au plus vers ce qu'il regarde, en degrés. */
 	private static final double FARTHEST_TURN = 60;
@@ -81,6 +83,8 @@ public final class PlayerAnimator {
 	private final HandMotion motion = new HandMotion();
 	/** Part de bond, de 0, sur place, à 1, en pleine course : fixée à l'impulsion. */
 	private double leap;
+	/** Une fois sur deux, il part de l'autre jambe. */
+	private boolean otherLeg;
 	private double landingDepth;
 	private boolean crashed;
 	private int airTicks;
@@ -203,6 +207,10 @@ public final class PlayerAnimator {
 		if (grounded || flying) {
 			if (grounded && airborne.now > 0 && !flying) {
 				land();
+				if (leap > 0.5) {
+					// Ses jambes se sont croisées : il repart du pied qui est devant, le gauche à 0, le droit à un demi.
+					steps.set(Math.floor(steps.now) + (otherLeg ? 0 : 0.5));
+				}
 				if (fallen.now > DUSTY_FALL && raisesDust(player)) {
 					PlayerDust.land(player, fallen.now);
 				}
@@ -213,7 +221,8 @@ public final class PlayerAnimator {
 		} else {
 			airTicks++;
 			if (airTicks == 1) {
-				leap = running.now;
+				leap = Math.max(running.now, WALKING_LEAP * moving.now);
+				otherLeg = !otherLeg;
 				if (dy > 0.2 && !arriving && !player.isInWater()) {
 					PlayerDust.jump(player);
 				}
@@ -353,6 +362,9 @@ public final class PlayerAnimator {
 		if (air > 0) {
 			double jump = jumpTime.at(partial);
 			PlayerPose up = PlayerMotions.jump(jump).blend(PlayerMotions.leap(jump), leap);
+			if (otherLeg) {
+				up = up.mirror();
+			}
 			pose = pose.blend(up.blend(PlayerMotions.fall(time), Curve.smooth(fallen.at(partial), FLAILING, CRASH)), air);
 		}
 		double hover = hovering.at(partial);
