@@ -76,6 +76,8 @@ public final class HumblerImago extends FracturiaBoss implements GeoEntity, Humb
 
 	/** Moments forts de son arrivée et de sa mort, en ticks. */
 	private static final int[] SPAWN_CLAWS = {23, 31, 42, 46, 52, 54};
+	/** Le voile qui ferme son trou est entièrement déchiré, juste avant qu'il sorte ses griffes. */
+	private static final int SPAWN_TORN = 18;
 	private static final int SPAWN_OUT = 59;
 	private static final int SPAWN_LANDING = 69;
 	private static final int SPAWN_ROAR = 82;
@@ -97,6 +99,7 @@ public final class HumblerImago extends FracturiaBoss implements GeoEntity, Humb
 	/** Ce qui tombe dans son trou pendant le combat en est rejeté. */
 	private static final double HOLE_RADIUS = 5.5;
 	private static final double HOLE_DEPTH = 20.0;
+	private static final double VEIL_RADIUS = 7.5;
 	private static final float HOLE_DAMAGE = 6.0F;
 
 	/** Où se posent ses pattes de devant et du milieu, vers la droite puis vers l'avant, en blocs. */
@@ -262,7 +265,7 @@ public final class HumblerImago extends FracturiaBoss implements GeoEntity, Humb
 		brain.tick();
 		attacks.tick(level, action, actionTicks);
 		if (action == HumblerImagoAction.SPAWN) {
-			tickSpawn();
+			tickSpawn(level);
 		} else if (action == HumblerImagoAction.STUN_FALL && actionTicks == STUN_LANDING) {
 			playSound(SoundEvents.MACE_SMASH_GROUND_HEAVY, 4.0F, 0.5F);
 			playSound(SoundEvents.RAVAGER_STUNNED, 4.0F, 0.6F);
@@ -273,7 +276,10 @@ public final class HumblerImago extends FracturiaBoss implements GeoEntity, Humb
 		}
 	}
 
-	private void tickSpawn() {
+	private void tickSpawn(ServerLevel level) {
+		if (actionTicks <= SPAWN_TORN) {
+			ImagoHole.tear(level, blockPosition(), VEIL_RADIUS * actionTicks / SPAWN_TORN);
+		}
 		for (int claw : SPAWN_CLAWS) {
 			if (actionTicks == claw) {
 				playSound(SoundEvents.MACE_SMASH_GROUND, 3.0F, 0.6F);

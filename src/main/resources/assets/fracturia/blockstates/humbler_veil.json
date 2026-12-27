@@ -1,0 +1,13 @@
+{
+	"variants": {
+		"": [
+			{
+				"model": "fracturia:block/sift/humbler_veil"
+			},
+			{
+				"model": "fracturia:block/sift/humbler_veil",
+				"y": 90
+			}
+		]
+	}
+}

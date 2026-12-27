@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
@@ -67,7 +68,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 /**
- * Registre des blocs de Fracturia, rangés par dimension. Chaque bloc reçoit aussi son objet, sauf la membrane.
+ * Registre des blocs de Fracturia, rangés par dimension. Chaque bloc reçoit aussi son objet, sauf les membranes.
  */
 public final class FracturiaBlocks {
 	// ===== COMMUN =====
@@ -356,6 +357,15 @@ public final class FracturiaBlocks {
 	/** Le cocon vide d'un Humbler, dans le terrier de l'Imago. */
 	public static final Block HUMBLER_COCOON = register("humbler_cocoon", Block::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).sound(SoundType.WART_BLOCK).strength(0.6F), new Item.Properties());
+	/** Ferme le trou de l'Imago tant qu'il dort : on marche dessus, et lui seul peut le déchirer. Incassable, et sans objet. */
+	public static final Block HUMBLER_VEIL = registerWithoutItem("humbler_veil", TransparentBlock::new,
+		BlockBehaviour.Properties.of()
+			.mapColor(MapColor.TERRACOTTA_PINK)
+			.sound(SoundType.WART_BLOCK)
+			.noOcclusion()
+			.strength(-1.0F, 3600000.0F)
+			.pushReaction(PushReaction.IMMOVEABLE)
+			.noLootTable());
 	/** L'autel qui réveille l'Imago. Aussi solide que celui du portail : le casser bloquerait le combat. */
 	public static final Block HUMBLER_SHRINE = register("humbler_shrine", HumblerShrineBlock::new,
 		BlockBehaviour.Properties.of()

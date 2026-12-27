@@ -12,13 +12,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Le trou d'où sort un Humbler Imago. À sa mort, la terre s'y effondre et le rebouche peu à peu. */
+/** Le trou d'où sort un Humbler Imago. Il déchire le voile qui le ferme en arrivant ; à sa mort, la terre s'y effondre et le rebouche peu à peu. */
 final class ImagoHole {
 	/** Rayon dans lequel on cherche le vide à combler. */
 	private static final int REACH = 7;
 	/** Épaisseur du bouchon. Plus bas, le trou reste creux. */
 	private static final int DEPTH = 6;
 	private static final double MOUND_RADIUS = 4.6;
+	/** On cherche le voile jusqu'à cette profondeur. */
+	private static final int VEIL_DEPTH = 2;
 
 	private final List<BlockPos> toFill = new ArrayList<>();
 	private int filled;
@@ -31,6 +33,16 @@ final class ImagoHole {
 		if (!toFill.isEmpty()) {
 			layer(level, center, MOUND_RADIUS);
 			layer(level, center.above(), MOUND_RADIUS / 2.0);
+		}
+	}
+
+	/** Déchire le voile qui ferme le trou, jusqu'à cette distance du milieu. */
+	static void tear(ServerLevel level, BlockPos center, double radius) {
+		int reach = (int) Math.ceil(radius);
+		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-reach, -VEIL_DEPTH, -reach), center.offset(reach, 0, reach))) {
+			if (Math.hypot(pos.getX() - center.getX(), pos.getZ() - center.getZ()) <= radius && level.getBlockState(pos).is(FracturiaBlocks.HUMBLER_VEIL)) {
+				level.destroyBlock(pos, false);
+			}
 		}
 	}
 

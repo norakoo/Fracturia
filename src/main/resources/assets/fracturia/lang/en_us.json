@@ -344,6 +344,7 @@
 	"entity.fracturia.spore_breath": "Spore Breath",
 	"item.fracturia.humbler_imago_spawn_egg": "Humbler Imago Spawn Egg",
 	"block.fracturia.humbler_cocoon": "Humbler Cocoon",
+	"block.fracturia.humbler_veil": "Humbler Veil",
 	"block.fracturia.humbler_shrine": "Humbler Shrine",
 	"block.fracturia.humbler_shrine.cost": "It asks for %s souls. You carry %s.",
 	"block.fracturia.humbler_shrine.empty": "The hole is silent.",

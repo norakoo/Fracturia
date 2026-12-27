@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 
 /**
- * Le terrier de l'Humbler Imago : une arène creusée dans le désert, son trou, des côtes géantes et des cocons tout autour,
+ * Le terrier de l'Humbler Imago : une arène creusée dans le désert, son trou fermé par un voile, des côtes géantes et des cocons tout autour,
  * et l'autel qui le réveille, à l'entrée.
  */
 public final class BurrowPiece extends StructurePiece {
@@ -181,7 +181,9 @@ public final class BurrowPiece extends StructurePiece {
 		boolean hole = shape.isHole(x, z);
 		if (away < BurrowShape.HOLE_RADIUS + 3.0) {
 			for (int y = -BurrowShape.HOLE_DEPTH - 2; y < 0; y++) {
-				if (hole && y >= -BurrowShape.HOLE_DEPTH) {
+				if (hole && y == -1) {
+					canvas.set(x, y, z, FracturiaBlocks.HUMBLER_VEIL.defaultBlockState());
+				} else if (hole && y >= -BurrowShape.HOLE_DEPTH) {
 					canvas.clear(x, y, z);
 				} else {
 					canvas.set(x, y, z, strata(x, y, z).defaultBlockState());

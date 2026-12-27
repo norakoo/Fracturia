@@ -344,6 +344,7 @@
 	"entity.fracturia.spore_breath": "Souffle de spores",
 	"item.fracturia.humbler_imago_spawn_egg": "Œuf d'apparition de Humbler Imago",
 	"block.fracturia.humbler_cocoon": "Cocon d'Humbler",
+	"block.fracturia.humbler_veil": "Voile d'Humbler",
 	"block.fracturia.humbler_shrine": "Autel des Humblers",
 	"block.fracturia.humbler_shrine.cost": "Il réclame %s âmes. Vous en portez %s.",
 	"block.fracturia.humbler_shrine.empty": "Le trou est silencieux.",
