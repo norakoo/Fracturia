@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -41,8 +42,9 @@ final class PlayerDust {
 		puff(player, at, 5, 0.06, 0.035, 0.8F);
 	}
 
+	/** Il a déjà quitté le sol : la poussière part d'où il était. */
 	static void jump(Player player) {
-		puff(player, player.position(), 9, 0.22, 0.06, 0.75F);
+		puff(player, new Vec3(player.xo, player.yo, player.zo), 9, 0.22, 0.06, 0.75F);
 	}
 
 	/** @param height hauteur dont il est tombé, en blocs */
@@ -94,13 +96,19 @@ final class PlayerDust {
 
 	/** De petits nuages qui s'écartent au ras du sol. */
 	private static void puff(Player player, Vec3 at, int count, double radius, double speed, float size) {
-		BlockPos ground = player.getOnPos();
 		Level level = player.level();
+		BlockPos ground = BlockPos.containing(at.x, at.y - 0.2, at.z);
+		if (level.getBlockState(ground).isAir()) {
+			// Au bord d'un bloc, c'est celui qui le porte.
+			ground = player.getOnPos();
+		}
 		BlockState state = level.getBlockState(ground);
 		if (state.isAir() || player.isInvisible() || player.isSpectator()) {
 			return;
 		}
-		int color = ARGB.srgbLerp(PALENESS, ARGB.opaque(state.getMapColor(level, ground).col), ARGB.opaque(PALE));
+		MapColor soil = state.getMapColor(level, ground);
+		// Sous l'herbe, c'est la terre qui vole.
+		int color = ARGB.srgbLerp(PALENESS, ARGB.opaque((soil == MapColor.GRASS ? MapColor.DIRT : soil).col), ARGB.opaque(PALE));
 		RandomSource random = level.getRandom();
 		double turn = random.nextDouble() * Mth.TWO_PI;
 		for (int i = 0; i < count * amount(); i++) {
