@@ -4,9 +4,12 @@ import com.mojang.serialization.MapCodec;
 import com.norako.fracturia.registry.FracturiaStructures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 
 import java.util.Arrays;
@@ -50,6 +53,16 @@ public final class BurrowStructure extends Structure {
 		Direction front = Direction.Plane.HORIZONTAL.getRandomDirection(context.random());
 		long seed = context.random().nextLong();
 		return Optional.of(new GenerationStub(surface, builder -> builder.addPiece(new BurrowPiece(surface.below(DEPTH), front, seed))));
+	}
+
+	/** Vrai si cet endroit est dans un terrier ou juste autour. */
+	public static boolean contains(StructureManager structures, BlockPos pos) {
+		for (StructureStart start : structures.startsForStructure(SectionPos.blockToSectionCoord(pos.getX()), SectionPos.blockToSectionCoord(pos.getZ()), BurrowStructure.class::isInstance)) {
+			if (start.getBoundingBox().isInside(pos)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static int height(GenerationContext context, int x, int z) {

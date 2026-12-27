@@ -21,6 +21,7 @@
 		"end.EndermanLeaveBlockGoalMixin",
 		"end.EndermanMixin",
 		"end.EndermanTakeBlockGoalMixin",
+		"sift.BossArenaMixin",
 		"sift.SiftWardenSonicBoomMixin",
 		"sift.SiftersCapMixin",
 		"sift.SiftersDamageMixin",

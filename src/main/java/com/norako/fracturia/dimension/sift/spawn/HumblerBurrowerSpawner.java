@@ -72,7 +72,7 @@ public final class HumblerBurrowerSpawner {
 	private static boolean spawnBelow(ServerLevel level, BlockPos start, ServerPlayer player) {
 		for (int down = 0; down <= 2 * CLIMB; down++) {
 			BlockPos pos = start.below(down);
-			if (isGround(level.getBlockState(pos.below())) && isHome(level, pos) && spawn(level, pos, player)) {
+			if (isGround(level.getBlockState(pos.below())) && isHome(level, pos) && !BossArena.isReserved(level, pos) && spawn(level, pos, player)) {
 				return true;
 			}
 		}

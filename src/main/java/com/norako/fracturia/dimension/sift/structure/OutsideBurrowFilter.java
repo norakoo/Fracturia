@@ -2,14 +2,12 @@ package com.norako.fracturia.dimension.sift.structure;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
-import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 /**
  * Empêche un décor de pousser sur le terrier de l'Humbler Imago. À ajouter à son placement, dans
@@ -29,12 +27,7 @@ public final class OutsideBurrowFilter implements PlacementFilter {
 		if (level instanceof WorldGenRegion region) {
 			structures = structures.forWorldGenRegion(region);
 		}
-		for (StructureStart start : structures.startsForStructure(SectionPos.blockToSectionCoord(origin.getX()), SectionPos.blockToSectionCoord(origin.getZ()), BurrowStructure.class::isInstance)) {
-			if (start.getBoundingBox().isInside(origin)) {
-				return false;
-			}
-		}
-		return true;
+		return !BurrowStructure.contains(structures, origin);
 	}
 
 	@Override

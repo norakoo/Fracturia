@@ -70,7 +70,7 @@ public final class CorruptedSpawner {
 			}
 			BlockPos pos = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
 			if (Math.abs(pos.getY() - player.getY()) < COUNT_RANGE && isNaturalGround(level.getBlockState(pos.below()))
-					&& level.getNearestPlayer(x + 0.5, pos.getY(), z + 0.5, MIN_DISTANCE, false) == null && spawn(level, variant, pos)) {
+					&& !BossArena.isReserved(level, pos) && level.getNearestPlayer(x + 0.5, pos.getY(), z + 0.5, MIN_DISTANCE, false) == null && spawn(level, variant, pos)) {
 				return;
 			}
 		}
