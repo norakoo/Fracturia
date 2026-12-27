@@ -1,0 +1,34 @@
+{
+	"variants": {
+		"asleep=true,facing=north": {
+			"model": "fracturia:block/sift/humbler_shrine"
+		},
+		"asleep=true,facing=east": {
+			"model": "fracturia:block/sift/humbler_shrine",
+			"y": 90
+		},
+		"asleep=true,facing=south": {
+			"model": "fracturia:block/sift/humbler_shrine",
+			"y": 180
+		},
+		"asleep=true,facing=west": {
+			"model": "fracturia:block/sift/humbler_shrine",
+			"y": 270
+		},
+		"asleep=false,facing=north": {
+			"model": "fracturia:block/sift/humbler_shrine_empty"
+		},
+		"asleep=false,facing=east": {
+			"model": "fracturia:block/sift/humbler_shrine_empty",
+			"y": 90
+		},
+		"asleep=false,facing=south": {
+			"model": "fracturia:block/sift/humbler_shrine_empty",
+			"y": 180
+		},
+		"asleep=false,facing=west": {
+			"model": "fracturia:block/sift/humbler_shrine_empty",
+			"y": 270
+		}
+	}
+}

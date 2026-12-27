@@ -92,7 +92,7 @@ public final class BurrowerDirt {
 	private final RandomSource random = RandomSource.create();
 	private final List<Clod> clods = new ArrayList<>();
 
-	BurrowerDirt(Level level) {
+	public BurrowerDirt(Level level) {
 		this.level = level;
 	}
 
@@ -100,7 +100,7 @@ public final class BurrowerDirt {
 		return Collections.unmodifiableList(clods);
 	}
 
-	void tick() {
+	public void tick() {
 		clods.removeIf(clod -> !clod.tick());
 	}
 
@@ -114,7 +114,7 @@ public final class BurrowerDirt {
 	}
 
 	/** Un anneau de mottes autour d'un trou. */
-	void mound(Vec3 at, double radius, int count, int life) {
+	public void mound(Vec3 at, double radius, int count, int life) {
 		for (int i = 0; i < count; i++) {
 			float angle = Mth.TWO_PI * (i + random.nextFloat() * 0.7F) / count;
 			double away = radius * (0.75 + 0.45 * random.nextDouble());
@@ -131,7 +131,7 @@ public final class BurrowerDirt {
 		}
 	}
 
-	void burst(Vec3 at, int count, double spread, double out, double up, float size) {
+	public void burst(Vec3 at, int count, double spread, double out, double up, float size) {
 		burst(at, count, spread, out, up, size, Direction.DOWN);
 	}
 

@@ -1,0 +1,9 @@
+{
+	"parent": "minecraft:block/orientable_with_bottom",
+	"textures": {
+		"top": "fracturia:block/sift/humbler_shrine_top",
+		"bottom": "fracturia:block/sift/humbler_bone",
+		"side": "fracturia:block/sift/humbler_shrine_side",
+		"front": "fracturia:block/sift/humbler_shrine_front"
+	}
+}

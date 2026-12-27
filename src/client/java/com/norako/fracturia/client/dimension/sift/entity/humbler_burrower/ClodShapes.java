@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Les mottes de terre d'une image, prêtes à dessiner : des petits cubes avec la texture du sol d'où elles viennent. */
-record ClodShapes(List<Cube> cubes) {
+public record ClodShapes(List<Cube> cubes) {
 	/** Côté du morceau de texture montré sur chaque face, sur les 16 pixels du bloc. */
 	private static final float PIXELS = 5.0F / 16.0F;
 
@@ -31,7 +31,7 @@ record ClodShapes(List<Cube> cubes) {
 	private record Cube(TextureAtlasSprite sprite, Vector3f center, float size, float turn) {
 	}
 
-	static ClodShapes of(List<BurrowerDirt.Clod> clods, Vec3 origin, float partialTick) {
+	public static ClodShapes of(List<BurrowerDirt.Clod> clods, Vec3 origin, float partialTick) {
 		BlockStateModelSet models = Minecraft.getInstance().getModelManager().getBlockStateModelSet();
 		List<Cube> cubes = new ArrayList<>();
 		for (BurrowerDirt.Clod clod : clods) {
@@ -44,7 +44,7 @@ record ClodShapes(List<Cube> cubes) {
 		return new ClodShapes(cubes);
 	}
 
-	void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, Vector3f eye) {
+	public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, Vector3f eye) {
 		if (!cubes.isEmpty()) {
 			collector.submitCustomGeometry(poseStack, RenderTypes.entityCutoutCull(TextureAtlas.LOCATION_BLOCKS), (pose, buffer) -> {
 				for (Cube cube : cubes) {

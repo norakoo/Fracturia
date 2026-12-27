@@ -22,6 +22,7 @@ import com.norako.fracturia.registry.FracturiaFluids;
 import com.norako.fracturia.registry.FracturiaItems;
 import com.norako.fracturia.registry.FracturiaParticles;
 import com.norako.fracturia.registry.FracturiaSounds;
+import com.norako.fracturia.registry.FracturiaStructures;
 import com.norako.fracturia.registry.FracturiaTriggers;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
@@ -48,6 +49,7 @@ public final class Fracturia implements ModInitializer {
 		FracturiaEntities.register();
 		FracturiaEnvironmentAttributes.register();
 		FracturiaFeatures.register();
+		FracturiaStructures.register();
 		FracturiaCreativeTabs.register();
 		FracturiaAttachments.register();
 		Corruption.register();

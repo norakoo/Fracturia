@@ -334,5 +334,18 @@
 	"item.fracturia.humbler_mite_spawn_egg": "Œuf d'apparition de Humbler Mite",
 	"item.fracturia.humbler_grub_spawn_egg": "Œuf d'apparition de Humbler Grub",
 	"item.fracturia.humbler_nymph_spawn_egg": "Œuf d'apparition de Humbler Nymph",
-	"item.fracturia.humbler_burrower_spawn_egg": "Œuf d'apparition de Humbler Burrower"
+	"item.fracturia.humbler_burrower_spawn_egg": "Œuf d'apparition de Humbler Burrower",
+	"entity.fracturia.humbler_imago": "Humbler Imago",
+	"entity.fracturia.humbler_imago_part": "Humbler Imago",
+	"entity.fracturia.carapace_turret": "Tourelle carapace",
+	"entity.fracturia.imago_bolt": "Projectile de l'Imago",
+	"entity.fracturia.imago_crystal": "Cristal de l'Imago",
+	"entity.fracturia.fire_wave": "Onde de feu",
+	"entity.fracturia.spore_breath": "Souffle de spores",
+	"item.fracturia.humbler_imago_spawn_egg": "Œuf d'apparition de Humbler Imago",
+	"block.fracturia.humbler_cocoon": "Cocon d'Humbler",
+	"block.fracturia.humbler_shrine": "Autel des Humblers",
+	"block.fracturia.humbler_shrine.cost": "Il réclame %s âmes. Vous en portez %s.",
+	"block.fracturia.humbler_shrine.empty": "Le trou est silencieux.",
+	"block.fracturia.humbler_shrine.peaceful": "Il ne se réveillera pas en mode Paisible."
 }

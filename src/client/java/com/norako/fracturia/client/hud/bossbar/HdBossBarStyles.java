@@ -3,6 +3,7 @@ package com.norako.fracturia.client.hud.bossbar;
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.harmonizer.HarmonizerBossBar;
 import com.norako.fracturia.dimension.sift.entity.humbler_burrower.HumblerBurrowerBossBar;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.HumblerImago;
 import com.norako.fracturia.dimension.sift.entity.warden.WardenBossBar;
 import java.util.HashMap;
 import java.util.Map;
@@ -51,6 +52,12 @@ public final class HdBossBarStyles {
 			.back()
 			.gauge(0, 17)
 			.nameColor(0xFFCB80)
+			.trailColor(0xD0806058)
+			.build());
+		register(HumblerImago.BAR_STYLE, HdBossBarStyle.builder(HumblerImago.BAR_STYLE, 206, 40, 12, 194)
+			.title(HumblerImago.NAME, 120, 13, 120)
+			.back()
+			.nameColor(0xFFB45A)
 			.trailColor(0xD0806058)
 			.build());
 	}

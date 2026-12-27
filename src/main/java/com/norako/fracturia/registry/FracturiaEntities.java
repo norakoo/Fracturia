@@ -9,6 +9,13 @@ import com.norako.fracturia.dimension.sift.entity.humbler_burrower.PoisonCloud;
 import com.norako.fracturia.dimension.sift.entity.humbler_grub.AcidPuddle;
 import com.norako.fracturia.dimension.sift.entity.humbler_grub.AcidSpit;
 import com.norako.fracturia.dimension.sift.entity.humbler_grub.HumblerGrub;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.CarapaceTurret;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.FireWave;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.HumblerImago;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.ImagoBolt;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.ImagoCrystal;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.ImagoPart;
+import com.norako.fracturia.dimension.sift.entity.humbler_imago.SporeBreath;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.HumblerMite;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.SporeCloud;
 import com.norako.fracturia.dimension.sift.entity.humbler_nymph.HumblerNymph;
@@ -177,6 +184,36 @@ public final class FracturiaEntities {
 		EntityType.Builder.<PoisonCloud>of(PoisonCloud::new, MobCategory.MISC).noLootTable().fireImmune().sized(PoisonCloud.RADIUS * 2.0f, 1.4f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Le boss des Fredonneurs. Sa boîte est celle de son abdomen ; le reste de son corps est fait de HUMBLER_IMAGO_PART. */
+	public static final EntityType<HumblerImago> HUMBLER_IMAGO = register(
+		"humbler_imago",
+		EntityType.Builder.of(HumblerImago::new, MobCategory.MONSTER).noLootTable().notInPeaceful().fireImmune().sized(6.4f, 5.2f).eyeHeight(4.0f).clientTrackingRange(7)
+	);
+	public static final EntityType<ImagoPart> HUMBLER_IMAGO_PART = register(
+		"humbler_imago_part",
+		EntityType.Builder.<ImagoPart>of(ImagoPart::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(2.0f, 4.0f).clientTrackingRange(7).updateInterval(20)
+	);
+	public static final EntityType<CarapaceTurret> CARAPACE_TURRET = register(
+		"carapace_turret",
+		EntityType.Builder.of(CarapaceTurret::new, MobCategory.MONSTER).noLootTable().notInPeaceful().fireImmune().sized(1.4f, 1.4f).eyeHeight(1.0f).clientTrackingRange(6)
+	);
+	public static final EntityType<ImagoBolt> IMAGO_BOLT = register(
+		"imago_bolt",
+		EntityType.Builder.<ImagoBolt>of(ImagoBolt::new, MobCategory.MISC).noLootTable().sized(0.5f, 0.5f).clientTrackingRange(6).updateInterval(2)
+	);
+	public static final EntityType<ImagoCrystal> IMAGO_CRYSTAL = register(
+		"imago_crystal",
+		EntityType.Builder.<ImagoCrystal>of(ImagoCrystal::new, MobCategory.MISC).noLootTable().fireImmune().sized(1.2f, 2.0f).clientTrackingRange(6).updateInterval(20)
+	);
+	public static final EntityType<FireWave> FIRE_WAVE = register(
+		"fire_wave",
+		EntityType.Builder.<FireWave>of(FireWave::new, MobCategory.MISC).noLootTable().fireImmune().sized(1.0f, 1.0f).clientTrackingRange(6).updateInterval(20)
+	);
+	public static final EntityType<SporeBreath> SPORE_BREATH = register(
+		"spore_breath",
+		EntityType.Builder.<SporeBreath>of(SporeBreath::new, MobCategory.MISC).noLootTable().fireImmune().sized(1.0f, 1.0f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -239,5 +276,7 @@ public final class FracturiaEntities {
 		FabricDefaultAttributeRegistry.register(HUMBLER_NYMPH, HumblerNymph.createAttributes());
 		SpawnPlacements.register(HUMBLER_NYMPH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, HumblerNymph::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(HUMBLER_BURROWER, HumblerBurrower.createAttributes());
+		FabricDefaultAttributeRegistry.register(HUMBLER_IMAGO, HumblerImago.createAttributes());
+		FabricDefaultAttributeRegistry.register(CARAPACE_TURRET, CarapaceTurret.createAttributes());
 	}
 }

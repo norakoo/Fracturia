@@ -41,6 +41,8 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.MUTED_GRAVEL);
 				output.accept(FracturiaBlocks.TIDESTONE);
 				output.accept(FracturiaBlocks.HUMBLER_BONE);
+				output.accept(FracturiaBlocks.HUMBLER_COCOON);
+				output.accept(FracturiaBlocks.HUMBLER_SHRINE);
 				output.accept(FracturiaBlocks.VERMEIL_LEAVES);
 				output.accept(FracturiaBlocks.MYCELITE);
 				output.accept(FracturiaBlocks.GILDMOSS);
@@ -70,6 +72,7 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.HUMBLER_GRUB_SPAWN_EGG);
 				output.accept(FracturiaItems.HUMBLER_NYMPH_SPAWN_EGG);
 				output.accept(FracturiaItems.HUMBLER_BURROWER_SPAWN_EGG);
+				output.accept(FracturiaItems.HUMBLER_IMAGO_SPAWN_EGG);
 				output.accept(FracturiaBlocks.SOULWILLOW_LOG);
 				output.accept(FracturiaBlocks.SOULWILLOW_WOOD);
 				output.accept(FracturiaBlocks.STRIPPED_SOULWILLOW_LOG);

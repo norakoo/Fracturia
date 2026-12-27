@@ -54,8 +54,8 @@ public final class SoulEvents {
 		ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof ServerPlayer player) {
 				leaveSouls(player);
-			} else if (entity instanceof Mob mob && mob.level() instanceof ServerLevel level && level.dimension() == FracturiaDimensions.THE_SIFT) {
-				releaseSouls(level, mob);
+			} else if (entity instanceof Mob mob && mob.level() instanceof ServerLevel level) {
+				release(level, mob, soulsOf(level, mob));
 			}
 		});
 	}
@@ -92,9 +92,12 @@ public final class SoulEvents {
 		return y > level.getMinY() && Math.abs(y - player.getY()) < COUNT_RANGE && level.noCollision(soul) && level.addFreshEntity(soul);
 	}
 
-	/** Les mobs du Sift libèrent des âmes, plus ou moins selon la marée. */
-	private static void releaseSouls(ServerLevel level, Mob mob) {
-		float souls = soulsOf(level, mob) * SiftTide.current(level).soulMultiplier();
+	/** Dans le Sift, une créature morte libère des âmes, plus ou moins selon la marée. */
+	public static void release(ServerLevel level, Mob mob, int amount) {
+		if (amount <= 0 || level.dimension() != FracturiaDimensions.THE_SIFT) {
+			return;
+		}
+		float souls = amount * SiftTide.current(level).soulMultiplier();
 		// Une demi-âme devient une âme une fois sur deux.
 		int released = Mth.floor(souls + level.getRandom().nextFloat());
 		if (released > 0) {

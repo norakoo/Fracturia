@@ -1,0 +1,79 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.carapace_turret",
+				"texture_width": 128,
+				"texture_height": 128,
+				"visible_bounds_width": 3,
+				"visible_bounds_height": 3,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 0, 0]
+				},
+				{
+					"name": "body",
+					"parent": "root",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{
+							"origin": [-13, 0, -13],
+							"size": [26, 14, 26],
+							"uv": {
+								"north": {"uv": [26, 26], "uv_size": [26, 14]},
+								"south": {"uv": [78, 26], "uv_size": [26, 14]},
+								"east": {"uv": [0, 26], "uv_size": [26, 14]},
+								"west": {"uv": [52, 26], "uv_size": [26, 14]},
+								"up": {"uv": [26, 0], "uv_size": [26, 26]},
+								"down": {"uv": [52, 26], "uv_size": [26, -26]}
+							}
+						}
+					]
+				},
+				{
+					"name": "lid",
+					"parent": "body",
+					"pivot": [0, 14, 8],
+					"rotation": [-6, 0, 0],
+					"cubes": [
+						{
+							"origin": [-10, 14, -10],
+							"size": [20, 12, 20],
+							"uv": {
+								"north": {"uv": [20, 60], "uv_size": [20, 12]},
+								"south": {"uv": [60, 60], "uv_size": [20, 12]},
+								"east": {"uv": [0, 60], "uv_size": [20, 12]},
+								"west": {"uv": [40, 60], "uv_size": [20, 12]},
+								"up": {"uv": [20, 40], "uv_size": [20, 20]},
+								"down": {"uv": [40, 60], "uv_size": [20, -20]}
+							}
+						}
+					]
+				},
+				{
+					"name": "barrel",
+					"parent": "body",
+					"pivot": [0, 13, -10],
+					"cubes": [
+						{
+							"origin": [-5, 10, -26],
+							"size": [10, 10, 16],
+							"uv": {
+								"north": {"uv": [16, 88], "uv_size": [10, 10]},
+								"south": {"uv": [42, 88], "uv_size": [10, 10]},
+								"east": {"uv": [0, 88], "uv_size": [16, 10]},
+								"west": {"uv": [26, 88], "uv_size": [16, 10]},
+								"up": {"uv": [16, 72], "uv_size": [10, 16]},
+								"down": {"uv": [26, 88], "uv_size": [10, -16]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

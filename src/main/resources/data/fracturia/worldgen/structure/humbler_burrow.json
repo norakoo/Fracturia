@@ -1,0 +1,8 @@
+{
+	"type": "fracturia:humbler_burrow",
+	"biomes": [
+		"fracturia:humbler_huskland"
+	],
+	"spawn_overrides": {},
+	"step": "surface_structures"
+}

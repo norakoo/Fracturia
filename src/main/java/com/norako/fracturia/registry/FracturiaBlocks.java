@@ -4,6 +4,7 @@ import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.block.DreammossBlock;
 import com.norako.fracturia.dimension.sift.block.GiantPlantBlock;
 import com.norako.fracturia.dimension.sift.block.HangingSoulwillowLeavesBlock;
+import com.norako.fracturia.dimension.sift.block.HumblerShrineBlock;
 import com.norako.fracturia.dimension.sift.block.LullvineBlock;
 import com.norako.fracturia.dimension.sift.block.LuminousPlantBlock;
 import com.norako.fracturia.dimension.sift.block.SiftMembraneBlock;
@@ -352,6 +353,19 @@ public final class FracturiaBlocks {
 	/** Les ossements des Fredonneurs. */
 	public static final Block HUMBLER_BONE = register("humbler_bone", Block::new,
 		stone(MapColor.SAND, SoundType.BONE_BLOCK).strength(2.0F, 6.0F), new Item.Properties());
+	/** Le cocon vide d'un Humbler, dans le terrier de l'Imago. */
+	public static final Block HUMBLER_COCOON = register("humbler_cocoon", Block::new,
+		BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_PINK).sound(SoundType.WART_BLOCK).strength(0.6F), new Item.Properties());
+	/** L'autel qui réveille l'Imago. Aussi solide que celui du portail : le casser bloquerait le combat. */
+	public static final Block HUMBLER_SHRINE = register("humbler_shrine", HumblerShrineBlock::new,
+		BlockBehaviour.Properties.of()
+			.mapColor(MapColor.SAND)
+			.sound(SoundType.BONE_BLOCK)
+			.strength(55.0F, 1200.0F)
+			.pushReaction(PushReaction.IMMOVEABLE)
+			.lightLevel(state -> state.getValue(HumblerShrineBlock.ASLEEP) ? 12 : 0)
+			.noLootTable(),
+		new Item.Properties());
 	public static final Block SPORECAP = register("sporecap", Block::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.WART_BLOCK).strength(0.4F).lightLevel(state -> 3), new Item.Properties());
 	public static final Block SPORECAP_RIM = register("sporecap_rim", Block::new,

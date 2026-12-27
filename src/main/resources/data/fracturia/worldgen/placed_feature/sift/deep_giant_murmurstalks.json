@@ -6,6 +6,9 @@
 			"count": 1
 		},
 		{
+			"type": "fracturia:outside_burrow"
+		},
+		{
 			"type": "biome"
 		},
 		{

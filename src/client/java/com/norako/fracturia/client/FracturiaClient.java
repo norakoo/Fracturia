@@ -10,6 +10,12 @@ import com.norako.fracturia.client.dimension.sift.entity.humbler_burrower.Poison
 import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.AcidPuddleRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.AcidSpitRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_grub.HumblerGrubRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_imago.CarapaceTurretRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_imago.FireWaveRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_imago.HumblerImagoRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_imago.ImagoBoltRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_imago.ImagoCrystalRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.humbler_imago.SporeBreathRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_mite.HumblerMiteRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_mite.SporeCloudRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_nymph.HumblerNymphRenderer;
@@ -49,6 +55,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.WardenRenderer;
 
@@ -91,6 +98,13 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.HUMBLER_BURROWER, HumblerBurrowerRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.POISON_CLOD, PoisonClodRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.POISON_CLOUD, PoisonCloudRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.HUMBLER_IMAGO, HumblerImagoRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.HUMBLER_IMAGO_PART, NoopRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.CARAPACE_TURRET, CarapaceTurretRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.IMAGO_BOLT, ImagoBoltRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.IMAGO_CRYSTAL, ImagoCrystalRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.FIRE_WAVE, FireWaveRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SPORE_BREATH, SporeBreathRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 

@@ -334,5 +334,18 @@
 	"item.fracturia.humbler_mite_spawn_egg": "Humbler Mite Spawn Egg",
 	"item.fracturia.humbler_grub_spawn_egg": "Humbler Grub Spawn Egg",
 	"item.fracturia.humbler_nymph_spawn_egg": "Humbler Nymph Spawn Egg",
-	"item.fracturia.humbler_burrower_spawn_egg": "Humbler Burrower Spawn Egg"
+	"item.fracturia.humbler_burrower_spawn_egg": "Humbler Burrower Spawn Egg",
+	"entity.fracturia.humbler_imago": "Humbler Imago",
+	"entity.fracturia.humbler_imago_part": "Humbler Imago",
+	"entity.fracturia.carapace_turret": "Carapace Turret",
+	"entity.fracturia.imago_bolt": "Imago Bolt",
+	"entity.fracturia.imago_crystal": "Imago Crystal",
+	"entity.fracturia.fire_wave": "Fire Wave",
+	"entity.fracturia.spore_breath": "Spore Breath",
+	"item.fracturia.humbler_imago_spawn_egg": "Humbler Imago Spawn Egg",
+	"block.fracturia.humbler_cocoon": "Humbler Cocoon",
+	"block.fracturia.humbler_shrine": "Humbler Shrine",
+	"block.fracturia.humbler_shrine.cost": "It asks for %s souls. You carry %s.",
+	"block.fracturia.humbler_shrine.empty": "The hole is silent.",
+	"block.fracturia.humbler_shrine.peaceful": "It will not wake in Peaceful."
 }

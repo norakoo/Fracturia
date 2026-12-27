@@ -1,0 +1,14 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 550551127,
+		"spacing": 26,
+		"separation": 12
+	},
+	"structures": [
+		{
+			"structure": "fracturia:humbler_burrow",
+			"weight": 1
+		}
+	]
+}
