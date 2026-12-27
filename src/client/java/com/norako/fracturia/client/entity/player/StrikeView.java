@@ -63,6 +63,9 @@ final class StrikeView {
 	private static final Curve JAB = Curve.of(key(0, 0.35, -0.32, -0.7), key(0.125, 0.1, -0.12, -1.22), key(0.19, 0.11, -0.14, -1.18), key(0.42, 0.31, -0.32, -0.86), key(0.7, 0.35, -0.38, -0.72),
 		key(1, 0.35, -0.32, -0.7));
 
+	/** Un petit objet plat reste tourné vers lui, au lieu de se montrer par la tranche. */
+	private static final double FLAT_TURN = 0.3;
+
 	private StrikeView() {
 	}
 
@@ -117,7 +120,12 @@ final class StrikeView {
 		}
 		Vector3d direction = turn.transform(new Vector3d(rest.direction()));
 		Vector3d other = smash ? new Vector3d(direction).mul(BOTH_HANDS).add(hand) : recalled ? new Vector3d(PULLING_HAND).add(hand) : null;
-		ItemView view = new ItemView(new Hold(hand, direction, turn.transform(new Vector3d(rest.edge()))), new Vector3d(guard.under()).sub(rest.point()).add(hand), other, ItemView.FROM_SHOULDER);
+		Hold hold = new Hold(hand, direction, turn.transform(new Vector3d(rest.edge())));
+		if (shape == ViewShape.FLAT) {
+			Hold turned = rest.towards(hold, FLAT_TURN);
+			hold = new Hold(hand, turned.direction(), turned.edge());
+		}
+		ItemView view = new ItemView(hold, new Vector3d(guard.under()).sub(rest.point()).add(hand), other, ItemView.FROM_SHOULDER);
 		return left ? view.mirror() : view;
 	}
 }

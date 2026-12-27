@@ -7,6 +7,7 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.FishingRodItem;
+import net.minecraft.world.item.InstrumentItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -19,6 +20,8 @@ enum ViewShape {
 	BLADE(new Grip(0.071, -0.116, -0.044, 0, 0.94, 0.342, 0, 0.342, -0.94)),
 	/** Nourriture, boules de neige, torches... : par le bas de l'image. */
 	FLAT(new Grip(0.071, 0.008, 0.16, 0, 0.906, -0.423, 0, -0.423, -0.906)),
+	/** La corne dans laquelle il souffle : par son milieu, le pavillon devant. */
+	HORN(new Grip(-0.056, -0.377, -0.459, 0.05, 0.996, 0.071, -0.571, 0.087, -0.816)),
 	MACE(new Grip(0, -0.186, -0.086, 0, 0.94, 0.342, 0, 0.342, -0.94)),
 	SPEAR(new Grip(0.196, -0.26, 0.076, 0, 0.985, -0.174, 0, -0.174, -0.985)),
 	BOW(new Grip(0.071, 0.25, -0.103, 0, 0.94, 0.342, 0, 0.342, -0.94)),
@@ -47,6 +50,9 @@ enum ViewShape {
 	static @Nullable ViewShape of(ItemStack item, boolean using) {
 		HeldShape shape = HeldShape.of(item, using);
 		if (shape == null) {
+			if (using && item.getItem() instanceof InstrumentItem) {
+				return HORN;
+			}
 			if (item.getItem() instanceof FishingRodItem) {
 				return ROD;
 			}

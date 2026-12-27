@@ -1,5 +1,7 @@
 package com.norako.fracturia.client.entity.player;
 
+import static com.norako.fracturia.client.entity.player.Curve.smooth;
+
 import com.norako.fracturia.dimension.sift.knockdown.Knockdown;
 import java.util.ArrayList;
 import java.util.List;
@@ -8,11 +10,16 @@ import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.joml.Matrix4d;
 import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
@@ -64,6 +71,22 @@ public final class PlayerAnimator {
 	/** Plus bas, en blocs, il ne soulève pas de poussière en se recevant. */
 	private static final double DUSTY_FALL = 0.4;
 
+	/** Longueur d'un cycle, en blocs : crawl, brasse, ramper, échelle, foulée de sa monture. */
+	private static final double CRAWL_STRIDE = 3.6;
+	private static final double BREAST_STRIDE = 4.2;
+	/** Sans eau à cette hauteur au-dessus de ses pieds, il nage en surface. */
+	private static final double SWIMMING_DEPTH = 1.05;
+	private static final double GROUND_STRIDE = 1.15;
+	private static final double LADDER_STRIDE = 1.4;
+	private static final double MOUNT_STRIDE = 2.6;
+	/** Vitesses de sa monture, en blocs par tick : au pas, puis au galop. */
+	private static final double MOUNT_WALKS = 0.08;
+	private static final double MOUNT_GALLOPS = 0.3;
+	/** Sa tête ne se tourne pas plus loin de ses épaules, en degrés. */
+	private static final double NECK_TURN = 72;
+	/** De combien il s'incline au plus dans un virage en élytres, en degrés. */
+	private static final double DEEPEST_BANK = 38;
+
 	private int lastTick = Integer.MIN_VALUE;
 	private final Smooth steps = new Smooth();
 	private final Smooth moving = new Smooth();
@@ -79,6 +102,24 @@ public final class PlayerAnimator {
 	private final Smooth rightBusy = new Smooth();
 	private final Smooth stillTime = new Smooth();
 	private final Smooth landingTime = new Smooth();
+	private final Smooth floating = new Smooth();
+	private final Smooth surface = new Smooth();
+	private final Smooth strokes = new Smooth();
+	private final Smooth climbing = new Smooth();
+	private final Smooth sliding = new Smooth();
+	private final Smooth hanging = new Smooth();
+	private final Smooth rungs = new Smooth();
+	private final Smooth wall = new Smooth();
+	private final Smooth gliding = new Smooth();
+	private final Smooth bank = new Smooth();
+	private final Smooth boost = new Smooth();
+	private final Smooth spinning = new Smooth();
+	private final Smooth riding = new Smooth();
+	private final Smooth hooves = new Smooth();
+	private final Smooth mountPace = new Smooth();
+	private final Smooth gallop = new Smooth();
+	private final Smooth mountRise = new Smooth();
+	private double lastSpeed;
 	private final PlayerActions actions = new PlayerActions();
 	private final HandMotion motion = new HandMotion();
 	/** Part de bond, de 0, sur place, à 1, en pleine course : fixée à l'impulsion. */
@@ -165,7 +206,7 @@ public final class PlayerAnimator {
 			speed = 0;
 		}
 		boolean flying = player.getAbilities().flying;
-		boolean grounded = player.onGround() || player.isInWater() || player.isPassenger() || player.onClimbable();
+		boolean grounded = player.onGround() || player.isInWater() || player.isInLava() || player.isPassenger() || player.onClimbable() || player.isFallFlying() || player.isAutoSpinAttack();
 
 		moving.approach(Math.min(1, speed / WALKING), 0.2);
 		if (grounded) {
@@ -177,6 +218,7 @@ public final class PlayerAnimator {
 		walk(player, dx, dz, speed, grounded);
 		motion.tick(player, dy, grounded, grounded ? fallen.now : 0);
 		fly(player, dy, grounded, flying);
+		travel(player, dx, dy, dz, flying);
 
 		actions.tick(player, fallen.now);
 		stillTime.next(moving.now < 0.05 && crouching.now == 0 && airborne.now == 0 && actions.idle() && !player.isUsingItem() ? stillTime.now + 0.05 : 0);
@@ -214,6 +256,60 @@ public final class PlayerAnimator {
 
 	private boolean raisesDust(Player player) {
 		return !arriving && player.onGround() && !player.isInWater();
+	}
+
+	/** Nager, grimper, planer, monter. */
+	private void travel(Player player, double dx, double dy, double dz, boolean flying) {
+		double speed = Math.sqrt(dx * dx + dy * dy + dz * dz);
+		if (speed > 2 * LONGEST_STEP && !player.isFallFlying()) {
+			speed = 0;
+		}
+		boolean afloat = (player.isInWater() || player.isInLava()) && !player.onGround() && !flying && !player.isPassenger() && !player.onClimbable();
+		floating.approach(afloat ? 1 : 0, 0.15);
+		// Le haut de son dos sort de l'eau : il nage en surface.
+		surface.approach(player.level().getFluidState(BlockPos.containing(player.getX(), player.getY() + SWIMMING_DEPTH, player.getZ())).isEmpty() ? 1 : 0, 0.12);
+		double stride = !player.isInWater() ? GROUND_STRIDE : Mth.lerp(surface.now, BREAST_STRIDE, CRAWL_STRIDE);
+		strokes.next(player.isVisuallySwimming() ? strokes.now + Math.min(FASTEST_STEPS, speed / stride) : strokes.now);
+
+		boolean climbs = player.onClimbable() && !player.onGround() && !flying && !player.isPassenger();
+		climbing.approach(climbs ? 1 : 0, 0.25);
+		if (climbs) {
+			sliding.approach(dy < -0.06 ? 1 : 0, 0.25);
+			hanging.approach(Math.abs(dy) < 0.02 ? 1 : 0, 0.1);
+			rungs.next(rungs.now + (dy > 0 ? Math.min(FASTEST_STEPS, dy / LADDER_STRIDE) : 0));
+			turnTo(player);
+		} else {
+			sliding.next(sliding.now);
+			hanging.next(hanging.now);
+			rungs.next(rungs.now);
+			wall.next(wall.now);
+		}
+
+		boolean glides = player.isFallFlying();
+		gliding.approach(glides ? 1 : 0, glides ? 0.12 : 0.25);
+		double turning = glides ? Math.clamp(Mth.wrapDegrees(player.yRotO - player.getYRot()) * 9, -DEEPEST_BANK, DEEPEST_BANK) : 0;
+		bank.next(bank.now + (turning - bank.now) * 0.16);
+		boolean pushed = glides && (speed - lastSpeed > 0.03 && player.getXRot() < 10 || speed > 1.45 && player.getXRot() < 20);
+		boost.approach(pushed ? 1 : 0, pushed ? 0.34 : 0.1);
+		lastSpeed = speed;
+		spinning.approach(player.isAutoSpinAttack() ? 1 : 0, 0.34);
+
+		boolean rides = player.isPassenger();
+		riding.approach(rides ? 1 : 0, 0.25);
+		double pace = Math.hypot(dx, dz);
+		mountPace.approach(rides ? Math.clamp(pace / MOUNT_WALKS, 0, 1) : 0, 0.12);
+		gallop.approach(rides ? smooth(pace, MOUNT_WALKS * 1.6, MOUNT_GALLOPS) : 0, 0.08);
+		hooves.next(hooves.now + Math.min(FASTEST_STEPS, pace / (MOUNT_STRIDE * (1 + 0.6 * gallop.now))));
+		mountRise.next(mountRise.now + ((rides ? dy : 0) - mountRise.now) * 0.35);
+	}
+
+	/** Sur une échelle, il se tourne vers elle. */
+	private void turnTo(Player player) {
+		double target = player.getLastClimbablePos().map(pos -> player.level().getBlockState(pos))
+			.map(block -> block.hasProperty(BlockStateProperties.HORIZONTAL_FACING) ? (double) block.getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite().toYRot() : null)
+			.orElse((double) player.yBodyRot);
+		// L'angle ne fait jamais un tour complet d'un coup.
+		wall.next(climbing.now <= 0.3 ? target : wall.now + Mth.wrapDegrees(target - wall.now) * 0.4);
 	}
 
 	private void fly(Player player, double dy, boolean grounded, boolean flying) {
@@ -269,11 +365,14 @@ public final class PlayerAnimator {
 		landing.next(crashed ? 1 : 1 - moving.now);
 	}
 
-	/** Dans l'eau, sur une échelle, en élytres, sur une monture ou au lit, le jeu garde ses propres animations. */
+	/** Au lit, le jeu garde sa propre pose. */
 	private static boolean ours(Player player) {
-		return player.isAlive() && !player.isPassenger() && !player.isFallFlying() && !player.isAutoSpinAttack() && !player.isSleeping()
-			&& !player.isVisuallySwimming() && !player.hasPose(Pose.SWIMMING) && !(player.isInWater() && !player.onGround())
-			&& !(player.onClimbable() && !player.onGround());
+		return player.isAlive() && !player.isSleeping();
+	}
+
+	/** De 0 debout à 1 : le jeu a couché tout son corps, il nage, rampe ou plane. */
+	private double lying(Player player, float partial) {
+		return Math.max(player.getSwimAmount(partial), Math.max(gliding.at(partial), spinning.at(partial)));
 	}
 
 	/** Ce bras fait un geste que nous laissons au jeu : manger, boire... */
@@ -282,17 +381,18 @@ public final class PlayerAnimator {
 	}
 
 	private PlayerRig rig(Player player, AvatarRenderState state, float partial) {
-		PlayerPose pose = move(partial, (player.tickCount + (double) partial) / 20);
+		PlayerPose pose = travelling(player, move(partial, (player.tickCount + (double) partial) / 20), state, partial);
+		double lying = lying(player, partial);
 		float hold = (float) strength.at(partial);
-		float gaze = 1.0F;
+		float gaze = (float) (1 - lying(player, partial));
 		Matrix4d leftHeld = null;
 		Matrix4d rightHeld = null;
 		float ticks = Knockdown.ticks(player, partial);
 		GestureFrame gesture = ticks == Knockdown.STANDING ? actions.frame(player, partial) : null;
 		if (gesture != null) {
 			double weight = Curve.smooth(actions.weight(partial), 0, 1);
-			double pitch = state.xRot;
-			double yaw = Math.clamp(state.yRot, -FARTHEST_TURN, FARTHEST_TURN);
+			double pitch = state.xRot * (1 - lying);
+			double yaw = Math.clamp(state.yRot, -FARTHEST_TURN, FARTHEST_TURN) * (1 - lying);
 			state.setData(SwingTrail.KEY, trail(player, state, partial, pose, weight, pitch, yaw));
 			pose = gesture.over(pose, weight, still(partial), pitch, yaw);
 			leftHeld = actions.holds(HumanoidArm.LEFT) ? weighted(gesture.left(), weight) : null;
@@ -312,7 +412,7 @@ public final class PlayerAnimator {
 			double down = KnockdownMotion.strength(time);
 			pose = pose.blend(KnockdownMotion.at(time), down);
 			hold = Math.max(hold, (float) down);
-			gaze = (float) (1 - down);
+			gaze *= (float) (1 - down);
 			landing.set(0);
 			fallen.set(0);
 		}
@@ -351,7 +451,52 @@ public final class PlayerAnimator {
 
 	/** À quel point ses jambes sont libres de suivre un geste. */
 	private double still(double partial) {
-		return (1 - moving.at(partial)) * (1 - crouching.at(partial)) * (1 - airborne.at(partial)) * (1 - landing.at(partial)) * (1 - hovering.at(partial));
+		return (1 - moving.at(partial)) * (1 - crouching.at(partial)) * (1 - airborne.at(partial)) * (1 - landing.at(partial)) * (1 - hovering.at(partial))
+			* (1 - floating.at(partial)) * (1 - climbing.at(partial)) * (1 - gliding.at(partial)) * (1 - spinning.at(partial)) * (1 - riding.at(partial));
+	}
+
+	/** Par-dessus ses déplacements à pied : l'eau, les échelles, les airs, les montures. */
+	private PlayerPose travelling(Player player, PlayerPose pose, AvatarRenderState state, float partial) {
+		double time = (player.tickCount + (double) partial) / 20;
+		double afloat = floating.at(partial);
+		if (afloat > 0) {
+			pose = pose.blend(PlayerTravels.tread(time, moving.at(partial)), smooth(afloat, 0, 1));
+		}
+		double climbs = climbing.at(partial);
+		if (climbs > 0) {
+			PlayerPose hold = PlayerTravels.climb(rungs.at(partial)).blend(PlayerTravels.hang(time), smooth(hanging.at(partial), 0.4, 1)).blend(PlayerTravels.slide(time), smooth(sliding.at(partial), 0, 1));
+			double turned = Mth.wrapDegrees(wall.at(partial) - state.bodyRot);
+			hold.spin(turned);
+			double head = state.yRot - turned;
+			hold.aimHead(0, Math.clamp(Mth.wrapDegrees(head), -NECK_TURN, NECK_TURN) - Mth.wrapDegrees(head), 0);
+			pose = pose.blend(hold, smooth(climbs, 0, 1));
+		}
+		double rides = riding.at(partial);
+		if (rides > 0) {
+			Entity vehicle = player.getVehicle();
+			PlayerPose seat;
+			if (vehicle instanceof AbstractBoat boat && boat.getControllingPassenger() == player) {
+				seat = PlayerTravels.row(player, boat, partial);
+			} else if (vehicle instanceof AbstractBoat || vehicle instanceof AbstractMinecart || !(vehicle instanceof LivingEntity)) {
+				double shake = vehicle instanceof AbstractMinecart ? mountPace.at(partial) * Math.sin(time * 17) : 0.4 * Curve.wave(time, 2.6);
+				seat = PlayerTravels.sit(time, 10 * gallop.at(partial), shake);
+			} else {
+				seat = PlayerTravels.ride(time, hooves.at(partial), mountPace.at(partial), gallop.at(partial), mountRise.at(partial));
+			}
+			pose = pose.blend(seat, smooth(rides, 0, 1));
+		}
+		double swims = player.getSwimAmount(partial);
+		if (swims > 0) {
+			double cycle = strokes.at(partial);
+			PlayerPose stroke = player.isInWater() ? PlayerTravels.breastStroke(cycle).blend(PlayerTravels.crawlStroke(cycle), smooth(surface.at(partial), 0, 1)) : PlayerTravels.crawl(cycle);
+			pose = pose.blend(stroke, swims);
+		}
+		double glides = gliding.at(partial);
+		if (glides > 0) {
+			pose = pose.blend(PlayerTravels.glide(time, state.xRot, bank.at(partial), smooth(boost.at(partial), 0, 1)), smooth(glides, 0, 1));
+		}
+		double spins = spinning.at(partial);
+		return spins > 0 ? pose.blend(PlayerTravels.spin(), smooth(spins, 0, 1)) : pose;
 	}
 
 	private PlayerPose move(float partial, double time) {

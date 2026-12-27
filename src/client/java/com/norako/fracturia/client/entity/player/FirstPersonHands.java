@@ -66,9 +66,6 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 	/** À l'écran, les objets sont un peu plus petits que dans la main d'un autre joueur. */
 	private static final double ITEM_PIXEL = 0.8 * PIXEL;
 
-	/** Un petit objet plat reste tourné vers lui, au lieu de se montrer par la tranche. */
-	private static final double FLAT_TURN = 0.3;
-
 	/** Au-delà de cette distance, en blocs, un bras s'allonge un peu : on n'en voit jamais le bout coupé. */
 	private static final double LONGEST_ARM = 1.15;
 
@@ -133,9 +130,8 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 		ViewShape shape = item.isEmpty() ? null : ViewShape.of(item, using);
 		boolean left = arm == HumanoidArm.LEFT;
 		boolean acts = drives(arm);
-		// Manger, boire, brosser, charger à la lance, tourner avec Impulsion : le jeu s'en occupe.
-		boolean shooting = shape == ViewShape.BOW || shape == ViewShape.CROSSBOW || shape == ViewShape.TRIDENT_THROWING;
-		if (!acts && (shape == null || using && !shooting || avatar.isAutoSpinAttack) || shape == null && !item.isEmpty()) {
+		// Bouclier, longue-vue, tourner avec Impulsion : le jeu s'en occupe.
+		if (!acts && (shape == null || avatar.isAutoSpinAttack) || shape == null && !item.isEmpty()) {
 			return false;
 		}
 		ItemView rest = shape == null ? null : WieldView.rest(shape, left);
@@ -177,10 +173,6 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 	/** Où dessiner l'objet, depuis la place que le jeu lui donne. */
 	private Matrix4d place(ViewShape shape, Hold resting, boolean acts, boolean left) {
 		Hold now = !acts || view == null ? resting : resting.towards(view.hold(), weight);
-		if (shape == ViewShape.FLAT && acts && view != null) {
-			Hold turned = resting.towards(view.hold(), FLAT_TURN * weight);
-			now = new Hold(now.point(), turned.direction(), turned.edge());
-		}
 		Grip grip = shape.view(left);
 		Matrix3d turn = new Grip(now.point(), now.direction(), now.edge()).axes().mul(grip.axes().transpose());
 		return new Matrix4d().translation(now.point()).mul(new Matrix4d(turn)).translate(-grip.point().x, -grip.point().y, -grip.point().z);

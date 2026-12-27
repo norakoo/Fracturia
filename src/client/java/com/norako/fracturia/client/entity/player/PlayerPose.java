@@ -79,6 +79,14 @@ final class PlayerPose {
 		return this;
 	}
 
+	/** Tourne tout le corps sur lui-même, sans changer sa pose, en degrés. */
+	PlayerPose spin(double yaw) {
+		Quaterniond turn = rotation(0, yaw, 0);
+		get(PlayerJoint.HIPS).premul(turn);
+		turn.transform(hips);
+		return this;
+	}
+
 	/** Vers où est tournée cette articulation, tout le corps compris. */
 	Quaterniond facing(PlayerJoint joint) {
 		return joint.parent == null ? new Quaterniond(get(joint)) : facing(joint.parent).mul(get(joint));

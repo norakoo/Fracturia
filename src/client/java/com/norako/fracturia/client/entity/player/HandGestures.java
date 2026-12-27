@@ -24,6 +24,7 @@ final class HandGestures {
 
 	private static final Vector3d GUARD_ELBOW = new Vector3d(0.35, 1, 0.3);
 	private static final Vector3d PUSHING_ELBOW = new Vector3d(0.4, 1, 0.2);
+	private static final Vector3d EATING_ELBOW = new Vector3d(0.9, 0.7, 0.2);
 	private static final Vector3d TAPPING_ELBOW = new Vector3d(0.6, 0.8, 0.2);
 
 	/** Main droite (position), hauteur du bassin, buste (x y). */
@@ -109,6 +110,29 @@ final class HandGestures {
 			.aimHead(12, 0, 0));
 		pose.reach(false, new Vector3d(p[0], p[1], p[2]), PUSHING_ELBOW);
 		pose.reach(true, KeyGesture.vector(TAP.at(time)), TAPPING_ELBOW);
+		return new GesturePose(pose);
+	};
+
+	/** Il mange, tête penchée vers sa main. */
+	static final Gesture EAT = time -> {
+		double raised = Curve.smooth(time, 0, 0.3);
+		double bite = raised * (0.5 - 0.5 * Math.cos(2 * Math.PI * Math.max(0, time - 0.3) / 0.4));
+		PlayerPose pose = PlayerMotions.idle(time, false);
+		pose.get(PlayerJoint.CHEST).mul(PlayerPose.rotation(4 * raised + 2 * bite, 4 * raised, 0));
+		pose.aimHead(9 * raised + 5 * bite, -6 * raised, 0);
+		pose.reach(false, new Vector3d(-5.4 + 3.4 * raised + 0.3 * bite, -13.4 - 8.2 * raised - 0.7 * bite, -4 - 3.2 * raised + 0.8 * bite), EATING_ELBOW);
+		return new GesturePose(pose);
+	};
+
+	/** Il boit : la tête part en arrière à mesure que la bouteille se vide. */
+	static final Gesture DRINK = time -> {
+		double raised = Curve.smooth(time, 0, 0.4);
+		double tilted = Curve.smooth(time, 0.3, 1.5);
+		double gulp = raised * Math.sin(2 * Math.PI * time / 0.36);
+		PlayerPose pose = PlayerMotions.idle(time, false);
+		pose.get(PlayerJoint.CHEST).mul(PlayerPose.rotation(-3 * raised - 6 * tilted, 3 * raised, 0));
+		pose.aimHead(-8 * raised - 16 * tilted + 1.2 * gulp, 0, 0);
+		pose.reach(false, new Vector3d(-5.4 + 3.2 * raised, -13.4 - 8.4 * raised - 3 * tilted + 0.15 * gulp, -4 - 3.4 * raised + 0.6 * tilted), EATING_ELBOW);
 		return new GesturePose(pose);
 	};
 

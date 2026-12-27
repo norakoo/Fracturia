@@ -45,7 +45,7 @@ final class PlayerActions {
 
 	/** Ce qu'il fait tant que cela dure. */
 	private enum Hold {
-		NONE, BOW, WIND, AIM, BLOCK, TRIDENT, RECALL, CHARGE, BRUSH, LOOK, HORN, FISH, RAISE
+		NONE, BOW, WIND, AIM, BLOCK, TRIDENT, RECALL, CHARGE, BRUSH, LOOK, HORN, FISH, RAISE, EAT, DRINK
 	}
 
 	/** Un geste en train d'être joué. */
@@ -101,6 +101,10 @@ final class PlayerActions {
 			ViewShape shape = item.isEmpty() ? null : ViewShape.of(item, player.isUsingItem() && player.getUsedItemHand() == hand);
 			if (shape == null && gesture == HandGestures.FISTS && strikes != null) {
 				return StrikeView.fists(instant, strikes.otherHand() == OtherHand.BUSY, left);
+			}
+			ItemView used = UsingView.at(gesture, item, instant, left);
+			if (used != null) {
+				return used;
 			}
 			int index = strikes == null || strike == null ? 0 : strikes.all().indexOf(strike);
 			ItemView wielded = strike == null || shape == null ? null : WieldView.strike(gesture, strike, index, instant, left);
@@ -182,7 +186,7 @@ final class PlayerActions {
 			previous.time.next(previous.time.now + TICK);
 		}
 		if (player.isUsingItem() && wanted == Hold.NONE) {
-			// Manger, boire... : le jeu garde son propre geste.
+			// Le jeu garde son propre geste.
 			going = false;
 		}
 		if (going && hold == Hold.NONE) {
@@ -219,6 +223,8 @@ final class PlayerActions {
 				case BRUSH -> Hold.BRUSH;
 				case SPYGLASS -> player.getUseItem().getItem() instanceof SpyglassItem ? Hold.LOOK : Hold.NONE;
 				case TOOT_HORN -> Hold.HORN;
+				case EAT -> Hold.EAT;
+				case DRINK -> Hold.DRINK;
 				default -> Hold.NONE;
 			};
 		}
@@ -297,6 +303,8 @@ final class PlayerActions {
 			case BRUSH -> new Play(ToolGestures.BRUSH, player, hand, 0.4, OtherHand.LOOSE, 0.1);
 			case LOOK -> new Play(HandGestures.SPYGLASS, player, hand, 0, OtherHand.BUSY, 0);
 			case HORN -> new Play(ToolGestures.HORN, player, hand, 0.5, OtherHand.LOOSE, 0.3);
+			case EAT -> new Play(HandGestures.EAT, player, hand, 0.3, OtherHand.LOOSE, 0);
+			case DRINK -> new Play(HandGestures.DRINK, player, hand, 0.3, OtherHand.LOOSE, 0);
 			case FISH -> new Play(ToolGestures.ROD, player, rod(player), 0.4, OtherHand.LOOSE, Strikes.CAST.end());
 			case RAISE -> new Play(WeaponGestures.MACE, player, hand, 0.4, OtherHand.JOINED, 2.2);
 			case NONE -> throw new IllegalArgumentException();
@@ -539,7 +547,8 @@ final class PlayerActions {
 	/** À la première personne, le jeu garde ses propres gestes pour ce qui se tient devant les yeux. */
 	private static boolean isSeen(Play play) {
 		return play.strike != null || play.gesture == BowGestures.BOW || play.gesture == BowGestures.CROSSBOW || play.gesture == WeaponGestures.TRIDENT_THROW
-			|| play.gesture == ToolGestures.ROD || play.gesture == WeaponGestures.MACE;
+			|| play.gesture == ToolGestures.ROD || play.gesture == WeaponGestures.MACE || play.gesture == HandGestures.EAT || play.gesture == HandGestures.DRINK
+			|| play.gesture == ToolGestures.HORN || play.gesture == ToolGestures.BRUSH || play.gesture == WeaponGestures.SPEAR_CHARGE;
 	}
 
 	/** Le geste que voit le joueur lui-même, ou null si le jeu s'en charge. */

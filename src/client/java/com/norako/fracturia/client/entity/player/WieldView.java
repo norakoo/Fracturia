@@ -125,7 +125,7 @@ final class WieldView {
 		return switch (shape) {
 			case BOW -> placed(ViewShape.BOW, BOW_REST, new Quaterniond(), null, left);
 			case BLADE -> view(UPRIGHT, left);
-			case FLAT -> view(FLAT, left);
+			case FLAT, HORN -> view(FLAT, left);
 			case MACE -> view(MACE, left);
 			case SPEAR -> beside(view(LANCE, false), left);
 			case TRIDENT, TRIDENT_THROWING -> beside(view(TRIDENT, false), left);
@@ -159,12 +159,12 @@ final class WieldView {
 	}
 
 	/** Une longue hampe passe le long de son bras, pas au travers. */
-	private static ItemView beside(ItemView held, boolean left) {
+	static ItemView beside(ItemView held, boolean left) {
 		ItemView view = new ItemView(held.hold(), held.under().add(BESIDE), null, held.low());
 		return left ? view.mirror() : view;
 	}
 
-	private static ItemView view(double[] pose, boolean left) {
+	static ItemView view(double[] pose, boolean left) {
 		double yaw = Math.toRadians(pose[3]);
 		double pitch = Math.toRadians(pose[4]);
 		Vector3d hand = new Vector3d(pose[0], pose[1], pose[2]);
