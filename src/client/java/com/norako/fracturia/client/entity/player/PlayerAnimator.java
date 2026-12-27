@@ -102,7 +102,7 @@ public final class PlayerAnimator {
 		double step = player.avatarState().getBackwardsInterpolatedWalkDistance(partial);
 		double stride = bobs ? player.avatarState().getInterpolatedBob(partial) : 0;
 		double ticks = player.tickCount + (double) partial;
-		return new FirstPersonHands(actions.ownView(player, partial), Curve.smooth(actions.weight(partial), 0, 1), actions.angle(partial), motion,
+		return new FirstPersonHands(actions.ownView(player, partial), Curve.smooth(actions.weight(partial), 0, 1), actions.angle(partial), actions.crossbow(partial), motion,
 			motion.sway(false, partial, step, stride, running.at(partial), ticks / 20), motion.sway(true, partial, step, stride, running.at(partial), ticks / 20), ticks,
 			(float) actions.raised(partial), (float) actions.shock(partial));
 	}

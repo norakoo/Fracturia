@@ -47,7 +47,9 @@ final class HandMotion {
 
 	/** Plus un objet est lourd, plus il met de temps à arriver, et plus il retombe. */
 	private enum Heft {
-		LIGHT(0.26, 25, 0, 1.2), BLADE(0.42, 55, 38, 1.5), HEAVY(0.6, 68, 12, 2.1);
+		LIGHT(0.26, 25, 0, 1.2), BLADE(0.42, 55, 38, 1.5), HEAVY(0.6, 68, 12, 2.1),
+		/** L'arbalète monte bien droite. */
+		STEADY(0.5, 14, 0, 1.2);
 
 		private final double time;
 		private final double tilt;
@@ -62,8 +64,11 @@ final class HandMotion {
 		}
 
 		static Heft of(ItemStack item) {
+			if (item.getItem() instanceof CrossbowItem) {
+				return STEADY;
+			}
 			if (item.getItem() instanceof MaceItem || item.is(ItemTags.AXES) || item.getItem() instanceof TridentItem || item.getItem() instanceof ShieldItem
-				|| item.getItem() instanceof CrossbowItem || item.is(ItemTags.SPEARS)) {
+				|| item.is(ItemTags.SPEARS)) {
 				return HEAVY;
 			}
 			return item.isDamageableItem() ? BLADE : LIGHT;

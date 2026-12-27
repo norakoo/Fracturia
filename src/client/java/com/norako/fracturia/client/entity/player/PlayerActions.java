@@ -502,6 +502,24 @@ final class PlayerActions {
 		return previous == null ? now : ViewAngle.of(previous.gesture, previous.time.at(partial)).towards(now, Curve.smooth(fade.at(partial), 0, 1));
 	}
 
+	/** Son arbalète telle qu'il la voit, ou null s'il ne s'en sert pas. */
+	@Nullable CrossbowView crossbow(double partial) {
+		CrossbowView now = crossbow(play, partial);
+		if (previous == null) {
+			return now;
+		}
+		CrossbowView before = crossbow(previous, partial);
+		double shown = Curve.smooth(fade.at(partial), 0, 1);
+		if (now == null) {
+			return before == null ? null : before.shared(1 - shown);
+		}
+		return before == null ? now.shared(shown) : before.towards(now, shown);
+	}
+
+	private static @Nullable CrossbowView crossbow(@Nullable Play play, double partial) {
+		return play == null || play.gesture != BowGestures.CROSSBOW ? null : CrossbowView.at(play.time.at(partial), play.arm == HumanoidArm.LEFT);
+	}
+
 	/** De 0 à 1 : à quel point son bouclier est levé, puis à quel point il encaisse. */
 	double raised(double partial) {
 		return hold == Hold.BLOCK ? weight.at(partial) : 1;

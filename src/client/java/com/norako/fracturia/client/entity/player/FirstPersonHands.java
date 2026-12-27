@@ -33,11 +33,12 @@ import org.jspecify.annotations.Nullable;
  * @param frame  le geste en cours, ou null
  * @param weight de 0 à 1 : à quel point le geste est là
  * @param angle  comment ce geste se présente à l'écran
+ * @param crossbow son arbalète, s'il s'en sert, ou null
  * @param raised de 0 à 1 : son bouclier est levé
  * @param shock  de 0 à 1 : son bouclier encaisse
  */
-public record FirstPersonHands(@Nullable GestureFrame frame, double weight, ViewAngle angle, HandMotion motion, Matrix4f rightSway, Matrix4f leftSway, double ticks, float raised,
-	float shock) {
+public record FirstPersonHands(@Nullable GestureFrame frame, double weight, ViewAngle angle, @Nullable CrossbowView crossbow, HandMotion motion, Matrix4f rightSway,
+	Matrix4f leftSway, double ticks, float raised, float shock) {
 	public static final RenderStateDataKey<FirstPersonHands> KEY = RenderStateDataKey.create(() -> "fracturia:first_person_hands");
 
 	/** La place que le jeu donne à un objet. */
@@ -63,7 +64,6 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 
 	/** Un petit objet plat reste tourné vers lui, au lieu de se montrer par la tranche. */
 	private static final double FLAT_TURN = 0.3;
-	private static final double UNDER = 0.15;
 
 	/** Au-delà de cette distance, en blocs, un bras s'allonge un peu : on n'en voit jamais le bout coupé. */
 	private static final double LONGEST_ARM = 1.15;
@@ -110,6 +110,7 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 		}
 		boolean left = arm == HumanoidArm.LEFT;
 		Matrix4d[] body = frame.body().place();
+		CrossbowView bolt = shape == ViewShape.CROSSBOW ? crossbow : null;
 		Arm shown;
 		if (shape == null) {
 			shown = bareArm(left).towards(arm(body, arm), weight);
@@ -117,6 +118,9 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 			Grip view = shape.view(left);
 			Vector3d usual = new Vector3d(left ? -USUAL.x : USUAL.x, USUAL.y, USUAL.z).add(view.point());
 			Hold wanted = held(body, arm, shape.body(left));
+			if (bolt != null) {
+				wanted = wanted.towards(bolt.hold(), bolt.share());
+			}
 			Hold resting = new Hold(usual, view.direction(), view.edge());
 			Hold now = resting.towards(wanted, weight);
 			if (shape == ViewShape.FLAT) {
@@ -129,19 +133,21 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 			poseStack.mulPose(new Matrix4f(place));
 			model.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
-			Vector3d hand = new Vector3d(now.point());
-			if (shape == ViewShape.CROSSBOW) {
-				// La main est sous le fût.
-				hand.y -= UNDER * weight;
+			shown = reaching(now.point(), left);
+			if (bolt != null) {
+				// La main est sous la poignée ; elle vient du bas de l'écran.
+				shown = shown.towards(hidden(left).towards(reaching(bolt.under(), left), weight), bolt.share());
 			}
-			shown = reaching(hand, left);
 		}
 		if (!avatar.isInvisible) {
 			draw(avatar, arm, shown, poseStack, collector, light);
 			if (frame.otherHand() != OtherHand.LOOSE && otherEmpty) {
 				HumanoidArm other = arm.getOpposite();
-				Arm hidden = reaching(new Vector3d(left ? 0.55 : -0.55, -1.05, -0.6), !left);
-				draw(avatar, other, hidden.towards(arm(body, other), weight), poseStack, collector, light);
+				Arm helping = arm(body, other);
+				if (bolt != null) {
+					helping = helping.towards(reaching(bolt.other(), !left), bolt.share());
+				}
+				draw(avatar, other, hidden(!left).towards(helping, weight), poseStack, collector, light);
 			}
 		}
 		return true;
@@ -176,6 +182,11 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 	private Arm arm(Matrix4d[] body, HumanoidArm arm) {
 		Matrix4d elbow = body[GestureFrame.elbow(arm).ordinal()];
 		return reaching(seen(elbow.transformPosition(new Vector3d(0, PlayerPose.FOREARM, 0))), arm == HumanoidArm.LEFT);
+	}
+
+	/** Un bras hors de l'écran, en bas. */
+	private static Arm hidden(boolean left) {
+		return reaching(new Vector3d(left ? -0.55 : 0.55, -1.05, -0.6), left);
 	}
 
 	/** Un bras tendu vers ce point depuis le bas de l'écran. */

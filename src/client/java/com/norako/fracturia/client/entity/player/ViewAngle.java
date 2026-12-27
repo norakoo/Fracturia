@@ -13,8 +13,6 @@ import org.joml.Vector3d;
 record ViewAngle(Vector3d move, double dip, double cant) {
 	static final ViewAngle PLAIN = new ViewAngle(new Vector3d(), 0, 0);
 	private static final ViewAngle BOW = new ViewAngle(new Vector3d(0.16, -0.14, 0), 25, 34);
-	private static final ViewAngle WINDING = new ViewAngle(new Vector3d(-0.05, 0.2, -0.1), 0, 0);
-	private static final ViewAngle AIMING = new ViewAngle(new Vector3d(-0.02, -0.12, -0.12), 14, 0);
 	private static final ViewAngle THROWING = new ViewAngle(new Vector3d(0.16, -0.34, -0.3), 0, 0);
 
 	private static final ViewAngle SMASHING = new ViewAngle(new Vector3d(0.24, -0.12, -0.45), 0, 0);
@@ -25,9 +23,6 @@ record ViewAngle(Vector3d move, double dip, double cant) {
 	static ViewAngle of(Gesture gesture, double time) {
 		if (gesture == BowGestures.BOW) {
 			return BOW;
-		}
-		if (gesture == BowGestures.CROSSBOW) {
-			return WINDING.towards(AIMING, Curve.smooth(time, BowGestures.WOUND_TIME, BowGestures.AIM_TIME - 0.2));
 		}
 		if (gesture == WeaponGestures.MACE) {
 			return PLAIN.towards(SMASHING, Curve.smooth(time, 1.9, 2.2) * (1 - Curve.smooth(time, WeaponGestures.SMASH_TIME, 3.7)));
