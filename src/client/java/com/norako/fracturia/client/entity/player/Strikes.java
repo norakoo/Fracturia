@@ -26,6 +26,10 @@ import net.minecraft.world.item.WindChargeItem;
 record Strikes(Gesture gesture, double aim, OtherHand otherHand, List<Strike> all) {
 	/** @param start début de l'élan ; @param impact le coup porte ; @param end il est revenu en garde */
 	record Strike(double start, double impact, double end) {
+		/** De -1 au début de l'élan à 0 à l'impact, puis à 1 de retour en garde. */
+		double phase(double time) {
+			return time < impact ? (time - impact) / (impact - start) : (time - impact) / (end - impact);
+		}
 	}
 
 	enum OtherHand {

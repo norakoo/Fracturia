@@ -27,29 +27,27 @@ final class ShootingView {
 	private static final double AROUND = 0.05;
 
 	/** L'arc : quand il le lève, corde bandée, puis quand il le baisse. */
-	private static final Vector3d BOW_RAISED = new Vector3d(0.28, -0.19, -1.05);
-	private static final Vector3d BOW_DRAWN = new Vector3d(0.16, -0.11, -1.1);
-	private static final Vector3d BOW_LOWERED = new Vector3d(0.5, -0.32, -0.9);
-	/** De combien son haut penche vers l'extérieur, en degrés. */
-	private static final double RAISED_CANT = 28;
-	private static final double DRAWN_CANT = 12;
-	/** Tourné vers la gauche, pour voir la corde se tendre et la flèche. */
-	private static final double BOW_YAW = 40;
-	private static final double BOW_PITCH = 4;
-	/** Ses bras viennent presque des coins de l'écran. */
-	private static final double BOW_LOW = 0.4;
+	private static final Vector3d BOW_RAISED = new Vector3d(0.2, -0.32, -1);
+	private static final Vector3d BOW_DRAWN = new Vector3d(0.08, -0.29, -1.12);
+	private static final Vector3d BOW_LOWERED = new Vector3d(0.26, -0.36, -0.95);
+	/** De combien son haut penche vers la gauche, en degrés. */
+	private static final double RAISED_CANT = 30;
+	private static final double DRAWN_CANT = 14;
+	/** Tourné vers la droite, pour voir la corde se tendre et la flèche. */
+	private static final double BOW_YAW = -44;
+	private static final double BOW_PITCH = 6;
 	/** Depuis sa poignée : la corde au repos, puis bandée. */
-	private static final Vector3d BOWSTRING = new Vector3d(0.05, -0.15, 0.28);
-	private static final Vector3d BENT_BOWSTRING = new Vector3d(0.05, -0.19, 0.44);
-	/** L'autre main serre un peu sous la flèche, pour ne pas la cacher. */
-	private static final Vector3d BOW_HAND = new Vector3d(-0.02, -0.11, 0);
-	private static final Vector3d OUT_OF_SIGHT = new Vector3d(0.6, -1.05, -0.5);
+	private static final Vector3d BOWSTRING = new Vector3d(0, -0.1, 0.24);
+	private static final Vector3d BENT_BOWSTRING = new Vector3d(0, -0.12, 0.42);
+	/** Sa main serre un peu sous la flèche, pour ne pas la cacher. */
+	private static final Vector3d BOW_HAND = new Vector3d(0, -0.11, 0);
+	private static final Vector3d OUT_OF_SIGHT = new Vector3d(-0.5, -1.05, -0.5);
 	private static final double TREMBLE = 0.0025;
 
 	private ShootingView() {
 	}
 
-	/** Comme un vrai archer, il tend la corde de sa main habile, et l'autre porte l'arc. @param time l'instant du geste {@link BowGestures#BOW} */
+	/** Sa main habile porte l'arc, l'autre tend la corde. @param time l'instant du geste {@link BowGestures#BOW} */
 	static ItemView bow(double time, boolean left) {
 		double drawn = smooth(time, BowGestures.DRAW_TIME, BowGestures.DRAWN_TIME);
 		double strain = TREMBLE * smooth(time, 1.5, BowGestures.DRAWN_TIME) * (1 - smooth(time, BowGestures.SHOT_TIME - 0.02, BowGestures.SHOT_TIME));
@@ -58,12 +56,12 @@ final class ShootingView {
 
 		Vector3d grip = new Vector3d(BOW_RAISED).lerp(BOW_DRAWN, drawn).lerp(BOW_LOWERED, lowered).add(strain * Math.sin(time * 90), strain * Math.sin(time * 110), -0.07 * kick);
 		double cant = RAISED_CANT + (DRAWN_CANT - RAISED_CANT) * drawn * (1 - lowered) - 6 * kick;
-		Quaterniond turn = new Quaterniond().rotateY(Math.toRadians(BOW_YAW)).rotateX(Math.toRadians(BOW_PITCH - 5 * kick)).rotateZ(Math.toRadians(-cant));
+		Quaterniond turn = new Quaterniond().rotateY(Math.toRadians(BOW_YAW)).rotateX(Math.toRadians(BOW_PITCH - 5 * kick)).rotateZ(Math.toRadians(cant));
 
 		Vector3d string = turn.transform(new Vector3d(BOWSTRING).lerp(BENT_BOWSTRING, drawn)).add(grip);
 		string.lerp(OUT_OF_SIGHT, smooth(time, BowGestures.SHOT_TIME, 2.3));
 		Hold hold = new Hold(grip, turn.transform(new Vector3d(0, 1, 0)), turn.transform(new Vector3d(0, 0, -1)));
-		ItemView view = new ItemView(hold, string, turn.transform(new Vector3d(BOW_HAND)).add(grip), BOW_LOW);
+		ItemView view = new ItemView(hold, turn.transform(new Vector3d(BOW_HAND)).add(grip), string, ItemView.FROM_SHOULDER);
 		return left ? view.mirror() : view;
 	}
 

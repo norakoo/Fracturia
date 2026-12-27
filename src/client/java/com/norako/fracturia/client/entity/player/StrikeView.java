@@ -30,14 +30,6 @@ final class StrikeView {
 
 	/** Les coups : -1 au début de l'élan, 0 à l'impact, 1 de retour en garde. */
 	private static final Map<Gesture, Curve[]> STRIKES = Map.ofEntries(
-		// Par-dessus l'épaule ; en biais depuis la droite ; en biais depuis la gauche.
-		Map.entry(ToolGestures.PICKAXE, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.22, 0.22, -0.12, 40, 16, -2), key(0, -0.2, 0.16, -0.3, 48, -50, 4), key(0.1, -0.21, 0.12, -0.32, 50, -58, 5),
-				key(0.24, -0.2, 0.16, -0.27, 48, -46, 4), key(0.62, -0.07, 0.05, -0.05, 16, -6, 0), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.2, 0.2, -0.12, 40, 8, -20), key(0, -0.24, 0.14, -0.3, 50, -48, 20), key(0.1, -0.26, 0.1, -0.32, 53, -56, 24),
-				key(0.24, -0.24, 0.14, -0.27, 50, -44, 18), key(0.62, -0.08, 0.04, -0.05, 16, -6, 2), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.28, 0.24, -0.1, 46, 16, 14), key(0, -0.16, 0.18, -0.3, 40, -52, -10), key(0.1, -0.15, 0.14, -0.32, 40, -60, -13),
-				key(0.24, -0.15, 0.18, -0.27, 40, -48, -9), key(0.62, -0.05, 0.05, -0.05, 14, -6, -2), key(1, 0, 0, 0, 0, 0, 0))}),
 		// De côté, en travers ; par-dessus ; en revers.
 		Map.entry(ToolGestures.AXE, new Curve[] {
 			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.18, 0.18, -0.12, 40, 6, -30), key(0, -0.26, 0.16, -0.28, 50, -42, 34), key(0.1, -0.3, 0.13, -0.3, 56, -48, 42),
@@ -58,16 +50,6 @@ final class StrikeView {
 				key(0.4, -0.16, 0.08, -0.08, 40, -48, 2), key(0.66, -0.08, 0.07, 0, 20, -14, 0), key(1, 0, 0, 0, 0, 0, 0)),
 			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.45, -0.19, 0.22, -0.12, 40, 8, -14), key(0, -0.22, 0.16, -0.38, 50, -56, 16), key(0.08, -0.22, 0.13, -0.38, 50, -62, 16),
 				key(0.4, -0.12, 0.08, -0.08, 38, -46, 8), key(0.66, -0.05, 0.07, 0, 18, -14, 2), key(1, 0, 0, 0, 0, 0, 0))}),
-		// Descente de droite à gauche ; revers ; estoc ; grand coup par-dessus.
-		Map.entry(WeaponGestures.SWORD, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.45, -0.2, 0.24, -0.16, 38, -4, -34), key(0, -0.28, 0.22, -0.3, 38, -38, 36), key(0.2, -0.48, 0.2, -0.3, 50, -50, 66),
-				key(0.36, -0.56, 0.14, -0.26, 52, -52, 76), key(0.68, -0.24, -0.02, -0.1, 24, -22, 32), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.4, -0.5, 0.22, -0.26, 50, -48, 62), key(0, -0.3, 0.24, -0.32, 34, -46, 14), key(0.2, -0.06, 0.2, -0.28, 16, -40, -40),
-				key(0.36, 0, 0.14, -0.18, 10, -34, -50), key(0.68, 0, 0.02, -0.05, 4, -10, -14), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.4, -0.14, 0.18, 0.08, 26, -46, 10), key(0, -0.32, 0.24, -0.52, 22, -78, 20), key(0.12, -0.33, 0.24, -0.6, 22, -80, 22),
-				key(0.34, -0.26, 0.2, -0.26, 22, -64, 16), key(0.7, -0.07, 0.05, -0.02, 8, -16, 4), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.4, -0.3, 0.32, -0.14, 42, 18, 8), key(0, -0.24, 0.22, -0.36, 40, -56, 6), key(0.16, -0.26, 0.08, -0.36, 42, -80, 8),
-				key(0.34, -0.25, 0.04, -0.26, 40, -74, 7), key(0.7, -0.1, -0.03, -0.06, 15, -22, 2), key(1, 0, 0, 0, 0, 0, 0))}),
 		// Lourde : l'élan est long, elle emporte son bras.
 		Map.entry(WeaponGestures.MACE, new Curve[] {
 			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.36, -0.24, 0.18, -0.16, 36, -2, -26), key(0, -0.26, 0.14, -0.3, 40, -40, 30), key(0.2, -0.42, 0.1, -0.32, 48, -56, 54),
@@ -160,7 +142,7 @@ final class StrikeView {
 			return null;
 		} else {
 			Curve[] ways = STRIKES.getOrDefault(gesture, POKE);
-			double phase = time < strike.impact() ? (time - strike.impact()) / (strike.impact() - strike.start()) : (time - strike.impact()) / (strike.end() - strike.impact());
+			double phase = strike.phase(time);
 			bare = Curve.smooth(phase, 0.25, 0.9);
 			v = ways[Math.floorMod(index, ways.length)].at(phase);
 		}
