@@ -30,14 +30,6 @@ final class StrikeView {
 
 	/** Les coups : -1 au début de l'élan, 0 à l'impact, 1 de retour en garde. */
 	private static final Map<Gesture, Curve[]> STRIKES = Map.ofEntries(
-		// De côté, en travers ; par-dessus ; en revers.
-		Map.entry(ToolGestures.AXE, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.18, 0.18, -0.12, 40, 6, -30), key(0, -0.26, 0.16, -0.28, 50, -42, 34), key(0.1, -0.3, 0.13, -0.3, 56, -48, 42),
-				key(0.26, -0.26, 0.16, -0.25, 50, -38, 32), key(0.64, -0.08, 0.04, -0.05, 16, -6, 4), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.24, 0.23, -0.12, 42, 18, -4), key(0, -0.2, 0.17, -0.3, 46, -52, 6), key(0.1, -0.21, 0.13, -0.32, 48, -60, 8),
-				key(0.26, -0.2, 0.17, -0.26, 46, -46, 6), key(0.64, -0.07, 0.05, -0.05, 15, -6, 1), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.4, 0.18, -0.1, 60, -10, 34), key(0, -0.2, 0.2, -0.28, 34, -44, -18), key(0.1, -0.15, 0.18, -0.28, 30, -46, -28),
-				key(0.26, -0.15, 0.18, -0.23, 30, -38, -22), key(0.64, -0.04, 0.05, -0.05, 10, -6, -4), key(1, 0, 0, 0, 0, 0, 0))}),
 		// Il plante la pelle, la soulève chargée, puis la vide de côté.
 		Map.entry(ToolGestures.SHOVEL, new Curve[] {
 			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.45, -0.12, 0.2, 0.02, 24, -34, 0), key(0, -0.24, 0.2, -0.34, 30, -84, 0), key(0.08, -0.24, 0.16, -0.38, 30, -88, 0),

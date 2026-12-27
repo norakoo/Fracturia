@@ -26,10 +26,16 @@ final class ShootingView {
 	/** En passant de la corde au fût, sa main contourne l'arbalète. */
 	private static final double AROUND = 0.05;
 
-	/** L'arc tendu, comme dans le jeu : de combien il s'écarte de sa place, et comment il est tourné. */
-	private static final Vector3d BOW_MOVED = new Vector3d(-0.2785682, 0.18344387, 0.15731531);
+	/** L'arc tendu, presque comme dans le jeu : de combien il s'écarte de sa place, et comment il est tourné. */
+	private static final Vector3d BOW_MOVED = new Vector3d(-0.38, 0.16, -0.14);
 	private static final Quaterniond BOW_TURN = new Quaterniond().rotateX(Math.toRadians(-13.935)).rotateY(Math.toRadians(35.3)).rotateZ(Math.toRadians(-9.785))
-		.rotateY(Math.toRadians(-45));
+		.rotateY(Math.toRadians(-20));
+	/** De sa poignée à la main qui tire, le long de l'arc et vers l'arrière : corde au repos, puis tendue. */
+	private static final double ALONG = -0.12;
+	private static final double RELAXED = 0.26;
+	private static final double ALONG_BENT = -0.15;
+	private static final double BENT = 0.44;
+	private static final Vector3d OUT_OF_SIGHT = new Vector3d(-0.35, -1.05, -0.5);
 	private static final double TREMBLE = 0.0022;
 
 	private ShootingView() {
@@ -52,7 +58,11 @@ final class ShootingView {
 		Quaterniond turn = new Quaterniond(BOW_TURN).rotateX(Math.toRadians(2.5 * drawn * (shot > 0 ? 1 - smooth(shot, 0, 0.05) : 1) - 7 * kick));
 		moved.mul(1 - lowered);
 		turn.slerp(new Quaterniond(), lowered);
-		ItemView view = WieldView.placed(ViewShape.BOW, moved, turn);
+		ItemView bow = WieldView.placed(ViewShape.BOW, moved, turn, null, false);
+		Vector3d string = new Vector3d(bow.hold().point()).fma(ALONG + (ALONG_BENT - ALONG) * drawn, bow.hold().direction())
+			.fma(-(RELAXED + (BENT - RELAXED) * drawn), bow.hold().edge());
+		string.lerp(OUT_OF_SIGHT, smooth(shot, 0, 0.32));
+		ItemView view = new ItemView(bow.hold(), bow.under(), string, bow.low());
 		return left ? view.mirror() : view;
 	}
 

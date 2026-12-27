@@ -103,7 +103,7 @@ final class PlayerActions {
 				return StrikeView.fists(instant, strikes.otherHand() == OtherHand.BUSY, left);
 			}
 			int index = strikes == null || strike == null ? 0 : strikes.all().indexOf(strike);
-			ItemView wielded = strike == null || shape == null ? null : WieldView.strike(gesture, shape, strike, index, instant, left);
+			ItemView wielded = strike == null || shape == null ? null : WieldView.strike(gesture, strike, index, instant, left);
 			return wielded != null ? wielded : StrikeView.at(gesture, shape, strike, index, instant, left);
 		}
 	}
