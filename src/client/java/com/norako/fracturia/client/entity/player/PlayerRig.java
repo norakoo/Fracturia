@@ -58,7 +58,7 @@ public record PlayerRig(Placement[] places, float strength, float gaze, float le
 	static PlayerRig of(PlayerPose pose, boolean vanillaCrouch, float strength, float gaze, float leftBusy, float rightBusy, @Nullable Matrix4d leftHeld,
 		@Nullable Matrix4d rightHeld) {
 		Matrix4d[] joints = pose.place();
-		double ground = GROUND - (vanillaCrouch ? VANILLA_CROUCH : 0.0F);
+		double ground = ground(vanillaCrouch);
 		for (Matrix4d joint : joints) {
 			joint.translateLocal(0, ground, 0);
 		}
@@ -74,6 +74,11 @@ public record PlayerRig(Placement[] places, float strength, float gaze, float le
 			places[i] = Placement.of(joints[i]);
 		}
 		return new PlayerRig(places, strength, gaze, leftBusy, rightBusy, held(leftHeld, strength), held(rightHeld, strength));
+	}
+
+	/** Où est le sol dans le modèle, en pixels. */
+	static double ground(boolean vanillaCrouch) {
+		return GROUND - (vanillaCrouch ? VANILLA_CROUCH : 0.0F);
 	}
 
 	private static void inside(Matrix4d[] joints, PlayerJoint piece, PlayerJoint holder) {

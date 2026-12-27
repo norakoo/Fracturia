@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.norako.fracturia.client.entity.player.GesturePose.Hold;
 import com.norako.fracturia.client.entity.player.HeldShape.Grip;
 import com.norako.fracturia.client.entity.player.Strikes.OtherHand;
+import java.util.ArrayList;
+import java.util.List;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
@@ -34,10 +36,11 @@ import org.jspecify.annotations.Nullable;
  * @param weight de 0 à 1 : à quel point le geste est là
  * @param angle  comment ce geste se présente à l'écran
  * @param crossbow son arbalète, s'il s'en sert, ou null
+ * @param recent  où en était son coup juste avant, pour la traînée de son arme
  * @param raised de 0 à 1 : son bouclier est levé
  * @param shock  de 0 à 1 : son bouclier encaisse
  */
-public record FirstPersonHands(@Nullable GestureFrame frame, double weight, ViewAngle angle, @Nullable CrossbowView crossbow, HandMotion motion, Matrix4f rightSway,
+public record FirstPersonHands(@Nullable GestureFrame frame, double weight, ViewAngle angle, @Nullable CrossbowView crossbow, List<PlayerActions.Moment> recent, HandMotion motion, Matrix4f rightSway,
 	Matrix4f leftSway, double ticks, float raised, float shock) {
 	public static final RenderStateDataKey<FirstPersonHands> KEY = RenderStateDataKey.create(() -> "fracturia:first_person_hands");
 
@@ -61,6 +64,8 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 	private static final double UPPER_ARM = 4;
 	private static final double HAND = UPPER_ARM + PlayerPose.FOREARM;
 	private static final double PIXEL = 1.0 / 16;
+	/** À l'écran, les objets sont un peu plus petits que dans la main d'un autre joueur. */
+	private static final double ITEM_PIXEL = 0.8 * PIXEL;
 
 	/** Un petit objet plat reste tourné vers lui, au lieu de se montrer par la tranche. */
 	private static final double FLAT_TURN = 0.3;
@@ -117,7 +122,7 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 		} else {
 			Grip view = shape.view(left);
 			Vector3d usual = new Vector3d(left ? -USUAL.x : USUAL.x, USUAL.y, USUAL.z).add(view.point());
-			Hold wanted = held(body, arm, shape.body(left));
+			Hold wanted = held(frame, angle, body, arm, shape.body(left));
 			if (bolt != null) {
 				wanted = wanted.towards(bolt.hold(), bolt.share());
 			}
@@ -133,6 +138,10 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 			poseStack.mulPose(new Matrix4f(place));
 			model.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
+			SwingTrail trail = trail(item, arm, shape, resting);
+			if (trail != null) {
+				trail.submit(poseStack, collector);
+			}
 			shown = reaching(now.point(), left);
 			if (bolt != null) {
 				// La main est sous la poignée ; elle vient du bas de l'écran.
@@ -153,8 +162,23 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 		return true;
 	}
 
-	private Vector3d seen(Vector3d point) {
-		double side = frame.acting() == HumanoidArm.LEFT ? -1 : 1;
+	private @Nullable SwingTrail trail(ItemStack item, HumanoidArm arm, ViewShape shape, Hold resting) {
+		SwingTrail.Edge edge = recent.isEmpty() ? null : SwingTrail.Edge.of(item);
+		if (edge == null) {
+			return null;
+		}
+		List<Hold> holds = new ArrayList<>();
+		for (PlayerActions.Moment moment : recent) {
+			holds.add(resting.towards(held(moment.frame(), moment.angle(), moment.frame().body().place(), arm, shape.body(arm == HumanoidArm.LEFT)), weight));
+		}
+		return edge.trail(holds, ITEM_PIXEL, 1);
+	}
+
+	private static double side(HumanoidArm arm) {
+		return arm == HumanoidArm.LEFT ? -1 : 1;
+	}
+
+	private static Vector3d seen(ViewAngle angle, double side, Vector3d point) {
 		double height = -(point.y + EYES) * PIXEL;
 		if (height < LOW) {
 			height = LOW + LOW_SHARE * (height - LOW);
@@ -164,24 +188,25 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, View
 		return angle.place(new Vector3d(-point.x * PIXEL, height, Math.min(-NEAREST, DEPTH * point.z * PIXEL - AHEAD)), side);
 	}
 
-	private Vector3d facing(Vector3d direction) {
-		return angle.direction(new Vector3d(-direction.x, -direction.y, direction.z), frame.acting() == HumanoidArm.LEFT ? -1 : 1);
+	private static Vector3d facing(ViewAngle angle, double side, Vector3d direction) {
+		return angle.direction(new Vector3d(-direction.x, -direction.y, direction.z), side);
 	}
 
 	/** Où le geste tient l'objet. */
-	private Hold held(Matrix4d[] body, HumanoidArm arm, Grip grip) {
+	private static Hold held(GestureFrame frame, ViewAngle angle, Matrix4d[] body, HumanoidArm arm, Grip grip) {
 		Matrix4d elbow = new Matrix4d(body[GestureFrame.elbow(arm).ordinal()]);
 		Matrix4d shift = arm == HumanoidArm.LEFT ? frame.left() : frame.right();
 		if (shift != null) {
 			elbow.mul(shift);
 		}
-		return new Hold(seen(elbow.transformPosition(new Vector3d(grip.point()))), facing(elbow.transformDirection(new Vector3d(grip.direction()))),
-			facing(elbow.transformDirection(new Vector3d(grip.edge()))));
+		double side = side(frame.acting());
+		return new Hold(seen(angle, side, elbow.transformPosition(new Vector3d(grip.point()))), facing(angle, side, elbow.transformDirection(new Vector3d(grip.direction()))),
+			facing(angle, side, elbow.transformDirection(new Vector3d(grip.edge()))));
 	}
 
 	private Arm arm(Matrix4d[] body, HumanoidArm arm) {
 		Matrix4d elbow = body[GestureFrame.elbow(arm).ordinal()];
-		return reaching(seen(elbow.transformPosition(new Vector3d(0, PlayerPose.FOREARM, 0))), arm == HumanoidArm.LEFT);
+		return reaching(seen(angle, side(frame.acting()), elbow.transformPosition(new Vector3d(0, PlayerPose.FOREARM, 0))), arm == HumanoidArm.LEFT);
 	}
 
 	/** Un bras hors de l'écran, en bas. */

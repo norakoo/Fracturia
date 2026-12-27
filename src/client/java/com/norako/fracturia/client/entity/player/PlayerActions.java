@@ -2,6 +2,7 @@ package com.norako.fracturia.client.entity.player;
 
 import com.norako.fracturia.client.entity.player.Strikes.OtherHand;
 import com.norako.fracturia.client.entity.player.Strikes.Strike;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
@@ -55,6 +56,7 @@ final class PlayerActions {
 		private final boolean mirrored;
 		private final double aim;
 		private final OtherHand otherHand;
+		private final double start;
 		private final Smooth time = new Smooth();
 		/** Le coup en cours, ou null si le geste dure. */
 		private @Nullable Strike strike;
@@ -68,11 +70,16 @@ final class PlayerActions {
 			this.mirrored = (arm == HumanoidArm.LEFT) != (gesture == WeaponGestures.SHIELD);
 			this.aim = aim;
 			this.otherHand = otherHand;
+			this.start = start;
 			time.set(start);
 		}
 
 		GestureFrame frame(Player player, double partial) {
-			GesturePose pose = gesture.at(time.at(partial));
+			return frameAt(player, time.at(partial));
+		}
+
+		private GestureFrame frameAt(Player player, double instant) {
+			GesturePose pose = gesture.at(instant);
 			PlayerPose body = mirrored ? pose.body().mirror() : pose.body();
 			boolean using = player.isUsingItem() && player.getUsedItemHand() == hand;
 			HeldShape shape = HeldShape.of(player.getItemInHand(hand), using);
@@ -80,6 +87,10 @@ final class PlayerActions {
 			boolean left = arm == HumanoidArm.LEFT;
 			return new GestureFrame(body, arm, left ? null : shift, left ? shift : null, aim, otherHand, gesture == HandGestures.SPYGLASS ? 1 : 0);
 		}
+	}
+
+	/** Un geste tel qu'il était à un instant, et comment il se présentait à l'écran. */
+	record Moment(GestureFrame frame, ViewAngle angle) {
 	}
 
 	private final Smooth weight = new Smooth();
@@ -373,6 +384,9 @@ final class PlayerActions {
 	/** Poursuit un coup, puis le suivant s'il frappe toujours. */
 	private void advance(Player player) {
 		double next = play.time.now + TICK * (play.strikes == null ? 1 : STRIKE_SPEED);
+		if (play.strikes != null && play.time.now < play.strike.impact() && next >= play.strike.impact()) {
+			impact(player);
+		}
 		if (next < play.strike.end()) {
 			play.time.next(next);
 			return;
@@ -391,6 +405,15 @@ final class PlayerActions {
 			play.time.next(next);
 		} else {
 			start(player, play.hand, new Strikes(play.gesture, play.aim, play.otherHand, play.strikes.all()), true);
+		}
+	}
+
+	/** Le coup porte. */
+	private void impact(Player player) {
+		if (play.strike == Strikes.SMASH) {
+			PlayerDust.smash(player);
+		} else if (play.gesture == ToolGestures.PICKAXE || play.gesture == ToolGestures.AXE || play.gesture == ToolGestures.SHOVEL || play.gesture == ToolGestures.HOE) {
+			PlayerDust.strike(player);
 		}
 	}
 
@@ -491,6 +514,19 @@ final class PlayerActions {
 			return null;
 		}
 		return previous != null && isSeen(previous) ? frame(player, partial) : weight.at(partial) <= 0 ? null : play.frame(player, partial);
+	}
+
+	/** Où en était son coup juste avant, du plus récent au plus ancien ; vide si son arme ne laisse pas de traînée. */
+	List<Moment> recent(Player player, double partial) {
+		if (play == null || play.strike == null || play.strikes == null || SwingTrail.Edge.of(player.getItemInHand(play.hand)) == null) {
+			return List.of();
+		}
+		List<Moment> moments = new ArrayList<>();
+		for (int i = 0; i <= SwingTrail.LOOKS; i++) {
+			double time = Math.max(play.start, play.time.at(partial) - i * SwingTrail.LOOK_BACK);
+			moments.add(new Moment(play.frameAt(player, time), ViewAngle.of(play.gesture, time)));
+		}
+		return moments;
 	}
 
 	/** Comment le geste en cours se présente à l'écran. */

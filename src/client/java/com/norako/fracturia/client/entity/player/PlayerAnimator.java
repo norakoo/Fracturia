@@ -1,6 +1,8 @@
 package com.norako.fracturia.client.entity.player;
 
 import com.norako.fracturia.dimension.sift.knockdown.Knockdown;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
@@ -10,7 +12,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4d;
+import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -53,6 +57,11 @@ public final class PlayerAnimator {
 	/** Immobile depuis tant de secondes, il regarde autour de lui. */
 	private static final double BORED = 6.0;
 
+	/** À quel moment d'un cycle de course le pied gauche pousse ; le droit, un demi-cycle plus tard. */
+	private static final double PUSH = 0.34;
+	/** Plus bas, en blocs, il ne soulève pas de poussière en se recevant. */
+	private static final double DUSTY_FALL = 0.4;
+
 	private int lastTick = Integer.MIN_VALUE;
 	private final Smooth steps = new Smooth();
 	private final Smooth moving = new Smooth();
@@ -76,6 +85,8 @@ public final class PlayerAnimator {
 	private boolean crashed;
 	private int airTicks;
 	private int hoverTicks;
+	/** Il vient d'apparaître : il ne soulève encore rien. */
+	private boolean arriving;
 
 	private PlayerAnimator() {
 	}
@@ -84,6 +95,7 @@ public final class PlayerAnimator {
 	public static void extract(Player player, AvatarRenderState state, float partialTicks) {
 		PlayerAnimator animator = ALL.computeIfAbsent(player, key -> new PlayerAnimator());
 		animator.catchUp(player);
+		state.setData(SwingTrail.KEY, null);
 		state.setData(PlayerRig.KEY, animator.rig(player, state, partialTicks));
 		state.setData(FirstPersonHands.KEY, player instanceof LocalPlayer self ? animator.hands(self, partialTicks) : null);
 	}
@@ -102,7 +114,7 @@ public final class PlayerAnimator {
 		double step = player.avatarState().getBackwardsInterpolatedWalkDistance(partial);
 		double stride = bobs ? player.avatarState().getInterpolatedBob(partial) : 0;
 		double ticks = player.tickCount + (double) partial;
-		return new FirstPersonHands(actions.ownView(player, partial), Curve.smooth(actions.weight(partial), 0, 1), actions.angle(partial), actions.crossbow(partial), motion,
+		return new FirstPersonHands(actions.ownView(player, partial), Curve.smooth(actions.weight(partial), 0, 1), actions.angle(partial), actions.crossbow(partial), actions.recent(player, partial), motion,
 			motion.sway(false, partial, step, stride, running.at(partial), ticks / 20), motion.sway(true, partial, step, stride, running.at(partial), ticks / 20), ticks,
 			(float) actions.raised(partial), (float) actions.shock(partial));
 	}
@@ -111,9 +123,11 @@ public final class PlayerAnimator {
 		int missed = player.tickCount - lastTick;
 		if (missed < 0 || missed > 20) {
 			// Il vient d'apparaître : il prend directement la bonne pose.
+			arriving = true;
 			for (int i = 0; i < 10; i++) {
 				tick(player);
 			}
+			arriving = false;
 			landing.set(0);
 			strength.set(ours(player) ? 1 : 0);
 		} else {
@@ -144,7 +158,7 @@ public final class PlayerAnimator {
 		crouching.approach(player.isCrouching() && !flying ? 1 : 0, 0.25);
 		walk(player, dx, dz, speed, grounded);
 		motion.tick(player, dy, grounded, grounded ? fallen.now : 0);
-		fly(dy, grounded, flying);
+		fly(player, dy, grounded, flying);
 
 		actions.tick(player, fallen.now);
 		stillTime.next(moving.now < 0.05 && crouching.now == 0 && airborne.now == 0 && actions.idle() && !player.isUsingItem() ? stillTime.now + 0.05 : 0);
@@ -168,15 +182,30 @@ public final class PlayerAnimator {
 			// Il repart toujours du même pied, sans que cela se voie.
 			steps.set(0);
 		} else {
-			steps.next(steps.now + (grounded ? pace : 0.2 * pace));
+			double before = steps.now;
+			steps.next(before + (grounded ? pace : 0.2 * pace));
+			if (running.now > 0.5 && raisesDust(player)) {
+				if (Math.floor(before - PUSH) != Math.floor(steps.now - PUSH)) {
+					PlayerDust.stride(player, true);
+				} else if (Math.floor(before - PUSH - 0.5) != Math.floor(steps.now - PUSH - 0.5)) {
+					PlayerDust.stride(player, false);
+				}
+			}
 		}
 	}
 
-	private void fly(double dy, boolean grounded, boolean flying) {
+	private boolean raisesDust(Player player) {
+		return !arriving && player.onGround() && !player.isInWater();
+	}
+
+	private void fly(Player player, double dy, boolean grounded, boolean flying) {
 		landingTime.next(landingTime.now + 0.05);
 		if (grounded || flying) {
 			if (grounded && airborne.now > 0 && !flying) {
 				land();
+				if (fallen.now > DUSTY_FALL && raisesDust(player)) {
+					PlayerDust.land(player, fallen.now);
+				}
 			}
 			airTicks = 0;
 			fallen.next(0);
@@ -185,6 +214,9 @@ public final class PlayerAnimator {
 			airTicks++;
 			if (airTicks == 1) {
 				leap = running.now;
+				if (dy > 0.2 && !arriving && !player.isInWater()) {
+					PlayerDust.jump(player);
+				}
 			}
 			boolean left = airborne.now > 0 || dy > 0.2 || airTicks >= LEFT_GROUND_TICKS;
 			airborne.approach(left ? 1 : 0, 0.6);
@@ -238,6 +270,7 @@ public final class PlayerAnimator {
 			double weight = Curve.smooth(actions.weight(partial), 0, 1);
 			double pitch = state.xRot;
 			double yaw = Math.clamp(state.yRot, -FARTHEST_TURN, FARTHEST_TURN);
+			state.setData(SwingTrail.KEY, trail(player, state, partial, pose, weight, pitch, yaw));
 			pose = gesture.over(pose, weight, still(partial), pitch, yaw);
 			leftHeld = actions.holds(HumanoidArm.LEFT) ? weighted(gesture.left(), weight) : null;
 			rightHeld = actions.holds(HumanoidArm.RIGHT) ? weighted(gesture.right(), weight) : null;
@@ -261,6 +294,33 @@ public final class PlayerAnimator {
 			fallen.set(0);
 		}
 		return PlayerRig.of(pose, state.isCrouching, hold, gaze, (float) leftBusy.at(partial), (float) rightBusy.at(partial), leftHeld, rightHeld);
+	}
+
+	/** Ce que son arme vient de balayer, dans le repère du modèle. @param moving son corps, sans le geste */
+	private @Nullable SwingTrail trail(Player player, AvatarRenderState state, float partial, PlayerPose moving, double weight, double pitch, double yaw) {
+		List<PlayerActions.Moment> recent = strength.at(partial) < 1 ? List.of() : actions.recent(player, partial);
+		if (recent.isEmpty()) {
+			return null;
+		}
+		HumanoidArm arm = recent.getFirst().frame().acting();
+		boolean left = arm == HumanoidArm.LEFT;
+		ItemStack item = player.getItemHeldByArm(arm);
+		HeldShape shape = HeldShape.of(item, false);
+		SwingTrail.Edge edge = SwingTrail.Edge.of(item);
+		if (shape == null || edge == null) {
+			return null;
+		}
+		double ground = PlayerRig.ground(state.isCrouching);
+		List<GesturePose.Hold> holds = new ArrayList<>();
+		for (PlayerActions.Moment moment : recent) {
+			GestureFrame frame = moment.frame();
+			Matrix4d hand = frame.over(moving, weight, still(partial), pitch, yaw).place()[GestureFrame.elbow(arm).ordinal()]
+				.mul(weighted(left ? frame.left() : frame.right(), weight)).translateLocal(0, ground, 0);
+			HeldShape.Grip grip = shape.grip(left);
+			holds.add(new GesturePose.Hold(hand.transformPosition(new Vector3d(grip.point())), hand.transformDirection(new Vector3d(grip.direction())),
+				hand.transformDirection(new Vector3d(grip.edge()))));
+		}
+		return edge.trail(holds, 1, 1.0 / 16);
 	}
 
 	private static Matrix4d weighted(@Nullable Matrix4d shift, double weight) {

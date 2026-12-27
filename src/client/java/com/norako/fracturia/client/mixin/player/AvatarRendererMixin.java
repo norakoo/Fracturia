@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.norako.fracturia.client.entity.player.BendingPlayer;
 import com.norako.fracturia.client.entity.player.PlayerAnimator;
 import com.norako.fracturia.client.entity.player.PlayerRig;
+import com.norako.fracturia.client.entity.player.SwingTrail;
+import com.norako.fracturia.client.entity.player.SwingTrailLayer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,12 +28,18 @@ abstract class AvatarRendererMixin extends LivingEntityRenderer<Avatar, AvatarRe
 		super(context, model, shadow);
 	}
 
+	@Inject(method = "<init>", at = @At("TAIL"))
+	private void fracturia$addTrail(EntityRendererProvider.Context context, boolean slim, CallbackInfo info) {
+		addLayer(new SwingTrailLayer(this));
+	}
+
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("TAIL"))
 	private void fracturia$extractMotion(Avatar avatar, AvatarRenderState state, float partialTicks, CallbackInfo info) {
 		if (avatar instanceof Player player) {
 			PlayerAnimator.extract(player, state, partialTicks);
 		} else {
 			state.setData(PlayerRig.KEY, null);
+			state.setData(SwingTrail.KEY, null);
 		}
 	}
 
