@@ -129,22 +129,24 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 	public boolean submit(AvatarRenderState avatar, HumanoidArm arm, ItemStack shown, boolean otherEmpty, ItemStackRenderState model, PoseStack poseStack,
 		SubmitNodeCollector collector, int light) {
 		ItemStack item = emptied(arm) ? ItemStack.EMPTY : shown;
-		ViewShape shape = item.isEmpty() ? null : ViewShape.of(item, avatar.isUsingItem && avatar.useItemHand.asArm(avatar.mainArm) == arm);
+		boolean using = avatar.isUsingItem && avatar.useItemHand.asArm(avatar.mainArm) == arm;
+		ViewShape shape = item.isEmpty() ? null : ViewShape.of(item, using);
 		boolean left = arm == HumanoidArm.LEFT;
 		boolean acts = drives(arm);
-		ItemView rest = WieldView.rest(item, left);
-		if (!acts && rest == null || shape == null && !item.isEmpty()) {
+		// Manger, boire, brosser, charger à la lance, tourner avec Impulsion : le jeu s'en occupe.
+		boolean shooting = shape == ViewShape.BOW || shape == ViewShape.CROSSBOW || shape == ViewShape.TRIDENT_THROWING;
+		if (!acts && (shape == null || using && !shooting || avatar.isAutoSpinAttack) || shape == null && !item.isEmpty()) {
 			return false;
 		}
+		ItemView rest = shape == null ? null : WieldView.rest(shape, left);
 		Matrix4d[] body = acts ? frame.body().place() : null;
-		Arm acting = rest != null ? holding(rest.under(), left, rest.low()) : shape == null ? bareArm(left) : hidden(left);
+		Arm acting = rest == null ? bareArm(left) : holding(rest.under(), left, rest.low());
 		if (acts) {
 			acting = acting.towards(view == null ? arm(body, arm) : holding(view.under(), left, view.low()), weight);
 		}
 		if (shape != null) {
 			Grip grip = shape.view(left);
-			Vector3d usual = new Vector3d(left ? -StrikeView.USUAL.x : StrikeView.USUAL.x, StrikeView.USUAL.y, StrikeView.USUAL.z).add(grip.point());
-			Hold resting = rest != null ? rest.hold() : new Hold(usual, grip.direction(), grip.edge());
+			Hold resting = rest.hold();
 			Hold now = !acts || view == null ? resting : resting.towards(view.hold(), weight);
 			if (shape == ViewShape.FLAT && acts && view != null) {
 				Hold turned = resting.towards(view.hold(), FLAT_TURN * weight);

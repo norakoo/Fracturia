@@ -3,7 +3,6 @@ package com.norako.fracturia.client.entity.player;
 import static com.norako.fracturia.client.entity.player.Curve.key;
 
 import com.norako.fracturia.client.entity.player.GesturePose.Hold;
-import com.norako.fracturia.client.entity.player.HeldShape.Grip;
 import com.norako.fracturia.client.entity.player.Strikes.Strike;
 import java.util.Map;
 import org.joml.Quaterniond;
@@ -11,10 +10,10 @@ import org.joml.Vector3d;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Les coups et les lancers vus par ses yeux, faits exprès pour cette vue : il prend son élan, frappe net au milieu de l'écran,
- * puis l'objet revient en souplesse.
+ * Les autres gestes vus par ses yeux, faits exprès pour cette vue : lancer, poser, pêcher, abattre la masse, les poings. Les coups
+ * des armes et des outils sont dans {@link WieldView}.
  *
- * <p>Chaque ligne : le moment, puis de combien la main s'écarte de sa place habituelle (x à droite, y en haut, z vers lui, en
+ * <p>Chaque ligne : le moment, puis de combien la main s'écarte de sa garde (x à droite, y en haut, z vers lui, en
  * blocs), puis comment l'objet tourne autour d'elle, en degrés (vers la gauche, vers lui, et penché à gauche).
  */
 final class StrikeView {
@@ -30,39 +29,6 @@ final class StrikeView {
 
 	/** Les coups : -1 au début de l'élan, 0 à l'impact, 1 de retour en garde. */
 	private static final Map<Gesture, Curve[]> STRIKES = Map.ofEntries(
-		// Il plante la pelle, la soulève chargée, puis la vide de côté.
-		Map.entry(ToolGestures.SHOVEL, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.45, -0.12, 0.2, 0.02, 24, -34, 0), key(0, -0.24, 0.2, -0.34, 30, -84, 0), key(0.08, -0.24, 0.16, -0.38, 30, -88, 0),
-				key(0.3, -0.2, 0.26, -0.24, 28, -44, -4), key(0.5, -0.1, 0.24, -0.16, 14, -30, -34), key(0.78, -0.02, 0.06, -0.03, 4, -6, -8), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.45, -0.08, 0.22, 0.02, 20, -32, -8), key(0, -0.22, 0.21, -0.34, 34, -82, 8), key(0.08, -0.22, 0.17, -0.38, 34, -86, 8),
-				key(0.3, -0.22, 0.26, -0.24, 34, -42, 8), key(0.5, -0.34, 0.24, -0.16, 46, -28, 36), key(0.78, -0.08, 0.05, -0.03, 12, -6, 8), key(1, 0, 0, 0, 0, 0, 0))}),
-		// Il frappe la terre, puis tire vers lui.
-		Map.entry(ToolGestures.HOE, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.45, -0.22, 0.24, -0.12, 42, 14, 0), key(0, -0.2, 0.16, -0.38, 46, -58, 4), key(0.08, -0.2, 0.13, -0.38, 46, -64, 4),
-				key(0.4, -0.16, 0.08, -0.08, 40, -48, 2), key(0.66, -0.08, 0.07, 0, 20, -14, 0), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.45, -0.19, 0.22, -0.12, 40, 8, -14), key(0, -0.22, 0.16, -0.38, 50, -56, 16), key(0.08, -0.22, 0.13, -0.38, 50, -62, 16),
-				key(0.4, -0.12, 0.08, -0.08, 38, -46, 8), key(0.66, -0.05, 0.07, 0, 18, -14, 2), key(1, 0, 0, 0, 0, 0, 0))}),
-		// Lourde : l'élan est long, elle emporte son bras.
-		Map.entry(WeaponGestures.MACE, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.36, -0.24, 0.18, -0.16, 36, -2, -26), key(0, -0.26, 0.14, -0.3, 40, -40, 30), key(0.2, -0.42, 0.1, -0.32, 48, -56, 54),
-				key(0.4, -0.48, 0.05, -0.27, 50, -56, 60), key(0.74, -0.18, -0.05, -0.08, 18, -18, 20), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.36, -0.44, 0.16, -0.24, 48, -42, 50), key(0, -0.26, 0.18, -0.3, 36, -46, 8), key(0.2, -0.08, 0.12, -0.28, 18, -42, -30),
-				key(0.4, -0.04, 0.06, -0.18, 14, -34, -36), key(0.74, 0, -0.03, -0.05, 4, -9, -10), key(1, 0, 0, 0, 0, 0, 0))}),
-		// Deux estocs, puis un balayage.
-		Map.entry(WeaponGestures.SPEAR, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.2, 0.26, 0.06, 14, -44, 0), key(0, -0.36, 0.34, -0.5, 16, -66, 0), key(0.12, -0.37, 0.34, -0.58, 16, -68, 0),
-				key(0.4, -0.28, 0.28, -0.14, 14, -52, 0), key(0.72, -0.08, 0.08, -0.01, 5, -14, 0), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.16, 0.38, 0.06, 14, -56, 0), key(0, -0.34, 0.42, -0.5, 16, -74, 0), key(0.12, -0.36, 0.4, -0.58, 16, -76, 0),
-				key(0.4, -0.26, 0.34, -0.14, 14, -58, 0), key(0.72, -0.08, 0.1, -0.01, 5, -16, 0), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.16, 0.28, -0.08, 6, -34, -18), key(0, -0.3, 0.3, -0.28, 16, -56, 12), key(0.18, -0.42, 0.26, -0.24, 40, -56, 28),
-				key(0.4, -0.4, 0.18, -0.14, 42, -46, 30), key(0.72, -0.12, 0.03, -0.03, 13, -13, 8), key(1, 0, 0, 0, 0, 0, 0))}),
-		Map.entry(WeaponGestures.TRIDENT, new Curve[] {
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.3, 0.3, 0.02, 14, -36, 0), key(0, -0.46, 0.4, -0.54, 16, -56, 0), key(0.12, -0.47, 0.4, -0.62, 16, -58, 0),
-				key(0.4, -0.36, 0.32, -0.18, 14, -44, 0), key(0.72, -0.1, 0.08, -0.02, 5, -11, 0), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.16, 0.34, -0.02, -8, -22, -26), key(0, -0.4, 0.38, -0.34, 18, -46, 14), key(0.18, -0.52, 0.3, -0.28, 40, -48, 36),
-				key(0.4, -0.48, 0.2, -0.16, 42, -40, 38), key(0.72, -0.15, 0.02, -0.03, 13, -12, 11), key(1, 0, 0, 0, 0, 0, 0)),
-			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.42, -0.22, 0.46, 0.02, 12, -46, 0), key(0, -0.44, 0.48, -0.52, 16, -64, 0), key(0.12, -0.46, 0.45, -0.6, 16, -66, 0),
-				key(0.4, -0.34, 0.38, -0.18, 14, -50, 0), key(0.72, -0.1, 0.1, -0.02, 5, -13, 0), key(1, 0, 0, 0, 0, 0, 0))}),
 		Map.entry(ToolGestures.THROW, new Curve[] {
 			Curve.of(key(-1, 0, 0, 0, 0, 0, 0), key(-0.4, -0.12, 0.26, -0.06, 0, 20, -10), key(0, -0.24, 0.3, -0.4, 10, -40, 10), key(0.16, -0.32, 0.18, -0.46, 14, -56, 16),
 				key(0.6, -0.12, 0, -0.12, 5, -14, 4), key(1, 0, 0, 0, 0, 0, 0))}),
@@ -78,20 +44,20 @@ final class StrikeView {
 			key(0.6, -0.05, 0.04, -0.05, 8, -6, -1), key(1, 0, 0, 0, 0, 0, 0))};
 
 	/** La canne, à l'instant du geste : il lance, tient la ligne, puis ferre. */
-	private static final Curve ROD = Curve.of(key(0.2, 0, 0, 0, 0, 0, 0), key(0.44, -0.16, 0.24, -0.16, 30, 10, -8), key(0.62, -0.2, 0.22, -0.28, 26, -50, 4), key(0.74, -0.2, 0.14, -0.32, 26, -60, 5),
-		key(1.2, -0.12, 0.08, -0.12, 16, -28, 2), key(2.2, -0.12, 0.09, -0.12, 16, -26, 2), key(2.6, -0.12, 0.08, -0.12, 16, -28, 2), key(2.76, -0.14, 0.04, -0.16, 16, -36, 2),
-		key(3, -0.16, 0.26, -0.1, 26, 6, -4), key(3.3, -0.1, 0.17, -0.06, 18, 2, -2), key(4.1, 0, 0, 0, 0, 0, 0));
+	private static final Curve ROD = Curve.of(key(0.2, 0, 0, 0, 0, 0, 0), key(0.44, -0.08, 0.15, 0.105, 30, 10, -8), key(0.62, -0.12, 0.13, -0.015, 26, -50, 4), key(0.74, -0.12, 0.05, -0.055, 26, -60, 5),
+		key(1.2, -0.04, -0.01, 0.145, 16, -28, 2), key(2.2, -0.04, 0, 0.145, 16, -26, 2), key(2.6, -0.04, -0.01, 0.145, 16, -28, 2), key(2.76, -0.06, -0.05, 0.105, 16, -36, 2),
+		key(3, -0.08, 0.17, 0.165, 26, 6, -4), key(3.3, -0.02, 0.08, 0.205, 18, 2, -2), key(4.1, 0, 0, 0, 0, 0, 0));
 	/** La masse levée à deux mains pendant qu'il tombe, puis abattue. */
-	private static final Curve SMASH = Curve.of(key(2, 0, 0, 0, 0, 0, 0), key(2.36, -0.3, 0.3, -0.24, 44, 4, -4), key(2.62, -0.3, 0.34, -0.22, 44, 10, -4), key(2.8, -0.32, 0.26, -0.38, 46, -42, 0),
-		key(WeaponGestures.SMASH_TIME, -0.32, 0.08, -0.44, 48, -78, 4), key(2.96, -0.32, 0.03, -0.44, 48, -86, 4), key(3.3, -0.32, 0.05, -0.42, 48, -82, 4), key(3.6, -0.18, -0.04, -0.16, 28, -34, 2),
+	private static final Curve SMASH = Curve.of(key(2, 0, 0, 0, 0, 0, 0), key(2.36, -0.14, 0.134, -0.026, 44, 4, -4), key(2.62, -0.14, 0.174, -0.006, 44, 10, -4), key(2.8, -0.16, 0.094, -0.166, 46, -42, 0),
+		key(WeaponGestures.SMASH_TIME, -0.16, -0.086, -0.226, 48, -78, 4), key(2.96, -0.16, -0.136, -0.226, 48, -86, 4), key(3.3, -0.16, -0.116, -0.206, 48, -82, 4), key(3.6, -0.02, -0.206, 0.054, 28, -34, 2),
 		key(3.98, 0, 0, 0, 0, 0, 0));
 	/** Le trident fait un tour dans sa main, puis il l'arme derrière lui et le lance. */
-	private static final Curve THROW = Curve.of(key(0.1, 0, 0, 0, 0, 0, 0), key(0.36, -0.38, 0.5, -0.24, 0, -60, 0), key(0.72, -0.42, 0.62, -0.26, 4, -300, 0), key(0.96, -0.46, 0.74, -0.24, 8, -424, 0),
-		key(1.1, -0.47, 0.75, -0.18, 8, -426, 0), key(1.24, -0.47, 0.75, -0.17, 8, -426, 0), key(WeaponGestures.THROW_TIME, -0.52, 0.68, -0.56, 8, -430, 0), key(1.5, -0.6, 0.46, -0.56, 8, -440, 0),
-		key(1.8, -0.4, 0, -0.1, 0, -420, 0));
+	private static final Curve THROW = Curve.of(key(0.1, 0, 0, 0, 0, 0, 0), key(0.36, -0.008, 0.142, 0.044, 0, -60, 0), key(0.72, -0.048, 0.262, 0.024, 4, -300, 0), key(0.96, -0.088, 0.382, 0.044, 8, -424, 0),
+		key(1.1, -0.098, 0.392, 0.104, 8, -426, 0), key(1.24, -0.098, 0.392, 0.114, 8, -426, 0), key(WeaponGestures.THROW_TIME, -0.148, 0.322, -0.276, 8, -430, 0), key(1.5, -0.228, 0.102, -0.276, 8, -440, 0),
+		key(1.8, -0.028, -0.358, 0.184, 0, -420, 0));
 	/** Il tire de toutes ses forces pour le rappeler, puis l'attrape. */
-	private static final Curve RECALL = Curve.of(key(WeaponGestures.RECALL_TIME, -0.3, 0.1, 0, 0, -20, 0), key(2.5, -0.5, 0.62, -0.46, 0, -30, 4), key(2.62, -0.5, 0.62, -0.42, 0, -30, 4),
-		key(2.82, -0.48, 0.61, -0.38, 0, -28, 4), key(2.94, -0.46, 0.62, -0.3, 0, -24, 6), key(3.06, -0.36, 0.5, -0.06, 0, -4, 8), key(3.3, -0.24, 0.24, -0.02, 0, -10, 6), key(3.86, 0, 0, 0, 0, 0, 0));
+	private static final Curve RECALL = Curve.of(key(WeaponGestures.RECALL_TIME, 0.072, -0.258, 0.284, 0, -20, 0), key(2.5, -0.128, 0.262, -0.176, 0, -30, 4), key(2.62, -0.128, 0.262, -0.136, 0, -30, 4),
+		key(2.82, -0.108, 0.252, -0.096, 0, -28, 4), key(2.94, -0.088, 0.262, -0.016, 0, -24, 6), key(3.06, 0.012, 0.142, 0.224, 0, -4, 8), key(3.3, 0.132, -0.118, 0.264, 0, -10, 6), key(3.86, 0, 0, 0, 0, 0, 0));
 
 	/** Un poing qui casse un bloc, x, y, z à l'écran : il part, touche, revient en garde et s'arme pendant que l'autre frappe. */
 	private static final Curve JAB = Curve.of(key(0, 0.35, -0.32, -0.7), key(0.125, 0.1, -0.12, -1.22), key(0.19, 0.11, -0.14, -1.18), key(0.42, 0.31, -0.32, -0.86), key(0.7, 0.35, -0.38, -0.72),
@@ -138,9 +104,10 @@ final class StrikeView {
 			bare = Curve.smooth(phase, 0.25, 0.9);
 			v = ways[Math.floorMod(index, ways.length)].at(phase);
 		}
-		Grip rest = (shape == null ? thrown ? ViewShape.TRIDENT : ViewShape.FLAT : shape).view(false);
+		ItemView guard = WieldView.rest(shape == null ? thrown ? ViewShape.TRIDENT : ViewShape.FLAT : shape, false);
+		Hold rest = guard.hold();
 		Quaterniond turn = new Quaterniond().rotateY(Math.toRadians(v[3])).rotateX(Math.toRadians(v[4])).rotateZ(Math.toRadians(v[5]));
-		Vector3d hand = new Vector3d(USUAL).add(rest.point()).add(v[0], v[1], v[2]);
+		Vector3d hand = new Vector3d(rest.point()).add(v[0], v[1], v[2]);
 		if (shape == null) {
 			hand.lerp(BARE_HAND, bare);
 		}
@@ -150,7 +117,7 @@ final class StrikeView {
 		}
 		Vector3d direction = turn.transform(new Vector3d(rest.direction()));
 		Vector3d other = smash ? new Vector3d(direction).mul(BOTH_HANDS).add(hand) : recalled ? new Vector3d(PULLING_HAND).add(hand) : null;
-		ItemView view = new ItemView(new Hold(hand, direction, turn.transform(new Vector3d(rest.edge()))), new Vector3d(hand), other, 1);
+		ItemView view = new ItemView(new Hold(hand, direction, turn.transform(new Vector3d(rest.edge()))), new Vector3d(guard.under()).sub(rest.point()).add(hand), other, ItemView.FROM_SHOULDER);
 		return left ? view.mirror() : view;
 	}
 }
