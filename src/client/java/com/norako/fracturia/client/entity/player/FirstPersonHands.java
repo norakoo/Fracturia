@@ -72,17 +72,10 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 	/** Au-delà de cette distance, en blocs, un bras s'allonge un peu : on n'en voit jamais le bout coupé. */
 	private static final double LONGEST_ARM = 1.15;
 
-	/** Le bras entier : son épaule droite, vers où son coude s'écarte, la longueur de chaque moitié, et sa grosseur à l'écran. */
-	private static final Vector3d REAL_SHOULDER = new Vector3d(0.5, -0.72, 0.12);
-	private static final Vector3d ELBOW_SIDE = new Vector3d(0.7, -1, 0.1);
-	private static final double HALF_ARM = 0.62;
-	private static final double THICKNESS = 0.8;
-
-	/** Un bras à l'écran : sa main, comment il est tourné, de combien il s'allonge, et sa grosseur. */
-	private record Arm(Vector3d hand, Quaterniond turn, double stretch, double size) {
+	/** Un bras à l'écran : sa main, comment il est tourné, et de combien il s'allonge. */
+	private record Arm(Vector3d hand, Quaterniond turn, double stretch) {
 		Arm towards(Arm to, double amount) {
-			return new Arm(hand.lerp(to.hand, amount, new Vector3d()), turn.slerp(to.turn, amount, new Quaterniond()), stretch + (to.stretch - stretch) * amount,
-				size + (to.size - size) * amount);
+			return new Arm(hand.lerp(to.hand, amount, new Vector3d()), turn.slerp(to.turn, amount, new Quaterniond()), stretch + (to.stretch - stretch) * amount);
 		}
 	}
 
@@ -127,23 +120,20 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 		SubmitNodeCollector collector, int light) {
 		ItemStack item = emptied(arm) ? ItemStack.EMPTY : shown;
 		ViewShape shape = item.isEmpty() ? null : ViewShape.of(item, avatar.isUsingItem && avatar.useItemHand.asArm(avatar.mainArm) == arm);
-		boolean left = arm == HumanoidArm.LEFT;
-		boolean acts = drives(arm);
-		ItemView rest = WieldView.rest(item, left);
-		if (!acts && rest == null || shape == null && !item.isEmpty()) {
+		if (!drives(arm) || shape == null && !item.isEmpty()) {
 			return false;
 		}
-		Matrix4d[] body = acts ? frame.body().place() : null;
-		Arm acting = rest != null ? holding(rest.under(), left, rest.low()) : shape == null ? bareArm(left) : hidden(left);
-		if (acts) {
-			acting = acting.towards(view == null ? arm(body, arm) : holding(view.under(), left, view.low()), weight);
-		}
+		boolean left = arm == HumanoidArm.LEFT;
+		Matrix4d[] body = frame.body().place();
+		boolean armless = shape != null && view != null && view.under() == null;
+		Arm acting = view == null || view.under() == null ? arm(body, arm) : holding(view.under(), left, view.low());
+		acting = (shape == null ? bareArm(left) : hidden(left)).towards(acting, weight);
 		if (shape != null) {
 			Grip grip = shape.view(left);
 			Vector3d usual = new Vector3d(left ? -StrikeView.USUAL.x : StrikeView.USUAL.x, StrikeView.USUAL.y, StrikeView.USUAL.z).add(grip.point());
-			Hold resting = rest != null ? rest.hold() : new Hold(usual, grip.direction(), grip.edge());
-			Hold now = !acts || view == null ? resting : resting.towards(view.hold(), weight);
-			if (shape == ViewShape.FLAT && acts && view != null) {
+			Hold resting = new Hold(usual, grip.direction(), grip.edge());
+			Hold now = view == null ? resting : resting.towards(view.hold(), weight);
+			if (shape == ViewShape.FLAT && view != null) {
 				Hold turned = resting.towards(view.hold(), FLAT_TURN * weight);
 				now = new Hold(now.point(), turned.direction(), turned.edge());
 			}
@@ -153,14 +143,14 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 			poseStack.mulPose(new Matrix4f(place));
 			model.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
-			SwingTrail trail = acts ? trail(item, resting) : null;
+			SwingTrail trail = trail(item, resting);
 			if (trail != null) {
 				trail.submit(poseStack, collector);
 			}
 		}
-		if (!avatar.isInvisible) {
+		if (!avatar.isInvisible && !armless) {
 			draw(avatar, arm, acting, poseStack, collector, light);
-			if (acts && frame.otherHand() != OtherHand.LOOSE && otherEmpty && (view == null || view.other() != null)) {
+			if (frame.otherHand() != OtherHand.LOOSE && otherEmpty && (view == null || view.other() != null)) {
 				HumanoidArm other = arm.getOpposite();
 				Arm helping = view == null || view.other() == null ? arm(body, other) : holding(view.other(), !left, view.low());
 				draw(avatar, other, hidden(!left).towards(helping, weight), poseStack, collector, light);
@@ -208,25 +198,8 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 
 	/** Une main qui tient un objet. @param low de 0 à 1 : son bras vient d'en dessous, pour ne pas le cacher */
 	private static Arm holding(Vector3d hand, boolean left, double low) {
-		if (low == ItemView.FROM_SHOULDER) {
-			return bending(hand, left);
-		}
 		Vector3d corner = new Vector3d(left ? -SHOULDER.x : SHOULDER.x, SHOULDER.y, SHOULDER.z);
 		return reaching(hand, corner.lerp(new Vector3d(left ? -BELOW.x : BELOW.x, BELOW.y, BELOW.z).add(hand), low));
-	}
-
-	/** L'avant-bras d'un bras qui part de l'épaule et plie au coude. */
-	private static Arm bending(Vector3d hand, boolean left) {
-		double side = left ? -1 : 1;
-		Vector3d shoulder = new Vector3d(side * REAL_SHOULDER.x, REAL_SHOULDER.y, REAL_SHOULDER.z);
-		Vector3d reach = new Vector3d(hand).sub(shoulder);
-		double half = Math.min(reach.length() / 2, HALF_ARM);
-		reach.normalize();
-		Vector3d out = new Vector3d(side * ELBOW_SIDE.x, ELBOW_SIDE.y, ELBOW_SIDE.z);
-		out.fma(-out.dot(reach), reach).normalize();
-		Vector3d elbow = shoulder.fma(half, reach).fma(Math.sqrt(HALF_ARM * HALF_ARM - half * half), out);
-		Arm arm = reaching(hand, elbow);
-		return new Arm(arm.hand, arm.turn, 1.25, THICKNESS);
 	}
 
 	private static Arm reaching(Vector3d hand, Vector3d from) {
@@ -234,7 +207,7 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 		double stretch = Math.max(1, along.length() / LONGEST_ARM);
 		along.normalize();
 		Vector3d across = new Vector3d(-1, 0, 0).fma(along.x, along).normalize();
-		return new Arm(hand, new Quaterniond().setFromNormalized(new Matrix3d(across, along, new Vector3d(across).cross(along))), stretch, 1);
+		return new Arm(hand, new Quaterniond().setFromNormalized(new Matrix3d(across, along, new Vector3d(across).cross(along))), stretch);
 	}
 
 	/** Le bras nu, là où le jeu le montre. */
@@ -243,7 +216,7 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 		Matrix4d place = new Matrix4d().translate(side * 0.64, -0.6, -0.72).rotateY(side * 45 * Mth.DEG_TO_RAD).translate(-side, 3.6, 3.5)
 			.rotateZ(side * 120 * Mth.DEG_TO_RAD).rotateX(200 * Mth.DEG_TO_RAD).rotateY(-side * 135 * Mth.DEG_TO_RAD).translate(side * 5.6, 0, 0)
 			.translate(-side * 5 * PIXEL, 2 * PIXEL, 0).rotateZ(side * 0.1);
-		return new Arm(place.transformPosition(new Vector3d(-side * PIXEL, HAND * PIXEL, 0)), place.getNormalizedRotation(new Quaterniond()), 1, 1);
+		return new Arm(place.transformPosition(new Vector3d(-side * PIXEL, HAND * PIXEL, 0)), place.getNormalizedRotation(new Quaterniond()), 1);
 	}
 
 	private static void draw(AvatarRenderState avatar, HumanoidArm arm, Arm shown, PoseStack poseStack, SubmitNodeCollector collector, int light) {
@@ -251,7 +224,7 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 		boolean left = arm == HumanoidArm.LEFT;
 		ModelPart part = left ? renderer.getModel().leftArm : renderer.getModel().rightArm;
 		PartPose rest = part.getInitialPose();
-		Matrix4d place = new Matrix4d().translationRotate(shown.hand, shown.turn).scale(shown.size, shown.size * shown.stretch, shown.size).translate(left ? -PIXEL : PIXEL, -HAND * PIXEL, 0)
+		Matrix4d place = new Matrix4d().translationRotate(shown.hand, shown.turn).scale(1, shown.stretch, 1).translate(left ? -PIXEL : PIXEL, -HAND * PIXEL, 0)
 			.rotateZ(left ? 0.1 : -0.1).translate(-rest.x() * PIXEL, -rest.y() * PIXEL, -rest.z() * PIXEL);
 		Identifier skin = avatar.skin.body().texturePath();
 		poseStack.pushPose();

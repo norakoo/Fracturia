@@ -6,7 +6,7 @@ import com.norako.fracturia.client.entity.player.GesturePose.Hold;
 import org.joml.Quaterniond;
 import org.joml.Vector3d;
 
-/** L'arc et l'arbalète vus par ses yeux : ils pointent toujours devant lui, seule la main qui tend la corde fait un grand geste. */
+/** L'arc et l'arbalète vus par ses yeux : l'arc garde la pose du jeu, l'arbalète pointe toujours devant lui. */
 final class ShootingView {
 	/** Où est la poignée, en blocs : arbalète abaissée, en train de se charger, puis épaulée. */
 	private static final Vector3d LOWERED = new Vector3d(0.46, -0.4, -0.78);
@@ -26,42 +26,33 @@ final class ShootingView {
 	/** En passant de la corde au fût, sa main contourne l'arbalète. */
 	private static final double AROUND = 0.05;
 
-	/** L'arc : quand il le lève, corde bandée, puis quand il le baisse. */
-	private static final Vector3d BOW_RAISED = new Vector3d(0.2, -0.32, -1);
-	private static final Vector3d BOW_DRAWN = new Vector3d(0.08, -0.29, -1.12);
-	private static final Vector3d BOW_LOWERED = new Vector3d(0.26, -0.36, -0.95);
-	/** De combien son haut penche vers la gauche, en degrés. */
-	private static final double RAISED_CANT = 30;
-	private static final double DRAWN_CANT = 14;
-	/** Tourné vers la droite, pour voir la corde se tendre et la flèche. */
-	private static final double BOW_YAW = -44;
-	private static final double BOW_PITCH = 6;
-	/** Depuis sa poignée : la corde au repos, puis bandée. */
-	private static final Vector3d BOWSTRING = new Vector3d(0, -0.1, 0.24);
-	private static final Vector3d BENT_BOWSTRING = new Vector3d(0, -0.12, 0.42);
-	/** Sa main serre un peu sous la flèche, pour ne pas la cacher. */
-	private static final Vector3d BOW_HAND = new Vector3d(0, -0.11, 0);
-	private static final Vector3d OUT_OF_SIGHT = new Vector3d(-0.5, -1.05, -0.5);
-	private static final double TREMBLE = 0.0025;
+	/** L'arc tendu, comme dans le jeu : de combien il s'écarte de sa place, et comment il est tourné. */
+	private static final Vector3d BOW_MOVED = new Vector3d(-0.2785682, 0.18344387, 0.15731531);
+	private static final Quaterniond BOW_TURN = new Quaterniond().rotateX(Math.toRadians(-13.935)).rotateY(Math.toRadians(35.3)).rotateZ(Math.toRadians(-9.785))
+		.rotateY(Math.toRadians(-45));
+	private static final double TREMBLE = 0.0022;
 
 	private ShootingView() {
 	}
 
-	/** Sa main habile porte l'arc, l'autre tend la corde. @param time l'instant du geste {@link BowGestures#BOW} */
+	/** Il lève l'arc, la tension le ramène vers lui, il tremble, puis le tir le fait bondir et vibrer. @param time l'instant du geste {@link BowGestures#BOW} */
 	static ItemView bow(double time, boolean left) {
-		double drawn = smooth(time, BowGestures.DRAW_TIME, BowGestures.DRAWN_TIME);
-		double strain = TREMBLE * smooth(time, 1.5, BowGestures.DRAWN_TIME) * (1 - smooth(time, BowGestures.SHOT_TIME - 0.02, BowGestures.SHOT_TIME));
-		double kick = smooth(time, BowGestures.SHOT_TIME - 0.01, 2.04) * (1 - smooth(time, 2.04, 2.36));
-		double lowered = smooth(time, 2.1, 2.44);
+		double drawn = smooth(time, BowGestures.DRAW_TIME - 0.15, BowGestures.DRAWN_TIME);
+		double shot = time - BowGestures.SHOT_TIME;
+		double strain = shot > 0 ? 0 : TREMBLE * smooth(time, 1.2, BowGestures.DRAWN_TIME);
+		double kick = shot <= 0 ? 0 : Math.exp(-shot * 9) * Math.sin(Math.min(shot * 26, 26)) * smooth(shot, 0, 0.04);
+		double lowered = smooth(time, BowGestures.SHOT_TIME + 0.16, 2.6);
 
-		Vector3d grip = new Vector3d(BOW_RAISED).lerp(BOW_DRAWN, drawn).lerp(BOW_LOWERED, lowered).add(strain * Math.sin(time * 90), strain * Math.sin(time * 110), -0.07 * kick);
-		double cant = RAISED_CANT + (DRAWN_CANT - RAISED_CANT) * drawn * (1 - lowered) - 6 * kick;
-		Quaterniond turn = new Quaterniond().rotateY(Math.toRadians(BOW_YAW)).rotateX(Math.toRadians(BOW_PITCH - 5 * kick)).rotateZ(Math.toRadians(cant));
-
-		Vector3d string = turn.transform(new Vector3d(BOWSTRING).lerp(BENT_BOWSTRING, drawn)).add(grip);
-		string.lerp(OUT_OF_SIGHT, smooth(time, BowGestures.SHOT_TIME, 2.3));
-		Hold hold = new Hold(grip, turn.transform(new Vector3d(0, 1, 0)), turn.transform(new Vector3d(0, 0, -1)));
-		ItemView view = new ItemView(hold, turn.transform(new Vector3d(BOW_HAND)).add(grip), string, ItemView.FROM_SHOULDER);
+		Vector3d moved = new Vector3d(BOW_MOVED).add(strain * Math.sin(time * 90) - 0.03 * drawn, strain * Math.sin(time * 110) + 0.01 * drawn, 0.03 * drawn);
+		if (shot > 0) {
+			// La corde lâchée : l'arc part en avant, puis revient.
+			moved.z -= 0.05 * smooth(shot, 0, 0.05);
+		}
+		moved.add(0, 0.02 * kick, -0.09 * kick);
+		Quaterniond turn = new Quaterniond(BOW_TURN).rotateX(Math.toRadians(2.5 * drawn * (shot > 0 ? 1 - smooth(shot, 0, 0.05) : 1) - 7 * kick));
+		moved.mul(1 - lowered);
+		turn.slerp(new Quaterniond(), lowered);
+		ItemView view = WieldView.placed(ViewShape.BOW, moved, turn);
 		return left ? view.mirror() : view;
 	}
 
