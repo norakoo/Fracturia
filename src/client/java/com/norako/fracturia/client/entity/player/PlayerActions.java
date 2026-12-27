@@ -87,10 +87,23 @@ final class PlayerActions {
 			boolean left = arm == HumanoidArm.LEFT;
 			return new GestureFrame(body, arm, left ? null : shift, left ? shift : null, aim, otherHand, gesture == HandGestures.SPYGLASS ? 1 : 0);
 		}
-	}
 
-	/** Un geste tel qu'il était à un instant, et comment il se présentait à l'écran. */
-	record Moment(GestureFrame frame, ViewAngle angle) {
+		/** Le même geste, fait pour être vu par ses propres yeux ; null à mains nues. */
+		private @Nullable ItemView view(Player player, double instant) {
+			boolean left = arm == HumanoidArm.LEFT;
+			if (gesture == BowGestures.BOW) {
+				return ShootingView.bow(instant, left);
+			}
+			if (gesture == BowGestures.CROSSBOW) {
+				return ShootingView.crossbow(instant, left);
+			}
+			ItemStack item = player.getItemInHand(hand);
+			ViewShape shape = item.isEmpty() ? null : ViewShape.of(item, player.isUsingItem() && player.getUsedItemHand() == hand);
+			if (shape == null && gesture == HandGestures.FISTS && strikes != null) {
+				return StrikeView.fists(instant, strikes.otherHand() == OtherHand.BUSY, left);
+			}
+			return StrikeView.at(gesture, shape, strike, strikes == null || strike == null ? 0 : strikes.all().indexOf(strike), instant, left);
+		}
 	}
 
 	private final Smooth weight = new Smooth();
@@ -405,7 +418,7 @@ final class PlayerActions {
 			play.time.next(next);
 			return;
 		}
-		if (play.strikes == null || sinceSwing > STEADY) {
+		if (play.strikes == null || sinceSwing > STEADY || steadySwings == 0) {
 			play.time.next(play.strike.end());
 			going = false;
 			return;
@@ -530,44 +543,50 @@ final class PlayerActions {
 		return previous != null && isSeen(previous) ? frame(player, partial) : weight.at(partial) <= 0 ? null : play.frame(player, partial);
 	}
 
+	/** Son arme laisse-t-elle une traînée ? */
+	private boolean leavesTrail(Player player) {
+		return play != null && play.strike != null && play.strikes != null && SwingTrail.Edge.of(player.getItemInHand(play.hand)) != null;
+	}
+
+	/** Les instants de son coup, du plus récent au plus ancien, où regarder pour dessiner la traînée. */
+	private double[] looks(double partial) {
+		double[] times = new double[SwingTrail.LOOKS + 1];
+		for (int i = 0; i < times.length; i++) {
+			times[i] = Math.max(play.start, play.time.at(partial) - i * SwingTrail.LOOK_BACK);
+		}
+		return times;
+	}
+
 	/** Où en était son coup juste avant, du plus récent au plus ancien ; vide si son arme ne laisse pas de traînée. */
-	List<Moment> recent(Player player, double partial) {
-		if (play == null || play.strike == null || play.strikes == null || SwingTrail.Edge.of(player.getItemInHand(play.hand)) == null) {
-			return List.of();
+	List<GestureFrame> recent(Player player, double partial) {
+		List<GestureFrame> frames = new ArrayList<>();
+		if (leavesTrail(player)) {
+			for (double time : looks(partial)) {
+				frames.add(play.frameAt(player, time));
+			}
 		}
-		List<Moment> moments = new ArrayList<>();
-		for (int i = 0; i <= SwingTrail.LOOKS; i++) {
-			double time = Math.max(play.start, play.time.at(partial) - i * SwingTrail.LOOK_BACK);
-			moments.add(new Moment(play.frameAt(player, time), ViewAngle.of(play.gesture, time)));
-		}
-		return moments;
+		return frames;
 	}
 
-	/** Comment le geste en cours se présente à l'écran. */
-	ViewAngle angle(double partial) {
-		if (play == null) {
-			return ViewAngle.PLAIN;
+	/** De même, à la première personne. */
+	List<ItemView> recentViews(Player player, double partial) {
+		List<ItemView> views = new ArrayList<>();
+		if (leavesTrail(player)) {
+			for (double time : looks(partial)) {
+				ItemView view = play.view(player, time);
+				if (view != null) {
+					views.add(view);
+				}
+			}
 		}
-		ViewAngle now = ViewAngle.of(play.gesture, play.time.at(partial));
-		return previous == null ? now : ViewAngle.of(previous.gesture, previous.time.at(partial)).towards(now, Curve.smooth(fade.at(partial), 0, 1));
+		return views;
 	}
 
-	/** Son arbalète telle qu'il la voit, ou null s'il ne s'en sert pas. */
-	@Nullable CrossbowView crossbow(double partial) {
-		CrossbowView now = crossbow(play, partial);
-		if (previous == null) {
-			return now;
-		}
-		CrossbowView before = crossbow(previous, partial);
-		double shown = Curve.smooth(fade.at(partial), 0, 1);
-		if (now == null) {
-			return before == null ? null : before.shared(1 - shown);
-		}
-		return before == null ? now.shared(shown) : before.towards(now, shown);
-	}
-
-	private static @Nullable CrossbowView crossbow(@Nullable Play play, double partial) {
-		return play == null || play.gesture != BowGestures.CROSSBOW ? null : CrossbowView.at(play.time.at(partial), play.arm == HumanoidArm.LEFT);
+	/** Ce qu'il tient tel qu'il le voit, ou null s'il se bat à mains nues. */
+	@Nullable ItemView view(Player player, double partial) {
+		ItemView now = play == null ? null : play.view(player, play.time.at(partial));
+		ItemView before = now == null || previous == null ? null : previous.view(player, previous.time.at(partial));
+		return before == null ? now : before.towards(now, Curve.smooth(fade.at(partial), 0, 1));
 	}
 
 	/** De 0 à 1 : à quel point son bouclier est levé, puis à quel point il encaisse. */

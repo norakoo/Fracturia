@@ -118,7 +118,7 @@ public final class PlayerAnimator {
 		double step = player.avatarState().getBackwardsInterpolatedWalkDistance(partial);
 		double stride = bobs ? player.avatarState().getInterpolatedBob(partial) : 0;
 		double ticks = player.tickCount + (double) partial;
-		return new FirstPersonHands(actions.ownView(player, partial), Curve.smooth(actions.weight(partial), 0, 1), actions.angle(partial), actions.crossbow(partial), actions.recent(player, partial), motion,
+		return new FirstPersonHands(actions.ownView(player, partial), Curve.smooth(actions.weight(partial), 0, 1), actions.view(player, partial), actions.recentViews(player, partial), motion,
 			motion.sway(false, partial, step, stride, running.at(partial), ticks / 20), motion.sway(true, partial, step, stride, running.at(partial), ticks / 20), ticks,
 			(float) actions.raised(partial), (float) actions.shock(partial));
 	}
@@ -307,11 +307,11 @@ public final class PlayerAnimator {
 
 	/** Ce que son arme vient de balayer, dans le repère du modèle. @param moving son corps, sans le geste */
 	private @Nullable SwingTrail trail(Player player, AvatarRenderState state, float partial, PlayerPose moving, double weight, double pitch, double yaw) {
-		List<PlayerActions.Moment> recent = strength.at(partial) < 1 ? List.of() : actions.recent(player, partial);
+		List<GestureFrame> recent = strength.at(partial) < 1 ? List.of() : actions.recent(player, partial);
 		if (recent.isEmpty()) {
 			return null;
 		}
-		HumanoidArm arm = recent.getFirst().frame().acting();
+		HumanoidArm arm = recent.getFirst().acting();
 		boolean left = arm == HumanoidArm.LEFT;
 		ItemStack item = player.getItemHeldByArm(arm);
 		HeldShape shape = HeldShape.of(item, false);
@@ -321,8 +321,7 @@ public final class PlayerAnimator {
 		}
 		double ground = PlayerRig.ground(state.isCrouching);
 		List<GesturePose.Hold> holds = new ArrayList<>();
-		for (PlayerActions.Moment moment : recent) {
-			GestureFrame frame = moment.frame();
+		for (GestureFrame frame : recent) {
 			Matrix4d hand = frame.over(moving, weight, still(partial), pitch, yaw).place()[GestureFrame.elbow(arm).ordinal()]
 				.mul(weighted(left ? frame.left() : frame.right(), weight)).translateLocal(0, ground, 0);
 			HeldShape.Grip grip = shape.grip(left);

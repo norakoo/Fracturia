@@ -9,46 +9,28 @@ import org.jspecify.annotations.Nullable;
 /** Comment le jeu montre un objet à la première personne, en blocs, depuis la place qu'il lui donne : le même point serré que dans {@link HeldShape}. */
 enum ViewShape {
 	/** Tenus comme une épée. */
-	BLADE(HeldShape.BLADE, new Grip(0.071, -0.116, -0.044, 0, 0.94, 0.342, 0, 0.342, -0.94)),
+	BLADE(new Grip(0.071, -0.116, -0.044, 0, 0.94, 0.342, 0, 0.342, -0.94)),
 	/** Nourriture, boules de neige... */
-	FLAT(HeldShape.BLADE, new Grip(0.071, -0.116, -0.044, 0, 0.94, 0.342, 0, 0.342, -0.94)),
-	MACE(HeldShape.MACE, new Grip(0, -0.186, -0.086, 0, 0.94, 0.342, 0, 0.342, -0.94)),
-	SPEAR(HeldShape.SPEAR, new Grip(0.196, -0.26, 0.076, 0, 0.985, -0.174, 0, -0.174, -0.985)),
-	BOW(HeldShape.BOW, new Grip(0.071, 0.25, -0.103, 0, 0.94, 0.342, 0, 0.342, -0.94)),
-	CROSSBOW(HeldShape.CROSSBOW, new Grip(0.045, 0.2, 0.219, 0.174, 0, -0.985, 0, 1, 0)),
-	TRIDENT(HeldShape.TRIDENT, new Grip(0.312, -0.338, 0.164, 0, 0.906, -0.423, 0, 0.423, 0.906)),
-	TRIDENT_THROWING(HeldShape.TRIDENT_THROWING, new Grip(0.312, -0.338, 0.164, 0, 0.906, -0.423, 0, 0.423, 0.906)),
-	ROD(new Grip(-1, 4.669, 0.629, 0, -0.174, -0.985, 0, -0.985, 0.174), new Grip(0, -0.216, 0.165, 0, 0.94, -0.342, 0, 0.342, 0.94)),
-	BLOCK(new Grip(-1, 6, -1, 0, 0, -1, 0, 1, 0), new Grip(0, -0.12, 0, 0, 1, 0, 0, 0, -1));
+	FLAT(new Grip(0.071, -0.116, -0.044, 0, 0.94, 0.342, 0, 0.342, -0.94)),
+	MACE(new Grip(0, -0.186, -0.086, 0, 0.94, 0.342, 0, 0.342, -0.94)),
+	SPEAR(new Grip(0.196, -0.26, 0.076, 0, 0.985, -0.174, 0, -0.174, -0.985)),
+	BOW(new Grip(0.071, 0.25, -0.103, 0, 0.94, 0.342, 0, 0.342, -0.94)),
+	CROSSBOW(new Grip(0.045, 0.2, 0.219, 0.174, 0, -0.985, 0, 1, 0)),
+	TRIDENT(new Grip(0.312, -0.338, 0.164, 0, 0.906, -0.423, 0, 0.423, 0.906)),
+	TRIDENT_THROWING(new Grip(0.312, -0.338, 0.164, 0, 0.906, -0.423, 0, 0.423, 0.906)),
+	ROD(new Grip(0, -0.216, 0.165, 0, 0.94, -0.342, 0, 0.342, 0.94)),
+	BLOCK(new Grip(0, -0.12, 0, 0, 1, 0, 0, 0, -1));
 
-	private final Grip rightBody;
-	private final Grip leftBody;
-	private final Grip rightView;
-	private final Grip leftView;
+	private final Grip right;
+	private final Grip left;
 
-	ViewShape(HeldShape body, Grip view) {
-		this(body.grip(false), body.grip(true), view);
+	ViewShape(Grip right) {
+		this.right = right;
+		this.left = right.mirror();
 	}
 
-	ViewShape(Grip body, Grip view) {
-		this(body, body.mirror(), view);
-	}
-
-	ViewShape(Grip rightBody, Grip leftBody, Grip view) {
-		this.rightBody = rightBody;
-		this.leftBody = leftBody;
-		this.rightView = view;
-		this.leftView = view.mirror();
-	}
-
-	/** Dans sa main, vu du coude, en pixels. */
-	Grip body(boolean left) {
-		return left ? leftBody : rightBody;
-	}
-
-	/** À l'écran, en blocs. */
-	Grip view(boolean left) {
-		return left ? leftView : rightView;
+	Grip view(boolean leftHand) {
+		return leftHand ? left : right;
 	}
 
 	/** @return null si le jeu garde son propre geste : bouclier, longue-vue */

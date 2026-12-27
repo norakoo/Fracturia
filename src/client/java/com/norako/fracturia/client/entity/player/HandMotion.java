@@ -169,6 +169,14 @@ final class HandMotion {
 		return around(side, 0, (float) (-HIDDEN * up), (float) (0.1 * up), (float) (-heft.tilt * turn), 0, (float) (side * heft.roll * turn));
 	}
 
+	/** Sa main est vide tout de suite : rien à ranger. */
+	void emptied(InteractionHand hand) {
+		Shown state = hand == InteractionHand.MAIN_HAND ? main : off;
+		state.item = ItemStack.EMPTY;
+		state.since = -100;
+		state.hiding = -1;
+	}
+
 	/** De 0 à 1, en dépassant 1 un instant. */
 	private static double back(double t, double overshoot) {
 		double u = Math.clamp(t, 0, 1) - 1;
