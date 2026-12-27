@@ -145,17 +145,9 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 			acting = acting.towards(view == null ? arm(body, arm) : holding(view.under(), left, view.low()), weight);
 		}
 		if (shape != null) {
-			Grip grip = shape.view(left);
 			Hold resting = rest.hold();
-			Hold now = !acts || view == null ? resting : resting.towards(view.hold(), weight);
-			if (shape == ViewShape.FLAT && acts && view != null) {
-				Hold turned = resting.towards(view.hold(), FLAT_TURN * weight);
-				now = new Hold(now.point(), turned.direction(), turned.edge());
-			}
-			Matrix3d turn = new Grip(now.point(), now.direction(), now.edge()).axes().mul(grip.axes().transpose());
-			Matrix4d place = new Matrix4d().translation(now.point()).mul(new Matrix4d(turn)).translate(-grip.point().x, -grip.point().y, -grip.point().z);
 			poseStack.pushPose();
-			poseStack.mulPose(new Matrix4f(place));
+			poseStack.mulPose(new Matrix4f(place(shape, resting, acts, left)));
 			model.submit(poseStack, collector, light, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();
 			SwingTrail trail = acts ? trail(item, resting) : null;
@@ -173,6 +165,25 @@ public record FirstPersonHands(@Nullable GestureFrame frame, double weight, @Nul
 			}
 		}
 		return true;
+	}
+
+	/** Un point de l'objet que tient ce bras, comme ses yeux le voient en ce moment. @param point depuis la place que le jeu donne à l'objet */
+	Vector3d seen(ViewShape shape, HumanoidArm arm, Vector3d point) {
+		boolean left = arm == HumanoidArm.LEFT;
+		place(shape, WieldView.rest(shape, left).hold(), drives(arm), left).transformPosition(point);
+		return new Matrix4d(left ? leftSway : rightSway).transformPosition(point);
+	}
+
+	/** Où dessiner l'objet, depuis la place que le jeu lui donne. */
+	private Matrix4d place(ViewShape shape, Hold resting, boolean acts, boolean left) {
+		Hold now = !acts || view == null ? resting : resting.towards(view.hold(), weight);
+		if (shape == ViewShape.FLAT && acts && view != null) {
+			Hold turned = resting.towards(view.hold(), FLAT_TURN * weight);
+			now = new Hold(now.point(), turned.direction(), turned.edge());
+		}
+		Grip grip = shape.view(left);
+		Matrix3d turn = new Grip(now.point(), now.direction(), now.edge()).axes().mul(grip.axes().transpose());
+		return new Matrix4d().translation(now.point()).mul(new Matrix4d(turn)).translate(-grip.point().x, -grip.point().y, -grip.point().z);
 	}
 
 	private @Nullable SwingTrail trail(ItemStack item, Hold resting) {

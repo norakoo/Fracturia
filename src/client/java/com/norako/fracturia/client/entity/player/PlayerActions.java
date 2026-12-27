@@ -133,6 +133,11 @@ final class PlayerActions {
 		blocked = true;
 	}
 
+	/** Le bras qui lance ou rappelle un trident, ou null s'il fait autre chose. */
+	@Nullable HumanoidArm throwingArm() {
+		return play != null && play.gesture == WeaponGestures.TRIDENT_THROW ? play.arm : null;
+	}
+
 	/** Ce bras fait un de nos gestes. */
 	boolean drives(HumanoidArm arm) {
 		return going && play != null && (play.arm == arm || play.otherHand != OtherHand.LOOSE);

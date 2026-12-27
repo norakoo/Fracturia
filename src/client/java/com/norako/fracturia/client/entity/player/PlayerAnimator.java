@@ -112,6 +112,20 @@ public final class PlayerAnimator {
 		}
 	}
 
+	/** Le bras avec lequel il lance son trident. */
+	static HumanoidArm throwingArm(Player player) {
+		PlayerAnimator animator = ALL.get(player);
+		HumanoidArm arm = animator == null ? null : animator.actions.throwingArm();
+		return arm == null ? player.getMainArm() : arm;
+	}
+
+	/** Ses mains telles qu'il les voit en ce moment. */
+	static FirstPersonHands seen(LocalPlayer player, float partial) {
+		PlayerAnimator animator = ALL.computeIfAbsent(player, key -> new PlayerAnimator());
+		animator.catchUp(player);
+		return animator.hands(player, partial);
+	}
+
 	/** Ce qu'il voit de ses propres mains. */
 	private FirstPersonHands hands(LocalPlayer player, float partial) {
 		boolean bobs = Minecraft.getInstance().options.bobView().get();
