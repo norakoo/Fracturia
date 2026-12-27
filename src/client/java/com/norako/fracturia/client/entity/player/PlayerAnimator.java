@@ -119,6 +119,9 @@ public final class PlayerAnimator {
 	private final Smooth mountPace = new Smooth();
 	private final Smooth gallop = new Smooth();
 	private final Smooth mountRise = new Smooth();
+	private final Smooth planted = new Smooth();
+	/** La main du trident planté au sol. */
+	private HumanoidArm planting = HumanoidArm.RIGHT;
 	private double lastSpeed;
 	private final PlayerActions actions = new PlayerActions();
 	private final HandMotion motion = new HandMotion();
@@ -221,10 +224,22 @@ public final class PlayerAnimator {
 		travel(player, dx, dy, dz, flying);
 
 		actions.tick(player, fallen.now);
+		plant(player);
 		stillTime.next(moving.now < 0.05 && crouching.now == 0 && airborne.now == 0 && actions.idle() && !player.isUsingItem() ? stillTime.now + 0.05 : 0);
 		strength.approach(ours(player) ? 1 : 0, 0.2);
 		busy(leftBusy, player, HumanoidArm.LEFT);
 		busy(rightBusy, player, HumanoidArm.RIGHT);
+	}
+
+	/** Dès qu'il s'arrête, il plante son trident ; au premier pas ou au premier geste, il le reprend. */
+	private void plant(Player player) {
+		HumanoidArm arm = TridentStance.holding(player);
+		boolean stands = arm != null && moving.now < 0.3 && crouching.now == 0 && airborne.now == 0 && landing.now == 0 && player.onGround() && !player.isInWater()
+			&& !player.isPassenger() && !player.isVisuallySwimming() && actions.idle() && !player.isUsingItem();
+		if (stands && planted.now == 0) {
+			planting = arm;
+		}
+		planted.approach(stands && arm == planting ? 1 : 0, stands ? 0.1 : 0.25);
 	}
 
 	private void busy(Smooth busy, Player player, HumanoidArm arm) {
@@ -387,6 +402,17 @@ public final class PlayerAnimator {
 		float gaze = (float) (1 - lying(player, partial));
 		Matrix4d leftHeld = null;
 		Matrix4d rightHeld = null;
+		double stands = smooth(planted.at(partial), 0, 1);
+		HeldShape trident = stands > 0 ? HeldShape.of(player.getItemHeldByArm(planting), player.isUsingItem()) : null;
+		if (trident == HeldShape.TRIDENT || trident == HeldShape.TRIDENT_THROWING) {
+			TridentStance.Shown stance = TridentStance.at((player.tickCount + (double) partial) / 20, planting, trident);
+			pose = pose.blend(stance.body(), stands);
+			if (planting == HumanoidArm.LEFT) {
+				leftHeld = weighted(stance.held(), stands);
+			} else {
+				rightHeld = weighted(stance.held(), stands);
+			}
+		}
 		float ticks = Knockdown.ticks(player, partial);
 		GestureFrame gesture = ticks == Knockdown.STANDING ? actions.frame(player, partial) : null;
 		if (gesture != null) {
@@ -395,8 +421,8 @@ public final class PlayerAnimator {
 			double yaw = Math.clamp(state.yRot, -FARTHEST_TURN, FARTHEST_TURN) * (1 - lying);
 			state.setData(SwingTrail.KEY, trail(player, state, partial, pose, weight, pitch, yaw));
 			pose = gesture.over(pose, weight, still(partial), pitch, yaw);
-			leftHeld = actions.holds(HumanoidArm.LEFT) ? weighted(gesture.left(), weight) : null;
-			rightHeld = actions.holds(HumanoidArm.RIGHT) ? weighted(gesture.right(), weight) : null;
+			leftHeld = actions.holds(HumanoidArm.LEFT) ? taken(leftHeld, gesture.left(), weight) : leftHeld;
+			rightHeld = actions.holds(HumanoidArm.RIGHT) ? taken(rightHeld, gesture.right(), weight) : rightHeld;
 			if (gesture.through() > 0) {
 				Matrix4d spyglass = actions.lookThrough(player, gesture, pose, weight * gesture.through(), state.xRot, state.yRot);
 				state.heldOnHead.clear();
@@ -447,6 +473,11 @@ public final class PlayerAnimator {
 
 	private static Matrix4d weighted(@Nullable Matrix4d shift, double weight) {
 		return shift == null ? new Matrix4d() : GestureFrame.blend(null, shift, weight);
+	}
+
+	/** L'objet passe de la pose de repos au geste. */
+	private static Matrix4d taken(@Nullable Matrix4d resting, @Nullable Matrix4d shift, double weight) {
+		return resting == null ? weighted(shift, weight) : GestureFrame.blend(resting, shift, weight);
 	}
 
 	/** À quel point ses jambes sont libres de suivre un geste. */
