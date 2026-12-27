@@ -8,18 +8,14 @@ import com.geckolib.animation.RawAnimation;
 import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
-import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.Sculker;
+import com.norako.fracturia.dimension.sift.entity.SculkersSpawning;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
-import com.norako.fracturia.dimension.sift.entity.SiftersSpawning;
-import com.norako.fracturia.registry.FracturiaTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -42,8 +38,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -83,17 +77,6 @@ public final class Trapper extends Monster implements GeoEntity, Sculker {
 	private static final DustParticleOptions PINK_SPARK = new DustParticleOptions(0xFF7CCD, 1.0F);
 	private static final DustParticleOptions MINT_SPARK = new DustParticleOptions(0xAAFAE8, 1.0F);
 
-	/** Ses deux biomes : l'un en surface, l'autre sous terre. */
-	private static final Identifier SURFACE_HOME = Fracturia.id("humbler_huskland");
-	private static final Identifier CAVE_HOME = Fracturia.id("lullaby_cave");
-	/** Combien vivent au même endroit, au plus. */
-	private static final int MAX_NEARBY = 2;
-	/** Dans les biomes chauds, il est seul, et une seule tentative sur ce nombre réussit. */
-	private static final int RARE = 15;
-	/** Dans les autres grottes, il reste près du Sculk : jusqu'à cette distance, en blocs, à l'horizontale et à la verticale. */
-	private static final int SCULK_RANGE = 6;
-	private static final int SCULK_HEIGHT = 3;
-
 	private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
 	private static final RawAnimation IDLE_AGGRESSIVE = RawAnimation.begin().thenLoop("idle_aggressive");
 	private static final RawAnimation WALK = RawAnimation.begin().thenLoop("walk");
@@ -127,29 +110,7 @@ public final class Trapper extends Monster implements GeoEntity, Sculker {
 
 	public static boolean checkSpawnRules(EntityType<Trapper> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
 		return checkMobSpawnRules(type, level, reason, pos, random)
-			&& (reason != EntitySpawnReason.NATURAL || isAtHome(level, pos, random));
-	}
-
-	/** Chez lui en surface et dans sa grotte ; ailleurs sous terre, près du Sculk ; et très rarement dans les biomes chauds. */
-	private static boolean isAtHome(ServerLevelAccessor level, BlockPos pos, RandomSource random) {
-		Holder<Biome> biome = level.getBiome(pos);
-		int maxSurface = 0;
-		if (biome.is(SURFACE_HOME)) {
-			maxSurface = MAX_NEARBY;
-		} else if (biome.is(FracturiaTags.WARM_SIFT) && random.nextInt(RARE) == 0) {
-			maxSurface = 1;
-		}
-		return SiftersSpawning.canSettle(Trapper.class, level, pos, maxSurface, MAX_NEARBY)
-			&& (maxSurface > 0 || biome.is(CAVE_HOME) || isNearSculk(level, pos));
-	}
-
-	private static boolean isNearSculk(ServerLevelAccessor level, BlockPos pos) {
-		for (BlockPos near : BlockPos.betweenClosed(pos.offset(-SCULK_RANGE, -SCULK_HEIGHT, -SCULK_RANGE), pos.offset(SCULK_RANGE, SCULK_HEIGHT, SCULK_RANGE))) {
-			if (level.hasChunkAt(near) && level.getBlockState(near).is(Blocks.SCULK)) {
-				return true;
-			}
-		}
-		return false;
+			&& (reason != EntitySpawnReason.NATURAL || SculkersSpawning.isAtHome(Trapper.class, level, pos, random));
 	}
 
 	/** Les monstres fuient la lumière, or le Sift est toujours éclairé : lui s'y plaît partout. */

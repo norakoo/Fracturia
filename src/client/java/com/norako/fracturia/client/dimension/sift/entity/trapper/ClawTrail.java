@@ -7,8 +7,8 @@ import org.joml.Vector3f;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/** Par où sont passées les trois griffes d'une main, pour dessiner la lumière qu'elles laissent. */
-final class ClawTrail {
+/** Par où sont passées les griffes d'une main, pour dessiner la lumière qu'elles laissent. */
+public final class ClawTrail {
 	/** Durée de vie de la traînée, en ticks. */
 	private static final float LIFE = 2.6F;
 	private static final float THIN = 0.03F;
@@ -19,8 +19,19 @@ final class ClawTrail {
 	}
 
 	private final Deque<Mark> marks = new ArrayDeque<>();
+	private final int oldColor;
+	private final int freshColor;
 
-	void record(float time, Vector3f[] tips) {
+	ClawTrail() {
+		this(TrapperColors.VIVID, TrapperColors.PALE);
+	}
+
+	public ClawTrail(int oldColor, int freshColor) {
+		this.oldColor = oldColor;
+		this.freshColor = freshColor;
+	}
+
+	public void record(float time, Vector3f[] tips) {
 		if (!marks.isEmpty() && time < marks.getLast().time) {
 			marks.clear();
 		}
@@ -34,14 +45,14 @@ final class ClawTrail {
 		}
 	}
 
-	/** La traînée est large et pâle près de la griffe, fine et rose au bout. */
-	void draw(LightShapes light, float time) {
+	/** La traînée est large et pâle près de la griffe, fine et vive au bout. */
+	public void draw(LightShapes light, float time) {
 		forget(time);
 		Mark before = null;
 		for (Mark mark : marks) {
 			if (before != null) {
 				float fresh = 1.0F - (time - (before.time + mark.time) / 2.0F) / LIFE;
-				int color = ARGB.srgbLerp(fresh * fresh, ARGB.opaque(TrapperColors.VIVID), ARGB.opaque(TrapperColors.PALE));
+				int color = ARGB.srgbLerp(fresh * fresh, ARGB.opaque(oldColor), ARGB.opaque(freshColor));
 				for (int claw = 0; claw < mark.tips.length; claw++) {
 					light.rod(true, before.tips[claw], mark.tips[claw], THIN + (WIDE - THIN) * fresh, color, 0.95F * fresh);
 				}

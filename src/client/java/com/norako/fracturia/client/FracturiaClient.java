@@ -19,6 +19,8 @@ import com.norako.fracturia.client.dimension.sift.entity.humbler_imago.SporeBrea
 import com.norako.fracturia.client.dimension.sift.entity.humbler_mite.HumblerMiteRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_mite.SporeCloudRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.humbler_nymph.HumblerNymphRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.hunter.HunterRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.hunter.SoulWaveRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.nester.NesterRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.PollinatorRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedGlobeRenderer;
@@ -111,6 +113,8 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.TRAPPER, TrapperRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.MAGIC_PILLAR, MagicPillarRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.TRAPPER_AFTERIMAGE, TrapperAfterimageRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.HUNTER, HunterRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SOUL_WAVE, SoulWaveRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 

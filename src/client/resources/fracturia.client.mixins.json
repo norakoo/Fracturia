@@ -75,6 +75,7 @@
 		"sift.KnockdownLookMixin",
 		"sift.SiftVoidDarknessMixin",
 		"sift.SiftWardenAnimationsMixin",
+		"sift.SoulBoundInputMixin",
 		"sift.WardenQuakeMixin",
 		"sift.WardenRendererMixin",
 		"theme.ThemeGraphicsMixin",

@@ -104,6 +104,12 @@ public final class FracturiaAttachments {
 		builder -> builder.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
 	);
 
+	/** Jusqu'à quand la chaîne d'un Hunter retient cette créature (non sauvegardé). Envoyé aux joueurs : un joueur lié ne marche plus. */
+	public static final AttachmentType<Long> SOUL_BOUND_UNTIL = AttachmentRegistry.create(
+		Fracturia.id("soul_bound_until"),
+		builder -> builder.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
+	);
+
 	private FracturiaAttachments() {
 	}
 

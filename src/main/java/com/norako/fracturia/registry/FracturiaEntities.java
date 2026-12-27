@@ -19,6 +19,8 @@ import com.norako.fracturia.dimension.sift.entity.humbler_imago.SporeBreath;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.HumblerMite;
 import com.norako.fracturia.dimension.sift.entity.humbler_mite.SporeCloud;
 import com.norako.fracturia.dimension.sift.entity.humbler_nymph.HumblerNymph;
+import com.norako.fracturia.dimension.sift.entity.hunter.Hunter;
+import com.norako.fracturia.dimension.sift.entity.hunter.SoulWave;
 import com.norako.fracturia.dimension.sift.entity.nester.Nester;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
@@ -231,6 +233,16 @@ public final class FracturiaEntities {
 		EntityType.Builder.<TrapperAfterimage>of(TrapperAfterimage::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(0.8f, 1.8f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Le deuxième Sculker : il attrape sa cible avec une chaîne magique, puis lui bondit dessus. */
+	public static final EntityType<Hunter> HUNTER = register(
+		"hunter",
+		EntityType.Builder.of(Hunter::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.9f, 2.1f).eyeHeight(1.6f).clientTrackingRange(8).updateInterval(1)
+	);
+	public static final EntityType<SoulWave> SOUL_WAVE = register(
+		"soul_wave",
+		EntityType.Builder.<SoulWave>of(SoulWave::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(1.0f, 0.5f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -297,5 +309,7 @@ public final class FracturiaEntities {
 		FabricDefaultAttributeRegistry.register(CARAPACE_TURRET, CarapaceTurret.createAttributes());
 		FabricDefaultAttributeRegistry.register(TRAPPER, Trapper.createAttributes());
 		SpawnPlacements.register(TRAPPER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Trapper::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(HUNTER, Hunter.createAttributes());
+		SpawnPlacements.register(HUNTER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Hunter::checkSpawnRules);
 	}
 }

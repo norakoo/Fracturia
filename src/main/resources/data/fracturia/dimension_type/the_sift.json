@@ -88,6 +88,11 @@
 						"type": "fracturia:trapper",
 						"count": 1,
 						"weight": 50
+					},
+					{
+						"type": "fracturia:hunter",
+						"count": 1,
+						"weight": 50
 					}
 				]
 			}
