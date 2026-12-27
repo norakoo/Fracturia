@@ -28,6 +28,9 @@ import com.norako.fracturia.dimension.sift.entity.sentinel.Sentinel;
 import com.norako.fracturia.dimension.sift.entity.sentinel.SentinelDart;
 import com.norako.fracturia.dimension.sift.entity.sprout.Sprout;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
+import com.norako.fracturia.dimension.sift.entity.trapper.MagicPillar;
+import com.norako.fracturia.dimension.sift.entity.trapper.Trapper;
+import com.norako.fracturia.dimension.sift.entity.trapper.TrapperAfterimage;
 import com.norako.fracturia.dimension.sift.entity.warden.SiftWarden;
 import com.norako.fracturia.entity.boss.test.TestBoss;
 import com.norako.fracturia.entity.projectile.CorruptedWeb;
@@ -214,6 +217,20 @@ public final class FracturiaEntities {
 		EntityType.Builder.<SporeBreath>of(SporeBreath::new, MobCategory.MISC).noLootTable().fireImmune().sized(1.0f, 1.0f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Le premier Sculker : rapide, il enferme sa cible entre des piliers et file dès qu'il a griffé. */
+	public static final EntityType<Trapper> TRAPPER = register(
+		"trapper",
+		EntityType.Builder.of(Trapper::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.8f, 1.8f).eyeHeight(1.35f).clientTrackingRange(8).updateInterval(1)
+	);
+	public static final EntityType<MagicPillar> MAGIC_PILLAR = register(
+		"magic_pillar",
+		EntityType.Builder.<MagicPillar>of(MagicPillar::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(MagicPillar.WIDTH, MagicPillar.HEIGHT).clientTrackingRange(6).updateInterval(20)
+	);
+	public static final EntityType<TrapperAfterimage> TRAPPER_AFTERIMAGE = register(
+		"trapper_afterimage",
+		EntityType.Builder.<TrapperAfterimage>of(TrapperAfterimage::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(0.8f, 1.8f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -278,5 +295,7 @@ public final class FracturiaEntities {
 		FabricDefaultAttributeRegistry.register(HUMBLER_BURROWER, HumblerBurrower.createAttributes());
 		FabricDefaultAttributeRegistry.register(HUMBLER_IMAGO, HumblerImago.createAttributes());
 		FabricDefaultAttributeRegistry.register(CARAPACE_TURRET, CarapaceTurret.createAttributes());
+		FabricDefaultAttributeRegistry.register(TRAPPER, Trapper.createAttributes());
+		SpawnPlacements.register(TRAPPER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Trapper::checkSpawnRules);
 	}
 }

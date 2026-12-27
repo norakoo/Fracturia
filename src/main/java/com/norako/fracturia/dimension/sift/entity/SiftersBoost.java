@@ -34,7 +34,7 @@ public final class SiftersBoost {
 
 	/** Vrai pour les Sifters, et pas pour les autres familles du Sift : elles ne profitent d'aucun renfort. */
 	public static boolean isSifter(Entity entity) {
-		return entity instanceof SiftCreature && !(entity instanceof Humbler);
+		return entity instanceof SiftCreature && !(entity instanceof Humbler) && !(entity instanceof Sculker);
 	}
 
 	public static boolean isLinked(Entity sifter) {

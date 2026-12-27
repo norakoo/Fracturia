@@ -55,9 +55,9 @@ public final class SiftersSpawning {
 		return level.getEntitiesOfClass(species, around, mob -> isCave(level, mob.blockPosition()) == cave).size() < room;
 	}
 
-	/** Vrai pour ceux qui vivent en plus de la limite du jeu. Les Fredonneurs en font tous partie : ils ne prennent la place d'aucun Sifter. */
+	/** Vrai pour ceux qui vivent en plus de la limite du jeu. Les Fredonneurs et les Sculkers en font tous partie : ils ne prennent la place d'aucun Sifter. */
 	public static boolean isExtra(Mob mob) {
-		return mob instanceof Humbler || mob instanceof SiftCreature && mob.getId() % EXTRA_EVERY == 0;
+		return mob instanceof Humbler || mob instanceof Sculker || mob instanceof SiftCreature && mob.getId() % EXTRA_EVERY == 0;
 	}
 
 	private static boolean isCave(ServerLevelAccessor level, BlockPos pos) {

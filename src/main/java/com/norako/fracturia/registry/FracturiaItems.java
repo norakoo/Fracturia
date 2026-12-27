@@ -53,6 +53,7 @@ public final class FracturiaItems {
 	public static final Item HUMBLER_NYMPH_SPAWN_EGG = register("humbler_nymph_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HUMBLER_NYMPH));
 	public static final Item HUMBLER_BURROWER_SPAWN_EGG = register("humbler_burrower_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HUMBLER_BURROWER));
 	public static final Item HUMBLER_IMAGO_SPAWN_EGG = register("humbler_imago_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.HUMBLER_IMAGO));
+	public static final Item TRAPPER_SPAWN_EGG = register("trapper_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.TRAPPER));
 
 	public static final Item SOULWILLOW_BOAT = register("soulwillow_boat",
 		properties -> new BoatItem(FracturiaEntities.SOULWILLOW_BOAT, properties), boat());

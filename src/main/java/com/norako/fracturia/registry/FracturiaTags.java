@@ -18,6 +18,8 @@ public final class FracturiaTags {
 	public static final TagKey<Block> SCULK_SPREADS_ON = block("sculk_spreads_on");
 	/** Les biomes où les Seedlings sont les plus nombreux. */
 	public static final TagKey<Biome> SEEDLING_HOMES = biome("seedling_homes");
+	/** Les quatre biomes chauds : les Sculkers y sont très rares. */
+	public static final TagKey<Biome> WARM_SIFT = biome("warm_sift");
 
 	private FracturiaTags() {
 	}
