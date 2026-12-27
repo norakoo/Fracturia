@@ -30,6 +30,9 @@ final class PlayerDust {
 	/** La masse tombe devant lui, en blocs. */
 	private static final double SMASH_AHEAD = 1.2;
 	private static final double REACH = 4.5;
+	/** Où il plante son trident, en blocs. */
+	private static final double TRIDENT_ASIDE = 0.55;
+	private static final double TRIDENT_AHEAD = 0.27;
 
 	private PlayerDust() {
 	}
@@ -63,6 +66,14 @@ final class PlayerDust {
 		}
 		puff(player, ground.getLocation(), 34, 0.35, 0.22, 1.15F);
 		chips(player.level(), player.level().getBlockState(ground.getBlockPos()), ground.getLocation(), new Vec3(0, 1, 0), 30, 0.45);
+	}
+
+	/** Le bout de son trident frappe le sol, à côté de lui. */
+	static void plant(Player player, boolean left) {
+		double body = Math.toRadians(player.yBodyRot);
+		double side = left ? TRIDENT_ASIDE : -TRIDENT_ASIDE;
+		Vec3 at = player.position().add(-Math.sin(body) * TRIDENT_AHEAD + Math.cos(body) * side, 0, Math.cos(body) * TRIDENT_AHEAD + Math.sin(body) * side);
+		puff(player, at, 7, 0.08, 0.06, 0.5F);
 	}
 
 	/** Son outil touche un bloc. */

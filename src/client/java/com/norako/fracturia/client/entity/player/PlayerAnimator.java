@@ -122,6 +122,9 @@ public final class PlayerAnimator {
 	private final Smooth planted = new Smooth();
 	/** La main du trident planté au sol. */
 	private HumanoidArm planting = HumanoidArm.RIGHT;
+	/** Depuis quand il a sorti son trident, en secondes. */
+	private final Smooth drawing = new Smooth();
+	private boolean armed;
 	private double lastSpeed;
 	private final PlayerActions actions = new PlayerActions();
 	private final HandMotion motion = new HandMotion();
@@ -231,15 +234,28 @@ public final class PlayerAnimator {
 		busy(rightBusy, player, HumanoidArm.RIGHT);
 	}
 
-	/** Dès qu'il s'arrête, il plante son trident ; au premier pas ou au premier geste, il le reprend. */
+	/** Il sort son trident et le fait tourner, puis le plante dès qu'il s'arrête ; au premier pas ou au premier geste, il le reprend. */
 	private void plant(Player player) {
 		HumanoidArm arm = TridentStance.holding(player);
-		boolean stands = arm != null && moving.now < 0.3 && crouching.now == 0 && airborne.now == 0 && landing.now == 0 && player.onGround() && !player.isInWater()
-			&& !player.isPassenger() && !player.isVisuallySwimming() && actions.idle() && !player.isUsingItem();
-		if (stands && planted.now == 0) {
+		boolean free = arm != null && crouching.now == 0 && airborne.now == 0 && player.onGround() && !player.isInWater() && !player.isPassenger()
+			&& !player.isVisuallySwimming() && actions.idle() && !player.isUsingItem();
+		if (free && !armed && !arriving) {
+			drawing.set(0);
+			planted.set(0);
+		} else {
+			boolean slams = drawing.now < TridentStance.SLAM && drawing.now + 0.05 >= TridentStance.SLAM;
+			drawing.next(Math.min(TridentStance.DRAWN, drawing.now + 0.05));
+			if (slams && free && raisesDust(player)) {
+				PlayerDust.plant(player, planting == HumanoidArm.LEFT);
+			}
+		}
+		armed = arm != null;
+		boolean draws = free && drawing.now < TridentStance.DRAWN;
+		if (free && planted.now == 0) {
 			planting = arm;
 		}
-		planted.approach(stands && arm == planting ? 1 : 0, stands ? 0.1 : 0.25);
+		boolean stands = free && arm == planting && (draws || moving.now < 0.3 && landing.now == 0);
+		planted.approach(stands ? 1 : 0, draws && drawing.now < TridentStance.SLAM ? 0.34 : stands || arm == null ? 0.1 : 0.2);
 	}
 
 	private void busy(Smooth busy, Player player, HumanoidArm arm) {
@@ -402,19 +418,25 @@ public final class PlayerAnimator {
 		float gaze = (float) (1 - lying(player, partial));
 		Matrix4d leftHeld = null;
 		Matrix4d rightHeld = null;
+		float ticks = Knockdown.ticks(player, partial);
+		GestureFrame gesture = ticks == Knockdown.STANDING ? actions.frame(player, partial) : null;
 		double stands = smooth(planted.at(partial), 0, 1);
-		HeldShape trident = stands > 0 ? HeldShape.of(player.getItemHeldByArm(planting), player.isUsingItem()) : null;
-		if (trident == HeldShape.TRIDENT || trident == HeldShape.TRIDENT_THROWING) {
-			TridentStance.Shown stance = TridentStance.at((player.tickCount + (double) partial) / 20, planting, trident);
-			pose = pose.blend(stance.body(), stands);
-			if (planting == HumanoidArm.LEFT) {
+		if (stands > 0) {
+			HeldShape held = HeldShape.of(player.getItemHeldByArm(planting), player.isUsingItem());
+			// Il a changé d'objet : son corps revient en douceur, et l'objet suit simplement son bras.
+			boolean trident = held == HeldShape.TRIDENT || held == HeldShape.TRIDENT_THROWING;
+			double time = (player.tickCount + (double) partial) / 20;
+			TridentStance.Shown stance = TridentStance.at(time, drawing.at(partial), planting, trident ? held : HeldShape.TRIDENT);
+			pose = pose.blend(stance.body().legsFrom(pose, smooth(moving.at(partial), 0, 1)), stands);
+			if (trident && stands == 1 && moving.at(partial) == 0 && gesture == null) {
+				state.setData(SwingTrail.KEY, TridentStance.trail(time, drawing.at(partial), planting, PlayerRig.ground(state.isCrouching)));
+			}
+			if (trident && planting == HumanoidArm.LEFT) {
 				leftHeld = weighted(stance.held(), stands);
-			} else {
+			} else if (trident) {
 				rightHeld = weighted(stance.held(), stands);
 			}
 		}
-		float ticks = Knockdown.ticks(player, partial);
-		GestureFrame gesture = ticks == Knockdown.STANDING ? actions.frame(player, partial) : null;
 		if (gesture != null) {
 			double weight = Curve.smooth(actions.weight(partial), 0, 1);
 			double pitch = state.xRot * (1 - lying);

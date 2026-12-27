@@ -87,6 +87,21 @@ final class PlayerPose {
 		return this;
 	}
 
+	/** Ses jambes viennent plus ou moins d'une autre pose, de 0 à 1. */
+	PlayerPose legsFrom(PlayerPose walking, double amount) {
+		if (amount <= 0) {
+			return this;
+		}
+		PlayerPose pose = copy();
+		Quaterniond chest = facing(PlayerJoint.CHEST);
+		Quaterniond head = facing(PlayerJoint.HEAD);
+		for (PlayerJoint joint : new PlayerJoint[] {PlayerJoint.HIPS, PlayerJoint.LEFT_LEG, PlayerJoint.RIGHT_LEG, PlayerJoint.LEFT_SHIN, PlayerJoint.RIGHT_SHIN}) {
+			pose.get(joint).slerp(walking.get(joint), amount);
+		}
+		pose.hips.lerp(walking.hips, amount);
+		return pose.face(PlayerJoint.CHEST, chest).face(PlayerJoint.HEAD, head);
+	}
+
 	/** Vers où est tournée cette articulation, tout le corps compris. */
 	Quaterniond facing(PlayerJoint joint) {
 		return joint.parent == null ? new Quaterniond(get(joint)) : facing(joint.parent).mul(get(joint));
