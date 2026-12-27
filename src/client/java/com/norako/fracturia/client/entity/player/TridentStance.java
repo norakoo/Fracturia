@@ -20,10 +20,10 @@ import org.jspecify.annotations.Nullable;
 final class TridentStance {
 	/** Instants de la sortie, en secondes : le pied touche le manche, le dernier tour finit, le trident frappe le sol, il tient sa pose. */
 	private static final double KICK = 0.26;
-	private static final double SPUN = 1.1;
-	static final double SLAM = 1.24;
-	static final double DRAWN = 1.6;
-	private static final double TURNS = 3;
+	private static final double SPUN = 0.96;
+	static final double SLAM = 1.1;
+	static final double DRAWN = 1.46;
+	private static final double TURNS = 2;
 
 	/** Du bout du manche à l'endroit que le jeu met dans sa main, en pixels. */
 	private static final double SHAFT = 14;
@@ -71,19 +71,19 @@ final class TridentStance {
 		double slow = wave(time, 7.2);
 		double kick = smooth(draw, 0.08, KICK) * (1 - smooth(draw, 0.36, 0.72));
 		double windup = smooth(draw, 0, 0.13) * (1 - smooth(draw, 0.13, KICK));
-		double spin = smooth(draw, 0.2, 0.4) * (1 - smooth(draw, 0.95, SLAM));
+		double spin = smooth(draw, 0.2, 0.4) * (1 - smooth(draw, SPUN - 0.15, SLAM));
 		double slam = smooth(draw, SPUN, SLAM) * (1 - smooth(draw, SLAM, DRAWN));
-		// Il accompagne chaque tour de tout son corps, de moins en moins.
+		// Il accompagne chaque tour d'un léger balancement, de moins en moins.
 		double sway = spin * Math.sin(2 * Math.PI * TURNS * turned(draw));
 		double bounce = spin * Math.cos(2 * Math.PI * TURNS * turned(draw));
-		PlayerPose pose = new PlayerPose().moveHips(0.3 + 0.45 * slow + 1.5 * (kick + windup) + 0.5 * sway, 0.4 - 0.12 * breath + 0.35 * kick + 0.5 * windup + 0.3 * bounce + 1.7 * slam, 0.3 + 0.9 * kick - 0.9 * windup - 0.3 * bounce)
-			.turn(PlayerJoint.HIPS, -2 - 11 * kick + 8 * windup + 2 * bounce + 5 * slam, 30 - 26 * kick + 10 * windup - 9 * spin + 4 * sway, slow + 1.5 * sway)
-			.turn(PlayerJoint.CHEST, -4 - 2.8 * breath + 6 * kick + 3 * bounce + 13 * slam, 16 + 1.6 * slow - 4 * spin + 7 * sway - 6 * slam, -1.4 * slow - 4 * spin - 2.5 * sway)
-			.aimHead(-3 - 1.3 * drift + 15 * windup + 11 * kick + 2.5 * bounce + 11 * slam, 1.5 * slow + 18 * Math.max(kick, windup) + 5 * spin, 2.5 * sway)
+		PlayerPose pose = new PlayerPose().moveHips(0.3 + 0.45 * slow + 1.3 * (kick + windup) + 0.3 * sway, 0.4 - 0.12 * breath + 0.35 * kick + 0.5 * windup + 0.3 * bounce + 1.7 * slam, 0.3 + 0.9 * kick - 0.9 * windup - 0.3 * bounce)
+			.turn(PlayerJoint.HIPS, -2 - 11 * kick + 8 * windup + 2 * bounce + 5 * slam, 30 - 12 * kick + 4 * windup - 4 * spin, slow + sway)
+			.turn(PlayerJoint.CHEST, -4 - 2.8 * breath + 6 * kick + 3 * bounce + 13 * slam, 16 + slow - 2 * spin + 1.5 * sway - 2 * slam, -1.4 * slow - 3 * spin - 1.5 * sway)
+			.aimHead(-3 - 1.3 * drift + 15 * windup + 11 * kick + 2.5 * bounce + 11 * slam, slow + 12 * Math.max(kick, windup), sway)
 			.foot(true, 2.8, -3.8, 0, -6, 0);
 		double[] foot = FOOT.at(draw);
 		pose.foot(false, foot[0], foot[1], foot[2], foot[3], 0);
-		pose.arm(true, -13 + 2.5 * drift - 24 * kick + 14 * windup - 7 * bounce + 8 * slam, 15 + 2.5 * breath + 30 * spin + 5 * sway + 8 * slam, 26 + 3.5 * drift + 18 * spin + 6 * bounce, 0);
+		pose.arm(true, -13 + 2.5 * drift - 24 * kick + 14 * windup - 7 * bounce + 8 * slam, 15 + 2.5 * breath + 24 * spin + 2 * sway + 8 * slam, 26 + 3.5 * drift + 15 * spin + 4 * bounce, 0);
 
 		pose.reach(false, new Vector3d(RESTING).lerp(SPINNING, spin), ELBOW);
 		Vector3d hand = pose.place()[PlayerJoint.RIGHT_FOREARM.ordinal()].transformPosition(new Vector3d(PALM));
