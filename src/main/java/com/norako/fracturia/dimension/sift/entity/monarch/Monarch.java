@@ -41,7 +41,9 @@ public final class Monarch extends MonarchBody {
 
 	private static final int SCREAM = 19;
 	private static final int FIRST_SUMMON = 200;
-	private static final int SUMMON_INTERVAL = 500;
+	/** Temps de répit après la mort du dernier Sculker appelé, avant qu'il puisse en appeler d'autres : une minute. */
+	private static final int SUMMON_REST = 1200;
+	private static final int SUMMON_CHECK = 10;
 
 	/** Le reflet se détache à ce tick de l'action. */
 	private static final int SEPARATION = 20;
@@ -148,6 +150,9 @@ public final class Monarch extends MonarchBody {
 			wounded = false;
 			nextEcho = 0;
 		}
+		if (tickCount % SUMMON_CHECK == 0 && !MonarchSummons.canCall(this)) {
+			nextSummon = tickCount + SUMMON_REST;
+		}
 		if (action() != MonarchAction.NONE || !onGround()) {
 			return;
 		}
@@ -158,7 +163,7 @@ public final class Monarch extends MonarchBody {
 			begin(MonarchAction.ECHO);
 			playSound(SoundEvents.ILLUSIONER_PREPARE_MIRROR, 4.0F, 0.6F);
 		} else if (tickCount >= nextSummon && MonarchSummons.canCall(this)) {
-			nextSummon = tickCount + SUMMON_INTERVAL;
+			nextSummon = tickCount + SUMMON_REST;
 			begin(MonarchAction.SUMMON);
 		}
 	}
