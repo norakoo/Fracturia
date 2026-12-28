@@ -98,6 +98,11 @@
 						"type": "fracturia:scavenger",
 						"count": 1,
 						"weight": 50
+					},
+					{
+						"type": "fracturia:stalker",
+						"count": 1,
+						"weight": 50
 					}
 				]
 			}

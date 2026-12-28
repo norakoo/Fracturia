@@ -8,7 +8,7 @@ import java.util.EnumSet;
 
 /** Il court sur sa cible, lance sa chaîne quand elle est loin et bondit dès qu'elle est à portée. Collé à elle, il lance son onde. */
 final class HunterAttackGoal extends Goal {
-	private static final double CHARGE_SPEED = 1.7;
+	private static final double CHARGE_SPEED = 1.59;
 	private static final double PROWL_SPEED = 1.3;
 
 	/** Distances de la chaîne, en blocs, et temps entre deux, en ticks. */

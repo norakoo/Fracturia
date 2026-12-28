@@ -34,6 +34,8 @@ import com.norako.fracturia.client.dimension.sift.entity.sentinel.SentinelDartRe
 import com.norako.fracturia.client.dimension.sift.entity.sentinel.SentinelRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.sprout.SproutRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.soul.WanderingSoulRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.stalker.StalkerAfterimageRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.stalker.StalkerRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.trapper.MagicPillarRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.trapper.TrapperAfterimageRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.trapper.TrapperRenderer;
@@ -123,6 +125,8 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.SCAVENGER_AFTERIMAGE, ScavengerAfterimageRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SOUL_PROJECTILE, SoulProjectileRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SOULSICKNESS_POOL, SoulsicknessPoolRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.STALKER, StalkerRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.STALKER_AFTERIMAGE, StalkerAfterimageRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 

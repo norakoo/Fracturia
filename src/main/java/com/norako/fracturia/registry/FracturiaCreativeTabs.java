@@ -76,6 +76,7 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.TRAPPER_SPAWN_EGG);
 				output.accept(FracturiaItems.HUNTER_SPAWN_EGG);
 				output.accept(FracturiaItems.SCAVENGER_SPAWN_EGG);
+				output.accept(FracturiaItems.STALKER_SPAWN_EGG);
 				output.accept(FracturiaBlocks.SOULWILLOW_LOG);
 				output.accept(FracturiaBlocks.SOULWILLOW_WOOD);
 				output.accept(FracturiaBlocks.STRIPPED_SOULWILLOW_LOG);

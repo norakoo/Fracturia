@@ -34,6 +34,8 @@ import com.norako.fracturia.dimension.sift.entity.sentinel.Sentinel;
 import com.norako.fracturia.dimension.sift.entity.sentinel.SentinelDart;
 import com.norako.fracturia.dimension.sift.entity.sprout.Sprout;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
+import com.norako.fracturia.dimension.sift.entity.stalker.Stalker;
+import com.norako.fracturia.dimension.sift.entity.stalker.StalkerAfterimage;
 import com.norako.fracturia.dimension.sift.entity.trapper.MagicPillar;
 import com.norako.fracturia.dimension.sift.entity.trapper.Trapper;
 import com.norako.fracturia.dimension.sift.entity.trapper.TrapperAfterimage;
@@ -265,6 +267,16 @@ public final class FracturiaEntities {
 		EntityType.Builder.<ScavengerAfterimage>of(ScavengerAfterimage::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(1.2f, 1.75f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Le quatrième Sculker, et le plus rapide : de longues griffes, et une course qui laisse des images spectrales. */
+	public static final EntityType<Stalker> STALKER = register(
+		"stalker",
+		EntityType.Builder.of(Stalker::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(0.9f, 2.25f).eyeHeight(1.95f).clientTrackingRange(8).updateInterval(1)
+	);
+	public static final EntityType<StalkerAfterimage> STALKER_AFTERIMAGE = register(
+		"stalker_afterimage",
+		EntityType.Builder.<StalkerAfterimage>of(StalkerAfterimage::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(0.9f, 2.25f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -335,5 +347,7 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(HUNTER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Hunter::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(SCAVENGER, Scavenger.createAttributes());
 		SpawnPlacements.register(SCAVENGER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Scavenger::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(STALKER, Stalker.createAttributes());
+		SpawnPlacements.register(STALKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Stalker::checkSpawnRules);
 	}
 }
