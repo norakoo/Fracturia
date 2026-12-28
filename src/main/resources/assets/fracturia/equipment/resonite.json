@@ -1,0 +1,19 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "fracturia:resonite"
+			}
+		],
+		"humanoid_baby": [
+			{
+				"texture": "fracturia:resonite"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "fracturia:resonite"
+			}
+		]
+	}
+}

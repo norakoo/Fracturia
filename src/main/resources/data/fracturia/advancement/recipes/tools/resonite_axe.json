@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_resonite": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "#fracturia:resonite_equipment_materials"
+					}
+				]
+			}
+		},
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "fracturia:resonite_axe"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_resonite"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"fracturia:resonite_axe"
+		]
+	}
+}

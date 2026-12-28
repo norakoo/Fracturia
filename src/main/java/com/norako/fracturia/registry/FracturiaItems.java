@@ -1,6 +1,7 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.dimension.sift.item.ResoniteEquipment;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -38,6 +40,21 @@ public final class FracturiaItems {
 	/** La Résonite, le métal courant du Sift : brute dans le minerai, puis fondue en lingot. */
 	public static final Item RAW_RESONITE = register("raw_resonite", Item::new, new Item.Properties());
 	public static final Item RESONITE_INGOT = register("resonite_ingot", Item::new, new Item.Properties());
+
+	/** L'équipement en Résonite, au niveau du diamant. */
+	public static final Item RESONITE_SWORD = register("resonite_sword", Item::new, new Item.Properties().sword(ResoniteEquipment.TOOLS, 3.0F, -2.4F));
+	public static final Item RESONITE_SPEAR = register("resonite_spear", Item::new,
+		new Item.Properties().spear(ResoniteEquipment.TOOLS, 1.05F, 1.075F, 0.5F, 3.0F, 10.0F, 6.5F, 5.1F, 10.0F, 4.6F));
+	public static final Item RESONITE_AXE = register("resonite_axe", Item::new, new Item.Properties().axe(ResoniteEquipment.TOOLS, 5.0F, -3.0F));
+	public static final Item RESONITE_PICKAXE = register("resonite_pickaxe", Item::new, new Item.Properties().pickaxe(ResoniteEquipment.TOOLS, 1.0F, -2.8F));
+	public static final Item RESONITE_SHOVEL = register("resonite_shovel", Item::new, new Item.Properties().shovel(ResoniteEquipment.TOOLS, 1.5F, -3.0F));
+	public static final Item RESONITE_HOE = register("resonite_hoe", Item::new, new Item.Properties().hoe(ResoniteEquipment.TOOLS, -3.0F, 0.0F));
+	public static final Item RESONITE_HELMET = register("resonite_helmet", Item::new, new Item.Properties().humanoidArmor(ResoniteEquipment.ARMOR, ArmorType.HELMET));
+	public static final Item RESONITE_CHESTPLATE = register("resonite_chestplate", Item::new,
+		new Item.Properties().humanoidArmor(ResoniteEquipment.ARMOR, ArmorType.CHESTPLATE));
+	public static final Item RESONITE_LEGGINGS = register("resonite_leggings", Item::new,
+		new Item.Properties().humanoidArmor(ResoniteEquipment.ARMOR, ArmorType.LEGGINGS));
+	public static final Item RESONITE_BOOTS = register("resonite_boots", Item::new, new Item.Properties().humanoidArmor(ResoniteEquipment.ARMOR, ArmorType.BOOTS));
 
 	public static final Item ICHOR_BUCKET = register("ichor_bucket", properties -> new BucketItem(FracturiaFluids.ICHOR, properties),
 		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));

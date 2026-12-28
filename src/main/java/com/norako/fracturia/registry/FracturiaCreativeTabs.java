@@ -56,6 +56,16 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.MYCELITE_RESONITE_ORE);
 				output.accept(FracturiaItems.RAW_RESONITE);
 				output.accept(FracturiaItems.RESONITE_INGOT);
+				output.accept(FracturiaItems.RESONITE_SWORD);
+				output.accept(FracturiaItems.RESONITE_SPEAR);
+				output.accept(FracturiaItems.RESONITE_AXE);
+				output.accept(FracturiaItems.RESONITE_PICKAXE);
+				output.accept(FracturiaItems.RESONITE_SHOVEL);
+				output.accept(FracturiaItems.RESONITE_HOE);
+				output.accept(FracturiaItems.RESONITE_HELMET);
+				output.accept(FracturiaItems.RESONITE_CHESTPLATE);
+				output.accept(FracturiaItems.RESONITE_LEGGINGS);
+				output.accept(FracturiaItems.RESONITE_BOOTS);
 				output.accept(FracturiaBlocks.ECHORITE_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.SOMNOLITH_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.TIDESTONE_SIFTITE_ORE);

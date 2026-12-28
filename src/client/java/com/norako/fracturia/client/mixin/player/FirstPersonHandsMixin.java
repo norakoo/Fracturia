@@ -1,6 +1,7 @@
 package com.norako.fracturia.client.mixin.player;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.norako.fracturia.client.dimension.sift.item.SiftiteSense;
 import com.norako.fracturia.client.entity.player.FirstPersonHands;
 import net.minecraft.client.renderer.FirstPersonHandsAndItemsRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -31,6 +32,7 @@ abstract class FirstPersonHandsMixin {
 		at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V", ordinal = 0, shift = At.Shift.AFTER))
 	private void fracturia$move(PlayerRenderState player, FirstPersonHandsAndItemsRenderState state, float partialTicks, float xRot, InteractionHand hand, float attack,
 		ItemStack item, float lowered, PoseStack poseStack, SubmitNodeCollector collector, int light, CallbackInfo info) {
+		SiftiteSense.shake(poseStack, item, partialTicks);
 		AvatarRenderState avatar = player.avatarRenderState;
 		FirstPersonHands hands = avatar == null ? null : avatar.getData(FirstPersonHands.KEY);
 		if (hands == null) {

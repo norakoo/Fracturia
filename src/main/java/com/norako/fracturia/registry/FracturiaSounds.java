@@ -35,6 +35,9 @@ public final class FracturiaSounds {
 		.mapToObj(note -> register("block.sift.note" + note))
 		.toList();
 
+	/** La pioche en Résonite près d'un filon de Siftite. */
+	public static final SoundEvent RESONITE_HUM = register("item.resonite.hum");
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====

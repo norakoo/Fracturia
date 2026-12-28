@@ -47,6 +47,8 @@ import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.dimension.sift.hud.SoulLantern;
 import com.norako.fracturia.client.dimension.sift.hud.TideBanner;
 import com.norako.fracturia.client.dimension.sift.ichor.IchorRenderer;
+import com.norako.fracturia.client.dimension.sift.item.SiftArmorLayer;
+import com.norako.fracturia.client.dimension.sift.item.SiftiteSense;
 import com.norako.fracturia.client.dimension.sift.knockdown.KnockdownOverlay;
 import com.norako.fracturia.client.dimension.sift.knockdown.KnockdownView;
 import com.norako.fracturia.client.dimension.sift.particle.SiftMoteParticle;
@@ -86,6 +88,8 @@ public final class FracturiaClient implements ClientModInitializer {
 		ScreamOverlay.register();
 		SiftSky.register();
 		SoulLantern.register();
+		SiftiteSense.register();
+		SiftArmorLayer.register();
 		TideBanner.register();
 		MonarchBanner.register();
 		IchorRenderer.register();
