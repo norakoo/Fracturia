@@ -21,6 +21,9 @@ import com.norako.fracturia.dimension.sift.entity.humbler_mite.SporeCloud;
 import com.norako.fracturia.dimension.sift.entity.humbler_nymph.HumblerNymph;
 import com.norako.fracturia.dimension.sift.entity.hunter.Hunter;
 import com.norako.fracturia.dimension.sift.entity.hunter.SoulWave;
+import com.norako.fracturia.dimension.sift.entity.monarch.Monarch;
+import com.norako.fracturia.dimension.sift.entity.monarch.MonarchEcho;
+import com.norako.fracturia.dimension.sift.entity.monarch.MonarchFeather;
 import com.norako.fracturia.dimension.sift.entity.nester.Nester;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
@@ -277,6 +280,20 @@ public final class FracturiaEntities {
 		EntityType.Builder.<StalkerAfterimage>of(StalkerAfterimage::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(0.9f, 2.25f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Le dernier Sculker, boss ultime du Sift : il tombe du ciel sur son nid, et se bat avec son reflet. */
+	public static final EntityType<Monarch> MONARCH = register(
+		"monarch",
+		EntityType.Builder.of(Monarch::new, MobCategory.MONSTER).noLootTable().notInPeaceful().fireImmune().sized(1.8f, 5.0f).eyeHeight(4.4f).clientTrackingRange(10).updateInterval(1)
+	);
+	public static final EntityType<MonarchEcho> MONARCH_ECHO = register(
+		"monarch_echo",
+		EntityType.Builder.<MonarchEcho>of(MonarchEcho::new, MobCategory.MONSTER).noLootTable().noSave().noSummon().notInPeaceful().fireImmune().sized(1.8f, 5.0f).eyeHeight(4.4f).clientTrackingRange(10).updateInterval(1)
+	);
+	public static final EntityType<MonarchFeather> MONARCH_FEATHER = register(
+		"monarch_feather",
+		EntityType.Builder.<MonarchFeather>of(MonarchFeather::new, MobCategory.MISC).noLootTable().noSave().noSummon().sized(0.4f, 0.4f).clientTrackingRange(6).updateInterval(2)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -349,5 +366,7 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(SCAVENGER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Scavenger::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(STALKER, Stalker.createAttributes());
 		SpawnPlacements.register(STALKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Stalker::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(MONARCH, Monarch.createAttributes());
+		FabricDefaultAttributeRegistry.register(MONARCH_ECHO, MonarchEcho.createAttributes());
 	}
 }

@@ -13,9 +13,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Affiche toutes les barres de boss, HD et vanilla, empilées comme en vanilla.
+ * Une barre peut aussi se placer à droite d'une autre, sur la même ligne.
  *
  * <p>Les barres HD ont leur hauteur propre (ornements compris) ; les barres vanilla gardent leur
  * dessin d'origine. Une barre HD retirée reste affichée le temps de s'effacer.
@@ -27,6 +29,8 @@ public final class HdBossBarOverlay {
 	private static final int VANILLA_SLOT = 19;
 	/** Espace sous une barre HD. */
 	private static final int HD_GAP = 4;
+	/** Espace entre deux barres HD côte à côte. */
+	private static final int BESIDE_GAP = 4;
 	/** Décalage entre le haut du nom et la barre vanilla. */
 	private static final int VANILLA_NAME_OFFSET = 9;
 	private static final int VANILLA_BAR_HALF_WIDTH = 91;
@@ -65,8 +69,7 @@ public final class HdBossBarOverlay {
 			}
 			BossBarAnimation animation = ANIMATIONS.get(event.getId());
 			if (animation != null) {
-				HdBossBarRenderer.extract(graphics, font, centerX, top, animation);
-				top += HdBossBarRenderer.height(animation, font) + HD_GAP;
+				top += extractRow(graphics, font, top, animation);
 			} else {
 				int barY = top + VANILLA_NAME_OFFSET;
 				overlay.fracturia$extractVanillaBar(graphics, centerX - VANILLA_BAR_HALF_WIDTH, barY, event);
@@ -79,13 +82,64 @@ public final class HdBossBarOverlay {
 		// Barres retirées en train de s'effacer.
 		for (BossBarAnimation animation : ANIMATIONS.values()) {
 			if (animation.isRemoving() && top + VANILLA_NAME_OFFSET < limit) {
-				HdBossBarRenderer.extract(graphics, font, centerX, top, animation);
-				top += HdBossBarRenderer.height(animation, font) + HD_GAP;
+				top += extractRow(graphics, font, top, animation);
 			}
 		}
 
 		profiler.pop();
 		return true;
+	}
+
+	/**
+	 * Dessine une barre HD, avec à sa droite celle qui l'accompagne s'il y en a une.
+	 *
+	 * @return hauteur de la ligne, ou 0 si cette barre est déjà dessinée à côté d'une autre
+	 */
+	private static int extractRow(GuiGraphicsExtractor graphics, Font font, int top, BossBarAnimation animation) {
+		if (isShownBeside(graphics, animation)) {
+			return 0;
+		}
+		int height = HdBossBarRenderer.height(animation, font);
+		int centerX = graphics.guiWidth() / 2;
+		BossBarAnimation companion = companion(animation);
+		if (companion != null && fits(graphics, animation, companion)) {
+			// La première glisse vers la gauche pendant que la deuxième apparaît
+			float shown = companion.appear() * companion.appear() * (3.0f - 2.0f * companion.appear());
+			float shift = (companion.style().displayedWidth() + BESIDE_GAP) / 2.0f * shown;
+			float apart = (animation.style().displayedWidth() + companion.style().displayedWidth()) / 2.0f + BESIDE_GAP;
+			centerX = Math.round(centerX - shift);
+			int below = height - HdBossBarRenderer.height(companion, font);
+			HdBossBarRenderer.extract(graphics, font, Math.round(centerX + apart), top + below, companion);
+		}
+		HdBossBarRenderer.extract(graphics, font, centerX, top, animation);
+		return height + HD_GAP;
+	}
+
+	private static boolean isShownBeside(GuiGraphicsExtractor graphics, BossBarAnimation animation) {
+		if (animation.style().beside() == null) {
+			return false;
+		}
+		for (BossBarAnimation main : ANIMATIONS.values()) {
+			if (main.style() == animation.style().beside() && companion(main) == animation && fits(graphics, main, animation)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** La barre qui se place à droite de celle-ci. S'il y en a plusieurs, la plus récente. */
+	private static @Nullable BossBarAnimation companion(BossBarAnimation main) {
+		BossBarAnimation found = null;
+		for (BossBarAnimation animation : ANIMATIONS.values()) {
+			if (animation.style().beside() == main.style()) {
+				found = animation;
+			}
+		}
+		return found;
+	}
+
+	private static boolean fits(GuiGraphicsExtractor graphics, BossBarAnimation main, BossBarAnimation companion) {
+		return main.style().displayedWidth() + BESIDE_GAP + companion.style().displayedWidth() <= graphics.guiWidth();
 	}
 
 	/** Oublie toutes les animations (déconnexion). */

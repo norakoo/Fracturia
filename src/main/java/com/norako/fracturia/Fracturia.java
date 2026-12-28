@@ -9,6 +9,7 @@ import com.norako.fracturia.dimension.sift.soul.SoulEvents;
 import com.norako.fracturia.dimension.sift.spawn.CorruptedSpawner;
 import com.norako.fracturia.dimension.sift.spawn.HarmonizerSpawner;
 import com.norako.fracturia.dimension.sift.spawn.HumblerBurrowerSpawner;
+import com.norako.fracturia.dimension.sift.spawn.MonarchSpawner;
 import com.norako.fracturia.network.FracturiaNetworking;
 import com.norako.fracturia.progression.FracturiaProgression;
 import com.norako.fracturia.registry.FracturiaAttachments;
@@ -58,6 +59,7 @@ public final class Fracturia implements ModInitializer {
 		CorruptedSpawner.register();
 		HarmonizerSpawner.register();
 		HumblerBurrowerSpawner.register();
+		MonarchSpawner.register();
 		IchorTouch.register();
 		FracturiaTriggers.register();
 		FracturiaCommands.register();

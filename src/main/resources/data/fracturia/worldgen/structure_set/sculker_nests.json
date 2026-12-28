@@ -1,0 +1,18 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 731904415,
+		"spacing": 34,
+		"separation": 16,
+		"exclusion_zone": {
+			"other_set": "fracturia:humbler_burrows",
+			"chunk_count": 9
+		}
+	},
+	"structures": [
+		{
+			"structure": "fracturia:sculker_nest",
+			"weight": 1
+		}
+	]
+}

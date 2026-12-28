@@ -1,0 +1,14 @@
+{
+	"placement": {
+		"type": "minecraft:random_spread",
+		"salt": 260771893,
+		"spacing": 40,
+		"separation": 20
+	},
+	"structures": [
+		{
+			"structure": "fracturia:sculker_nest_cave",
+			"weight": 1
+		}
+	]
+}

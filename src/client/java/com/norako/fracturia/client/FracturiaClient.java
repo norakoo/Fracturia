@@ -21,6 +21,8 @@ import com.norako.fracturia.client.dimension.sift.entity.humbler_mite.SporeCloud
 import com.norako.fracturia.client.dimension.sift.entity.humbler_nymph.HumblerNymphRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.hunter.HunterRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.hunter.SoulWaveRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.monarch.MonarchFeatherRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.monarch.MonarchRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.nester.NesterRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.PollinatorRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedGlobeRenderer;
@@ -40,6 +42,7 @@ import com.norako.fracturia.client.dimension.sift.entity.trapper.MagicPillarRend
 import com.norako.fracturia.client.dimension.sift.entity.trapper.TrapperAfterimageRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.trapper.TrapperRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.warden.effect.ScreamOverlay;
+import com.norako.fracturia.client.dimension.sift.hud.MonarchBanner;
 import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.dimension.sift.hud.SoulLantern;
 import com.norako.fracturia.client.dimension.sift.hud.TideBanner;
@@ -58,6 +61,7 @@ import com.norako.fracturia.client.screen.advancement.progress.ClientAdvancement
 import com.norako.fracturia.network.payload.AdvancementCountsPayload;
 import com.norako.fracturia.network.payload.BossBarGaugePayload;
 import com.norako.fracturia.network.payload.BossBarStylePayload;
+import com.norako.fracturia.network.payload.MonarchArrivalPayload;
 import com.norako.fracturia.network.payload.PlayerProgressPayload;
 import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaParticles;
@@ -83,6 +87,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		SiftSky.register();
 		SoulLantern.register();
 		TideBanner.register();
+		MonarchBanner.register();
 		IchorRenderer.register();
 		KnockdownView.register();
 		KnockdownOverlay.register();
@@ -127,6 +132,9 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.SOULSICKNESS_POOL, SoulsicknessPoolRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.STALKER, StalkerRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.STALKER_AFTERIMAGE, StalkerAfterimageRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.MONARCH, MonarchRenderer::solid);
+		EntityRendererRegistry.register(FracturiaEntities.MONARCH_ECHO, MonarchRenderer::spectral);
+		EntityRendererRegistry.register(FracturiaEntities.MONARCH_FEATHER, MonarchFeatherRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 
@@ -138,6 +146,8 @@ public final class FracturiaClient implements ClientModInitializer {
 			(payload, context) -> ClientAdvancementCounts.update(payload));
 		ClientPlayNetworking.registerGlobalReceiver(PlayerProgressPayload.TYPE,
 			(payload, context) -> ClientPlayerProgress.update(payload));
+		ClientPlayNetworking.registerGlobalReceiver(MonarchArrivalPayload.TYPE,
+			(payload, context) -> MonarchBanner.show(payload.pos()));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			BossBarStyles.clear();
 			HdBossBarOverlay.clear();

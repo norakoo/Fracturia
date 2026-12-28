@@ -1,0 +1,9 @@
+{
+	"type": "fracturia:sculker_nest",
+	"biomes": [
+		"fracturia:lullaby_cave"
+	],
+	"cave": true,
+	"spawn_overrides": {},
+	"step": "surface_structures"
+}

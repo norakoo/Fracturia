@@ -1,0 +1,9 @@
+{
+	"type": "fracturia:sculker_nest",
+	"biomes": [
+		"fracturia:humbler_huskland"
+	],
+	"cave": false,
+	"spawn_overrides": {},
+	"step": "surface_structures"
+}

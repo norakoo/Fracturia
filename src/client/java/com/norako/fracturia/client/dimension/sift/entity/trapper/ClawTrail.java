@@ -21,14 +21,21 @@ public final class ClawTrail {
 	private final Deque<Mark> marks = new ArrayDeque<>();
 	private final int oldColor;
 	private final int freshColor;
+	/** Largeur de la traînée : 1 pour un Trapper. */
+	private final float size;
 
 	ClawTrail() {
 		this(TrapperColors.VIVID, TrapperColors.PALE);
 	}
 
 	public ClawTrail(int oldColor, int freshColor) {
+		this(oldColor, freshColor, 1.0F);
+	}
+
+	public ClawTrail(int oldColor, int freshColor, float size) {
 		this.oldColor = oldColor;
 		this.freshColor = freshColor;
+		this.size = size;
 	}
 
 	public void record(float time, Vector3f[] tips) {
@@ -54,7 +61,7 @@ public final class ClawTrail {
 				float fresh = 1.0F - (time - (before.time + mark.time) / 2.0F) / LIFE;
 				int color = ARGB.srgbLerp(fresh * fresh, ARGB.opaque(oldColor), ARGB.opaque(freshColor));
 				for (int claw = 0; claw < mark.tips.length; claw++) {
-					light.rod(true, before.tips[claw], mark.tips[claw], THIN + (WIDE - THIN) * fresh, color, 0.95F * fresh);
+					light.rod(true, before.tips[claw], mark.tips[claw], size * (THIN + (WIDE - THIN) * fresh), color, 0.95F * fresh);
 				}
 			}
 			before = mark;

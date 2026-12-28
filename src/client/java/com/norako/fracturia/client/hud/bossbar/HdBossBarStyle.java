@@ -30,6 +30,7 @@ import org.jspecify.annotations.Nullable;
  * @param trailColor   couleur ARGB des dégâts différés (multipliée avec la texture de remplissage)
  * @param nameColor    couleur RGB du nom du boss
  * @param pulsePeriod  durée d'une pulsation du cristal, en secondes
+ * @param beside       barre à droite de laquelle celle-ci se place, ou {@code null} pour qu'elle ait sa propre ligne
  */
 public record HdBossBarStyle(
 	@Nullable HdBossBarTitle title,
@@ -45,7 +46,8 @@ public record HdBossBarStyle(
 	int displayWidth,
 	int trailColor,
 	int nameColor,
-	float pulsePeriod
+	float pulsePeriod,
+	@Nullable HdBossBarStyle beside
 ) {
 	/**
 	 * Une petite jauge, distincte de la vie.
@@ -92,6 +94,7 @@ public record HdBossBarStyle(
 		private int trailColor = ARGB.color(170, 255, 255, 255);
 		private int nameColor = 0xFFFFFF;
 		private float pulsePeriod = 2.5f;
+		private @Nullable HdBossBarStyle beside;
 
 		private Builder(Identifier id, int textureWidth, int textureHeight, int fillLeft, int fillRight) {
 			this.id = id;
@@ -144,12 +147,18 @@ public record HdBossBarStyle(
 			return this;
 		}
 
+		/** Place cette barre à droite d'une autre, tant que les deux sont affichées. */
+		public Builder beside(HdBossBarStyle main) {
+			this.beside = main;
+			return this;
+		}
+
 		public HdBossBarStyle build() {
 			return new HdBossBarStyle(
 				title, back ? texture("back") : null,
 				texture("frame"), texture("fill"), glow ? texture("glow") : null, gauge,
 				textureWidth, textureHeight, fillLeft, fillRight,
-				displayWidth, trailColor, nameColor, pulsePeriod
+				displayWidth, trailColor, nameColor, pulsePeriod, beside
 			);
 		}
 

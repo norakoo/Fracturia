@@ -10,7 +10,7 @@ import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementFilter;
 
 /**
- * Empêche un décor de pousser sur le terrier de l'Humbler Imago. À ajouter à son placement, dans
+ * Empêche un décor de pousser sur le terrier de l'Humbler Imago ou dans un Sculker nest. À ajouter à son placement, dans
  * data/fracturia/worldgen/placed_feature, avec le type fracturia:outside_burrow.
  */
 public final class OutsideBurrowFilter implements PlacementFilter {
@@ -27,7 +27,7 @@ public final class OutsideBurrowFilter implements PlacementFilter {
 		if (level instanceof WorldGenRegion region) {
 			structures = structures.forWorldGenRegion(region);
 		}
-		return !BurrowStructure.contains(structures, origin);
+		return !BurrowStructure.contains(structures, origin) && NestStructure.find(structures, origin) == null;
 	}
 
 	@Override
