@@ -227,10 +227,10 @@
 				{
 					"name": "left_leg",
 					"parent": "root",
-					"pivot": [7.78, 54, 0],
+					"pivot": [5.3, 54, 0],
 					"cubes": [
 						{
-							"origin": [6.78, 0, -1],
+							"origin": [4.3, 0, -1],
 							"size": [2, 54, 2],
 							"uv": [8, 56]
 						}
@@ -293,10 +293,10 @@
 				{
 					"name": "right_leg",
 					"parent": "root",
-					"pivot": [-7.78, 54, 0],
+					"pivot": [-5.3, 54, 0],
 					"cubes": [
 						{
-							"origin": [-8.78, 0, -1],
+							"origin": [-6.3, 0, -1],
 							"size": [2, 54, 2],
 							"uv": [0, 56]
 						}
