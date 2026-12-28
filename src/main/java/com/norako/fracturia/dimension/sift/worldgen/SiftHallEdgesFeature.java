@@ -1,6 +1,7 @@
 package com.norako.fracturia.dimension.sift.worldgen;
 
 import com.mojang.serialization.MapCodec;
+import com.norako.fracturia.dimension.sift.structure.OutsideBurrowFilter;
 import com.norako.fracturia.registry.FracturiaBlocks;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -42,7 +43,8 @@ public record SiftHallEdgesFeature() implements Feature {
 					for (Direction side : Direction.Plane.HORIZONTAL) {
 						// Des dents de deux blocs, une paire sur deux ou trois.
 						int along = side.getAxis() == Direction.Axis.X ? z : x;
-						if (Math.floorMod(along >> 1, 3) != 0 && isDrop(level, pos.immutable().relative(side))) {
+						if (Math.floorMod(along >> 1, 3) != 0 && isDrop(level, pos.immutable().relative(side))
+							&& OutsideBurrowFilter.isOutside(level, pos.immutable().relative(side))) {
 							teeth.put(pos.immutable().relative(side), soil);
 						}
 					}

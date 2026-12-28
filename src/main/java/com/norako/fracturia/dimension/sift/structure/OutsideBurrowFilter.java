@@ -22,12 +22,16 @@ public final class OutsideBurrowFilter implements PlacementFilter {
 
 	@Override
 	public boolean shouldPlace(PlacementContext context, RandomSource random, BlockPos origin) {
-		WorldGenLevel level = context.getLevel();
+		return isOutside(context.getLevel(), origin);
+	}
+
+	/** Faux dans un terrier ou dans un nid. À vérifier aussi par les décors qui débordent sur le chunk voisin. */
+	public static boolean isOutside(WorldGenLevel level, BlockPos pos) {
 		StructureManager structures = level.getLevel().structureManager();
 		if (level instanceof WorldGenRegion region) {
 			structures = structures.forWorldGenRegion(region);
 		}
-		return !BurrowStructure.contains(structures, origin) && NestStructure.find(structures, origin) == null;
+		return !BurrowStructure.contains(structures, pos) && NestStructure.find(structures, pos) == null;
 	}
 
 	@Override

@@ -47,6 +47,8 @@ public final class NestPiece extends StructurePiece {
 	private static final int[] COCOONS = {-4, 22, 46, 58, -31, -58, 184, 158, 134, 122, 211, 238, -74, 254};
 	private static final int SPROUTS = 30;
 	private static final int STALACTITES = 70;
+	/** Jusqu'où chercher de la roche au-dessus de la voûte pour y accrocher une stalactite. */
+	private static final int CEILING_SEARCH = 16;
 
 	private final BlockPos center;
 	private final Direction front;
@@ -361,7 +363,12 @@ public final class NestPiece extends StructurePiece {
 			if (Math.abs(x) < 20 && z > 20) {
 				continue;
 			}
-			int top = Mth.floor(shape.dome(x, z));
+			// Dans une grande grotte, la voûte est parfois ouverte : on s'accroche au vrai plafond, ou on renonce
+			int vault = Mth.floor(shape.dome(x, z));
+			int top = canvas.ceiling(x, vault, z, vault + CEILING_SEARCH);
+			if (top < 0) {
+				continue;
+			}
 			for (int down = 1; down <= length; down++) {
 				canvas.set(x, top - down, z, down == length ? Blocks.VERDANT_FROGLIGHT : Blocks.SCULK);
 			}

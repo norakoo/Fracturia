@@ -1,6 +1,7 @@
 package com.norako.fracturia.dimension.sift.worldgen;
 
 import com.mojang.serialization.MapCodec;
+import com.norako.fracturia.dimension.sift.structure.OutsideBurrowFilter;
 import com.norako.fracturia.registry.FracturiaBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -45,7 +46,8 @@ public record SiftLipsFeature() implements Feature {
 				}
 				for (Direction side : Direction.Plane.HORIZONTAL) {
 					BlockPos over = edge.relative(side);
-					if (ground - SiftRock.ground(level, over.getX(), over.getZ()) >= CLIFF && isWide(level, edge, side.getOpposite(), ground)) {
+					if (ground - SiftRock.ground(level, over.getX(), over.getZ()) >= CLIFF && isWide(level, edge, side.getOpposite(), ground)
+						&& OutsideBurrowFilter.isOutside(level, over)) {
 						hang(level, random, over, soil, side);
 						placed = true;
 					}

@@ -45,6 +45,10 @@ public abstract class GuiSetScreenMixin {
 			// Fondu depuis le noir seulement au lancement du jeu (aucun écran avant).
 			return new FracturiaTitleScreen(((Gui) (Object) this).screen() == null);
 		}
+		if (screen == null && Minecraft.getInstance().level == null && !Minecraft.getInstance().isDemo()) {
+			// Minecraft crée lui-même le menu principal quand on ferme un écran hors d'un monde (création du premier monde annulée...).
+			return new FracturiaTitleScreen(false);
+		}
 		if (screen instanceof PauseScreen pause && screen.getClass() == PauseScreen.class && pause.showsPauseMenu()) {
 			return new FracturiaPauseScreen();
 		}

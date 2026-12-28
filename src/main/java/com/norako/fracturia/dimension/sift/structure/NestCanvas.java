@@ -75,6 +75,23 @@ record NestCanvas(WorldGenLevel level, BoundingBox chunk, BlockPos center, Direc
 		}
 	}
 
+	/**
+	 * Première hauteur, en montant depuis y, où il y a de la roche. Si rien n'est trouvé avant limit, ou hors du chunk en cours,
+	 * renvoie -1.
+	 */
+	int ceiling(int x, int y, int z, int limit) {
+		for (int up = y; up < limit; up++) {
+			BlockPos pos = at(x, up, z);
+			if (!chunk.isInside(pos)) {
+				return -1;
+			}
+			if (level.getBlockState(pos).isCollisionShapeFullBlock(level, pos)) {
+				return up;
+			}
+		}
+		return -1;
+	}
+
 	/** Bouche seulement ce qui coule. */
 	void seal(int x, int y, int z, Block block) {
 		BlockPos pos = at(x, y, z);
