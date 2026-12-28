@@ -1,0 +1,32 @@
+{
+	"parent": "minecraft:recipes/root",
+	"criteria": {
+		"has_siftite": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:siftite_shard"
+					}
+				]
+			}
+		},
+		"has_the_recipe": {
+			"trigger": "minecraft:recipe_unlocked",
+			"conditions": {
+				"recipes": "fracturia:soul_forge"
+			}
+		}
+	},
+	"requirements": [
+		[
+			"has_the_recipe",
+			"has_siftite"
+		]
+	],
+	"rewards": {
+		"recipes": [
+			"fracturia:soul_forge"
+		]
+	}
+}

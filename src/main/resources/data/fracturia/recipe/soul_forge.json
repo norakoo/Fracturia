@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"C": "fracturia:siftite_shard",
+		"R": "fracturia:resonite_ingot",
+		"S": "fracturia:somnolith"
+	},
+	"pattern": [
+		"RCR",
+		"SRS",
+		"SSS"
+	],
+	"result": {
+		"id": "fracturia:soul_forge"
+	}
+}

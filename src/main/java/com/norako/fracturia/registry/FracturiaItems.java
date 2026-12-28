@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.item.ResoniteEquipment;
+import com.norako.fracturia.dimension.sift.item.SiftiteEquipment;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
@@ -55,6 +56,19 @@ public final class FracturiaItems {
 	public static final Item RESONITE_LEGGINGS = register("resonite_leggings", Item::new,
 		new Item.Properties().humanoidArmor(ResoniteEquipment.ARMOR, ArmorType.LEGGINGS));
 	public static final Item RESONITE_BOOTS = register("resonite_boots", Item::new, new Item.Properties().humanoidArmor(ResoniteEquipment.ARMOR, ArmorType.BOOTS));
+
+	/** L'équipement en Siftite, qui sort de la Forge d'âmes. */
+	public static final Item SIFTITE_SWORD = register("siftite_sword", Item::new, SiftiteEquipment.weapon().sword(SiftiteEquipment.TOOLS, 3.0F, -2.4F));
+	public static final Item SIFTITE_SPEAR = register("siftite_spear", Item::new,
+		SiftiteEquipment.weapon().spear(SiftiteEquipment.TOOLS, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F));
+	public static final Item SIFTITE_AXE = register("siftite_axe", Item::new, SiftiteEquipment.weapon().axe(SiftiteEquipment.TOOLS, 5.0F, -3.0F));
+	public static final Item SIFTITE_PICKAXE = register("siftite_pickaxe", Item::new, new Item.Properties().pickaxe(SiftiteEquipment.TOOLS, 1.0F, -2.8F));
+	public static final Item SIFTITE_SHOVEL = register("siftite_shovel", Item::new, new Item.Properties().shovel(SiftiteEquipment.TOOLS, 1.5F, -3.0F));
+	public static final Item SIFTITE_HOE = register("siftite_hoe", Item::new, new Item.Properties().hoe(SiftiteEquipment.TOOLS, -6.0F, 0.0F));
+	public static final Item SIFTITE_HELMET = register("siftite_helmet", Item::new, SiftiteEquipment.armor(ArmorType.HELMET));
+	public static final Item SIFTITE_CHESTPLATE = register("siftite_chestplate", Item::new, SiftiteEquipment.armor(ArmorType.CHESTPLATE));
+	public static final Item SIFTITE_LEGGINGS = register("siftite_leggings", Item::new, SiftiteEquipment.armor(ArmorType.LEGGINGS));
+	public static final Item SIFTITE_BOOTS = register("siftite_boots", Item::new, SiftiteEquipment.armor(ArmorType.BOOTS));
 
 	public static final Item ICHOR_BUCKET = register("ichor_bucket", properties -> new BucketItem(FracturiaFluids.ICHOR, properties),
 		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));

@@ -1,0 +1,19 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "fracturia:siftite_3"
+			}
+		],
+		"humanoid_baby": [
+			{
+				"texture": "fracturia:siftite_3"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "fracturia:siftite_3"
+			}
+		]
+	}
+}

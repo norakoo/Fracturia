@@ -71,6 +71,17 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaBlocks.TIDESTONE_SIFTITE_ORE);
 				output.accept(FracturiaBlocks.MYCELITE_SIFTITE_ORE);
 				output.accept(FracturiaItems.SIFTITE_SHARD);
+				output.accept(FracturiaBlocks.SOUL_FORGE);
+				output.accept(FracturiaItems.SIFTITE_SWORD);
+				output.accept(FracturiaItems.SIFTITE_SPEAR);
+				output.accept(FracturiaItems.SIFTITE_AXE);
+				output.accept(FracturiaItems.SIFTITE_PICKAXE);
+				output.accept(FracturiaItems.SIFTITE_SHOVEL);
+				output.accept(FracturiaItems.SIFTITE_HOE);
+				output.accept(FracturiaItems.SIFTITE_HELMET);
+				output.accept(FracturiaItems.SIFTITE_CHESTPLATE);
+				output.accept(FracturiaItems.SIFTITE_LEGGINGS);
+				output.accept(FracturiaItems.SIFTITE_BOOTS);
 				output.accept(FracturiaItems.ICHOR_BUCKET);
 				output.accept(FracturiaItems.SEEDLING_SPAWN_EGG);
 				output.accept(FracturiaItems.POLLINATOR_SPAWN_EGG);

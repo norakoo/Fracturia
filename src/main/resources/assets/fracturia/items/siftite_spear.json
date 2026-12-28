@@ -1,0 +1,81 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": [
+					"gui",
+					"ground",
+					"fixed",
+					"on_shelf"
+				],
+				"model": {
+					"type": "minecraft:select",
+					"property": "minecraft:component",
+					"component": "fracturia:siftite_tuning",
+					"cases": [
+						{
+							"when": 1,
+							"model": {
+								"type": "minecraft:model",
+								"model": "fracturia:item/sift/siftite_spear_1"
+							}
+						},
+						{
+							"when": 2,
+							"model": {
+								"type": "minecraft:model",
+								"model": "fracturia:item/sift/siftite_spear_2"
+							}
+						},
+						{
+							"when": 3,
+							"model": {
+								"type": "minecraft:model",
+								"model": "fracturia:item/sift/siftite_spear_3"
+							}
+						}
+					],
+					"fallback": {
+						"type": "minecraft:model",
+						"model": "fracturia:item/sift/siftite_spear"
+					}
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:select",
+			"property": "minecraft:component",
+			"component": "fracturia:siftite_tuning",
+			"cases": [
+				{
+					"when": 1,
+					"model": {
+						"type": "minecraft:model",
+						"model": "fracturia:item/sift/siftite_spear_in_hand_1"
+					}
+				},
+				{
+					"when": 2,
+					"model": {
+						"type": "minecraft:model",
+						"model": "fracturia:item/sift/siftite_spear_in_hand_2"
+					}
+				},
+				{
+					"when": 3,
+					"model": {
+						"type": "minecraft:model",
+						"model": "fracturia:item/sift/siftite_spear_in_hand_3"
+					}
+				}
+			],
+			"fallback": {
+				"type": "minecraft:model",
+				"model": "fracturia:item/sift/siftite_spear_in_hand"
+			}
+		}
+	},
+	"swap_animation_scale": 1.95
+}

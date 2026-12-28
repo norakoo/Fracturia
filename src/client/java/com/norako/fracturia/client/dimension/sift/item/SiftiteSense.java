@@ -13,7 +13,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * La pioche en Résonite vibre et tinte près d'un filon de Siftite : plus il est proche, plus c'est rapide et aigu.
+ * La pioche en Résonite, ou en Siftite, vibre et tinte près d'un filon de Siftite : plus il est proche, plus c'est rapide et aigu.
  */
 public final class SiftiteSense {
 	/** Portée, en blocs. */
@@ -42,7 +42,7 @@ public final class SiftiteSense {
 			return;
 		}
 		LocalPlayer player = minecraft.player;
-		if (player == null || player.isSpectator() || !player.getMainHandItem().is(FracturiaItems.RESONITE_PICKAXE)) {
+		if (player == null || player.isSpectator() || !senses(player.getMainHandItem())) {
 			distance = -1.0;
 			scan = 0;
 			shake = 0;
@@ -68,6 +68,10 @@ public final class SiftiteSense {
 		}
 	}
 
+	private static boolean senses(ItemStack stack) {
+		return stack.is(FracturiaItems.RESONITE_PICKAXE) || stack.is(FracturiaItems.SIFTITE_PICKAXE);
+	}
+
 	private static double nearest(LocalPlayer player) {
 		BlockPos center = BlockPos.containing(player.getEyePosition());
 		double best = Double.MAX_VALUE;
@@ -82,7 +86,7 @@ public final class SiftiteSense {
 
 	/** Fait trembler la pioche dans la main, à la première personne. */
 	public static void shake(PoseStack poseStack, ItemStack item, float partialTicks) {
-		if (shake <= 0 || !item.is(FracturiaItems.RESONITE_PICKAXE)) {
+		if (shake <= 0 || !senses(item)) {
 			return;
 		}
 		float left = Math.max(0.0F, shake - partialTicks);

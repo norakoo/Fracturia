@@ -42,6 +42,7 @@ import com.norako.fracturia.client.dimension.sift.entity.trapper.MagicPillarRend
 import com.norako.fracturia.client.dimension.sift.entity.trapper.TrapperAfterimageRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.trapper.TrapperRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.warden.effect.ScreamOverlay;
+import com.norako.fracturia.client.dimension.sift.forge.SoulForgeScreen;
 import com.norako.fracturia.client.dimension.sift.hud.MonarchBanner;
 import com.norako.fracturia.client.dimension.sift.hud.SiftVeins;
 import com.norako.fracturia.client.dimension.sift.hud.SoulLantern;
@@ -66,12 +67,14 @@ import com.norako.fracturia.network.payload.BossBarStylePayload;
 import com.norako.fracturia.network.payload.MonarchArrivalPayload;
 import com.norako.fracturia.network.payload.PlayerProgressPayload;
 import com.norako.fracturia.registry.FracturiaEntities;
+import com.norako.fracturia.registry.FracturiaMenus;
 import com.norako.fracturia.registry.FracturiaParticles;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.WardenRenderer;
@@ -140,6 +143,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.MONARCH_ECHO, MonarchRenderer::spectral);
 		EntityRendererRegistry.register(FracturiaEntities.MONARCH_FEATHER, MonarchFeatherRenderer::new);
 		SoulwillowBoats.register();
+		MenuScreens.register(FracturiaMenus.SOUL_FORGE, SoulForgeScreen::new);
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 
 		ClientPlayNetworking.registerGlobalReceiver(BossBarStylePayload.TYPE,

@@ -10,6 +10,7 @@ import com.norako.fracturia.dimension.sift.block.LuminousPlantBlock;
 import com.norako.fracturia.dimension.sift.block.SiftMembraneBlock;
 import com.norako.fracturia.dimension.sift.block.SiftPlantBlock;
 import com.norako.fracturia.dimension.sift.block.SonorousDeepslateBlock;
+import com.norako.fracturia.dimension.sift.block.SoulForgeBlock;
 import com.norako.fracturia.dimension.sift.block.SoulNoteBlock;
 import com.norako.fracturia.dimension.sift.block.SoulwillowLogBlock;
 import com.norako.fracturia.dimension.sift.block.SoulwillowSaplingBlock;
@@ -376,6 +377,9 @@ public final class FracturiaBlocks {
 			.lightLevel(state -> state.getValue(HumblerShrineBlock.ASLEEP) ? 12 : 0)
 			.noLootTable(),
 		new Item.Properties());
+	/** La Forge d'âmes, où la Résonite devient de la Siftite. */
+	public static final Block SOUL_FORGE = register("soul_forge", SoulForgeBlock::new,
+		stone(MapColor.COLOR_PURPLE, SoundType.DEEPSLATE).strength(5.0F, 1200.0F).noOcclusion().lightLevel(state -> 9), new Item.Properties());
 	public static final Block SPORECAP = register("sporecap", Block::new,
 		BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).sound(SoundType.WART_BLOCK).strength(0.4F).lightLevel(state -> 3), new Item.Properties());
 	public static final Block SPORECAP_RIM = register("sporecap_rim", Block::new,

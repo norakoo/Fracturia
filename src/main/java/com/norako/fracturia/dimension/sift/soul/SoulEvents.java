@@ -3,6 +3,7 @@ package com.norako.fracturia.dimension.sift.soul;
 import com.norako.fracturia.corruption.Corruption;
 import com.norako.fracturia.dimension.sift.entity.SiftCreature;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
+import com.norako.fracturia.dimension.sift.item.SiftiteEquipment;
 import com.norako.fracturia.dimension.sift.tide.SiftTide;
 import com.norako.fracturia.registry.FracturiaDimensions;
 import com.norako.fracturia.registry.FracturiaEntities;
@@ -14,7 +15,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -56,6 +59,7 @@ public final class SoulEvents {
 				leaveSouls(player);
 			} else if (entity instanceof Mob mob && mob.level() instanceof ServerLevel level) {
 				release(level, mob, soulsOf(level, mob));
+				reap(level, mob, source);
 			}
 		});
 	}
@@ -102,6 +106,15 @@ public final class SoulEvents {
 		int released = Mth.floor(souls + level.getRandom().nextFloat());
 		if (released > 0) {
 			level.addFreshEntity(WanderingSoul.released(level, mob, released));
+		}
+	}
+
+	/** Une arme en Siftite arrache une âme de plus à chaque créature, quelle que soit la marée. */
+	private static void reap(ServerLevel level, Mob mob, DamageSource source) {
+		ItemStack weapon = source.getWeaponItem();
+		if (level.dimension() == FracturiaDimensions.THE_SIFT && source.getEntity() instanceof ServerPlayer
+			&& weapon != null && weapon.is(SiftiteEquipment.SOUL_REAPERS)) {
+			level.addFreshEntity(WanderingSoul.released(level, mob, SiftiteEquipment.REAPED_SOULS));
 		}
 	}
 

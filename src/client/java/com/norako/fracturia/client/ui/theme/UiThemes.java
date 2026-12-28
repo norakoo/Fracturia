@@ -2,6 +2,7 @@ package com.norako.fracturia.client.ui.theme;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.client.config.FracturiaClientConfig;
+import com.norako.fracturia.client.dimension.sift.forge.SoulForgeScreen;
 import com.norako.fracturia.client.progression.ClientPlayerProgress;
 import com.norako.fracturia.client.screen.death.FracturiaDeathScreen;
 import java.util.ArrayList;
@@ -92,9 +93,9 @@ public final class UiThemes {
 		return choices;
 	}
 
-	/** Les écrans de la partie qui prennent le thème. */
+	/** Les écrans de la partie qui prennent le thème. La Forge d'âmes garde ses propres couleurs. */
 	public static boolean isThemed(Screen screen) {
-		return screen instanceof AbstractContainerScreen<?> || screen instanceof FracturiaDeathScreen;
+		return screen instanceof AbstractContainerScreen<?> && !(screen instanceof SoulForgeScreen) || screen instanceof FracturiaDeathScreen;
 	}
 
 	public static void beginScreen(Screen screen) {

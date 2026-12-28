@@ -108,8 +108,18 @@ public final class SoulLantern {
 		float time = age + partialTick;
 		float shownFill = Mth.lerp(partialTick, previousFill, fill);
 
+		extractLantern(graphics, x, y, shownFill, time);
+
+		Minecraft minecraft = Minecraft.getInstance();
+		String text = Integer.toString(souls);
+		int color = souls == 0 ? EMPTY_COLOR : ARGB.srgbLerp((float) flash / FLASH_TICKS, TEXT_COLOR, 0xFFFFFFFF);
+		graphics.text(minecraft.font, text, x + (WIDTH - minecraft.font.width(text) + 1) / 2, y + HEIGHT + 1, color, true);
+	}
+
+	/** La lanterne seule, remplie de 0 à 1. Le temps est en ticks. */
+	public static void extractLantern(GuiGraphicsExtractor graphics, int x, int y, float shownFill, float time) {
 		graphics.blit(RenderPipelines.GUI_TEXTURED, LANTERN, x, y, 0.0F, 0.0F, WIDTH, HEIGHT, LANTERN_SHEET, LANTERN_SHEET);
-		if (souls > 0 || shownFill > 0.0F) {
+		if (shownFill > 0.0F) {
 			extractSouls(graphics, x + GLASS_X, y + GLASS_Y, shownFill, time);
 		}
 		// Le reflet du verre passe devant les flammes.
@@ -118,11 +128,11 @@ public final class SoulLantern {
 		if (shownFill >= 1.0F) {
 			extractSparks(graphics, x, y, time);
 		}
+	}
 
-		Minecraft minecraft = Minecraft.getInstance();
-		String text = Integer.toString(souls);
-		int color = souls == 0 ? EMPTY_COLOR : ARGB.srgbLerp((float) flash / FLASH_TICKS, TEXT_COLOR, 0xFFFFFFFF);
-		graphics.text(minecraft.font, text, x + (WIDTH - minecraft.font.width(text) + 1) / 2, y + HEIGHT + 1, color, true);
+	/** Une petite âme seule. */
+	public static void extractSoul(GuiGraphicsExtractor graphics, int x, int y) {
+		graphics.blit(RenderPipelines.GUI_TEXTURED, LANTERN, x, y, 48.0F, 0.0F, SOUL_WIDTH, SOUL_HEIGHT, LANTERN_SHEET, LANTERN_SHEET);
 	}
 
 	private static void extractSouls(GuiGraphicsExtractor graphics, int x, int y, float shownFill, float time) {
@@ -152,7 +162,7 @@ public final class SoulLantern {
 		float phase = column * 2.1F + base * 0.4F;
 		int soulX = x + SOUL_COLUMNS[column] + Math.round(Mth.sin(time * 0.08F + phase * 1.7F));
 		int soulY = y + GLASS_HEIGHT - SOUL_HEIGHT - base - Math.round(range * (0.5F + 0.5F * Mth.sin(time * 0.05F + phase)));
-		graphics.blit(RenderPipelines.GUI_TEXTURED, LANTERN, soulX, soulY, 48.0F, 0.0F, SOUL_WIDTH, SOUL_HEIGHT, LANTERN_SHEET, LANTERN_SHEET);
+		extractSoul(graphics, soulX, soulY);
 	}
 
 	/** Lanterne pleine : des étincelles s'en échappent. */

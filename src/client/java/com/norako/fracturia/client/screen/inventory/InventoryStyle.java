@@ -1,5 +1,6 @@
 package com.norako.fracturia.client.screen.inventory;
 
+import com.norako.fracturia.client.dimension.sift.forge.SoulForgeScreen;
 import com.norako.fracturia.client.screen.container.ContainerStyle;
 import com.norako.fracturia.client.ui.UiRect;
 import com.norako.fracturia.client.ui.UiSprites;
@@ -37,9 +38,10 @@ public final class InventoryStyle {
 	private InventoryStyle() {
 	}
 
-	/** Vrai si l'écran prend l'habillage : inventaire de survie, mode créatif et conteneurs ({@link ContainerStyle}). */
+	/** Vrai si l'écran prend l'habillage : inventaire de survie, mode créatif, Forge d'âmes et conteneurs ({@link ContainerStyle}). */
 	public static boolean styles(Screen screen) {
-		return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen || ContainerStyle.styles(screen);
+		return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen || screen instanceof SoulForgeScreen
+			|| ContainerStyle.styles(screen);
 	}
 
 	/** Tout le fond de l'inventaire, à la place de la texture de Minecraft. */

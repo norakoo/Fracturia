@@ -38,6 +38,10 @@ public final class FracturiaSounds {
 	/** La pioche en Résonite près d'un filon de Siftite. */
 	public static final SoundEvent RESONITE_HUM = register("item.resonite.hum");
 
+	/** La Forge d'âmes : le diapason qui vibre pendant l'accord, puis la pièce accordée. */
+	public static final SoundEvent SOUL_FORGE_TUNING = register("block.soul_forge.tuning");
+	public static final SoundEvent SOUL_FORGE_TUNED = register("block.soul_forge.tuned");
+
 	// ===== ARKONIA =====
 
 	// ===== BIRUNIA =====

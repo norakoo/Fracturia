@@ -1,6 +1,7 @@
 package com.norako.fracturia.dimension.sift.ichor;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.dimension.sift.item.SiftiteEquipment;
 import com.norako.fracturia.dimension.sift.soul.Souls;
 import com.norako.fracturia.registry.FracturiaBlocks;
 import com.norako.fracturia.registry.FracturiaParticles;
@@ -15,7 +16,7 @@ import net.minecraft.world.damagesource.DamageType;
 
 /**
  * L'ichor boit les âmes du joueur qui y met les pieds. Quand il n'en a plus, c'est sa vie qui s'en va.
- * En bateau, on ne le touche pas.
+ * En bateau, on ne le touche pas. Une armure complète en Siftite protège de tout.
  */
 public final class IchorTouch {
 	private static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE, Fracturia.id("ichor"));
@@ -33,7 +34,8 @@ public final class IchorTouch {
 				return;
 			}
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-				if (player.isAlive() && !player.isSpectator() && !player.isCreative() && touchesIchor(player)) {
+				if (player.isAlive() && !player.isSpectator() && !player.isCreative() && touchesIchor(player)
+					&& !SiftiteEquipment.isFullyArmored(player)) {
 					drain(player, server.getTickCount() % DAMAGE_INTERVAL == 0);
 				}
 			}

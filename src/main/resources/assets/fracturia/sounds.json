@@ -676,5 +676,16 @@
 			{ "name": "minecraft:block/amethyst/resonate3", "volume": 0.6 },
 			{ "name": "minecraft:block/amethyst/resonate4", "volume": 0.6 }
 		]
+	},
+	"block.soul_forge.tuning": {
+		"subtitle": "subtitles.fracturia.block.soul_forge.tuning",
+		"sounds": [
+			{ "name": "minecraft:block/amethyst/resonate1", "volume": 0.8 },
+			{ "name": "minecraft:block/amethyst/resonate3", "volume": 0.8 }
+		]
+	},
+	"block.soul_forge.tuned": {
+		"subtitle": "subtitles.fracturia.block.soul_forge.tuned",
+		"sounds": [ "minecraft:block/respawn_anchor/charge1", "minecraft:block/respawn_anchor/charge2" ]
 	}
 }
