@@ -1,6 +1,7 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.dimension.sift.soul.Soulsickness;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,9 @@ public final class FracturiaEffects {
 		.addAttributeModifier(Attributes.MOVEMENT_SPEED, Fracturia.id("effect.webbed"), -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
 		.addAttributeModifier(Attributes.JUMP_STRENGTH, Fracturia.id("effect.webbed"), -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
 		.addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE, Fracturia.id("effect.webbed"), 1.0, AttributeModifier.Operation.ADD_VALUE));
+
+	/** Le mal des âmes, attrapé dans la piscine d'un Scavenger. */
+	public static final Holder<MobEffect> SOULSICKNESS = register("soulsickness", new Soulsickness());
 
 	private FracturiaEffects() {
 	}

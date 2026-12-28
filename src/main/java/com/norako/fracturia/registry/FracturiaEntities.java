@@ -25,6 +25,10 @@ import com.norako.fracturia.dimension.sift.entity.nester.Nester;
 import com.norako.fracturia.dimension.sift.entity.pollinator.Pollinator;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedGlobe;
 import com.norako.fracturia.dimension.sift.entity.pollinator.SeedShard;
+import com.norako.fracturia.dimension.sift.entity.scavenger.Scavenger;
+import com.norako.fracturia.dimension.sift.entity.scavenger.ScavengerAfterimage;
+import com.norako.fracturia.dimension.sift.entity.scavenger.SoulProjectile;
+import com.norako.fracturia.dimension.sift.entity.scavenger.SoulsicknessPool;
 import com.norako.fracturia.dimension.sift.entity.seedling.Seedling;
 import com.norako.fracturia.dimension.sift.entity.sentinel.Sentinel;
 import com.norako.fracturia.dimension.sift.entity.sentinel.SentinelDart;
@@ -243,6 +247,24 @@ public final class FracturiaEntities {
 		EntityType.Builder.<SoulWave>of(SoulWave::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(1.0f, 0.5f).clientTrackingRange(6).updateInterval(20)
 	);
 
+	/** Le troisième Sculker : il garde ses distances et lance des projectiles d'âme qui suivent leur cible. */
+	public static final EntityType<Scavenger> SCAVENGER = register(
+		"scavenger",
+		EntityType.Builder.of(Scavenger::new, MobCategory.MONSTER).noLootTable().notInPeaceful().sized(1.2f, 1.75f).eyeHeight(1.4f).clientTrackingRange(8).updateInterval(1)
+	);
+	public static final EntityType<SoulProjectile> SOUL_PROJECTILE = register(
+		"soul_projectile",
+		EntityType.Builder.<SoulProjectile>of(SoulProjectile::new, MobCategory.MISC).noLootTable().noSave().sized(0.4f, 0.4f).clientTrackingRange(6).updateInterval(2)
+	);
+	public static final EntityType<SoulsicknessPool> SOULSICKNESS_POOL = register(
+		"soulsickness_pool",
+		EntityType.Builder.<SoulsicknessPool>of(SoulsicknessPool::new, MobCategory.MISC).noLootTable().noSave().fireImmune().sized(SoulsicknessPool.RADIUS * 2.0f, 0.5f).clientTrackingRange(6).updateInterval(20)
+	);
+	public static final EntityType<ScavengerAfterimage> SCAVENGER_AFTERIMAGE = register(
+		"scavenger_afterimage",
+		EntityType.Builder.<ScavengerAfterimage>of(ScavengerAfterimage::new, MobCategory.MISC).noLootTable().noSummon().fireImmune().sized(1.2f, 1.75f).clientTrackingRange(6).updateInterval(20)
+	);
+
 	public static final EntityType<Boat> SOULWILLOW_BOAT = register("soulwillow_boat",
 		boat((type, level) -> new Boat(type, level, () -> FracturiaItems.SOULWILLOW_BOAT)));
 	public static final EntityType<ChestBoat> SOULWILLOW_CHEST_BOAT = register("soulwillow_chest_boat",
@@ -311,5 +333,7 @@ public final class FracturiaEntities {
 		SpawnPlacements.register(TRAPPER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Trapper::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(HUNTER, Hunter.createAttributes());
 		SpawnPlacements.register(HUNTER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Hunter::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(SCAVENGER, Scavenger.createAttributes());
+		SpawnPlacements.register(SCAVENGER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Scavenger::checkSpawnRules);
 	}
 }

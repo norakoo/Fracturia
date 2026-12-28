@@ -25,6 +25,10 @@ import com.norako.fracturia.client.dimension.sift.entity.nester.NesterRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.PollinatorRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedGlobeRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.pollinator.SeedShardRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.scavenger.ScavengerAfterimageRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.scavenger.ScavengerRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.scavenger.SoulProjectileRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.scavenger.SoulsicknessPoolRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.seedling.SeedlingRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.sentinel.SentinelDartRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.sentinel.SentinelRenderer;
@@ -115,6 +119,10 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.TRAPPER_AFTERIMAGE, TrapperAfterimageRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.HUNTER, HunterRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SOUL_WAVE, SoulWaveRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SCAVENGER, ScavengerRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SCAVENGER_AFTERIMAGE, ScavengerAfterimageRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SOUL_PROJECTILE, SoulProjectileRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SOULSICKNESS_POOL, SoulsicknessPoolRenderer::new);
 		SoulwillowBoats.register();
 		ParticleProviderRegistry.getInstance().register(FracturiaParticles.SIFT_MOTE, SiftMoteParticle.Provider::new);
 

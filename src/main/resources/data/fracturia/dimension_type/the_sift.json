@@ -93,6 +93,11 @@
 						"type": "fracturia:hunter",
 						"count": 1,
 						"weight": 50
+					},
+					{
+						"type": "fracturia:scavenger",
+						"count": 1,
+						"weight": 50
 					}
 				]
 			}

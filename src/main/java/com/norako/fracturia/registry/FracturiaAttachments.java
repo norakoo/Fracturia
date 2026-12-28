@@ -110,6 +110,12 @@ public final class FracturiaAttachments {
 		builder -> builder.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
 	);
 
+	/** Jusqu'à quand cette créature brûle du feu des âmes (non sauvegardé). Envoyé aux joueurs, pour dessiner les flammes. */
+	public static final AttachmentType<Long> SOUL_FIRE_UNTIL = AttachmentRegistry.create(
+		Fracturia.id("soul_fire_until"),
+		builder -> builder.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
+	);
+
 	private FracturiaAttachments() {
 	}
 
