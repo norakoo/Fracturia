@@ -1,9 +1,13 @@
 package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
+import com.norako.fracturia.dimension.sift.item.BossHeartItem;
+import com.norako.fracturia.dimension.sift.item.ImagoCarapace;
+import com.norako.fracturia.dimension.sift.item.MonarchPlumeItem;
 import com.norako.fracturia.dimension.sift.item.ResoniteEquipment;
 import com.norako.fracturia.dimension.sift.item.SiftRemedies;
 import com.norako.fracturia.dimension.sift.item.SiftiteEquipment;
+import com.norako.fracturia.dimension.sift.soul.BossHeart;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.dispenser.BoatDispenseItemBehavior;
@@ -77,6 +81,15 @@ public final class FracturiaItems {
 	public static final Item HUMBLER_CHITIN = register("humbler_chitin", Item::new, new Item.Properties());
 	public static final Item CHITIN_BALM = register("chitin_balm", Item::new, SiftRemedies.balm());
 	public static final Item SCULKER_CLAW = register("sculker_claw", Item::new, new Item.Properties());
+
+	/** Ce que laissent les boss. */
+	public static final Item HARMONIZER_HEART = register("harmonizer_heart", properties -> new BossHeartItem(BossHeart.HARMONIZER, properties), BossHeartItem.properties(BossHeart.HARMONIZER));
+	public static final Item BURROWER_HEART = register("burrower_heart", properties -> new BossHeartItem(BossHeart.BURROWER, properties), BossHeartItem.properties(BossHeart.BURROWER));
+	public static final Item WARDEN_HEART = register("warden_heart", properties -> new BossHeartItem(BossHeart.WARDEN, properties), BossHeartItem.properties(BossHeart.WARDEN));
+	public static final Item IMAGO_HEART = register("imago_heart", properties -> new BossHeartItem(BossHeart.IMAGO, properties), BossHeartItem.properties(BossHeart.IMAGO));
+	public static final Item MONARCH_HEART = register("monarch_heart", properties -> new BossHeartItem(BossHeart.MONARCH, properties), BossHeartItem.properties(BossHeart.MONARCH));
+	public static final Item IMAGO_CARAPACE = register("imago_carapace", Item::new, ImagoCarapace.properties());
+	public static final Item MONARCH_PLUME = register("monarch_plume", MonarchPlumeItem::new, MonarchPlumeItem.properties());
 
 	public static final Item ICHOR_BUCKET = register("ichor_bucket", properties -> new BucketItem(FracturiaFluids.ICHOR, properties),
 		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));

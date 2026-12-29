@@ -87,6 +87,13 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.HUMBLER_CHITIN);
 				output.accept(FracturiaItems.CHITIN_BALM);
 				output.accept(FracturiaItems.SCULKER_CLAW);
+				output.accept(FracturiaItems.HARMONIZER_HEART);
+				output.accept(FracturiaItems.BURROWER_HEART);
+				output.accept(FracturiaItems.WARDEN_HEART);
+				output.accept(FracturiaItems.IMAGO_HEART);
+				output.accept(FracturiaItems.MONARCH_HEART);
+				output.accept(FracturiaItems.IMAGO_CARAPACE);
+				output.accept(FracturiaItems.MONARCH_PLUME);
 				output.accept(FracturiaItems.ICHOR_BUCKET);
 				output.accept(FracturiaItems.SEEDLING_SPAWN_EGG);
 				output.accept(FracturiaItems.POLLINATOR_SPAWN_EGG);

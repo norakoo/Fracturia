@@ -1,0 +1,48 @@
+{
+	"type": "minecraft:entity",
+	"pools": [
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:killed_by_player"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:imago_heart"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:killed_by_player"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:imago_carapace"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:killed_by_player"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:siftite_shard",
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": 10
+						}
+					]
+				}
+			]
+		}
+	],
+	"random_sequence": "fracturia:sift/humbler_imago"
+}

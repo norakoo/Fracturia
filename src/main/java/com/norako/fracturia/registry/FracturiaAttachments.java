@@ -6,6 +6,7 @@ import com.norako.fracturia.corruption.variant.CorruptionState;
 import com.norako.fracturia.dimension.end.entity.enderman.EndermanAction;
 import com.norako.fracturia.dimension.end.entity.enderman.EndermanTeleport;
 import com.norako.fracturia.dimension.sift.entity.warden.WardenAction;
+import com.norako.fracturia.dimension.sift.item.PlumeDash;
 import com.norako.fracturia.dimension.sift.soul.SoulReserve;
 import com.norako.fracturia.progression.PlayerProgress;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
@@ -114,6 +115,15 @@ public final class FracturiaAttachments {
 	public static final AttachmentType<Long> SOUL_FIRE_UNTIL = AttachmentRegistry.create(
 		Fracturia.id("soul_fire_until"),
 		builder -> builder.syncWith(ByteBufCodecs.LONG, AttachmentSyncPredicate.all())
+	);
+
+	/** Quand la Carapace de l'Imago d'un joueur pourra de nouveau lâcher son onde (non sauvegardé). */
+	public static final AttachmentType<Long> CARAPACE_READY_AT = AttachmentRegistry.create(Fracturia.id("carapace_ready_at"));
+
+	/** Le dernier élan donné par la Plume du Monarch (non sauvegardé). Envoyé au joueur lui-même, qui se déplace. */
+	public static final AttachmentType<PlumeDash> PLUME_DASH = AttachmentRegistry.create(
+		Fracturia.id("plume_dash"),
+		builder -> builder.syncWith(PlumeDash.STREAM_CODEC, AttachmentSyncPredicate.targetOnly())
 	);
 
 	private FracturiaAttachments() {

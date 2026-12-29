@@ -32,6 +32,11 @@ public final class Souls {
 		return set(player, before + amount) - before;
 	}
 
+	/** Agrandit la lanterne avec le Cœur d'un boss, une seule fois pour chacun. */
+	public static void absorb(ServerPlayer player, BossHeart heart) {
+		player.setAttached(FracturiaAttachments.SOULS, get(player).withHeart(heart));
+	}
+
 	/** Retire des âmes. @return ce qui a vraiment été retiré */
 	public static int remove(ServerPlayer player, int amount) {
 		return -add(player, -amount);

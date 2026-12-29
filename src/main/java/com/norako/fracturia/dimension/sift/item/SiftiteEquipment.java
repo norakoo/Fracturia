@@ -59,8 +59,9 @@ public final class SiftiteEquipment {
 		return withHint("item.fracturia.siftite_armor.hint").humanoidArmor(ARMOR, type);
 	}
 
-	private static Item.Properties withHint(String key) {
-		Component line = Component.translatable(key).withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false));
+	/** Des propriétés avec une ligne grise dans l'infobulle. */
+	static Item.Properties withHint(String key, Object... values) {
+		Component line = Component.translatable(key, values).withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(false));
 		return new Item.Properties().component(DataComponents.LORE, new ItemLore(List.of(line)));
 	}
 

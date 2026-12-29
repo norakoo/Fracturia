@@ -1,0 +1,48 @@
+{
+	"type": "minecraft:entity",
+	"pools": [
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:killed_by_player"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:monarch_heart"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:killed_by_player"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:monarch_plume"
+				}
+			]
+		},
+		{
+			"rolls": 1,
+			"condition": {
+				"type": "minecraft:killed_by_player"
+			},
+			"entries": [
+				{
+					"type": "minecraft:item",
+					"name": "fracturia:siftite_shard",
+					"modifier": [
+						{
+							"type": "minecraft:set_count",
+							"count": 16
+						}
+					]
+				}
+			]
+		}
+	],
+	"random_sequence": "fracturia:sift/monarch"
+}

@@ -1,0 +1,30 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"cases": [
+			{
+				"when": [
+					"gui",
+					"on_shelf"
+				],
+				"model": {
+					"type": "minecraft:model",
+					"model": "fracturia:item/sift/imago_carapace"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:condition",
+			"property": "minecraft:using_item",
+			"on_true": {
+				"type": "minecraft:model",
+				"model": "fracturia:item/sift/imago_carapace_blocking"
+			},
+			"on_false": {
+				"type": "minecraft:model",
+				"model": "fracturia:item/sift/imago_carapace_in_hand"
+			}
+		}
+	}
+}
