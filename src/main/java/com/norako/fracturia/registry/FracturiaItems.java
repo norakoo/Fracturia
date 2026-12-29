@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.item.ResoniteEquipment;
+import com.norako.fracturia.dimension.sift.item.SiftRemedies;
 import com.norako.fracturia.dimension.sift.item.SiftiteEquipment;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
@@ -69,6 +70,13 @@ public final class FracturiaItems {
 	public static final Item SIFTITE_CHESTPLATE = register("siftite_chestplate", Item::new, SiftiteEquipment.armor(ArmorType.CHESTPLATE));
 	public static final Item SIFTITE_LEGGINGS = register("siftite_leggings", Item::new, SiftiteEquipment.armor(ArmorType.LEGGINGS));
 	public static final Item SIFTITE_BOOTS = register("siftite_boots", Item::new, SiftiteEquipment.armor(ArmorType.BOOTS));
+
+	/** Le butin des trois familles, et ce qu'on en fait. */
+	public static final Item SIFTER_NECTAR = register("sifter_nectar", Item::new, new Item.Properties());
+	public static final Item NECTAR_FLASK = register("nectar_flask", Item::new, SiftRemedies.nectar());
+	public static final Item HUMBLER_CHITIN = register("humbler_chitin", Item::new, new Item.Properties());
+	public static final Item CHITIN_BALM = register("chitin_balm", Item::new, SiftRemedies.balm());
+	public static final Item SCULKER_CLAW = register("sculker_claw", Item::new, new Item.Properties());
 
 	public static final Item ICHOR_BUCKET = register("ichor_bucket", properties -> new BucketItem(FracturiaFluids.ICHOR, properties),
 		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));

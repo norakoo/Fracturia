@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.Level;
@@ -38,6 +39,10 @@ final class MiteBlast extends ExplosionDamageCalculator {
 	/** @param exposure part du corps que rien n'abrite, de 0 à 1 */
 	@Override
 	public float getEntityDamageAmount(Explosion explosion, Entity entity, float exposure) {
+		// Sinon, en mourant, elle détruirait son propre butin.
+		if (entity instanceof ItemEntity) {
+			return 0.0F;
+		}
 		float distance = (float) Math.sqrt(entity.getBoundingBox().distanceToSqr(explosion.center()));
 		float away = Mth.clamp((distance - FULL_DAMAGE_RANGE) / (RANGE - FULL_DAMAGE_RANGE), 0.0F, 1.0F);
 		return exposure * Mth.lerp(away, DAMAGE, EDGE_DAMAGE);

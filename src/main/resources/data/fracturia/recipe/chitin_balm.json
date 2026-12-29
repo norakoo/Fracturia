@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"fracturia:humbler_chitin",
+		"fracturia:humbler_chitin",
+		"fracturia:humbler_chitin",
+		"minecraft:glass_bottle"
+	],
+	"result": {
+		"id": "fracturia:chitin_balm"
+	}
+}

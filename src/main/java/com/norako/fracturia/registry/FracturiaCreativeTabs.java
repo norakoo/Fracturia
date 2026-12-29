@@ -82,6 +82,11 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.SIFTITE_CHESTPLATE);
 				output.accept(FracturiaItems.SIFTITE_LEGGINGS);
 				output.accept(FracturiaItems.SIFTITE_BOOTS);
+				output.accept(FracturiaItems.SIFTER_NECTAR);
+				output.accept(FracturiaItems.NECTAR_FLASK);
+				output.accept(FracturiaItems.HUMBLER_CHITIN);
+				output.accept(FracturiaItems.CHITIN_BALM);
+				output.accept(FracturiaItems.SCULKER_CLAW);
 				output.accept(FracturiaItems.ICHOR_BUCKET);
 				output.accept(FracturiaItems.SEEDLING_SPAWN_EGG);
 				output.accept(FracturiaItems.POLLINATOR_SPAWN_EGG);

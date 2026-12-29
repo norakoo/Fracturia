@@ -1,0 +1,13 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"ingredients": [
+		"fracturia:sculker_claw",
+		"fracturia:sculker_claw",
+		"fracturia:sculker_claw",
+		"fracturia:sculker_claw"
+	],
+	"result": {
+		"id": "fracturia:siftite_shard"
+	}
+}

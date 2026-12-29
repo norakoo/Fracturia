@@ -23,6 +23,9 @@ public final class FracturiaEffects {
 	/** Le mal des âmes, attrapé dans la piscine d'un Scavenger. */
 	public static final Holder<MobEffect> SOULSICKNESS = register("soulsickness", new Soulsickness());
 
+	/** Sous une couche de baume de chitine : ni poison ni faiblesse (voir SiftRemedies). */
+	public static final Holder<MobEffect> CHITIN_WARD = register("chitin_ward", new MobEffect(MobEffectCategory.BENEFICIAL, 0xE8C9A0) { });
+
 	private FracturiaEffects() {
 	}
 
