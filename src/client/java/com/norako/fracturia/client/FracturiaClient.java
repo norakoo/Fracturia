@@ -36,6 +36,7 @@ import com.norako.fracturia.client.dimension.sift.entity.seedling.SeedlingRender
 import com.norako.fracturia.client.dimension.sift.entity.sentinel.SentinelDartRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.sentinel.SentinelRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.sprout.SproutRenderer;
+import com.norako.fracturia.client.dimension.sift.entity.singer.SingerRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.soul.WanderingSoulRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.stalker.StalkerAfterimageRenderer;
 import com.norako.fracturia.client.dimension.sift.entity.stalker.StalkerRenderer;
@@ -105,6 +106,7 @@ public final class FracturiaClient implements ClientModInitializer {
 		EntityRendererRegistry.register(FracturiaEntities.CORRUPTED_WEB, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.ECHO_GOLEM, EchoGolemRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.WILD_ECHO_GOLEM, WildEchoGolemRenderer::new);
+		EntityRendererRegistry.register(FracturiaEntities.SINGER, SingerRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SIFT_WARDEN, WardenRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SOUL, WanderingSoulRenderer::new);
 		EntityRendererRegistry.register(FracturiaEntities.SEEDLING, SeedlingRenderer::new);

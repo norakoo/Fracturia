@@ -12,7 +12,9 @@ public enum EchoGolemAction {
 	DIVE(48),
 	/** Caché sous terre : on ne peut ni le voir ni le toucher. */
 	UNDERGROUND(0),
-	APPEAR(40);
+	APPEAR(40),
+	/** Un Singer le crée : son cube se forme en l'air, puis il sort de terre dessous. */
+	BORN(104);
 
 	private final int ticks;
 
@@ -27,6 +29,6 @@ public enum EchoGolemAction {
 
 	/** Il ne protège personne et ne répond plus à la corne. */
 	public boolean isHiding() {
-		return this == DIVE || this == UNDERGROUND;
+		return this == DIVE || this == UNDERGROUND || this == BORN;
 	}
 }

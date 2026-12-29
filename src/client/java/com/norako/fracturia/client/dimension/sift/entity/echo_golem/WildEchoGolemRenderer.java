@@ -24,6 +24,9 @@ public final class WildEchoGolemRenderer<R extends EntityRenderState & GeoRender
 	private record Mood(float look, boolean dark) {
 	}
 
+	/** Le modèle mesure 42 pixels : on le réduit à 2,25 blocs (36 pixels). */
+	private static final float SCALE = 36.0F / 42.0F;
+
 	private static final DataTicket<Mood> MOOD = DataTicket.create("fracturia_echo_golem_mood", Mood.class);
 	private static final Identifier DARK_TEXTURE = Fracturia.id("textures/entity/sift/echo_golem/echo_golem_off.png");
 
@@ -40,9 +43,9 @@ public final class WildEchoGolemRenderer<R extends EntityRenderState & GeoRender
 
 	public WildEchoGolemRenderer(EntityRendererProvider.Context context) {
 		super(context, new Model());
-		withScale(EchoGolemRenderer.SCALE);
+		withScale(SCALE);
 		withRenderLayer(new CubeLight<>(this));
-		shadowRadius = 0.7F;
+		shadowRadius = 0.55F;
 	}
 
 	@Override

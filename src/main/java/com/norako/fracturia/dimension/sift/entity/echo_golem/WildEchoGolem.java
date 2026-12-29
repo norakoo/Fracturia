@@ -9,9 +9,11 @@ import com.geckolib.animation.object.PlayState;
 import com.geckolib.animation.state.AnimationTest;
 import com.geckolib.util.GeckoLibUtil;
 import com.norako.fracturia.dimension.sift.entity.SiftersSpawning;
+import com.norako.fracturia.dimension.sift.entity.singer.Singer;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.tide.SiftTide;
 import com.norako.fracturia.registry.FracturiaDimensions;
+import com.norako.fracturia.registry.FracturiaEntities;
 import com.norako.fracturia.registry.FracturiaTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -29,6 +31,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.SpawnGroupData;
@@ -44,6 +47,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
@@ -76,6 +80,12 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 	private static final int SUNK = 27;
 	private static final int RISEN = 25;
 	private static final int HIDING_TICKS = 600;
+	/** Il ressort à cette distance, en blocs. */
+	private static final float MIN_ESCAPE = 9.0F;
+	private static final float MAX_ESCAPE = 16.0F;
+	/** Moments de sa naissance : il commence à sortir du sol, puis attrape son cube. */
+	private static final int BIRTH_RISING = 64;
+	private static final int BIRTH_RISEN = 86;
 
 	/** Combien vivent au même endroit, au plus : en surface et dans les grottes. */
 	private static final int MAX_NEARBY = 8;
@@ -89,8 +99,9 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 	private static final RawAnimation DANCE = RawAnimation.begin().thenPlayAndHold("dance");
 	private static final RawAnimation DIVE = RawAnimation.begin().thenPlayAndHold("dive");
 	private static final RawAnimation APPEAR = RawAnimation.begin().thenPlayAndHold("appear");
+	private static final RawAnimation BORN = RawAnimation.begin().thenPlayAndHold("born");
 	private static final int SMOOTH = 5;
-	private static final float WALK_ANIMATION_SPEED = 1.3F;
+	private static final float WALK_ANIMATION_SPEED = 1.4F;
 
 	private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 	private int actionTicks;
@@ -113,7 +124,7 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
 			.add(Attributes.MAX_HEALTH, 40.0)
-			.add(Attributes.MOVEMENT_SPEED, 0.14)
+			.add(Attributes.MOVEMENT_SPEED, 0.125)
 			.add(Attributes.STEP_HEIGHT, 1.0)
 			.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
 	}
@@ -128,7 +139,31 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 	@Override
 	public @Nullable SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData group) {
 		setHomeTo(blockPosition(), HOME_RADIUS);
-		return super.finalizeSpawn(level, difficulty, reason, group);
+		SpawnGroupData common = super.finalizeSpawn(level, difficulty, reason, group);
+		if (reason != EntitySpawnReason.NATURAL || common != null) {
+			return common;
+		}
+		// Le premier du groupe vient avec un Singer
+		Singer.accompany(level.getLevel(), this);
+		return new Group();
+	}
+
+	/** Ne sert qu'à reconnaître le premier golem d'un groupe. */
+	private static final class Group implements SpawnGroupData {
+	}
+
+	/** Un Singer crée un golem, qui sort de terre à cet endroit. */
+	public static void bear(ServerLevel level, Vec3 place, float yaw) {
+		WildEchoGolem golem = FracturiaEntities.WILD_ECHO_GOLEM.create(level, EntitySpawnReason.MOB_SUMMONED);
+		if (golem == null) {
+			return;
+		}
+		golem.snapTo(place.x, place.y, place.z, yaw, 0.0F);
+		golem.setYBodyRot(yaw);
+		golem.setYHeadRot(yaw);
+		golem.finalizeSpawn(level, level.getCurrentDifficultyAt(golem.blockPosition()), EntitySpawnReason.MOB_SUMMONED, null);
+		golem.begin(EchoGolemAction.BORN);
+		level.addFreshEntity(golem);
 	}
 
 	@Override
@@ -225,6 +260,17 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 					scatterSouls(level);
 				}
 			}
+			case BORN -> {
+				if (actionTicks >= BIRTH_RISING && actionTicks <= BIRTH_RISEN) {
+					scatterSouls(level);
+				}
+				if (actionTicks == BIRTH_RISING) {
+					playSound(SoundEvents.SCULK_BLOCK_SPREAD, 2.0F, 0.7F);
+				} else if (actionTicks == BIRTH_RISEN) {
+					playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 2.0F, 1.2F);
+					level.sendParticles(ParticleTypes.SCULK_SOUL, getX(), getY() + getBbHeight(), getZ(), 20, 0.4, 0.3, 0.4, 0.08);
+				}
+			}
 			default -> {
 			}
 		}
@@ -267,10 +313,12 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 	private void danceWithTheTide(ServerLevel level) {
 		if (level.dimension() == FracturiaDimensions.THE_SIFT && SiftTide.current(level) == SiftTide.PROSPERITY && random.nextInt(DANCE_RARITY) == 0) {
 			group(level).forEach(WildEchoGolem::joinDance);
+			level.getEntitiesOfClass(Singer.class, getBoundingBox().inflate(GROUP_RANGE)).forEach(Singer::joinDance);
 		}
 	}
 
-	private void joinDance() {
+	/** Il danse dès qu'il est libre. Un nouveau-né le fait aussitôt sorti de terre. */
+	public void joinDance() {
 		EchoGolemAction action = action();
 		if (nextIn == 0 && (action == EchoGolemAction.NONE || action == EchoGolemAction.SIT)) {
 			beginSoon(EchoGolemAction.DANCE);
@@ -313,10 +361,16 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 		}
 		boolean hurt = super.hurtServer(level, source, damage);
 		if (hurt && source.getEntity() != null) {
-			float angle = random.nextFloat() * Mth.TWO_PI;
-			group(level).forEach(golem -> golem.flee(golem == this, angle));
+			flee(true, random.nextFloat() * Mth.TWO_PI);
+			frighten(this, GROUP_RANGE);
 		}
 		return hurt;
+	}
+
+	/** Tous les golems autour plongent, et s'éloignent dans la même direction. */
+	public static void frighten(LivingEntity victim, double range) {
+		float angle = victim instanceof WildEchoGolem golem ? golem.escapeAngle : victim.getRandom().nextFloat() * Mth.TWO_PI;
+		EchoRefuge.golemsAround(victim, range).stream().filter(golem -> golem != victim && !golem.action().isHiding()).forEach(golem -> golem.flee(false, angle));
 	}
 
 	private void flee(boolean struck, float angle) {
@@ -333,12 +387,13 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 	/** Sous terre, tout entier. */
 	private boolean isSunk() {
 		EchoGolemAction action = action();
-		return action == EchoGolemAction.UNDERGROUND || action == EchoGolemAction.DIVE && actionTicks > SUNK;
+		return action == EchoGolemAction.UNDERGROUND || action == EchoGolemAction.DIVE && actionTicks > SUNK
+			|| action == EchoGolemAction.BORN && actionTicks < BIRTH_RISEN;
 	}
 
 	/** Il ressort un peu plus loin, soigné. */
 	private void comeBack(ServerLevel level) {
-		EchoGolemBurrow.findExit(level, this, escapeAngle).ifPresent(exit -> {
+		EchoGolemBurrow.findExit(level, this, escapeAngle, MIN_ESCAPE, MAX_ESCAPE).ifPresent(exit -> {
 			snapTo(exit.x, exit.y, exit.z, getYRot(), 0.0F);
 			setHomeTo(blockPosition(), HOME_RADIUS);
 		});
@@ -373,7 +428,7 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 	protected void addAdditionalSaveData(ValueOutput output) {
 		super.addAdditionalSaveData(output);
 		output.putLong("SoulsReadyAt", soulsReadyAt);
-		if (action().isHiding()) {
+		if (action() == EchoGolemAction.DIVE || action() == EchoGolemAction.UNDERGROUND) {
 			output.putInt("HidingTicks", action() == EchoGolemAction.DIVE ? HIDING_TICKS : hidingTicks);
 			output.putFloat("EscapeAngle", escapeAngle);
 		}
@@ -439,7 +494,7 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 		EchoGolemAction action = test.animatable().action();
 		boolean walking = action == EchoGolemAction.NONE && test.isMoving();
 		// Il sort du sol déjà enfoui : un fondu le montrerait debout un instant
-		test.controller().setTransitionTicks(action == EchoGolemAction.APPEAR ? 0 : SMOOTH);
+		test.controller().setTransitionTicks(action == EchoGolemAction.APPEAR || action == EchoGolemAction.BORN ? 0 : SMOOTH);
 		test.setControllerSpeed(walking ? WALK_ANIMATION_SPEED : 1.0F);
 		return test.setAndContinue(switch (action) {
 			case NONE -> walking ? WALK : IDLE;
@@ -449,6 +504,7 @@ public final class WildEchoGolem extends PathfinderMob implements GeoEntity {
 			case DANCE -> DANCE;
 			case DIVE, UNDERGROUND -> DIVE;
 			case APPEAR -> APPEAR;
+			case BORN -> BORN;
 		});
 	}
 

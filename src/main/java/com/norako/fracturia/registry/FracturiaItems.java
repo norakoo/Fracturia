@@ -95,6 +95,7 @@ public final class FracturiaItems {
 		new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
 
 	public static final Item WILD_ECHO_GOLEM_SPAWN_EGG = register("wild_echo_golem_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.WILD_ECHO_GOLEM));
+	public static final Item SINGER_SPAWN_EGG = register("singer_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.SINGER));
 	public static final Item SEEDLING_SPAWN_EGG = register("seedling_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.SEEDLING));
 	public static final Item POLLINATOR_SPAWN_EGG = register("pollinator_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.POLLINATOR));
 	public static final Item NESTER_SPAWN_EGG = register("nester_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(FracturiaEntities.NESTER));

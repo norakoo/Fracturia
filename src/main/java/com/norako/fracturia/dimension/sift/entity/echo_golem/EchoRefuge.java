@@ -1,5 +1,6 @@
 package com.norako.fracturia.dimension.sift.entity.echo_golem;
 
+import com.norako.fracturia.dimension.sift.entity.singer.Singer;
 import com.norako.fracturia.dimension.sift.ritual.SiftRituals;
 import com.norako.fracturia.registry.FracturiaAttachments;
 import com.norako.fracturia.registry.FracturiaTags;
@@ -20,11 +21,12 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
  * Le refuge que forment les Echo Golems sauvages : les créatures hostiles restent à distance et n'y attaquent personne.
- * Les boss, et les créatures qu'ils appellent, l'ignorent. C'est aussi ici que les golems entendent la corne.
+ * Les boss, et les créatures qu'ils appellent, l'ignorent. C'est aussi ici que les golems et les Singers entendent la corne.
  */
 public final class EchoRefuge {
 	/** Taille du refuge autour de chaque golem, en blocs. */
@@ -60,12 +62,22 @@ public final class EchoRefuge {
 		return mob instanceof Enemy && !mob.is(FracturiaTags.IGNORES_ECHO_GOLEMS);
 	}
 
+	/** Tous les golems à cette distance, même cachés sous terre. */
+	public static List<WildEchoGolem> golemsAround(Entity center, double range) {
+		return GOLEMS.stream().filter(golem -> golem.isAlive() && golem.level() == center.level() && golem.distanceToSqr(center) <= range * range).toList();
+	}
+
 	/** Le golem qui protège cet endroit, le plus proche s'il y en a plusieurs. */
 	static @Nullable WildEchoGolem guardian(Entity visitor) {
+		return nearestGolem(visitor, RANGE);
+	}
+
+	/** Le golem le plus proche, sauf ceux qui se cachent. */
+	public static @Nullable WildEchoGolem nearestGolem(Entity center, double range) {
 		WildEchoGolem nearest = null;
-		double best = RANGE * RANGE;
+		double best = range * range;
 		for (WildEchoGolem golem : GOLEMS) {
-			double distance = golem.level() == visitor.level() ? golem.distanceToSqr(visitor) : Double.MAX_VALUE;
+			double distance = golem.level() == center.level() ? golem.distanceToSqr(center) : Double.MAX_VALUE;
 			if (distance < best && golem.isAlive() && !golem.action().isHiding()) {
 				nearest = golem;
 				best = distance;
@@ -88,11 +100,8 @@ public final class EchoRefuge {
 	private static InteractionResult onUseItem(Player player, Level level, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!level.isClientSide() && !player.isSpectator() && SiftRituals.isSingHorn(stack) && !player.getCooldowns().isOnCooldown(stack)) {
-			for (WildEchoGolem golem : GOLEMS) {
-				if (golem.level() == level && golem.isAlive() && !golem.action().isHiding() && golem.distanceToSqr(player) <= HORN_RANGE * HORN_RANGE) {
-					golem.hearHorn();
-				}
-			}
+			level.getEntitiesOfClass(Singer.class, player.getBoundingBox().inflate(HORN_RANGE)).forEach(Singer::sing);
+			golemsAround(player, HORN_RANGE).stream().filter(golem -> !golem.action().isHiding()).forEach(WildEchoGolem::hearHorn);
 		}
 		return InteractionResult.PASS;
 	}

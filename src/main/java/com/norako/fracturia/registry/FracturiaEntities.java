@@ -37,6 +37,7 @@ import com.norako.fracturia.dimension.sift.entity.seedling.Seedling;
 import com.norako.fracturia.dimension.sift.entity.sentinel.Sentinel;
 import com.norako.fracturia.dimension.sift.entity.sentinel.SentinelDart;
 import com.norako.fracturia.dimension.sift.entity.sprout.Sprout;
+import com.norako.fracturia.dimension.sift.entity.singer.Singer;
 import com.norako.fracturia.dimension.sift.entity.soul.WanderingSoul;
 import com.norako.fracturia.dimension.sift.entity.stalker.Stalker;
 import com.norako.fracturia.dimension.sift.entity.stalker.StalkerAfterimage;
@@ -94,10 +95,16 @@ public final class FracturiaEntities {
 		EntityType.Builder.<EchoGolem>of(EchoGolem::new, MobCategory.MISC).noLootTable().noSave().fireImmune().sized(1.6f, 3.0f).clientTrackingRange(8)
 	);
 
-	/** Echo Golem qui vit dans l'Echo Den, avec la taille de celui du rituel. */
+	/** Echo Golem qui vit dans l'Echo Den, plus petit que celui du rituel. */
 	public static final EntityType<WildEchoGolem> WILD_ECHO_GOLEM = register(
 		"wild_echo_golem",
-		EntityType.Builder.of(WildEchoGolem::new, MobCategory.AMBIENT).noLootTable().fireImmune().sized(1.6f, 3.0f).eyeHeight(1.6f).clientTrackingRange(8)
+		EntityType.Builder.of(WildEchoGolem::new, MobCategory.AMBIENT).noLootTable().fireImmune().sized(1.2f, 2.25f).eyeHeight(1.2f).clientTrackingRange(8)
+	);
+
+	/** Le créateur des Echo Golems, qui vit avec eux. */
+	public static final EntityType<Singer> SINGER = register(
+		"singer",
+		EntityType.Builder.of(Singer::new, MobCategory.AMBIENT).noLootTable().sized(1.0f, 3.0f).eyeHeight(2.65f).clientTrackingRange(8)
 	);
 
 	/** Warden du rituel du Sift, avec la taille et les réglages de celui de base. */
@@ -347,6 +354,8 @@ public final class FracturiaEntities {
 		FabricDefaultAttributeRegistry.register(SIFT_WARDEN, SiftWarden.createAttributes());
 		FabricDefaultAttributeRegistry.register(WILD_ECHO_GOLEM, WildEchoGolem.createAttributes());
 		SpawnPlacements.register(WILD_ECHO_GOLEM, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WildEchoGolem::checkSpawnRules);
+		FabricDefaultAttributeRegistry.register(SINGER, Singer.createAttributes());
+		SpawnPlacements.register(SINGER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Singer::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(SEEDLING, Seedling.createAttributes());
 		SpawnPlacements.register(SEEDLING, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Seedling::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(POLLINATOR, Pollinator.createAttributes());
