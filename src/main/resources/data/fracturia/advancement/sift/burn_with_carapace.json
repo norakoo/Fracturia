@@ -1,0 +1,20 @@
+{
+	"parent": "fracturia:sift/defeat_imago",
+	"display": {
+		"icon": {
+			"id": "fracturia:imago_carapace"
+		},
+		"title": {
+			"translate": "advancements.fracturia.burn_with_carapace.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.burn_with_carapace.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "fracturia:carapace_wave_hit"
+		}
+	}
+}

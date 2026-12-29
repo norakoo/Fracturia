@@ -1,6 +1,7 @@
 package com.norako.fracturia.dimension.sift.soul;
 
 import com.norako.fracturia.registry.FracturiaAttachments;
+import com.norako.fracturia.registry.FracturiaTriggers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
@@ -22,6 +23,9 @@ public final class Souls {
 		SoulReserve after = before.withSouls(amount);
 		if (!after.equals(before)) {
 			player.setAttached(FracturiaAttachments.SOULS, after);
+			if (after.souls() == after.capacity()) {
+				FracturiaTriggers.SOUL_LANTERN_FILLED.trigger(player);
+			}
 		}
 		return after.souls();
 	}
@@ -34,7 +38,11 @@ public final class Souls {
 
 	/** Agrandit la lanterne avec le Cœur d'un boss, une seule fois pour chacun. */
 	public static void absorb(ServerPlayer player, BossHeart heart) {
-		player.setAttached(FracturiaAttachments.SOULS, get(player).withHeart(heart));
+		SoulReserve after = get(player).withHeart(heart);
+		player.setAttached(FracturiaAttachments.SOULS, after);
+		if (after.hearts().size() == BossHeart.values().length) {
+			FracturiaTriggers.ALL_HEARTS_ABSORBED.trigger(player);
+		}
 	}
 
 	/** Retire des âmes. @return ce qui a vraiment été retiré */

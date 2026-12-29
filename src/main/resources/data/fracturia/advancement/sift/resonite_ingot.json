@@ -1,0 +1,26 @@
+{
+	"parent": "fracturia:sift/root",
+	"display": {
+		"icon": {
+			"id": "fracturia:resonite_ingot"
+		},
+		"title": {
+			"translate": "advancements.fracturia.resonite_ingot.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.resonite_ingot.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:resonite_ingot"
+					}
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,29 @@
+{
+	"parent": "fracturia:sift/kill_humblers",
+	"display": {
+		"icon": {
+			"id": "fracturia:burrower_heart"
+		},
+		"title": {
+			"translate": "advancements.fracturia.defeat_burrower.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.defeat_burrower.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:humbler_burrower"
+					}
+				}
+			}
+		}
+	}
+}

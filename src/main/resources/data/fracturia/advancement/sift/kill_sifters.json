@@ -1,0 +1,77 @@
+{
+	"parent": "fracturia:sift/kill_creature",
+	"display": {
+		"icon": {
+			"id": "fracturia:sifter_nectar"
+		},
+		"title": {
+			"translate": "advancements.fracturia.kill_sifters.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.kill_sifters.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"seedling": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:seedling"
+					}
+				}
+			}
+		},
+		"pollinator": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:pollinator"
+					}
+				}
+			}
+		},
+		"nester": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:nester"
+					}
+				}
+			}
+		},
+		"sentinel": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:sentinel"
+					}
+				}
+			}
+		},
+		"sprout": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:sprout"
+					}
+				}
+			}
+		}
+	}
+}

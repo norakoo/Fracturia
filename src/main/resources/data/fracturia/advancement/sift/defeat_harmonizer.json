@@ -1,0 +1,29 @@
+{
+	"parent": "fracturia:sift/kill_sifters",
+	"display": {
+		"icon": {
+			"id": "fracturia:harmonizer_heart"
+		},
+		"title": {
+			"translate": "advancements.fracturia.defeat_harmonizer.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.defeat_harmonizer.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:harmonizer"
+					}
+				}
+			}
+		}
+	}
+}

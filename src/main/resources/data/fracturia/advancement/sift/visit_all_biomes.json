@@ -1,0 +1,204 @@
+{
+	"parent": "fracturia:sift/root",
+	"display": {
+		"icon": {
+			"id": "fracturia:dreambulb"
+		},
+		"title": {
+			"translate": "advancements.fracturia.visit_all_biomes.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.visit_all_biomes.description"
+		},
+		"frame": "challenge"
+	},
+	"rewards": {
+		"experience": 100
+	},
+	"criteria": {
+		"choral_glen": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:choral_glen",
+								"fracturia:deep_choral_glen"
+							]
+						}
+					}
+				}
+			}
+		},
+		"echo_den": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:echo_den",
+								"fracturia:deep_echo_den"
+							]
+						}
+					}
+				}
+			}
+		},
+		"fungal_sporefields": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:fungal_sporefields",
+								"fracturia:deep_fungal_sporefields"
+							]
+						}
+					}
+				}
+			}
+		},
+		"humbler_huskland": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:humbler_huskland",
+								"fracturia:deep_humbler_huskland"
+							]
+						}
+					}
+				}
+			}
+		},
+		"ichor_ponds": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:ichor_ponds",
+								"fracturia:deep_ichor_ponds"
+							]
+						}
+					}
+				}
+			}
+		},
+		"sift_pillar_valley": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:sift_pillar_valley",
+								"fracturia:deep_sift_pillar_valley"
+							]
+						}
+					}
+				}
+			}
+		},
+		"sifter_canyon": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:sifter_canyon",
+								"fracturia:deep_sifter_canyon"
+							]
+						}
+					}
+				}
+			}
+		},
+		"singers_meadow": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:singers_meadow",
+								"fracturia:deep_singers_meadow"
+							]
+						}
+					}
+				}
+			}
+		},
+		"the_sift": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:the_sift",
+								"fracturia:deep_the_sift"
+							]
+						}
+					}
+				}
+			}
+		},
+		"wild_meadows": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": [
+								"fracturia:wild_meadows",
+								"fracturia:deep_wild_meadows"
+							]
+						}
+					}
+				}
+			}
+		},
+		"lullaby_cave": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:location": {
+							"biomes": "fracturia:lullaby_cave"
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"parent": "fracturia:sift/soul_forge",
+	"display": {
+		"icon": {
+			"id": "fracturia:siftite_sword"
+		},
+		"title": {
+			"translate": "advancements.fracturia.perfect_tuning.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.perfect_tuning.description"
+		},
+		"frame": "challenge"
+	},
+	"rewards": {
+		"experience": 100
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"components": {
+							"fracturia:siftite_tuning": 3
+						}
+					}
+				]
+			}
+		}
+	}
+}

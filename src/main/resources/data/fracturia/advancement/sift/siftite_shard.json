@@ -1,0 +1,26 @@
+{
+	"parent": "fracturia:sift/resonite_ingot",
+	"display": {
+		"icon": {
+			"id": "fracturia:siftite_shard"
+		},
+		"title": {
+			"translate": "advancements.fracturia.siftite_shard.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.siftite_shard.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "fracturia:siftite_shard"
+					}
+				]
+			}
+		}
+	}
+}

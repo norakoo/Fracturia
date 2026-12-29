@@ -1,10 +1,12 @@
 package com.norako.fracturia.dimension.sift.entity.humbler_imago;
 
 import com.norako.fracturia.registry.FracturiaEntities;
+import com.norako.fracturia.registry.FracturiaTriggers;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -104,6 +106,10 @@ public final class FireWave extends Entity {
 				Vec3 out = victim.position().subtract(position()).multiply(1.0, 0.0, 1.0).normalize().scale(PUSH);
 				victim.push(out.x, 0.25, out.z);
 				victim.syncVelocity = true;
+				// Un joueur n'en lance qu'avec la Carapace de l'Imago.
+				if (source instanceof ServerPlayer player) {
+					FracturiaTriggers.CARAPACE_WAVE_HIT.trigger(player);
+				}
 			}
 		}
 	}

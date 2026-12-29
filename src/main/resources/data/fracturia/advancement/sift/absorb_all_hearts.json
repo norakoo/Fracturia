@@ -1,0 +1,24 @@
+{
+	"parent": "fracturia:sift/defeat_monarch",
+	"display": {
+		"icon": {
+			"id": "fracturia:warden_heart"
+		},
+		"title": {
+			"translate": "advancements.fracturia.absorb_all_hearts.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.absorb_all_hearts.description"
+		},
+		"frame": "challenge",
+		"hidden": true
+	},
+	"rewards": {
+		"experience": 100
+	},
+	"criteria": {
+		"done": {
+			"trigger": "fracturia:all_hearts_absorbed"
+		}
+	}
+}

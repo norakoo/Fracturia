@@ -1,0 +1,65 @@
+{
+	"parent": "fracturia:sift/kill_creature",
+	"display": {
+		"icon": {
+			"id": "fracturia:sculker_claw"
+		},
+		"title": {
+			"translate": "advancements.fracturia.kill_sculkers.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.kill_sculkers.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"trapper": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:trapper"
+					}
+				}
+			}
+		},
+		"hunter": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:hunter"
+					}
+				}
+			}
+		},
+		"scavenger": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:scavenger"
+					}
+				}
+			}
+		},
+		"stalker": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": "fracturia:stalker"
+					}
+				}
+			}
+		}
+	}
+}

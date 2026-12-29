@@ -1,0 +1,22 @@
+{
+	"parent": "fracturia:sift/root",
+	"display": {
+		"icon": {
+			"id": "fracturia:ichor_bucket"
+		},
+		"title": {
+			"translate": "advancements.fracturia.touch_ichor.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.touch_ichor.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:enter_block",
+			"conditions": {
+				"blocks": "fracturia:ichor"
+			}
+		}
+	}
+}

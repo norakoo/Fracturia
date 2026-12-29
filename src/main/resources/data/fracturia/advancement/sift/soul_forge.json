@@ -1,0 +1,23 @@
+{
+	"parent": "fracturia:sift/siftite_shard",
+	"display": {
+		"icon": {
+			"id": "fracturia:soul_forge"
+		},
+		"title": {
+			"translate": "advancements.fracturia.soul_forge.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.soul_forge.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipes": "fracturia:soul_forge"
+			}
+		}
+	}
+}

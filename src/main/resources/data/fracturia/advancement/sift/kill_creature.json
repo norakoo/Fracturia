@@ -1,0 +1,45 @@
+{
+	"parent": "fracturia:sift/root",
+	"display": {
+		"icon": {
+			"id": "fracturia:resonite_sword"
+		},
+		"title": {
+			"translate": "advancements.fracturia.kill_creature.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.kill_creature.description"
+		}
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:player_killed_entity",
+			"conditions": {
+				"entity": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:entity_type": [
+							"fracturia:seedling",
+							"fracturia:pollinator",
+							"fracturia:nester",
+							"fracturia:sentinel",
+							"fracturia:sprout",
+							"fracturia:humbler_mite",
+							"fracturia:humbler_grub",
+							"fracturia:humbler_nymph",
+							"fracturia:trapper",
+							"fracturia:hunter",
+							"fracturia:scavenger",
+							"fracturia:stalker",
+							"fracturia:harmonizer",
+							"fracturia:humbler_burrower",
+							"fracturia:humbler_imago",
+							"fracturia:monarch"
+						]
+					}
+				}
+			}
+		}
+	}
+}

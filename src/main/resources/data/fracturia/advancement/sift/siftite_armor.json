@@ -1,0 +1,42 @@
+{
+	"parent": "fracturia:sift/soul_forge",
+	"display": {
+		"icon": {
+			"id": "fracturia:siftite_chestplate"
+		},
+		"title": {
+			"translate": "advancements.fracturia.siftite_armor.title"
+		},
+		"description": {
+			"translate": "advancements.fracturia.siftite_armor.description"
+		},
+		"frame": "goal"
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:location",
+			"conditions": {
+				"player": {
+					"type": "minecraft:entity_properties",
+					"entity": "this",
+					"predicate": {
+						"minecraft:equipment": {
+							"head": {
+								"items": "fracturia:siftite_helmet"
+							},
+							"chest": {
+								"items": "fracturia:siftite_chestplate"
+							},
+							"legs": {
+								"items": "fracturia:siftite_leggings"
+							},
+							"feet": {
+								"items": "fracturia:siftite_boots"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
