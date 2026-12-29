@@ -95,6 +95,7 @@ public final class FracturiaCreativeTabs {
 				output.accept(FracturiaItems.IMAGO_CARAPACE);
 				output.accept(FracturiaItems.MONARCH_PLUME);
 				output.accept(FracturiaItems.ICHOR_BUCKET);
+				output.accept(FracturiaItems.WILD_ECHO_GOLEM_SPAWN_EGG);
 				output.accept(FracturiaItems.SEEDLING_SPAWN_EGG);
 				output.accept(FracturiaItems.POLLINATOR_SPAWN_EGG);
 				output.accept(FracturiaItems.NESTER_SPAWN_EGG);

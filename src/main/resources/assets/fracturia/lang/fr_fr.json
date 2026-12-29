@@ -209,6 +209,8 @@
 	"block.fracturia.soul_note_block": "Bloc musical des âmes",
 	"subtitles.fracturia.block.sift.note": "Note du Sift",
 	"entity.fracturia.echo_golem": "Echo Golem",
+	"entity.fracturia.wild_echo_golem": "Echo Golem",
+	"item.fracturia.wild_echo_golem_spawn_egg": "Œuf d'apparition d'Echo Golem",
 	"entity.fracturia.sift_warden": "Warden",
 	"entity.fracturia.soul": "Âme",
 	"entity.fracturia.seedling": "Seedling",

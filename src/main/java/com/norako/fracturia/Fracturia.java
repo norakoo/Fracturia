@@ -3,6 +3,7 @@ package com.norako.fracturia;
 import com.norako.fracturia.advancement.AdvancementCountRules;
 import com.norako.fracturia.command.FracturiaCommands;
 import com.norako.fracturia.corruption.Corruption;
+import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoRefuge;
 import com.norako.fracturia.dimension.sift.ichor.IchorTouch;
 import com.norako.fracturia.dimension.sift.item.ImagoCarapace;
 import com.norako.fracturia.dimension.sift.item.PlumeDash;
@@ -63,6 +64,7 @@ public final class Fracturia implements ModInitializer {
 		FracturiaAttachments.register();
 		Corruption.register();
 		SiftRituals.register();
+		EchoRefuge.register();
 		SoulEvents.register();
 		SiftLoot.register();
 		SiftRemedies.register();

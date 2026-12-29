@@ -135,6 +135,74 @@
 							"uv": [0, 41]
 						}
 					]
+				},
+				{
+					"name": "right_iris",
+					"parent": "chest",
+					"pivot": [-4, 17.5, -7.03],
+					"cubes": [
+						{
+							"origin": [-5, 17, -7.03],
+							"size": [2, 1, 0],
+							"uv": {
+								"north": {
+									"uv": [112, 48],
+									"uv_size": [2, 1]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "right_lid",
+					"parent": "chest",
+					"pivot": [-4, 19, -7.06],
+					"cubes": [
+						{
+							"origin": [-6, 16, -7.06],
+							"size": [4, 3, 0],
+							"uv": {
+								"north": {
+									"uv": [112, 52],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "left_iris",
+					"parent": "chest",
+					"pivot": [4, 17.5, -7.03],
+					"cubes": [
+						{
+							"origin": [3, 17, -7.03],
+							"size": [2, 1, 0],
+							"uv": {
+								"north": {
+									"uv": [112, 48],
+									"uv_size": [2, 1]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "left_lid",
+					"parent": "chest",
+					"pivot": [4, 19, -7.06],
+					"cubes": [
+						{
+							"origin": [2, 16, -7.06],
+							"size": [4, 3, 0],
+							"uv": {
+								"north": {
+									"uv": [112, 52],
+									"uv_size": [4, 3]
+								}
+							}
+						}
+					]
 				}
 			]
 		}

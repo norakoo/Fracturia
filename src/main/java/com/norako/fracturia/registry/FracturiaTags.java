@@ -3,11 +3,12 @@ package com.norako.fracturia.registry;
 import com.norako.fracturia.Fracturia;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 
 /**
- * Étiquettes de blocs et de biomes de Fracturia, rangées par dimension.
+ * Étiquettes de blocs, de biomes et de créatures de Fracturia, rangées par dimension.
  */
 public final class FracturiaTags {
 	// ===== THE SIFT =====
@@ -25,11 +26,20 @@ public final class FracturiaTags {
 	/** Les biomes des autres familles et des Echo Golems : aucun Sifter n'y apparaît. */
 	public static final TagKey<Biome> WITHOUT_SIFTERS = biome("without_sifters");
 
+	/** Les biomes où vivent les Echo Golems sauvages. */
+	public static final TagKey<Biome> ECHO_GOLEM_HOMES = biome("echo_golem_homes");
+	/** Les boss et ce qui leur appartient : les Echo Golems ne les font pas fuir. */
+	public static final TagKey<EntityType<?>> IGNORES_ECHO_GOLEMS = entity("ignores_echo_golems");
+
 	private FracturiaTags() {
 	}
 
 	private static TagKey<Block> block(String name) {
 		return TagKey.create(Registries.BLOCK, Fracturia.id(name));
+	}
+
+	private static TagKey<EntityType<?>> entity(String name) {
+		return TagKey.create(Registries.ENTITY_TYPE, Fracturia.id(name));
 	}
 
 	private static TagKey<Biome> biome(String name) {

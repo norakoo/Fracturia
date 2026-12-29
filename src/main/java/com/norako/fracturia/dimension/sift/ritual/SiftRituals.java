@@ -94,7 +94,8 @@ public final class SiftRituals extends SavedData {
 		return InteractionResult.PASS;
 	}
 
-	private static boolean isSingHorn(ItemStack stack) {
+	/** Vrai pour une corne de chèvre « Sing ». */
+	public static boolean isSingHorn(ItemStack stack) {
 		InstrumentComponent instrument = stack.get(DataComponents.INSTRUMENT);
 		return instrument != null && instrument.instrument().is(Instruments.SING_GOAT_HORN);
 	}

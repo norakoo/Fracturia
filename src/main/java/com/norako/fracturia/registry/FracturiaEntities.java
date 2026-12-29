@@ -2,6 +2,7 @@ package com.norako.fracturia.registry;
 
 import com.norako.fracturia.Fracturia;
 import com.norako.fracturia.dimension.sift.entity.echo_golem.EchoGolem;
+import com.norako.fracturia.dimension.sift.entity.echo_golem.WildEchoGolem;
 import com.norako.fracturia.dimension.sift.entity.harmonizer.Harmonizer;
 import com.norako.fracturia.dimension.sift.entity.humbler_burrower.HumblerBurrower;
 import com.norako.fracturia.dimension.sift.entity.humbler_burrower.PoisonClod;
@@ -91,6 +92,12 @@ public final class FracturiaEntities {
 	public static final EntityType<EchoGolem> ECHO_GOLEM = register(
 		"echo_golem",
 		EntityType.Builder.<EchoGolem>of(EchoGolem::new, MobCategory.MISC).noLootTable().noSave().fireImmune().sized(1.6f, 3.0f).clientTrackingRange(8)
+	);
+
+	/** Echo Golem qui vit dans l'Echo Den, avec la taille de celui du rituel. */
+	public static final EntityType<WildEchoGolem> WILD_ECHO_GOLEM = register(
+		"wild_echo_golem",
+		EntityType.Builder.of(WildEchoGolem::new, MobCategory.AMBIENT).noLootTable().fireImmune().sized(1.6f, 3.0f).eyeHeight(1.6f).clientTrackingRange(8)
 	);
 
 	/** Warden du rituel du Sift, avec la taille et les réglages de celui de base. */
@@ -338,6 +345,8 @@ public final class FracturiaEntities {
 	public static void register() {
 		FabricDefaultAttributeRegistry.register(TEST_BOSS, TestBoss.createAttributes());
 		FabricDefaultAttributeRegistry.register(SIFT_WARDEN, SiftWarden.createAttributes());
+		FabricDefaultAttributeRegistry.register(WILD_ECHO_GOLEM, WildEchoGolem.createAttributes());
+		SpawnPlacements.register(WILD_ECHO_GOLEM, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WildEchoGolem::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(SEEDLING, Seedling.createAttributes());
 		SpawnPlacements.register(SEEDLING, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Seedling::checkSpawnRules);
 		FabricDefaultAttributeRegistry.register(POLLINATOR, Pollinator.createAttributes());

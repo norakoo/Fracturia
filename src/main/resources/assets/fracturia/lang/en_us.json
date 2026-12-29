@@ -209,6 +209,8 @@
 	"block.fracturia.soul_note_block": "Soul Note Block",
 	"subtitles.fracturia.block.sift.note": "Sift note",
 	"entity.fracturia.echo_golem": "Echo Golem",
+	"entity.fracturia.wild_echo_golem": "Echo Golem",
+	"item.fracturia.wild_echo_golem_spawn_egg": "Echo Golem Spawn Egg",
 	"entity.fracturia.sift_warden": "Warden",
 	"entity.fracturia.soul": "Soul",
 	"entity.fracturia.seedling": "Seedling",
