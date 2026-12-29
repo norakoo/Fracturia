@@ -28,7 +28,7 @@
 					{
 						"type": "fracturia:singer",
 						"count": 1,
-						"weight": 2
+						"weight": 10
 					}
 				],
 				"monster": [

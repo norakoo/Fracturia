@@ -111,10 +111,10 @@ public final class Singer extends PathfinderMob implements GeoEntity {
 			.add(Attributes.STEP_HEIGHT, 1.0);
 	}
 
-	/** Comme les Echo Golems : seulement dans l'Echo Den et ses grottes. */
+	/** Seul, il apparaît dans le Singer's Meadow. Dans l'Echo Den, il arrive avec un groupe de golems. */
 	public static boolean checkSpawnRules(EntityType<Singer> type, ServerLevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
 		return checkMobSpawnRules(type, level, reason, pos, random)
-			&& (reason != EntitySpawnReason.NATURAL || level.getBiome(pos).is(FracturiaTags.ECHO_GOLEM_HOMES)
+			&& (reason != EntitySpawnReason.NATURAL || level.getBiome(pos).is(FracturiaTags.SINGER_HOMES)
 				&& SiftersSpawning.canSettle(Singer.class, level, pos, MAX_NEARBY, MAX_IN_CAVES));
 	}
 

@@ -28,6 +28,8 @@ public final class FracturiaTags {
 
 	/** Les biomes où vivent les Echo Golems sauvages. */
 	public static final TagKey<Biome> ECHO_GOLEM_HOMES = biome("echo_golem_homes");
+	/** Les biomes où le Singer apparaît seul, avant de créer ses golems. Ailleurs, il arrive avec eux. */
+	public static final TagKey<Biome> SINGER_HOMES = biome("singer_homes");
 	/** Les boss et ce qui leur appartient : les Echo Golems ne les font pas fuir. */
 	public static final TagKey<EntityType<?>> IGNORES_ECHO_GOLEMS = entity("ignores_echo_golems");
 
