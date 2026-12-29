@@ -1,83 +1,54 @@
-# Fracturia
+# **Fracturia**
+*A world shattered. A myth reborn.*
 
-Mod Minecraft créé par Norako_ : exploration dimensionnelle, progression RPG et affrontements contre les neuf Exécuteurs Célestes.
+Fracturia is an ambitious Minecraft expansion mod designed to enrich nearly every aspect of the game while introducing an original, immersive lore spanning **nine celestial dimensions**.  
+Each realm is ruled by a member of the enigmatic **Celestial Executors**, ancient beings whose power once shaped the universe… and whose downfall is now inevitable.
 
+Explore new worlds, uncover forgotten histories, battle divine rulers, and shape your own path through a fractured cosmos.
 
-## Versions
+---
 
-| Élément | Version |
-| --- | --- |
-| Minecraft | 26.3 |
-| Fabric Loader | 0.20.1 |
-| Fabric API | 0.169.4+26.3 |
-| Fabric Loom | 1.20.2 |
-| Gradle | 9.9.4 (wrapper) |
-| Java | 25 |
+## **✨ Features**
+Fracturia aims to expand Minecraft while preserving its sandbox freedom:
 
-Depuis Minecraft 26.1, le jeu n'est plus obfusqué : le code utilise directement les noms officiels de Mojang, sans remapping.
+- 🌌 **Nine fully unique dimensions**, each with its own theme, atmosphere, and ruler.  
+- 👑 **Celestial Executors**: powerful bosses tied to the mod’s overarching lore.  
+- 🏔️ **New biomes, structures, mobs, and resources** across every added realm.  
+- ⚒️ **Progression that feels natural** — no strict storyline, just scattered clues, hidden lore, and free exploration.  
+- 📖 **A deep cosmic narrative** surrounding the creation, corruption, and downfall of the Executors.
 
-## Commandes
+Fracturia grows dimension by dimension, update after update — shaping a mythos that players uncover at their own pace.
 
-```sh
-./gradlew build        # compile le mod et lance les tests -> build/libs/fracturia-<version>.jar
-./gradlew runClient    # lance Minecraft avec le mod
-./gradlew runServer    # lance un serveur de développement
-./gradlew test         # lance seulement les tests
-```
+---
 
-Dans IntelliJ IDEA (2025.3 ou plus récent), ouvrir le dossier comme projet Gradle avec un JDK 25.
+# **📜 Update 1 — Rise of Arkonie**
+![](https://i.ibb.co/s9HP83yZ/update-fracturia-v1-0.png)
+*The Fracture begins.*
 
-## Organisation du code
+**Rise of Arkonie** introduces the first of the nine dimensions: **Arkonia** — a realm built upon the remnants of a forgotten End, twisted and unstable.
 
-```
-src/main/java/com/norako/fracturia/          code commun (serveur + client)
-  Fracturia.java       point d'entrée
-  dimension/<nom>/     tout ce qui est propre à une dimension : block/, item/, entity/, et ses mécaniques
-                       (exemple : dimension/sift/ritual, dimension/sift/portal)
-  registry/            enregistrements, avec une section par dimension : blocs, objets, entités, sons...
-  command/             commandes /fracturia
-  network/             réseau, payload/ = les paquets
-  lore/                canon : Exécuteurs Célestes, dimensions
-  progression/         progression du joueur
-  advancement/         compteurs des avancements
-  dimension/<nom>/entity/<entité>/   un dossier par entité (exemple : dimension/sift/entity/warden)
-  entity/              commun à toutes les dimensions : boss/, projectile/
-  corruption/          ability/ capacités, revival/ résurrection, variant/ format des JSON
-  mixin/<catégorie>/   modifications de Minecraft
+### **🌑 Arkonia**
+Arkonia presents itself as a distorted echo of another world, shaped by forces long since diminished.  
+Its landscapes carry the mark of a place that once held significance — now reduced to a bleak, fractured domain.
 
-src/client/java/com/norako/fracturia/client/ code client seulement
-  FracturiaClient.java point d'entrée client
-  dimension/<nom>/     affichage propre à une dimension : entity/<entité>/, hud/
-  config/              réglages du joueur
-  progression/         copie client de la progression
-  entity/              rendu commun des créatures : boss/, corruption/
-  hud/                 affichage en jeu, bossbar/ barres de boss, toast/ notifications
-  screen/<écran>/      un dossier par écran : title, pause, options, death, container...
-  ui/                  outils communs : widget/, text/, theme/, background/, effect/
-  mixin/<catégorie>/   modifications de Minecraft
+- 🟣 **Environment**: inspired by the End, but darker, older, and marked by decay.  
+- ⚔️ **New Mobs**: remnants of extinct creations, corrupted end-creatures, and hybrid entities born from unstable cosmic matter.  
+- 🧿 **Exploration-Focused**: scattered relics and cryptic hints gently guide players toward the truth behind this fallen realm.
 
-src/main/resources/
-  assets/fracturia/textures/{block,item,entity}/<dimension>/   textures
-  assets/fracturia/models/{block,item}/<dimension>/            modèles
-  assets/fracturia/{blockstates,items}/                        à plat : Minecraft l'impose
-  assets/fracturia/textures/entity/<dimension>/<entité>/       textures des entités
-  assets/fracturia/textures/entity/corrupted/<mob>/            textures des corrompus
-  data/fracturia/advancement/<dimension>/                      succès
-  data/fracturia/fracturia/corruption/<mob>.json               réglages des corrompus
-```
+### **👁️ The Celestial Executor of Arkonia**
+Arkonia is ruled by the **9th Executor**, the weakest of the nine — yet still a being of immense power.  
 
-## Règles du projet
+Your journey begins with their fall.
 
-- Le lore officiel de Norako_ fait foi. Ce qui est « à préciser » n'est pas inventé dans le code : un créateur de dimension inconnu reste vide.
-- Une dimension n'est jamais une entité (Arkonie ≠ Arkonia, Iridir ≠ Iridia, Stellaro ≠ Stellaria, Velie ≠ Velia, Zyphare ≠ Zyphia).
-- Il existe exactement neuf Exécuteurs Célestes. Les tests de `LoreCanonTest` échouent si ce n'est plus le cas.
-- Les systèmes communs (boss, corruption, progression, dimensions) sont écrits une fois et réutilisés par les dix versions.
+---
 
-## Jalons de la 1.0
+## **🚀 What’s Next?**
+Fracturia is built to expand over time — with upcoming updates adding more dimensions, lore fragments, mobs, bosses, items, and world events.  
+Each update reveals another piece of the cosmic puzzle.
 
-- [x] J0 : fondations (ce squelette)
-- [ ] J1 : systèmes communs (boss à phases, progression, corruption)
-- [ ] J2 : refonte du Warden
-- [ ] J3 : The Sift
-- [ ] J4 : Arkonia et Arkonie
-- [ ] J5 : finition 1.0
+---
+
+## **📬 Stay Tuned**
+More info, teasers, and development updates coming soon.
+You can check the trello here: [Trello of Fracturia](https://trello.com/b/YwaT7saq/fracturia-121)
+Prepare yourself — the universe is cracking, and only the brave will uncover what lies beyond the fracture.
