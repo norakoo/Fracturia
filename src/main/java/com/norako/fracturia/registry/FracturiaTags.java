@@ -22,6 +22,8 @@ public final class FracturiaTags {
 	public static final TagKey<Biome> SEEDLING_HOMES = biome("seedling_homes");
 	/** Les quatre biomes chauds : les Sculkers y sont très rares. */
 	public static final TagKey<Biome> WARM_SIFT = biome("warm_sift");
+	/** Les biomes des autres familles et des Echo Golems : aucun Sifter n'y apparaît. */
+	public static final TagKey<Biome> WITHOUT_SIFTERS = biome("without_sifters");
 
 	private FracturiaTags() {
 	}

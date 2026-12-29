@@ -2,8 +2,10 @@ package com.norako.fracturia.dimension.sift.entity;
 
 import com.norako.fracturia.registry.FracturiaTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -28,14 +30,16 @@ public final class SiftersSpawning {
 	}
 
 	/**
-	 * Vrai sur le sol naturel du Sift, s'il reste de la place pour cette espèce.
+	 * Vrai pour un Sifter sur le sol naturel du Sift, hors des biomes des autres familles, s'il reste de la place pour son espèce.
 	 *
 	 * @param max     combien vivent au même endroit en surface, au plus
 	 * @param maxHome la même chose dans ses biomes préférés
 	 * @param maxCave combien vivent dans les grottes du même endroit, au plus
 	 */
 	public static boolean canSettle(Class<? extends Mob> species, ServerLevelAccessor level, BlockPos pos, int max, int maxHome, int maxCave) {
-		return canSettle(species, level, pos, level.getBiome(pos).is(FracturiaTags.SEEDLING_HOMES) ? maxHome : max, maxCave);
+		Holder<Biome> biome = level.getBiome(pos);
+		return !biome.is(FracturiaTags.WITHOUT_SIFTERS)
+			&& canSettle(species, level, pos, biome.is(FracturiaTags.SEEDLING_HOMES) ? maxHome : max, maxCave);
 	}
 
 	/**

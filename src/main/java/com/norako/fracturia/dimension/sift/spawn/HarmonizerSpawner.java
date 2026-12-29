@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Fait apparaître un Harmonizer à la surface du Sift, très rarement, et plus souvent pendant l'Endurance.
+ * Comme les autres Sifters, il évite les biomes des autres familles.
  * Il ne passe pas par l'apparition normale du jeu, où même la plus petite chance en donnerait beaucoup trop.
  */
 public final class HarmonizerSpawner {
@@ -68,6 +69,7 @@ public final class HarmonizerSpawner {
 			}
 			BlockPos pos = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
 			if (Math.abs(pos.getY() - player.getY()) <= MAX_CLIMB && level.getBlockState(pos.below()).is(FracturiaTags.SIFT_GROUND)
+					&& !level.getBiome(pos).is(FracturiaTags.WITHOUT_SIFTERS)
 					&& !BossArena.isReserved(level, pos) && level.getNearestPlayer(x + 0.5, pos.getY(), z + 0.5, MIN_DISTANCE, false) == null && spawn(level, pos)) {
 				return true;
 			}
